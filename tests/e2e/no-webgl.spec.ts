@@ -17,3 +17,16 @@ test('sans WebGL : message explicite, options toujours lisibles', async ({ page 
   await expect(page.getByText('WebGL indisponible', { exact: false })).toBeVisible();
   await expect(page.getByText('Sur devis')).toBeVisible();
 });
+
+test('sans WebGL : image fixe de la bague dans le métal choisi, sans les commandes de la vue 3D', async ({ page }) => {
+  await page.goto('/fr/configurateur/ring-001?metal=rose-gold-18k');
+  const poster = page.getByTestId('poster');
+  await expect(poster).toBeVisible();
+  await expect(poster).toHaveAttribute('src', '/images/affiches/ring-001-rose-gold-18k.webp');
+  await expect(poster).toHaveAttribute('alt', 'Ensemble marquise, Or rose 18 carats');
+  await expect.poll(() => poster.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth)).toBeGreaterThan(0);
+  // Les vues et l'aide aux gestes ne commanderaient rien.
+  await expect(page.getByRole('group', { name: 'Angles de vue' })).toHaveCount(0);
+  await expect(page.getByText('Glisser ou flèches du clavier', { exact: false })).toHaveCount(0);
+});
+

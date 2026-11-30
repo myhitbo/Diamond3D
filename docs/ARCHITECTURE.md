@@ -50,9 +50,10 @@ public/models/<id>/<id>.glb   src/models/<id>/geometry.json   src/models/<id>/as
 
 - Scène rendue **en millimètres**. Le shader de réfraction de drei décale ses rayons de 0,001 à 0,01 unité : en mètres, cela dépasse la taille des petites pierres (1,3 mm) et rendait les diamants gris.
 - Rendu **à la demande** (`frameloop="demand"`) : aucune image n'est calculée quand rien ne bouge (batterie, chaleur sur mobile).
-- Métal : `MeshPhysicalMaterial` (métallique, poli). Pierres : `MeshRefractionMaterial` (lancer de rayons, 3 rebonds, dispersion légère). Le niveau `low` utilise un matériau simple ; il s'active si `PerformanceMonitor` détecte une baisse de fluidité, ou avec `?quality=low`.
-- Éclairage : studio procédural HDR généré dans le navigateur. Aucun fichier d'environnement à télécharger, aucune licence tierce.
-- Ombre de contact calculée une fois par composition.
+- Métal : `MeshPhysicalMaterial` (métallique, poli). Pierres : `MeshRefractionMaterial` (lancer de rayons) ; pierre centrale (`*__gem_center`) à 4 rebonds avec un studio resserré, pavé (`*__gem_side`) à 2 rebonds, dispersion 0,005 (`GEM`, `Viewer.tsx` ; mêmes réglages dans `RingStage.tsx`). Le niveau `low` utilise un miroir à facettes ; il s'active si `PerformanceMonitor` détecte une baisse de fluidité, ou avec `?quality=low`.
+- Éclairage : studio procédural HDR généré dans le navigateur (`studioEnvironment.ts`), aucun fichier d'environnement à télécharger, aucune licence tierce. Le métal reflète un studio « mi-clair » (ton `mid` : tente claire, drapeaux sombres) alors que le fond visible reste celui de la page, puisque le canevas est transparent : sur un studio sombre, l'or paraissait du bronze. Le calcul ne parcourt que la boîte de chaque source.
+- Sol : disque de lumière douce sous la bague, puis ombre de contact noire calculée une fois par composition. `?affiche=1` les retire.
+- Image fixe (`public/images/affiches/`, une par modèle et par métal, composition et pierres par défaut) : capture du canevas en vue 3/4 (`scripts/render/posters.ts`), carré de la hauteur de la scène centré, donc même cadrage que la caméra (champ vertical fixe). Placée sous le canevas, elle tient la place pendant le chargement et la première image 3D la recouvre exactement ; sans WebGL, elle remplace la 3D. À refaire après tout changement de modèle ou d'éclairage : `npm run build`, puis `npm run render:posters`.
 
 ## Langues
 

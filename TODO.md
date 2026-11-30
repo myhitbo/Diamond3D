@@ -13,6 +13,8 @@
 - [x] Planche avant/après des griffes validée par l'atelier (16/11).
 - [x] ring-001 régénéré depuis `cad/originals/Ring.3dm` (14/11) : équivalent au modèle publié (écart maximal 0,001 mm, 27 357 triangles, 190 Ko). La retouche web s'applique désormais après la simplification.
 - [ ] Teintes des métaux conformes aux photos : en attente des photos studio de l'atelier.
+- [ ] Rendu 3D revu le 30/11 (studio mi-clair, pierres, lumière au sol, image fixe) : mesurer sur iPhone et Android avec `/fr/diagnostic` (images par seconde, bascule en rendu simplifié) ; le coût n'a été mesuré qu'en rendu logiciel. Faire valider l'éclairage par l'atelier (planche A/B/C du 30/11).
+- [ ] Images fixes de la scène (`public/images/affiches/`) : à refaire après toute retouche d'un modèle (longueur des griffes de ring-002 et ring-003 en attente) ou de l'éclairage : `npm run build`, puis `CHROMIUM_PATH=… npm run render:posters`. Un test unitaire vérifie qu'il en existe une par modèle et par métal, pas qu'elle est à jour.
 
 - [ ] Archiver tel quel le fichier de réponses de l'atelier du 16/11 dans `docs/atelier/2026-11-16_reponses.txt` (il n'a pas été reçu par la session du 16/11) et comparer avec la section « 16 novembre 2026 » de `docs/REPONSES_ATELIER.md`.
 - [x] Messages à l'atelier : envoyés le 26/11 selon le propriétaire (« Message à Yonathan envoyé »). Textes : `docs/atelier/2026-11-16_relance.md` (11 questions) et `docs/atelier/2026-11-24_message.md` (points 23 à 46). À confirmer : les deux textes sont-ils partis, et avec quelle version de la question 11. Réponses attendues.

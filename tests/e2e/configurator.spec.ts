@@ -23,6 +23,34 @@ test('charge le modèle et affiche les deux bagues sans erreur', async ({ page }
   expect(errors).toEqual([]);
 });
 
+test('image fixe pendant le chargement de la 3D, retirée dès que la scène est prête', async ({ page }) => {
+  // Modèle 3D retenu : l'image fixe, dans le métal de l'adresse, tient la place de la scène.
+  let release: () => void = () => {};
+  const held = new Promise<void>((r) => (release = r));
+  await page.route('**/*.glb', async (route) => {
+    await held;
+    await route.continue();
+  });
+  await page.goto('/fr/configurateur/ring-001?debug=1&metal=white-gold-18k');
+  const poster = page.getByTestId('poster');
+  await expect(poster).toHaveAttribute('src', '/images/affiches/ring-001-white-gold-18k.webp');
+  await expect(poster).toHaveAttribute('alt', '');
+  await expect(page.getByRole('status')).toBeVisible();
+  release();
+  await ready(page);
+  await expect(poster).toHaveCount(0);
+  // Après le chargement, un changement de métal ne la fait pas revenir (aucune image téléchargée pour rien).
+  await page.getByRole('radio', { name: /^Or jaune/ }).first().click();
+  await expect(poster).toHaveCount(0);
+});
+
+test("pas d'image fixe pour une autre composition que celle par défaut", async ({ page }) => {
+  await page.route('**/*.glb', (route) => route.abort());
+  await page.goto('/fr/configurateur/ring-001?composition=solitaire');
+  await expect(page.getByRole('alert')).toBeVisible();
+  await expect(page.getByTestId('poster')).toHaveCount(0);
+});
+
 test('le changement de métal modifie le matériau, pas la géométrie', async ({ page }) => {
   await page.goto(URL);
   await ready(page);

@@ -233,3 +233,18 @@ export function shareUrl(m: ModelDefinition, s: ConfigState, pageUrl: string): s
   u.hash = '';
   return u.toString();
 }
+
+/** Dossier des images fixes de la scène (`scripts/render/posters.cjs`), servi depuis `public/`. */
+export const POSTER_DIR = '/images/affiches';
+
+/**
+ * Image fixe montrée pendant le chargement de la 3D, et à sa place sans WebGL : capture de la scène du configurateur, vue 3/4,
+ * pour la composition et les pierres par défaut d'un modèle, dans chacun de ses métaux. Aucune image pour une autre composition
+ * ou une autre pierre : elle ne montrerait pas la configuration choisie. L'origine des pierres ne change pas le rendu.
+ * À refaire après tout changement de modèle ou d'éclairage : `npm run build`, puis `npm run render:posters`.
+ */
+export function posterPath(m: ModelDefinition, s: ConfigState): string | null {
+  const d = defaultState(m);
+  if (s.composition !== d.composition || m.stoneSlots.some((slot) => s.stones[slot.id] !== d.stones[slot.id])) return null;
+  return `${POSTER_DIR}/${m.id}-${s.metal}.webp`;
+}

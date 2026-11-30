@@ -48,6 +48,8 @@ export type ViewerProps = {
   className?: string;
   onReady?: () => void;
   onQualityDrop?: () => void;
+  /** Lumière au sol et ombre de contact (retirées pour les images fixes, `?affiche=1` : leur dégradé y faisait des bandes). */
+  floor?: boolean;
 };
 
 function bakeToFloat(src: THREE.BufferGeometry, m: THREE.Matrix4): THREE.BufferGeometry {
@@ -70,10 +72,29 @@ function bakeToFloat(src: THREE.BufferGeometry, m: THREE.Matrix4): THREE.BufferG
 }
 
 function useStudio() {
-  return useMemo(() => ({ metal: createStudioEnvironment(1024, 'metal'), gem: createStudioEnvironment(512, 'gem') }), []);
+  return useMemo(
+    () => ({
+      // Reflets du métal : studio mi-clair. Le fond visible reste celui de la page : le canevas est transparent.
+      metal: createStudioEnvironment(1024, 'metal', 'mid'),
+      gem: createStudioEnvironment(512, 'gem'),
+      center: createStudioEnvironment(1024, 'gem-center'),
+    }),
+    [],
+  );
 }
 
-function Model({ url, nodes, visible, metal, quality, debug, onReady, env }: ViewerProps & { env: THREE.Texture }) {
+/**
+ * Pierres (essais du 30/11, planches et coût d'image en rendu logiciel) :
+ * - pierre centrale : studio resserré et 4 rebonds ; avec 3, une marquise de 16,5 mm montrait de grandes facettes grises ;
+ * - pavé : 2 rebonds, sans différence visible avec 3 même en gros plan. Le miroir à facettes a été écarté : de près, les petites
+ *   pierres devenaient des clous d'acier. Les deux ensemble coûtent un peu moins qu'avant (854 ms contre 876 ms par image en
+ *   rendu logiciel pour ring-003 ; à confirmer sur téléphone) ;
+ * - dispersion : 0,005 au lieu de 0,012, qui dessinait des blocs rouges et bleus sur les grandes facettes.
+ */
+const GEM = { centerBounces: 4, paveBounces: 2, aberration: 0.005 } as const;
+const isCenterStone = (node: string) => node.endsWith('__gem_center');
+
+function Model({ url, nodes, visible, metal, quality, debug, onReady, env, envCenter }: ViewerProps & { env: THREE.Texture; envCenter: THREE.Texture }) {
   const gltf = useGLTF(url);
   const invalidate = useThree((s) => s.invalidate);
   const gl = useThree((s) => s.gl);
@@ -141,7 +162,15 @@ function Model({ url, nodes, visible, metal, quality, debug, onReady, env }: Vie
           <mesh key={m.name} name={m.name} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={metalMat} visible={visibleSet.has(m.name)} />
         ) : quality === 'high' ? (
           <mesh key={m.name} name={m.name} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} visible={visibleSet.has(m.name)}>
-            <MeshRefractionMaterial envMap={env} bounces={3} ior={2.42} fresnel={0.9} aberrationStrength={0.012} fastChroma toneMapped={false} />
+            <MeshRefractionMaterial
+              envMap={isCenterStone(m.name) ? envCenter : env}
+              bounces={isCenterStone(m.name) ? GEM.centerBounces : GEM.paveBounces}
+              ior={2.42}
+              fresnel={0.9}
+              aberrationStrength={GEM.aberration}
+              fastChroma
+              toneMapped={false}
+            />
           </mesh>
         ) : (
           <mesh key={m.name} name={m.name} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={gemFallback} visible={visibleSet.has(m.name)} />
@@ -221,6 +250,39 @@ function Rig({ view, debug, radius, keysRef }: { view: ViewerProps['view']; debu
   );
 }
 
+/**
+ * Lumière douce au sol, sous la bague : un disque dégradé posé juste sous l'ombre de contact. Sans lui, l'ombre (sombre) se perd
+ * dans le fond presque noir de la scène et la bague flotte. Placé dans la scène, il suit la caméra (vu de dessus, une flaque de
+ * lumière autour de la bague ; de profil, une ligne) ; vu de dessous, sa face est masquée.
+ */
+function FloorGlow({ y, radius }: { y: number; radius: number }) {
+  const texture = useMemo(() => {
+    const size = 256;
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = size;
+    const ctx = canvas.getContext('2d');
+    if (ctx) {
+      const glow = ctx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
+      const a = 0.2;
+      glow.addColorStop(0, `rgba(255, 238, 210, ${a})`);
+      glow.addColorStop(0.45, `rgba(255, 238, 210, ${a * 0.4})`);
+      glow.addColorStop(1, 'rgba(255, 238, 210, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, size, size);
+    }
+    const t = new THREE.CanvasTexture(canvas);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }, []);
+  const d = radius * 4;
+  return (
+    <mesh position={[0, y - 0.05, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+      <planeGeometry args={[d, d]} />
+      <meshBasicMaterial map={texture} transparent depthWrite={false} toneMapped={false} dithering />
+    </mesh>
+  );
+}
+
 function DebugInfo({ debug }: { debug?: boolean }) {
   const gl = useThree((s) => s.gl);
   useLayoutEffect(() => (debug ? instrumentRenderer(gl) : undefined), [gl, debug]);
@@ -273,18 +335,24 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
         <PerformanceMonitor bounds={() => [24, 50]} iterations={8} threshold={0.8} onDecline={props.onQualityDrop} />
         <Environment map={env.metal} environmentIntensity={1} />
         <Suspense fallback={null}>
-          <Model {...props} env={env.gem} />
-          <ContactShadows
-            key={shadowKey}
-            position={[0, props.shadowYMm, 0]}
-            scale={90}
-            far={30}
-            blur={2.6}
-            opacity={0.32}
-            resolution={512}
-            frames={1}
-            color="#4a3b26"
-          />
+          <Model {...props} env={env.gem} envCenter={env.center} />
+          {props.floor !== false && <FloorGlow y={props.shadowYMm} radius={props.radiusMm} />}
+          {props.floor !== false && (
+            <>
+              {/* Ombre noire à 60 % : l'ancienne (#4a3b26 à 32 %) était plus claire que le fond de la scène, donc invisible. */}
+              <ContactShadows
+                key={shadowKey}
+                position={[0, props.shadowYMm, 0]}
+                scale={90}
+                far={30}
+                blur={2.6}
+                opacity={0.6}
+                resolution={512}
+                frames={1}
+                color="#000000"
+              />
+            </>
+          )}
         </Suspense>
         <Rig view={props.view} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} />
         <DebugInfo debug={props.debug} />

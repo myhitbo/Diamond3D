@@ -19,6 +19,7 @@ import {
   metalTitres,
   metalWeightEstimateG,
   pickMetal,
+  posterPath,
   shareUrl,
   stoneSummary,
   visibleNodes,
@@ -120,6 +121,10 @@ export default function Configurator({
     nonce: 0,
   });
   const [ready, setReady] = useState(false);
+  // Image fixe introuvable (préversion autonome, qui ne sert pas `public/`) : on n'affiche que l'indicateur de chargement.
+  const [posterFailed, setPosterFailed] = useState(false);
+  // `?affiche=1` : scène sans lumière au sol ni ombre, pour fabriquer les images fixes (scripts/render/posters.ts).
+  const [bare, setBare] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
   const [quality, setQuality] = useState<Quality>('high');
   const [debug, setDebug] = useState(false);
@@ -151,6 +156,7 @@ export default function Configurator({
     if (probe) initProbe();
     setDebug(probe);
     if (q.get('quality') === 'low') setQuality('low');
+    if (q.has('affiche')) setBare(true);
     const wanted = q.get('boutons');
     if (q.has('boutons')) setCompare(true);
     if (isButtonStyle(wanted)) setButtons(wanted);
@@ -184,6 +190,8 @@ export default function Configurator({
   const visible = useMemo(() => visibleNodes(model, state), [model, state]);
   const framing = useMemo(() => sceneFraming(model), [model]);
   const metal = METALS[state.metal];
+  // Pendant le chargement de la 3D, puis jamais plus ; sans WebGL, elle suit les choix de métal (une image par métal).
+  const poster = !posterFailed && (webgl === false || (webgl && !ready)) ? posterPath(model, state) : null;
   const composition = model.compositions.find((c) => c.id === state.composition)!;
   const pieces = composition.pieces;
   const centerSlot = model.stoneSlots.find((s) => pieces.includes(s.piece));
@@ -237,8 +245,25 @@ export default function Configurator({
   return (
     <div className={compare ? `${styles.shell} ${styles.withStyleBar}` : styles.shell} data-buttons={buttons}>
       <section className={styles.stage} aria-label={model.name[locale]}>
+        {/* Placée avant la scène 3D, donc dessous : la première image 3D la recouvre exactement (même cadrage, même éclairage),
+            puis elle est retirée. Affichée une fois la configuration de l'adresse lue, pour ne jamais montrer un autre métal. */}
+        {poster && (
+          // eslint-disable-next-line @next/next/no-img-element -- la préversion autonome n'a pas next/image ; image déjà optimisée
+          <img
+            className={styles.poster}
+            src={poster}
+            alt={webgl === false ? `${model.name[locale]}, ${metal.name[locale]}` : ''}
+            aria-hidden={webgl === false ? undefined : true}
+            data-testid="poster"
+            fetchPriority="high"
+            decoding="async"
+            onError={() => setPosterFailed(true)}
+          />
+        )}
         {webgl === false ? (
-          <p className={styles.notice}>{t.noWebgl}</p>
+          <p className={styles.notice} data-over-poster={!!poster}>
+            {t.noWebgl}
+          </p>
         ) : webgl ? (
           <Viewer
             url={model.asset.glb}
@@ -255,6 +280,7 @@ export default function Configurator({
             shadowYMm={framing.shadowYMm}
             onReady={onReady}
             onQualityDrop={onQualityDrop}
+            floor={!bare}
             errorFallback={(retry) => (
               <div className={styles.notice} role="alert">
                 <p>{t.loadError}</p>
@@ -275,8 +301,10 @@ export default function Configurator({
             </p>
           </>
         )}
-        {!ready && webgl !== false && <Loader label={t.loading} />}
+        {!ready && webgl !== false && <Loader label={t.loading} overPoster={!!poster} />}
         <div className={styles.stageBar}>
+          {/* Sans WebGL, les vues et l'aide aux gestes ne commanderaient rien : seule l'image fixe est montrée. */}
+          {webgl !== false && (
           <div className={styles.views} role="group" aria-label={t.viewsLabel}>
             {(Object.keys(t.views) as ViewName[]).map((v) => (
               <button
@@ -290,7 +318,8 @@ export default function Configurator({
               </button>
             ))}
           </div>
-          <p className={styles.hint}>{t.hint}</p>
+          )}
+          {webgl !== false && <p className={styles.hint}>{t.hint}</p>}
           {/* Téléphone : la scène reste collée en haut de l'écran ; ce raccourci y reste avec elle et mène au récapitulatif et au devis
               sans recouvrir les choix (une barre collée en bas masquait des boutons, critère 2.5.8). */}
           {quoteEnabled && (
@@ -723,10 +752,11 @@ export function OnRequest<T extends string>({
   );
 }
 
-function Loader({ label }: { label: string }) {
+function Loader({ label, overPoster }: { label: string; overPoster: boolean }) {
   const { progress } = useProgress();
   return (
-    <div className={styles.loader} role="status" aria-live="polite">
+    // Sur l'image fixe, l'indicateur se place en haut de la scène pour ne pas couvrir la bague.
+    <div className={styles.loader} data-over-poster={overPoster} role="status" aria-live="polite">
       <span className={styles.loaderLabel}>{label}</span>
       <span className={styles.loaderTrack}>
         <span className={styles.loaderBar} style={{ transform: `scaleX(${Math.max(progress, 4) / 100})` }} />

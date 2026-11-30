@@ -220,7 +220,7 @@ function useRingParts(url: string) {
   }, [gltf.scene]);
 }
 
-type Studio = { metal: THREE.Texture; gem: THREE.Texture };
+type Studio = { metal: THREE.Texture; gem: THREE.Texture; center: THREE.Texture };
 
 function Actor({
   index,
@@ -329,7 +329,16 @@ function Actor({
           <mesh key={p.name} geometry={p.geometry} material={gemFallback} />
         ) : (
           <mesh key={p.name} ref={collectGem} geometry={p.geometry}>
-            <MeshRefractionMaterial envMap={studio.gem} bounces={3} ior={2.42} fresnel={0.9} aberrationStrength={0.012} fastChroma toneMapped={false} />
+            {/* Mêmes réglages que le configurateur (Viewer.tsx, `GEM`) : pierre centrale plus vive, pavé moins coûteux. */}
+            <MeshRefractionMaterial
+              envMap={p.name.endsWith('__gem_center') ? studio.center : studio.gem}
+              bounces={p.name.endsWith('__gem_center') ? 4 : 2}
+              ior={2.42}
+              fresnel={0.9}
+              aberrationStrength={0.005}
+              fastChroma
+              toneMapped={false}
+            />
           </mesh>
         ),
       );
@@ -364,7 +373,15 @@ function Scene({
   const { parts, radius } = useRingParts(url);
   const invalidate = useThree((s) => s.invalidate);
   const size = useThree((s) => s.size);
-  const studio = useMemo(() => ({ metal: createStudioEnvironment(1024, 'metal', tone), gem: createStudioEnvironment(512, 'gem', tone) }), [tone]);
+  // Studio sombre : reflets « mi-clairs » comme au configurateur (l'or reste de l'or sur fond noir) ; studio clair inchangé.
+  const studio = useMemo(
+    () => ({
+      metal: createStudioEnvironment(1024, 'metal', tone === 'dark' ? 'mid' : 'light'),
+      gem: createStudioEnvironment(512, 'gem', tone),
+      center: createStudioEnvironment(1024, 'gem-center', tone),
+    }),
+    [tone],
+  );
   // Rendu simplifié des pierres (appareils lents) : miroir à facettes. Sur une page claire, il reflète le studio sombre à bandes :
   // dans le studio clair, toutes les facettes seraient blanches et la pierre perdrait son relief.
   const gemFallback = useMemo(

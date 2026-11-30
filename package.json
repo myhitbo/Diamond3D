@@ -15,7 +15,8 @@
     "models:extract": "node scripts/models/build-model.mjs",
     "models:validate": "tsx scripts/models/validate-models.ts",
     "models:retouch": "node scripts/models/retouch-published.mjs",
-    "preview:build": "node scripts/preview/build-preview.mjs"
+    "preview:build": "node scripts/preview/build-preview.mjs",
+    "render:posters": "scripts/perf/serve-and-run.sh node_modules/tsx/dist/cli.mjs scripts/render/posters.ts"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

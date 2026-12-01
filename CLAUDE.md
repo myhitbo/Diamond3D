@@ -4,7 +4,7 @@ Mise à jour : 1er décembre 2026. Ce fichier résume l'état du projet pour rep
 Détails : `TODO.md` (tâches), `CHANGELOG.md` (historique), `docs/` (dossiers de fond).
 
 ## Le projet en bref
-- Plateforme de joaillerie **JR Diamond** avec configurateur 3D. Atelier de **Yonathan Cohen** à la Bourse du diamant de Ramat Gan.
+- Plateforme de joaillerie **JR Diamond** avec configurateur 3D. Atelier de **Yonathan Cohen** à la Bourse du diamant de Ramat Gan (**à corriger** : le 29/11, l'atelier précise qu'il n'est pas dans les immeubles de la Bourse ; il est 11, rue HaRakon, dans le quartier de la Bourse ; voir « Réponses du 29/11 »).
 - **Lancement en Israël d'abord** (décision du propriétaire, 4/11). Prix en ₪, sur devis, fixés à la main par l'atelier. Pas de TVA : l'atelier est osek patour (עוסק פטור) ; passage en société prévu au-delà du plafond de chiffre d'affaires (réglage `vatStatus`, `src/config/business.ts`). Langues : français, hébreu, anglais. France ensuite.
 - Positionnement : « l'atelier en direct ». Ce que vous voyez existe (modèle issu du fichier de fabrication, pierre filmée). Le prix est expliqué. On voit naître son bijou (photos et vidéos de fabrication).
 
@@ -153,15 +153,31 @@ Détails : `TODO.md` (tâches), `CHANGELOG.md` (historique), `docs/` (dossiers d
 - Alliances de kiddouchin : « Go » (atelier et propriétaire) ; reste la licence des deux fiches CGTrader, dont l'adresse manque.
 - Décisions du propriétaire du 1/12 : devis par WhatsApp seul tant qu'aucune boîte e-mail n'est branchée ; fichiers de kiddouchin utilisables.
 
+## Réponses du 29/11 (atelier, WhatsApp ; points 23 à 46 du message du 24/11)
+Archive `docs/atelier/2026-11-27_reponses.txt` (avec le message du 27/11, qui est celui des « Réponses du 1/12 ») ; lecture dans la section « 29 novembre » de `docs/REPONSES_ATELIER.md`. Consignées le 1/12 dans les documents seulement : **rien n'est encore reporté sur le site**.
+- **L'atelier n'est pas dans les immeubles de la Bourse** : pas de badge, visite et retrait sur rendez-vous hors des heures de pointe, appel vidéo possible. La rue HaRakon est dans le quartier de la Bourse (מתחם הבורסה, annuaire d.co.il lu le 1/12).
+- **Preuves** : pierre filmée avec son certificat avant le sertissage, jointe au devis ; vidéo de la bague finie avant l'envoi ; numéro de certificat sur le devis et la facture. Pour chaque commande, la maquette 3D part chez le fondeur et le client la valide sur une vidéo réaliste.
+- **Pas de message au client à chaque étape** (« ça fait trop ») : la promesse « photos et vidéos à chaque étape » est à réécrire ; décision du propriétaire attendue.
+- **Délai** : 14 jours ouvrés (dimanche à jeudi, hors fêtes juives) du paiement à la bague prête à l'atelier, livraison en plus ; client prévenu le jour même si le délai glisse ; mise à taille en une semaine environ.
+- **Prix, garantie** : devis valable 7 jours ; garantie d'un an sur la fabrication et le sertissage, « dans la mesure du normal » (formule à soumettre à l'avocat) ; contrôle des griffes gratuit chaque année ; écart de prix par option : ok, mais par un devis pour chaque pièce.
+- **Modèle marquise** : anneau gardé à 1,6 mm ; cotes en mm affichées ; mention « ± 0,1 mm » validée ; photo sur main de mannequin à recevoir.
+- **Divers** : coursier environ 150 ₪ ; il accepte d'être nommé et montré (visage, mains).
+- **Alliance de kiddouchin** : texte validé ; « à partir de 800 ₪ » en or 18 k (à lui faire confirmer avant de publier : le 16/11 il refusait tout « à partir de »). **Bijou de famille** : procédure validée ; l'or non utilisé peut être racheté et déduit du prix.
+- **Repères internes, jamais affichés** : gravure environ 5 ₪ la lettre, environ 35 ₪ par gravure chez le graveur ; rhodiage environ 30 $, bague rivière 50 $.
+
 ## Ce qui reste à faire
 
-### En attente de Yonathan (réponses du 16/11 et du 1/12 reçues, voir `docs/REPONSES_ATELIER.md` ; relance et message du 24/11 **envoyés le 26/11** selon le propriétaire : `docs/atelier/2026-11-16_relance.md`, `docs/atelier/2026-11-24_message.md` ; réponses attendues ; message du 26/11 prêt pour choisir le style des boutons avec l'atelier : `docs/atelier/2026-11-26_message.md`)
+### À reporter sur le site (réponses du 29/11, rien de fait au 1/12)
+- **Décisions du propriétaire d'abord** : 1) « à la Bourse du diamant » (13 endroits en français dans `src/content`, `src/i18n`, `src/config`, plus l'anglais et l'hébreu ; `docs/STRATEGIE.md` ; mission du projet) à remplacer par « dans le quartier de la Bourse du diamant » et « retrait à l'atelier, sur rendez-vous » : le site publie déjà l'adresse de la rue HaRakon ; 2) promesse « vous le voyez naître » à ramener à trois envois (vidéo de la pierre, vidéo 3D à valider, vidéo de la bague finie) et à des photos sur demande.
+- Sans décision à prendre : `src/config/business.ts` (validité du devis, garantie, livraison, accueil sur rendez-vous et appel vidéo) ; FAQ (pierre filmée : lever « À confirmer » ; garantie ; contrôle annuel ; délai compté du paiement à la bague prête, jours ouvrés) ; configurateur (cotes en mm et mention ± 0,1 mm sous le modèle ; date « prête au plus tard le … ») ; page du bijou de famille (rachat de l'or non utilisé).
+
+### En attente de Yonathan (réponses du 16/11, du 1/12 et du 29/11 reçues ; complément au message du 1/12 remis au propriétaire : `docs/atelier/2026-12-01_relance.md` ; voir `docs/REPONSES_ATELIER.md` ; relance et message du 24/11 **envoyés le 26/11** selon le propriétaire : `docs/atelier/2026-11-16_relance.md`, `docs/atelier/2026-11-24_message.md` ; réponses attendues ; message du 26/11 prêt pour choisir le style des boutons avec l'atelier : `docs/atelier/2026-11-26_message.md`)
 - Fichier de réponses du 16/11 à archiver tel quel dans `docs/atelier/2026-11-16_reponses.txt` : il n'a pas été reçu par la session du 16/11, qui a travaillé sur le résumé du propriétaire.
 - E-mail des devis (« en création » le 16/11, sans réponse le 1/12) et e-mail du contact d'accessibilité ; immeuble et bureau de l'adresse ; conditions d'accès au local (entrée, ascenseur, toilettes, stationnement).
 - Poids réels des 16 petites pierres de `ring-001`, couleur et pureté par défaut.
 - Livraison en France (« compliqué », il se renseigne) ; adresse des deux fiches CGTrader des alliances de kiddouchin et profil qu'il fabrique ; style des boutons (dix styles) et version de l'accueil ; longueur des griffes des deux solitaires.
 - Fichiers : 7 modèles reçus le 17/11 (`docs/atelier/2026-11-17_fichiers_drive.md`, dont un solitaire marquise et deux `.3dm` à réenregistrer) ; manquent les photos studio et une bague finie dans chaque métal. **Trouvés le 26/11 dans le Drive** (déposés le 17/11 au soir, envoyés par l'atelier selon le propriétaire) : le logo JR (JPEG or sur noir, WebP détouré, pas de version vectorielle) et deux `.3dm` d'alliances lisses qui viennent de CGTrader (paire ; jeu de 29 tailles, 5 mm de large). Licence des deux fiches non relevée (adresses manquantes) ; ne pas versionner ces fichiers (dépôt public ; §21A.1 des conditions CGTrader, relues le 26/11) ; demander à l'atelier le profil qu'il fabrique. Les 3 vidéos du Drive sont des rendus 360° photoréalistes (solitaire émeraude, torsadée or rose, solitaire marquise), compressés le 26/11 en 1080 × 1080 (2 à 3 Mo) ; origine et accord de publication à confirmer. Dix fichiers du Drive restent ouverts par lien, à refermer par le propriétaire.
-- Questions de l'étude de concurrence, 85 à 109 de `docs/QUESTIONS_ATELIER.md` (la 109 : ce que l'atelier promet quand le client coche « c'est une surprise »).
+- Les questions 85 à 108 de `docs/QUESTIONS_ATELIER.md` ont reçu leur réponse le 29/11. Restent : la 109 (ce que l'atelier promet quand le client coche « c'est une surprise »), les 110 à 117 (solitaires), et après le 29/11 : impression résine (il se renseigne), gravure (polices, délai, prix pour le client), ce que couvrent les 30 $ du rhodiage, confirmation du « à partir de 800 ₪ », photo sur main de mannequin.
 - Questions 69 à 84 de `docs/QUESTIONS_ATELIER.md` (accès au local, conservation des données, retrait de l'accord de publication, étapes faites par l'atelier, point de départ de l'année de mise à taille offerte, photos et vidéos de fabrication, pierre filmée, termes hébreux des pierres).
 - Relecture des textes hébreux : le propriétaire la fait lui-même depuis le 26/11 (page de relecture, voir « Ce qui est fait ») ; ses corrections sont à reporter dans le code quand il le signale.
 

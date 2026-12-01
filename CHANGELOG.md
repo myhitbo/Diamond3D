@@ -1,5 +1,12 @@
 # Historique
 
+## 2026-12-01 (suite) — Réponses de l'atelier du 29/11 consignées (documents seulement)
+
+- **Points 23 à 46 du message du 24/11** (questions 85 à 108) : archive des messages WhatsApp tels quels, avec leurs dates (`docs/atelier/2026-11-27_reponses.txt` ; le message du 27/11 qu'elle contient est celui déjà lu le 1/12) ; lecture point par point dans `docs/REPONSES_ATELIER.md` (section « 29 novembre ») ; 36 questions marquées « → 29/11 » dans `docs/QUESTIONS_ATELIER.md`.
+- **Deux réponses contredisent le site** : l'atelier n'est pas dans les immeubles de la Bourse du diamant (11, rue HaRakon, dans le quartier de la Bourse ; le site publie cette adresse et écrit encore « à la Bourse ») ; il ne veut pas de message au client à chaque étape. Décisions du propriétaire attendues ; le site n'est pas modifié.
+- **Complément au message du 1/12** pour l'atelier : `docs/atelier/2026-12-01_relance.md` (7 points, sans reprendre ceux de `2026-12-01_message.md`).
+- Aucun fichier de code touché, tests non relancés.
+
 ## 2026-12-01 — Cinq styles de boutons « en diamant » ; réponses de l'atelier ; devis par WhatsApp seul
 
 - **Cinq styles de boutons « en diamant »** (demande du propriétaire : « rajoute une version où les boutons sont en diamant », puis « proposer 5 styles de bouton »), à côté des cinq du 26/11 : 6 diamant émeraude (pierres à gradins et pans coupés), 7 diamant brillant (coussins à couronne de losanges), 8 pavé de diamants (plaque d'ivoire bordée d'un rang de petits diamants sur platine), 9 diamant noir, 10 serti rail (un groupe de choix est un rail d'or où les baguettes se touchent). Langage commun : une pierre au repos est libre ; la pierre choisie est sertie d'or (chaton et griffes, styles 6, 7 et 9), devient noire dans son pavé d'or (8) ou devient une baguette d'onyx (10). Le choix ne tient jamais à une seule nuance.

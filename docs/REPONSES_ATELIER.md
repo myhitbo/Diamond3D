@@ -6,6 +6,74 @@ Légende : **[V]** vérifié · **[I]** inféré · **[?]** à confirmer.
 
 ---
 
+## 29 novembre 2026 — Yonathan Cohen (WhatsApp, réponses au message du 24/11, points 23 à 46)
+
+### Sources
+- Messages WhatsApp des 29/11 (22 h 12 et 22 h 43), collés par le propriétaire le 30/11 et le 1/12, archivés tels quels : `docs/atelier/2026-11-27_reponses.txt`. [V] veut dire : écrit dans ces messages. Ils reprennent les numéros 23 à 46 du message du 24/11 (questions 85 à 108 de `docs/QUESTIONS_ATELIER.md`).
+- Le même collage contient le message du **27/11 à 13 h 48** : ce sont les réponses à la relance du 16/11, déjà lues dans la section « 1er décembre 2026 » ci-dessous (leur date y était inconnue) et déjà reportées sur le site le 1/12.
+- Consigné le 1/12 dans les documents seulement : **rien de cette section n'est encore reporté sur le site**.
+- Le message du 26/11 (version de l'accueil, longueur des griffes) et celui du 1/12 (dix styles de boutons) : aucune réponse reçue.
+
+### Message du 24/11 (messages du 29/11)
+
+| Point | Q. | Question (résumé) | Réponse | Statut |
+|---|---|---|---|---|
+| 23 | 85 | Pierre filmée avec son numéro de certificat avant le sertissage, envoyée avec le devis | Ok. | [V] |
+| 24 | 86 | Vidéo de la bague finie avant l'expédition | Ok. | [V] |
+| 25 | 87 | Numéro de certificat sur le devis et sur la facture | Ok. | [V] |
+| 26 | 88 | Mention sous le modèle 3D, tolérance ± 0,1 mm | Ok. Il ajoute : « de toute manière je fais une maquette 3D que j'envoie à mon fondeur et j'envoie en validation au client avec petite vidéo réaliste du bijou ». | [V] |
+| 27 | 89 | Anneau de la marquise : 1,6 mm ou plus épais | « Laisse » : 1,6 mm gardé. | [V] |
+| 28 | 90 | Afficher largeur et épaisseur de l'anneau, hauteur de la tête | Ok. | [V] |
+| 29 | 91 | Photo de la bague marquise portée | Ok : « on se rend compte mieux sur une main mannequin ». Photo pas encore reçue. | [V] / [?] |
+| 30 | 92 | 14 jours ouvrés : de quoi à quoi | Du paiement à la bague prête à l'atelier. La livraison vient en plus ; il prévient le client s'il faut un peu plus. | [V] |
+| 31 | 93 | Jours ouvrés = dimanche à jeudi, sans les fêtes juives | Ok. | [V] |
+| 32 | 94 | Message daté au client à chaque étape | **Refusé** : « je pense pas besoin de tenir informé par message chaque étape le client, ça fait trop ». | [V] |
+| 33 | 95 | Délai qui glisse : client prévenu le jour même, avec la nouvelle date | Ok. | [V] |
+| 34 | 96 | Mise à taille : en combien de jours | Environ une semaine. | [V] |
+| 35 | 97 | Prix valable 7 jours | Ok. | [V] |
+| 36 | 98 | Afficher l'écart de prix par option | « Ok mais faut qu'on fasse un devis sur chaque pièce » : accord sur le principe, mais l'écart sort d'un devis pour la pièce, pas d'un calcul du site. | [I] |
+| 37 | 99 | Garantie écrite d'un an (fabrication et sertissage), exclusions | Ok. « On dit d'habitude "dans la mesure du normal" [écrit « moral »], ça te laisse le choix de choisir la réparation. » | [V] / [?] |
+| 38 | 100 | Contrôle des griffes gratuit chaque année ; prix d'un rhodiage | Ok. Rhodiage : environ 30 $, 50 $ pour une bague rivière. | [V] |
+| 39 | 101 | Livraison en Israël par coursier assuré contre signature : coût ; retrait sur rendez-vous | Environ 150 ₪, selon la ville, « c'est le standard ». Assurance et signature : pas commentées. Retrait : sur rendez-vous (point 41). | [V] / [?] |
+| 40 | 102 | Le nommer, montrer son visage et ses mains | Ok. | [V] |
+| 41 | 103 | Visite sur rendez-vous, badge de la Bourse, appel vidéo | « Je suis pas dans les immeubles de la Bourse donc pas besoin de badge. » Le prévenir avant : rendez-vous fixé hors des heures de pointe de fabrication. Appel vidéo : « très bien ». | [V] |
+| 42 | 104 | Impression résine à essayer avant la fonte, prix | Il doit se renseigner. | [?] |
+| 43 | 105 | Texte de la page de l'alliance de kiddouchin | Ok. | [V] |
+| 44 | 106 | Prix au gramme d'une alliance de kiddouchin, pour un « à partir de » | « À partir de 800 ₪, or 18 k », selon le tour de doigt et le cours du métal. Pas de prix au gramme. | [V] |
+| 45 | 107 | Bijou de famille : photos, pesée filmée, liste des pierres, bilan écrit, restitution | Ok. En plus : l'or non utilisé peut être racheté par l'atelier et déduit du prix du bijou. | [V] |
+| 46 | 108 | Polices, prix et délai d'une gravure | Environ 5 ₪ la lettre ; la gravure lui coûte environ 35 ₪ à chaque fois « chez le graveur ». Liste des polices et délai : sans réponse. | [V] / [?] |
+
+### Ce qui est acquis
+- **Preuves** [V] : pierre filmée avec son certificat avant le sertissage et jointe au devis ; vidéo de la bague finie avant l'envoi ; numéro de certificat sur le devis et la facture. La réponse « À confirmer » de la FAQ sur la pierre filmée peut être levée.
+- **Validation avant fabrication** [V] : pour chaque commande, une maquette 3D part chez le fondeur et le client la valide sur une vidéo réaliste. C'est l'exigence DEV-7 du cahier des charges, déjà pratiquée.
+- **Modèle marquise** [V] : anneau gardé à 1,6 mm ; cotes affichées en mm ; mention « ± 0,1 mm » validée.
+- **Délai** [V] : 14 jours ouvrés (dimanche à jeudi, hors fêtes juives) du paiement à la bague prête à l'atelier ; livraison en plus ; client prévenu le jour même si le délai glisse. Mise à taille : environ une semaine.
+- **Prix et garantie** [V] : devis valable 7 jours ; garantie d'un an sur la fabrication et le sertissage ; contrôle des griffes gratuit chaque année.
+- **Livraison et visite** [V] : coursier, environ 150 ₪ selon la ville ; visite et retrait à l'atelier sur rendez-vous, sans badge ; appel vidéo possible.
+- **Atelier montré** [V] : Yonathan accepte d'être nommé et montré (visage, mains à l'établi).
+- **Alliance de kiddouchin** [V] : texte de la page validé ; « à partir de 800 ₪ » en or 18 k.
+- **Bijou de famille** [V] : procédure validée (photos, pesée filmée, liste des pierres, bilan, restitution) ; rachat possible de l'or non utilisé, déduit du prix.
+- **Repères internes**, jamais affichés : gravure ≈ 5 ₪ la lettre, ≈ 35 ₪ par gravure chez le graveur ; rhodiage ≈ 30 $, bague rivière ≈ 50 $ ; coursier ≈ 150 ₪.
+
+### Points d'attention
+- **L'atelier n'est pas « à la Bourse du diamant »** [V, point 41]. Il est 11, rue HaRakon (adresse publiée sur le site depuis le 1/12). Cette rue est dans le quartier de la Bourse (מתחם הבורסה) : l'annuaire d.co.il range « הרקון 11 » sous « מתחם הבורסה רמת גן » [V, lu le 1/12] ; la Bourse elle-même est un ensemble de quatre tours (Maccabi, Shimshon, Noam, Diamant). Le site écrit encore « à la Bourse du diamant de Ramat Gan » à 13 endroits en français (`home.ts`, `faq.ts`, `transformation.ts`, `guides/fr.ts`, `dictionaries.ts`, `business.ts`), plus l'anglais et l'hébreu, dont « Elle abrite la plus grande salle de négoce de diamants au monde » dans la FAQ et « retrait à l'atelier, à la Bourse du diamant » dans la livraison : le site donne donc à la fois l'adresse de la rue HaRakon et « à la Bourse ». Formulation exacte proposée : « dans le quartier de la Bourse du diamant, à Ramat Gan » et « retrait à l'atelier, sur rendez-vous ». **Décision du propriétaire attendue** ; `docs/STRATEGIE.md` et la mission du projet sont touchés aussi.
+- **« Vous le voyez naître » : pas de message à chaque étape** [V, point 32]. La promesse « photos et vidéos à chaque étape » (mission du 17/11, accueil, FAQ « Puis-je suivre la fabrication ? ») n'est pas ce que l'atelier veut faire. Ce qu'il accepte : la vidéo de la pierre avec le devis (23), la vidéo réaliste de la maquette 3D à valider (26), la vidéo de la bague finie avant l'envoi (24), l'alerte le jour même si le délai glisse (33), et des photos d'étape sur demande (16/11, bijou de famille). Proposition [I] : promettre ces trois rendez-vous, et « photos de fabrication sur demande ». **Décision du propriétaire attendue.**
+- **Qui fabrique quoi** [I] : fonte chez « mon fondeur », gravure « chez le graveur » : deux étapes au moins sont confiées à d'autres. Le site dit « c'est notre atelier qui fabrique votre bijou » (formulation prudente du 15/11, question 80) : à garder sans « sur place » ; la question 80 reste ouverte pour le sertissage, le polissage et le rhodiage. « Je fais une maquette 3D » : lui-même ou son maquettiste (la synthèse du 3/11 cite un maquettiste et un poste « maquette 3D 10 $ ») [?].
+- **Garantie « dans la mesure du normal »** [?] : la formule laisse à l'atelier le choix de la réparation prise en charge. Publiable sous la forme « dans la limite d'un usage normal », les exclusions étant déjà écrites (choc, mauvais usage, intervention d'un autre bijoutier). Une clause qui laisserait le vendeur seul juge est à soumettre à l'avocat avec les questions 44 et 45 du dossier.
+- **Rhodiage : trois chiffres** : 20 à 25 $ (3/11), 10 $ de plus que le polissage (16/11), 30 $ et 50 $ pour une rivière (29/11). Lecture [I] : les deux premiers sont des postes de fabrication, le dernier le prix d'un rhodiage refait sur une bague déjà livrée. À confirmer, et à convertir en ₪ avant tout affichage.
+- **« À partir de 800 ₪ » et écart de prix par option** : le 16/11, l'atelier a refusé tout prix automatique et tout « à partir de ». Ici il donne lui-même un « à partir de » pour l'alliance de kiddouchin et dit « ok » à l'écart par option, « mais un devis sur chaque pièce ». Lecture [I] : un repère fixe donné par lui peut s'afficher ; rien de calculé par le site. Lui faire confirmer la phrase exacte avant de publier 800 ₪.
+- **Accueil du public** : la réponse 41 précise le texte publié le 1/12 (« l'atelier reçoit sur appel ») : sur rendez-vous, hors des heures de pointe de fabrication, sans badge, avec l'appel vidéo comme autre solution (question 71).
+
+### Encore sans réponse
+- Impression résine à essayer (il se renseigne).
+- Gravure : liste des 20 à 25 polices, délai, prix pour le client.
+- Photo de la bague marquise sur une main de mannequin ; photos studio ; bague finie dans chaque métal.
+- Assurance et remise contre signature du coursier (point 39).
+- Questions 69 à 84 (sauf 70, 71, 80 et 82, en partie), 109 (case « C'est une surprise ») et 110 à 117 (solitaires marquise et cœur).
+- Complément au message du 1/12 : `docs/atelier/2026-12-01_relance.md`.
+
+---
+
 ## 1er décembre 2026 — Yonathan Cohen (réponses à la relance du 16/11, transmises par le propriétaire)
 
 ### Source
@@ -33,7 +101,7 @@ Légende : **[V]** vérifié · **[I]** inféré · **[?]** à confirmer.
 - E-mail des devis et e-mail du contact d'accessibilité.
 - Poids des 16 petites pierres de `ring-001`, couleur et pureté par défaut.
 - Longueur des griffes des deux solitaires (question posée le 26/11), style des boutons et version de l'accueil (à choisir avec l'atelier).
-- Questions 69 à 84 (sauf 70 et 71, en partie) et 85 à 117 de `docs/QUESTIONS_ATELIER.md`.
+- Questions 69 à 84 (sauf 70 et 71, en partie) et 109 à 117 de `docs/QUESTIONS_ATELIER.md` ; les questions 85 à 108 ont reçu leur réponse le 29/11 (section ci-dessus).
 
 ---
 

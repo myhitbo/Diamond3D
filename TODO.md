@@ -13,6 +13,7 @@
 - [x] Planche avant/après des griffes validée par l'atelier (16/11).
 - [x] ring-001 régénéré depuis `cad/originals/Ring.3dm` (14/11) : équivalent au modèle publié (écart maximal 0,001 mm, 27 357 triangles, 190 Ko). La retouche web s'applique désormais après la simplification.
 - [ ] Teintes des métaux conformes aux photos : en attente des photos studio de l'atelier.
+- [ ] Chargement : la première image 3D sur mobile ralenti est passée de 6,5 s (15/11) à 8,5 s (26/11), puis 8,8 s (1/12), et le volume de 828 à 951 Ko (`docs/PROTOTYPE_REPORT.md`, campagne du 1/12). Chercher ce qui, dans la refonte des 17 et 20/11, coûte ces deux secondes (mesure commit par commit avec `scripts/perf/measure.mjs`), et montrer l'image fixe dès le HTML plutôt qu'après le JavaScript (bague visible vers 1 s au lieu de 4 s sur connexion lente).
 - [ ] Rendu 3D revu le 30/11 (studio mi-clair, pierres, lumière au sol, image fixe) : mesurer sur iPhone et Android avec `/fr/diagnostic` (images par seconde, bascule en rendu simplifié) ; le coût n'a été mesuré qu'en rendu logiciel. Faire valider l'éclairage par l'atelier (planche A/B/C du 30/11).
 - [ ] Images fixes de la scène (`public/images/affiches/`) : à refaire après toute retouche d'un modèle (longueur des griffes de ring-002 et ring-003 en attente) ou de l'éclairage : `npm run build`, puis `CHROMIUM_PATH=… npm run render:posters`. Un test unitaire vérifie qu'il en existe une par modèle et par métal, pas qu'elle est à jour.
 

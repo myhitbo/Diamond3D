@@ -1,5 +1,12 @@
 # Historique
 
+## 2026-12-01 (fin) — Revérification des commits de l'autre compte et de l'autre session
+
+- **Commits contrôlés** (demande du propriétaire) : `fe93fc4` et `ca019e1` (autre compte Claude, 30/11 : rendu 3D revu, images fixes) et `eb18836` (autre session : réponses de l'atelier du 29/11, documents seulement). Rien à corriger ; un commentaire rectifié.
+- **Mesuré** : studio d'éclairage réécrit identique à l'ancien pour les tons existants (au plus 19 valeurs sur 2 millions, d'un cran) et 2 à 6 fois plus rapide ; 21 images fixes à jour (refaites : 42 à 43 dB d'écart avec celles du dépôt) ; la 3D recouvre l'image fixe à un pixel près ; lecture des réponses du 29/11 fidèle aux messages bruts ; rue HaRakon bien dans le quartier de la Bourse (trois sources).
+- **Performance** : trois builds mesurés à la suite (avant le rendu revu, après, `main`), résultats dans `docs/PROTOTYPE_REPORT.md` et `docs/perf/2026-12-01_measure*.json`. Le rendu revu coûte 0,15 à 0,55 s sur la première image 3D et 34 Ko, et gagne 9 à 10 % d'images par seconde. Le ralentissement par rapport au 15/11 (6,5 → 8,5 s sur mobile ralenti) date d'avant ce commit : à chercher.
+- Les deux échecs « mobile » de l'intégration continue (`eb18836`, `2c65789`) étaient le même défaut d'adresse, corrigé dans `69a9020` : aucun des deux commits n'était en cause.
+
 ## 2026-12-01 (nuit) — L'adresse du configurateur tient quand le routeur de Next se met à jour
 
 - **Défaut trouvé par l'intégration continue** (tâche « mobile » rouge sur `2c65789`, test « version A : le lien ouvre le configurateur dans le métal choisi » ; journal lu : l'adresse était restée « ?metal=white-gold-18k », sans le reste de la configuration). Ce n'était pas un délai : le configurateur écrivait l'adresse en repassant à `history.replaceState` l'état d'historique de Next, que son routeur prend pour une écriture à lui et ignore. À sa mise à jour suivante (fin tardive d'une navigation interne, par exemple), le routeur rétablissait son adresse : la configuration disparaissait de la barre d'adresse, qui pouvait même montrer un autre métal que celui affiché. Recharger ou copier la barre d'adresse donnait alors une autre bague. Le bouton « Partager » et le message de devis, eux, lisent l'état et n'étaient pas touchés.

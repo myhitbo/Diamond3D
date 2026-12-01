@@ -239,7 +239,7 @@ export function shareUrl(m: ModelDefinition, s: ConfigState, pageUrl: string): s
   return u.toString();
 }
 
-/** Dossier des images fixes de la scène (`scripts/render/posters.cjs`), servi depuis `public/`. */
+/** Dossier des images fixes de la scène (`scripts/render/posters.ts`), servi depuis `public/`. */
 export const POSTER_DIR = '/images/affiches';
 
 /**

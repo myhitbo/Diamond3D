@@ -133,6 +133,27 @@ Interrompue deux fois en octobre, la campagne `scripts/perf/measure.mjs` a été
 
 **À faire sur appareils réels** [T] : iPhone (Safari), Android milieu de gamme, et un ordinateur avec GPU. Les mesures logicielles ne disent rien de la fluidité sur GPU réel.
 
+### Campagne du 1er décembre 2026 : avant et après le rendu 3D revu du 30/11
+
+Même outil, mêmes trois scénarios, même machine, trois builds mesurés à la suite le 1/12 : le commit `b8f5db6` (26/11, juste avant le rendu revu), le commit `ca019e1` (30/11, juste après) et `main` (`f646b19`). Rendu logiciel : les valeurs absolues sont pessimistes, les écarts entre colonnes sont comparables. Fichiers bruts : `docs/perf/2026-12-01_measure*.json`.
+
+| Médiane de 3 passes [V] | 15/11 (référence) | 26/11, avant | 30/11, après | 1/12, `main` |
+|---|---|---|---|---|
+| **Ordinateur** : première image 3D | 2,2 s | 2,5 s | 2,7 s | 2,6 s |
+| Ordinateur : images par seconde | 3,1 | 4,2 | 4,6 | 4,4 |
+| Ordinateur : volume transféré | 828 Ko | 909 Ko | 944 Ko | 951 Ko |
+| **Mobile, rendu complet** (processeur ÷4, 4G lente) : première image 3D | 6,5 s | 8,5 s | 8,7 s | 8,8 s |
+| Mobile, rendu complet : images par seconde | 2,4 | 3,3 | 3,6 | 3,7 |
+| Mobile, rendu complet : volume transféré | 828 Ko | 886 Ko | 920 Ko | 928 Ko |
+| **Mobile, rendu simplifié** : première image 3D | 6,7 s | 7,9 s | 8,4 s | 8,2 s |
+| Mobile, rendu simplifié : images par seconde | 11,3 | 26,1 | 24,0 | 25,1 |
+
+**Lecture**
+- **Le rendu revu du 30/11** coûte 0,15 à 0,55 s sur la première image 3D (2 à 10 %, proche du bruit de mesure sur mobile) et 34 Ko de plus (l'image fixe) ; les images par seconde montent de 9 à 10 % en rendu complet [V].
+- **L'image fixe** montre la bague bien avant la 3D : à 0,3 s sur ordinateur (3D prête à 2,9 s) et à 4,0 s sur mobile ralenti (3D prête à 9,0 s) [V]. Elle n'apparaît qu'une fois le JavaScript chargé, parce que le métal se lit dans l'adresse : sur une connexion lente, l'écrire dès le HTML la ferait apparaître vers 1 s [I].
+- **Le ralentissement date d'avant** : entre le 15/11 et le 26/11, la première image 3D sur mobile ralenti est passée de 6,5 à 8,5 s et le volume de 828 à 886 Ko (refonte visuelle des 17 et 20/11 : polices, studio d'éclairage plus fin, logo). Cause non recherchée le 1/12 [S] : à mesurer commit par commit.
+- Les chiffres du 15/11 (2,2 s, 6,5 s, 828 Ko) ne décrivent donc plus le site : au 1/12, 2,6 s, 8,8 s et 951 Ko dans la même mesure.
+
 ## D. Résultats des tests (exécutés)
 
 | Suite | Résultat |

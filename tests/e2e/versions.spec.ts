@@ -63,6 +63,9 @@ test('version A : le lien ouvre le configurateur dans le métal choisi', async (
   // L'adresse arrive avec le seul métal choisi, puis le configurateur la complète avec le reste de la configuration
   // (`configToParams`) : les deux formes sont attendues. Exiger « …?metal=white-gold-18k » en fin d'adresse ne passait que
   // si le contrôle tombait avant cette réécriture (échec sur iPhone en intégration continue, le 26/11/2026).
+  // Second échec le 1/12 (mobile) : l'adresse complète avait été écrite, puis le routeur de Next avait rétabli la sienne,
+  // parce que l'écriture portait son état interne et qu'il l'ignorait. Corrigé dans le configurateur (`replaceUrl`) ; le
+  // test « l'adresse tient » de configurator.spec.ts provoque cette mise à jour du routeur à coup sûr.
   await expect(page).toHaveURL(/\/fr\/configurateur\/ring-001\?metal=white-gold-18k(&|$)/, { timeout: 30_000 });
   await expect(page.getByRole('radio', { name: 'Or blanc' })).toHaveAttribute('aria-checked', 'true', { timeout: 30_000 });
   // Une fois la page installée, l'adresse porte la configuration entière, avec le métal choisi.

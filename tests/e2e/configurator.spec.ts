@@ -319,6 +319,65 @@ test.describe('lien partagé : la configuration dans l’adresse', () => {
     await expect.poll(() => new globalThis.URL(page.url()).searchParams.get('composition')).toBe('set');
   });
 
+  test('l’adresse tient : ni métal par défaut à l’arrivée, ni retour en arrière quand le routeur de Next se met à jour', async ({ page }) => {
+    // Chaque écriture de l'adresse est relevée, pour voir aussi celles qui ne durent qu'un instant.
+    await page.addInitScript(() => {
+      const w = window as unknown as { __urls: string[] };
+      w.__urls = [];
+      for (const name of ['pushState', 'replaceState'] as const) {
+        const original = history[name].bind(history);
+        history[name] = (data: unknown, unused: string, url?: string | URL | null) => {
+          if (url) w.__urls.push(String(url));
+          return original(data, unused, url);
+        };
+      }
+    });
+    const serverCalls: string[] = [];
+    page.on('request', (r) => {
+      if (r.url().includes('_rsc=')) serverCalls.push(r.url());
+    });
+    const config = () => {
+      const q = new globalThis.URL(page.url()).searchParams;
+      return [q.get('metal'), q.get('composition'), q.get('origin'), q.get('stone-center')].join(' ');
+    };
+    // La mise à jour du routeur : `refresh()` en provoque une, comme le fait la fin tardive d'une navigation interne.
+    const routerUpdate = async () => {
+      const exposed = await page.evaluate(() => typeof (window as unknown as { next?: { router?: { refresh?: () => void } } }).next?.router?.refresh === 'function');
+      test.skip(!exposed, 'Next n’expose pas son routeur dans cette version : la mise à jour ne peut pas être provoquée.');
+      await page.evaluate(() => (window as unknown as { next: { router: { refresh: () => void } } }).next.router.refresh());
+      await page.waitForTimeout(1500);
+    };
+
+    // 1. Arrivée par un lien interne (navigation sans rechargement), avec le seul métal dans l'adresse.
+    await page.goto('/fr/versions/a');
+    await page.getByRole('button', { name: 'Métal suivant' }).click();
+    await page.getByRole('main').getByRole('link', { name: 'Configurer une bague' }).first().click();
+    await expect(page.getByRole('radio', { name: 'Or blanc' })).toHaveAttribute('aria-checked', 'true', { timeout: 30_000 });
+    await expect.poll(config, { timeout: 15_000 }).toBe('white-gold-18k set natural marquise-6x3');
+    // Aucune écriture, même passagère, n'a mis le métal par défaut dans l'adresse.
+    expect((await page.evaluate(() => (window as unknown as { __urls: string[] }).__urls)).filter((u) => u.includes('yellow-gold'))).toEqual([]);
+    await routerUpdate();
+    expect(config()).toBe('white-gold-18k set natural marquise-6x3');
+
+    // 2. Un choix du visiteur : l'adresse le suit sans rien demander au serveur, et le garde.
+    const before = serverCalls.length;
+    await page.getByRole('radio', { name: /Or rose/ }).click();
+    await expect.poll(config).toBe('rose-gold-18k set natural marquise-6x3');
+    await page.waitForTimeout(800);
+    expect(serverCalls.slice(before).filter((u) => u.includes('/configurateur/ring-001'))).toEqual([]);
+    await routerUpdate();
+    expect(config()).toBe('rose-gold-18k set natural marquise-6x3');
+    await expect(page.getByRole('radio', { name: /Or rose/ })).toHaveAttribute('aria-checked', 'true');
+
+    // 3. Le style des boutons (comparaison) tient de la même façon.
+    await page.goto('/fr/configurateur/ring-002?boutons=3');
+    await page.getByRole('group', { name: 'Style des boutons' }).getByRole('button', { name: '8 · Pavé de diamants' }).click();
+    await expect(page).toHaveURL(/boutons=8/);
+    await routerUpdate();
+    await expect(page).toHaveURL(/boutons=8/);
+    await expect(page.locator('[data-buttons]')).toHaveAttribute('data-buttons', '8');
+  });
+
   test('« Partager » copie un lien qui rouvre la configuration, sans les paramètres techniques', async ({ page, context, browserName }) => {
     test.skip(browserName !== 'chromium', 'droits du presse-papiers accordés par Playwright dans Chromium seulement');
     await context.grantPermissions(['clipboard-read', 'clipboard-write']);

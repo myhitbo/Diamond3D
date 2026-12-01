@@ -1,5 +1,13 @@
 # Historique
 
+## 2026-12-01 (nuit) — L'adresse du configurateur tient quand le routeur de Next se met à jour
+
+- **Défaut trouvé par l'intégration continue** (tâche « mobile » rouge sur `2c65789`, test « version A : le lien ouvre le configurateur dans le métal choisi » ; journal lu : l'adresse était restée « ?metal=white-gold-18k », sans le reste de la configuration). Ce n'était pas un délai : le configurateur écrivait l'adresse en repassant à `history.replaceState` l'état d'historique de Next, que son routeur prend pour une écriture à lui et ignore. À sa mise à jour suivante (fin tardive d'une navigation interne, par exemple), le routeur rétablissait son adresse : la configuration disparaissait de la barre d'adresse, qui pouvait même montrer un autre métal que celui affiché. Recharger ou copier la barre d'adresse donnait alors une autre bague. Le bouton « Partager » et le message de devis, eux, lisent l'état et n'étaient pas touchés.
+- **Démonstration** : arrivée par le lien de la version A, puis `router.refresh()` : l'adresse revenait à « ?metal=white-gold-18k » ; après le choix « Or rose » et une nouvelle mise à jour, elle revenait encore à l'or blanc. Relevé de chaque écriture de l'adresse : à l'arrivée par un lien partagé, le configurateur écrivait aussi, pendant une dizaine de millisecondes, le métal par défaut.
+- **Correction** (`replaceUrl`, `Configurator.tsx`) : l'état passé est `null`, comme le prévoit Next, qui y recopie le sien et prend note de l'adresse ; plus d'écriture avant que la configuration de l'adresse soit appliquée. Aucune demande au serveur pour un choix (vérifié). Même correction pour le paramètre `boutons`.
+- **Test** « l'adresse tient » (`configurator.spec.ts`) : il relève toutes les écritures de l'adresse et provoque la mise à jour du routeur ; il échoue sur l'ancien code, passe sur le nouveau.
+- **Suites complètes après la correction** : 158 tests unitaires ; Chromium 362 (359 passés, 3 ignorés) ; WebKit iPhone, iPad et Firefox : 491 (434 passés, 57 ignorés) ; aucun échec.
+
 ## 2026-12-01 (soir) — Gabarit de taille de bague à imprimer : épreuve pour l'atelier
 
 - **Choix des boutons** : le propriétaire choisit avec l'atelier ; les dix styles restent en ligne, le message du 1/12 est prêt.

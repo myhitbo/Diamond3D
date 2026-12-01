@@ -56,6 +56,16 @@ export const gemAttribute = (n: ButtonStyle): '' | undefined => (GEM_STYLES.incl
 
 type Action = { type: 'change'; change: Partial<ConfigState> } | { type: 'reset' };
 
+/**
+ * Écrit l'adresse sans nouvelle entrée d'historique. L'état passé est `null`, comme le prévoit Next : son routeur y
+ * recopie le sien et prend note de la nouvelle adresse. Lui repasser `history.state` (qui porte sa marque `__NA`) la lui
+ * faisait ignorer : à sa mise à jour suivante, il rétablissait son adresse à lui, sans la configuration, voire avec un autre
+ * métal que celui affiché (vu en intégration continue le 1/12/2026 ; test « l'adresse tient » de `configurator.spec.ts`).
+ */
+function replaceUrl(href: string) {
+  if (href !== window.location.href) window.history.replaceState(null, '', href);
+}
+
 function sceneFraming(m: ModelDefinition) {
   const all = Object.values(m.geometry.pieces).flatMap((p) => p.parts.map((x) => x.boundsMm));
   const lo = [0, 1, 2].map((i) => Math.min(...all.map((b) => b[0][i])));
@@ -151,7 +161,7 @@ export default function Configurator({
     try {
       const u = new URL(window.location.href);
       u.searchParams.set('boutons', n);
-      window.history.replaceState(window.history.state, '', u.href);
+      replaceUrl(u.href);
     } catch {
       // Adresse non modifiable (préversion dans un cadre isolé) : le style change quand même.
     }
@@ -181,10 +191,16 @@ export default function Configurator({
     try {
       const u = new URL(window.location.href);
       const atDefault = JSON.stringify(state) === JSON.stringify(defaultState(model));
-      if (!urlWritten.current && atDefault && !hasConfigParams(model, u.searchParams)) return;
+      if (!urlWritten.current && atDefault) {
+        if (!hasConfigParams(model, u.searchParams)) return;
+        // Arrivée par un lien partagé : la configuration de l'adresse vient d'être lue (effet précédent) et ne s'applique
+        // qu'au rendu suivant, qui réécrira l'adresse entière. L'écrire dès maintenant y mettrait, un instant, le métal
+        // par défaut à la place de celui du lien.
+        if (JSON.stringify(configFromParams(model, u.searchParams)) !== JSON.stringify(state)) return;
+      }
       urlWritten.current = true;
       for (const [k, v] of configToParams(model, state)) u.searchParams.set(k, v);
-      if (u.href !== window.location.href) window.history.replaceState(window.history.state, '', u.href);
+      replaceUrl(u.href);
     } catch {
       // Page sans historique modifiable (préversion dans un cadre isolé) : le bouton « partager » reste disponible.
     }

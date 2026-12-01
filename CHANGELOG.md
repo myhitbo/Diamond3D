@@ -1,5 +1,12 @@
 # Historique
 
+## 2026-12-01 (soir) — Gabarit de taille de bague à imprimer : épreuve pour l'atelier
+
+- **Choix des boutons** : le propriétaire choisit avec l'atelier ; les dix styles restent en ligne, le message du 1/12 est prêt.
+- **Gabarit de taille de bague** (idée de l'atelier, 27/11 : « des PDF où le client pose une bague qu'il a déjà » ; « Go » du propriétaire) : une page A4 par langue (français, hébreu, anglais), un disque par taille européenne de 44 à 70 au diamètre intérieur exact (taille ÷ π), la taille écrite dans le disque, le diamètre et l'équivalent américain dessous ; contrôle de l'impression par un trait de 50 mm et le cadre d'une carte bancaire (85,60 × 53,98 mm) ; en hébreu, page en miroir et tailles lues de droite à gauche. Fabriqué par `scripts/guides/ring-gauge.ts` (`npm run guides:gauge`), polices du site téléchargées une fois hors du dépôt.
+- **Cotes contrôlées deux fois** : dans les tracés du PDF (`scripts/guides/verify_ring_gauge.py` : écart maximal 0,6 µm sur les 27 disques, trait de 49,997 mm, cadre de 85,595 × 53,977 mm, rien à moins de 13,8 mm du bord) et sur une image à 600 points par pouce (écart d'un point d'impression au plus). Ce qui n'a pas pu être essayé : l'impression elle-même.
+- **Pas en ligne** : épreuves dans `docs/atelier/gabarit/` avec la mention « à valider par l'atelier » ; questions 118 et 119, point 4 du message du 1/12. 158 tests unitaires (12 nouveaux sur les cotes du gabarit).
+
 ## 2026-12-01 (suite) — Réponses de l'atelier du 29/11 consignées (documents seulement)
 
 - **Points 23 à 46 du message du 24/11** (questions 85 à 108) : archive des messages WhatsApp tels quels, avec leurs dates (`docs/atelier/2026-11-27_reponses.txt` ; le message du 27/11 qu'elle contient est celui déjà lu le 1/12) ; lecture point par point dans `docs/REPONSES_ATELIER.md` (section « 29 novembre ») ; 36 questions marquées « → 29/11 » dans `docs/QUESTIONS_ATELIER.md`.

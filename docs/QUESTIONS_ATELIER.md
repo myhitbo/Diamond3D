@@ -237,6 +237,11 @@ Questions tirées de `docs/concurrence/SYNTHESE.md` (rangs qui dépendent de l'a
 116. Pour proposer le choix du carat : de quelle taille à quelle taille de cœur ce modèle peut-il être fabriqué sans le redessiner ?
 117. Le nom du modèle à l'atelier, et la taille de doigt du fichier (mesurée : 17,2 mm de diamètre intérieur, soit 54).
 
+## 19. Gabarit de taille de bague à imprimer (1/12, suggestion de l'atelier)
+
+118. Épreuve à essayer avant toute diffusion (`docs/atelier/gabarit/`, une page A4 en français, hébreu et anglais ; disques des tailles 44 à 70) : imprimée à 100 %, le trait mesure-t-il bien 50 mm, et une bague de taille connue (ou votre triboulet) tombe-t-elle sur le bon disque ? Si un disque paraît faux, lequel, et de combien ?
+119. La règle de lecture vous convient-elle (« le disque qui remplit exactement l'intérieur de l'anneau, sans blanc entre lui et le métal ; entre deux tailles, la plus grande ») ? Les tailles 44 à 70 suffisent-elles ?
+
 ## Ce que j'attends concrètement, par ordre d'urgence
 
 1. Réponses aux questions 2 à 6 (validation du modèle actuel).

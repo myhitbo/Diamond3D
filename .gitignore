@@ -12,3 +12,6 @@ playwright-report/
 # Sorties régénérables du pipeline CAO et de la préversion
 cad/intermediate/
 preview/dist/
+
+# Gabarit de taille de bague : polices téléchargées et pages de travail (scripts/guides/ring-gauge.ts)
+scripts/guides/.fonts/

@@ -8,7 +8,7 @@ import styles from '../../prose.module.css';
 
 type Params = Promise<{ locale: string }>;
 
-/** Comparaison des cinq styles de boutons du configurateur (outil de choix avec l'atelier, non indexé, hors menu). */
+/** Comparaison des dix styles de boutons du configurateur (outil de choix avec l'atelier, non indexé, hors menu). */
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale } = await params;
   const l = LOCALES.includes(locale as Locale) ? (locale as Locale) : 'fr';

@@ -39,3 +39,9 @@ export function buildWhatsAppMessage(model: ModelDefinition, state: ConfigState,
 export function buildWhatsAppLink(number: string, text: string): string {
   return `https://wa.me/${number}?text=${encodeURIComponent(text)}`;
 }
+
+/**
+ * Vrai quand un formulaire ne doit proposer que WhatsApp : aucune boîte e-mail n'est branchée et le numéro WhatsApp est connu
+ * (décision du propriétaire, 1/12/2026). Sans numéro non plus, le formulaire d'origine reste, et son envoi répond « indisponible ».
+ */
+export const isWhatsAppOnly = (emailEnabled: boolean, whatsAppNumber: string | null): boolean => !emailEnabled && !!whatsAppNumber;

@@ -4,7 +4,8 @@ import type { Locale } from '@/lib/configurator/schema';
  * Informations sur l'entreprise affichées par les pages légales (déclaration d'accessibilité, politique de confidentialité).
  *
  * À REMPLIR AVANT LA VENTE (voir TODO.md et les questions 67 à 79 de `docs/QUESTIONS_ATELIER.md`). Remplis le 16/11 d'après
- * l'atelier : nom, numéro, téléphone, paiement, livraison ; restent notamment l'e-mail, l'adresse et l'annulation. Tant qu'une valeur vaut
+ * l'atelier : nom, numéro, téléphone, paiement, livraison ; le 1/12 : titulaire, adresse, contact d'accessibilité, accès au
+ * local ; restent notamment l'e-mail et l'annulation. Tant qu'une valeur vaut
  * `null`, les pages affichent à sa place une marque visible : « [à compléter : …] », « [to be completed: …] », « [להשלמה: …] ».
  * Un seul endroit à remplir : les textes des pages (`src/content/legal/`) appellent ces valeurs par leur nom (`{legalName}`).
  *
@@ -65,11 +66,15 @@ export type BusinessField =
 
 export const BUSINESS: Record<BusinessField, BusinessValue> = {
   /**
-   * Nom légal de l'exploitant du site. « Diamdor » : nom donné par Yonathan le 16/11 (WhatsApp, 10 h 37).
-   * À confirmer : pour un osek patour (entrepreneur en nom propre), le nom légal est en principe celui du titulaire,
-   * « Diamdor » serait alors un nom commercial (nom du titulaire demandé dans la relance du 16/11).
+   * Nom légal de l'exploitant du site : le titulaire de l'osek patour, « כהן יונתן » (réponse de l'atelier transmise le
+   * 1/12, `docs/atelier/2026-12-01_reponses.md`). « Diamdor », nom donné le 16/11 (WhatsApp, 10 h 37), est tenu ici pour
+   * son nom commercial [I] : à faire confirmer par l'avocat avec les autres mentions (questions 40 et 46 du dossier).
    */
-  legalName: 'Diamdor',
+  legalName: {
+    fr: 'Yonathan Cohen (nom commercial : Diamdor)',
+    en: 'Yonathan Cohen (trading as Diamdor)',
+    he: 'יונתן כהן (שם מסחרי: Diamdor)',
+  },
   /**
    * Numéro d'osek patour (עוסק פטור), donné le 16/11 (WhatsApp, 10 h 37). Yonathan l'a écrit « חפ », mais ce n'est pas un
    * ח.פ. (numéro de société) : un osek patour n'en a pas, son numéro est en principe celui de sa carte d'identité [I].
@@ -81,18 +86,35 @@ export const BUSINESS: Record<BusinessField, BusinessValue> = {
     en: 'Exempt dealer (עוסק פטור) No. 345837116',
     he: 'עוסק פטור מס׳ 345837116',
   },
-  /** Adresse postale complète (immeuble et bureau à la Bourse du diamant, Ramat Gan). */
-  address: null,
+  /**
+   * Adresse donnée par l'atelier (transmise le 1/12) : « הרקון 11 רמת גן ». La rue HaRakon existe à Ramat Gan (vérifié le
+   * 1/12 : Waze et une page de lieu la nomment « Harakon street »). Ni immeuble ni bureau n'ont été précisés.
+   */
+  address: {
+    fr: '11, rue HaRakon, Ramat Gan, Israël',
+    en: '11 HaRakon Street, Ramat Gan, Israel',
+    he: 'הרקון 11, רמת גן',
+  },
   /** Téléphone et WhatsApp de l'atelier (16/11), format international. */
   phone: '+972 55-255-0455',
   /** Adresse e-mail publique : questions, demandes d'accès et de rectification des données. */
   email: null,
-  /** Personne qui reçoit les signalements d'accessibilité (nommément) et ses coordonnées. */
-  accessibilityContactName: null,
-  accessibilityContactPhone: null,
+  /**
+   * Personne qui reçoit les signalements d'accessibilité (nommément) et ses coordonnées. Atelier (transmis le 1/12) :
+   * « יונתן 0552550455 », « m'appeler pour accéder ». L'e-mail reste à compléter (boîte « en création »).
+   */
+  accessibilityContactName: { fr: 'Yonathan Cohen', en: 'Yonathan Cohen', he: 'יונתן כהן' },
+  accessibilityContactPhone: '+972 55-255-0455',
   accessibilityContactEmail: null,
-  /** Accès au local : entrée et contrôle de sécurité, ascenseur, toilettes, stationnement, transports, ou « pas d'accueil du public ». */
-  premisesAccess: null,
+  /**
+   * Accès au local. Atelier (transmis le 1/12) : l'appeler pour accéder. Rien n'a été dit de l'entrée, de l'ascenseur, des
+   * toilettes ni du stationnement : à demander (question 71), le texte n'en dit donc rien.
+   */
+  premisesAccess: {
+    fr: 'L’atelier reçoit sur appel : téléphonez à Yonathan au +972 55-255-0455 avant de venir, il vous indiquera comment accéder au local.',
+    en: 'The workshop receives visitors by phone arrangement: call Yonathan on +972 55-255-0455 before coming, and he will tell you how to reach the premises.',
+    he: 'הסדנה מקבלת מבקרים בתיאום טלפוני: התקשרו ליונתן, 055-255-0455, לפני ההגעה, והוא יסביר כיצד להגיע למקום.',
+  },
   /** Fournisseur de la messagerie qui reçoit les demandes (QUOTE_TO) et envoie les e-mails (SMTP_HOST), et pays de ses serveurs. */
   emailProvider: null,
   /** Base juridique du transfert des données hors d'Israël (Vercel aux États-Unis, fournisseur d'e-mail) : à fixer par l'avocat. */
@@ -106,11 +128,15 @@ export const BUSINESS: Record<BusinessField, BusinessValue> = {
    * usage non commercial.
    */
   hostLogRetention: null,
-  /** Moyens de paiement (atelier, 16/11). Paiement en plusieurs fois : sans réponse. */
+  /**
+   * Moyens de paiement (atelier, 16/11). Paiement en plusieurs fois (atelier, transmis le 1/12) : possible, à voir avec le
+   * client ; un acompte de moitié et le solde à la réception seulement pour un client qu'il a eu au téléphone ou qui vient
+   * déposer l'acompte. Le site n'en promet donc pas les modalités : « au cas par cas ».
+   */
   payment: {
-    fr: 'carte bancaire en ligne et Bit',
-    en: 'bank card online and Bit',
-    he: 'כרטיס אשראי באתר ו־Bit',
+    fr: 'carte bancaire en ligne et Bit ; un paiement en plusieurs fois peut être convenu avec l’atelier, au cas par cas',
+    en: 'bank card online and Bit; payment in instalments can be agreed with the workshop, case by case',
+    he: 'כרטיס אשראי באתר ו־Bit; ניתן לסכם עם הסדנה תשלום בכמה תשלומים, בכל מקרה לגופו',
   },
   /** Livraison (atelier, 16/11) : Israël seulement ; rien sur l'étranger tant que l'atelier ne l'a pas confirmé. */
   delivery: {

@@ -226,7 +226,8 @@ test('en-tête : aucun lien sur deux lignes', async ({ page }) => {
 
 test('le poids de la pierre centrale est affiché, autres tailles sur demande', async ({ page }) => {
   await page.goto(URL);
-  await expect(page.getByTestId('center-carat')).toHaveText(/≈ 0,25 ct \(poids usuel pour ces dimensions, à confirmer par l’atelier\)/);
+  // Poids réel donné par l'atelier (réponse transmise le 1/12) : une fourchette, sans la mention « à confirmer ».
+  await expect(page.getByTestId('center-carat')).toHaveText('≈ 0,18–0,20 ct');
   await expect(page.getByText(/Autre taille de pierre : sur demande/)).toBeVisible();
   // La composition « Alliance » n'a pas de pierre centrale : rien à afficher.
   await page.getByRole('radio', { name: 'Alliance' }).click();

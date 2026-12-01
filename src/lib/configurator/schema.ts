@@ -108,10 +108,11 @@ const StoneVariant = z.object({
   name: Localized,
   nodes: z.array(z.string()).min(1),
   /**
-   * Poids commercial de la pierre pour ces dimensions (tableau de conversion publié), affiché au client.
-   * Distinct de l'estimation géométrique ; `confirmedByWorkshop` passe à true avec le poids réel.
+   * Poids commercial de la pierre pour ces dimensions, affiché au client : valeur d'un tableau de conversion publié, ou poids
+   * réel donné par l'atelier (`confirmedByWorkshop`), en fourchette de `value` à `max` s'il en donne une.
+   * Distinct de l'estimation géométrique. `source` : adresse du tableau, ou référence de la réponse de l'atelier.
    */
-  nominalCarat: z.object({ value: z.number().positive(), source: z.string().url(), confirmedByWorkshop: z.boolean() }).optional(),
+  nominalCarat: z.object({ value: z.number().positive(), max: z.number().positive().optional(), source: z.string().min(1), confirmedByWorkshop: z.boolean() }).optional(),
 });
 
 /** Forme étudiée mais non disponible : on dit pourquoi, on ne simule rien. */

@@ -7,7 +7,7 @@ import type { ConfigState, Locale } from '@/lib/configurator/schema';
 import { getModel } from '@/models';
 import { shareUrl } from '@/lib/configurator/logic';
 import { checkPhotos, PHOTO_LIMITS, type QuoteError } from '@/lib/quote/request';
-import { buildWhatsAppLink, buildWhatsAppMessage, normalizeWhatsAppNumber } from '@/lib/quote/whatsapp';
+import { buildWhatsAppLink, buildWhatsAppMessage, isWhatsAppOnly, normalizeWhatsAppNumber } from '@/lib/quote/whatsapp';
 import { privacyPath } from '@/lib/routes';
 import styles from './Configurator.module.css';
 
@@ -37,6 +37,7 @@ export default function QuoteForm({
   t,
   suggestedMessage,
   scrollRequest = 0,
+  emailEnabled = true,
   onClose,
 }: {
   modelId: string;
@@ -45,6 +46,12 @@ export default function QuoteForm({
   t: Dict['quote'];
   /** Texte proposé pour le message (ex. forme de pierre demandée). N'écrase jamais ce que la personne a écrit. */
   suggestedMessage?: string;
+  /**
+   * Faux quand aucune boîte e-mail n'est branchée (SMTP absent). Avec un numéro WhatsApp, le formulaire n'envoie alors que
+   * par WhatsApp (décision du propriétaire, 1/12/2026) : il ne garde que les champs repris dans le message WhatsApp, et
+   * plus aucun bouton ne répond « indisponible ». Sans numéro WhatsApp non plus, le formulaire d'origine reste.
+   */
+  emailEnabled?: boolean;
   /**
    * Compteur des demandes explicites d'affichage du formulaire (bouton « sur demande ») : chaque nouvelle valeur le fait défiler
    * à l'écran. Le texte proposé, lui, peut changer sans action sur le formulaire (origine du diamant, réinitialisation) : il ne
@@ -117,6 +124,8 @@ export default function QuoteForm({
     window.open(buildWhatsAppLink(WHATSAPP, text), '_blank', 'noopener');
   }
 
+  const whatsAppOnly = isWhatsAppOnly(emailEnabled, WHATSAPP);
+
   if (status.kind === 'sent') {
     return (
       <section className={styles.quote} aria-labelledby="quote-title">
@@ -141,17 +150,31 @@ export default function QuoteForm({
         {t.title}
       </h2>
       <p className={styles.note}>{t.intro}</p>
-      <p className={styles.note}>{t.requiredNote}</p>
-      <form ref={formRef} className={styles.form} onSubmit={submit} onChange={recheck} noValidate>
+      {!whatsAppOnly && <p className={styles.note}>{t.requiredNote}</p>}
+      <form
+        ref={formRef}
+        className={styles.form}
+        onSubmit={
+          whatsAppOnly
+            ? (ev) => {
+                ev.preventDefault();
+                openWhatsApp(ev.currentTarget);
+              }
+            : submit
+        }
+        onChange={whatsAppOnly ? undefined : recheck}
+        noValidate
+      >
         <div className={styles.fieldGroup}>
           <label className={styles.label}>
-            {t.fieldNames.name} *
+            {t.fieldNames.name}
+            {whatsAppOnly ? '' : ' *'}
             <input
               ref={first}
               className={styles.input}
               name="name"
               autoComplete="name"
-              required
+              required={!whatsAppOnly}
               minLength={2}
               maxLength={100}
               {...fieldAria(PREFIX, 'name', errors)}
@@ -159,21 +182,25 @@ export default function QuoteForm({
           </label>
           <FieldMessages prefix={PREFIX} name="name" errors={errors} />
         </div>
-        <div className={styles.fieldGroup}>
-          <label className={styles.label}>
-            {t.fieldNames.email} *
-            <input className={styles.input} name="email" type="email" autoComplete="email" required maxLength={200} {...fieldAria(PREFIX, 'email', errors)} />
-          </label>
-          <FieldMessages prefix={PREFIX} name="email" errors={errors} />
-        </div>
-        <label className={styles.label}>
-          {t.fieldNames.phone}
-          <input className={styles.input} name="phone" type="tel" autoComplete="tel" maxLength={40} />
-        </label>
+        {!whatsAppOnly && (
+          <>
+            <div className={styles.fieldGroup}>
+              <label className={styles.label}>
+                {t.fieldNames.email} *
+                <input className={styles.input} name="email" type="email" autoComplete="email" required maxLength={200} {...fieldAria(PREFIX, 'email', errors)} />
+              </label>
+              <FieldMessages prefix={PREFIX} name="email" errors={errors} />
+            </div>
+            <label className={styles.label}>
+              {t.fieldNames.phone}
+              <input className={styles.input} name="phone" type="tel" autoComplete="tel" maxLength={40} />
+            </label>
+          </>
+        )}
         {/* Demande en mariage surprise : l'atelier est prévenu de ne joindre la personne que par les coordonnées saisies. */}
         <label className={styles.check}>
           <input name="surprise" type="checkbox" />
-          <span>{t.fieldNames.surprise}</span>
+          <span>{whatsAppOnly ? t.surpriseWhatsApp : t.fieldNames.surprise}</span>
         </label>
         <label className={styles.label}>
           {t.fieldNames.ringSize}
@@ -191,41 +218,49 @@ export default function QuoteForm({
           {t.fieldNames.message}
           <textarea ref={message} className={styles.input} name="message" rows={4} maxLength={3000} placeholder={t.messagePlaceholder} />
         </label>
-        <div className={styles.fieldGroup}>
-          <label className={styles.label}>
-            {t.fieldNames.photos}
-            <input
-              className={styles.file}
+        {!whatsAppOnly && (
+          <div className={styles.fieldGroup}>
+            <label className={styles.label}>
+              {t.fieldNames.photos}
+              <input
+                className={styles.file}
+                name="photos"
+                type="file"
+                multiple
+                accept={PHOTO_LIMITS.types.join(',')}
+                {...fieldAria(PREFIX, 'photos', errors, true)}
+              />
+            </label>
+            <FieldMessages
+              prefix={PREFIX}
               name="photos"
-              type="file"
-              multiple
-              accept={PHOTO_LIMITS.types.join(',')}
-              {...fieldAria(PREFIX, 'photos', errors, true)}
+              errors={errors}
+              hint={t.photosHint(PHOTO_LIMITS.maxCount, mb(PHOTO_LIMITS.maxBytesEach), mb(PHOTO_LIMITS.maxBytesTotal))}
             />
-          </label>
-          <FieldMessages
-            prefix={PREFIX}
-            name="photos"
-            errors={errors}
-            hint={t.photosHint(PHOTO_LIMITS.maxCount, mb(PHOTO_LIMITS.maxBytesEach), mb(PHOTO_LIMITS.maxBytesTotal))}
-          />
-        </div>
+          </div>
+        )}
         {/* Champ piège : invisible pour les personnes, rempli par les robots. */}
-        <label className={styles.trap} aria-hidden="true">
-          Website
-          <input name="website" tabIndex={-1} autoComplete="off" />
-        </label>
-        <div className={styles.fieldGroup}>
-          <label className={styles.check}>
-            <input name="consent" type="checkbox" required {...fieldAria(PREFIX, 'consent', errors)} />
-            <span>{t.fieldNames.consent} *</span>
+        {!whatsAppOnly && (
+          <label className={styles.trap} aria-hidden="true">
+            Website
+            <input name="website" tabIndex={-1} autoComplete="off" />
           </label>
-          <FieldMessages prefix={PREFIX} name="consent" errors={errors} />
-        </div>
-        <label className={styles.check}>
-          <input name="publishConsent" type="checkbox" />
-          <span>{t.fieldNames.publishConsent}</span>
-        </label>
+        )}
+        {!whatsAppOnly && (
+          <div className={styles.fieldGroup}>
+            <label className={styles.check}>
+              <input name="consent" type="checkbox" required {...fieldAria(PREFIX, 'consent', errors)} />
+              <span>{t.fieldNames.consent} *</span>
+            </label>
+            <FieldMessages prefix={PREFIX} name="consent" errors={errors} />
+          </div>
+        )}
+        {!whatsAppOnly && (
+          <label className={styles.check}>
+            <input name="publishConsent" type="checkbox" />
+            <span>{t.fieldNames.publishConsent}</span>
+          </label>
+        )}
         {/* Nouvel onglet : la saisie en cours reste dans le formulaire. */}
         <p className={styles.note}>
           {t.privacyNote}{' '}
@@ -240,15 +275,26 @@ export default function QuoteForm({
             {status.message}
           </p>
         )}
-        <button type="submit" className={styles.primary} disabled={sending} aria-busy={sending}>
-          {sending ? t.sending : t.send}
-        </button>
-        {WHATSAPP && (
+        {whatsAppOnly ? (
           <>
-            <button type="button" className={styles.secondary} onClick={(ev) => openWhatsApp(ev.currentTarget.form!)} disabled={sending}>
+            <button type="submit" className={styles.primary}>
               {t.sendWhatsApp}
             </button>
             <p className={styles.note}>{t.whatsAppNote}</p>
+          </>
+        ) : (
+          <>
+            <button type="submit" className={styles.primary} disabled={sending} aria-busy={sending}>
+              {sending ? t.sending : t.send}
+            </button>
+            {WHATSAPP && (
+              <>
+                <button type="button" className={styles.secondary} onClick={(ev) => openWhatsApp(ev.currentTarget.form!)} disabled={sending}>
+                  {t.sendWhatsApp}
+                </button>
+                <p className={styles.note}>{t.whatsAppNote}</p>
+              </>
+            )}
           </>
         )}
         <button type="button" className={styles.textButton} onClick={onClose} disabled={sending}>

@@ -9,6 +9,9 @@ const launchOptions = {
 
 export default defineConfig({
   testDir: 'tests/e2e',
+  // Le mode « WhatsApp seul » demande un build fait avec le numéro WhatsApp et sans e-mail (en-tête de
+  // tests/e2e/whatsapp-only.spec.ts) : ses tests ne sont lus que si `E2E_WHATSAPP_ONLY` est défini.
+  testIgnore: process.env.E2E_WHATSAPP_ONLY ? [] : ['**/whatsapp-only.spec.ts'],
   timeout: 90_000,
   fullyParallel: false,
   workers: 1,
@@ -36,7 +39,7 @@ export default defineConfig({
     {
       name: 'firefox',
       use: { ...devices['Desktop Firefox'], viewport: { width: 1440, height: 900 } },
-      testMatch: ['faq.spec.ts', 'quote.spec.ts', 'no-webgl.spec.ts', 'pages.spec.ts', 'accessibility.spec.ts', 'versions.spec.ts'],
+      testMatch: ['faq.spec.ts', 'quote.spec.ts', 'no-webgl.spec.ts', 'pages.spec.ts', 'accessibility.spec.ts', 'versions.spec.ts', 'whatsapp-only.spec.ts'],
     },
   ],
 });

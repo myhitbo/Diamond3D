@@ -3,6 +3,7 @@
 Deux versions : une **courte** (10 questions, pour un premier échange ou un message rapide) et une **complète** (84 questions, à remplir au fil des phases).
 
 Réponses du 16/11 (`docs/REPONSES_ATELIER.md`) : marquées « **→ 16/11** » dans la version complète. Questions encore ouvertes : `docs/atelier/2026-11-16_relance.md`.
+Réponses à cette relance, transmises le 1/12 (`docs/atelier/2026-12-01_reponses.md`) : marquées « **→ 1/12** ».
 
 ---
 
@@ -65,7 +66,7 @@ Le prototype 3D de la bague marquise fonctionne (fichier Rhino → modèle web d
 3. Les deux bagues sont-elles vendues ensemble, séparément, ou les deux ?
 4. Dans quels métaux proposez-vous réellement ce modèle ? (or 18 k jaune / blanc / rose, platine 950, autre ?)
 5. L'or blanc est-il rhodié ? Le platine est-il poli ou satiné ?
-6. La marquise 6 × 3 mm : quel poids réel en carats ? Quel poids pour les 6 rondes de 1,4 mm et les 10 rondes de 1,3 à 2,3 mm de l'alliance ?
+6. La marquise 6 × 3 mm : quel poids réel en carats ? Quel poids pour les 6 rondes de 1,4 mm et les 10 rondes de 1,3 à 2,3 mm de l'alliance ? **→ 1/12 : marquise de 0,18 à 0,20 ct (« une pierre de 018020 carat », lecture de la session). Poids des 16 rondes : sans réponse.**
 
 ## 2. Bibliothèque de modèles (CGTrader)
 
@@ -106,7 +107,7 @@ Le catalogue sera élargi à partir de modèles CGTrader (gratuits d'abord, puis
 
 31. Quelles tailles de doigt fabriquez-vous (plage, demi-tailles) ? Quelles normes afficher (France, US, UK, Israël, mm) ? **→ 16/11 : tailles européennes, « aussi utilisées en Israël ». Plage fabriquée : sans réponse.**
 32. Remise à taille : offerte ? Combien de fois ? Dans quel délai ? Quelles limites (pavé, alliance sertie tout le tour) ?
-33. Envoyez-vous un baguier physique ? Acceptez-vous une commande « taille inconnue » (cadeau surprise) ?
+33. Envoyez-vous un baguier physique ? Acceptez-vous une commande « taille inconnue » (cadeau surprise) ? **→ 1/12 : toute taille se fabrique ; le devis se fait sur la taille précise, qui peut beaucoup changer le prix. Pas de baguier envoyé (« une bonne idée » pour les grosses sommes) ; un PDF à cercles à imprimer permet de mesurer une bague que l'on a déjà. Commande « taille inconnue » : sans réponse.**
 34. Proposez-vous une maquette résine ou cire à essayer avant fabrication ? Offerte ou facturée ?
 
 ## 6. Gravure et options
@@ -125,7 +126,7 @@ Le catalogue sera élargi à partir de modèles CGTrader (gratuits d'abord, puis
 ## 8. Commande, paiement, livraison
 
 42. Acompte à la commande : quel pourcentage ? Solde avant expédition ou à la livraison ?
-43. Moyens de paiement acceptés : carte, virement, paiement en plusieurs fois ? Avez-vous déjà un compte Stripe, PayPal ou un terminal ? **→ 16/11 : carte bancaire en ligne et Bit. Paiement en plusieurs fois : sans réponse.**
+43. Moyens de paiement acceptés : carte, virement, paiement en plusieurs fois ? Avez-vous déjà un compte Stripe, PayPal ou un terminal ? **→ 16/11 : carte bancaire en ligne et Bit. Paiement en plusieurs fois : sans réponse.** **→ 1/12 : paiement en plusieurs fois possible, au cas par cas (« on verra plus tard avec le client ») : moitié en acompte et solde à la réception, seulement pour un client qu'il a eu au téléphone ou qui vient déposer l'acompte, pas pour un inconnu.**
 44. Livraison : transporteur, assurance, pays desservis, frais ? **→ 16/11 : Israël : coursier (frais selon la ville, en général 150 à 200 ₪, fixés dans le devis) ou retrait à la Bourse. Étranger : sans réponse.**
 45. Retour et annulation sur un bijou sur mesure : conditions ? **→ 16/11 : pas de retour sauf défaut ; première mise à taille offerte. Soumis à l'avocat (question 44 du dossier).**
 46. Garantie : durée, couverture (pierres, sertissage, métal) ?
@@ -163,17 +164,17 @@ Le catalogue sera élargi à partir de modèles CGTrader (gratuits d'abord, puis
 63. Sous 0,50 carat, la pierre n'a pas de certificat : est-ce exact pour toutes les pierres, naturelles et synthétiques ? Le guide des 4 C le dit. **→ 16/11 : pas de certificat *systématique* sous 0,50 ct.**
 64. Le guide des 4 C dit que la couleur et la pureté se choisissent avec vous, dans le devis. Est-ce votre façon de faire ? **→ 16/11 : oui, couleur et pureté définies avec le client au devis.**
 65. Le guide de la taille de doigt donne la taille israélienne comme « taille française − 40 » (12 = 52), d'après deux bijoutiers israéliens. Est-ce le système que vous employez ? **→ 16/11 : non : tailles européennes, « aussi utilisées en Israël ». La règle « − 40 » n'est plus présentée comme la norme.**
-66. Le guide de l'or ne tranche pas sur la dureté : selon les fiches des fondeurs, elle dépend de l'alliage plus que du titre. Votre expérience à l'atelier ? **→ 16/11 : sans réponse.**
+66. Le guide de l'or ne tranche pas sur la dureté : selon les fiches des fondeurs, elle dépend de l'alliage plus que du titre. Votre expérience à l'atelier ? **→ 16/11 : sans réponse.** **→ 1/12 : « Le 14 carats est plus dur que le 18 ». Ajouté au guide comme l'expérience de l'atelier, à côté des fiches des fondeurs.**
 
 ## 14. Déclaration d'accessibilité, politique de confidentialité, informations légales (ajouté le 15/11)
 
 Les deux pages existent en brouillon (`/fr/accessibilite`, `/fr/confidentialite`, `/en/accessibility`, `/en/privacy`, `/he/accessibility`, `/he/privacy`). Tout ce qui manque y apparaît en surligné « [à compléter : …] » ; les réponses se saisissent une seule fois, dans `src/config/business.ts`.
 
-67. Forme juridique de l'activité : עוסק פטור, עוסק מורשה ou société ? Nom légal exact, nom commercial, et numéro à publier sur le site (ח.פ. pour une société, ע.מ. ou numéro d'identité pour un entrepreneur en nom propre). **→ 16/11 : osek patour (עוסק פטור), « Diamdor », n° 345837116 (écrit « חפ » par Yonathan [I : ce n'est pas un ח.פ.]). Nom légal du titulaire : à demander. Société plus tard.**
-68. Adresse postale à publier (immeuble et bureau à la Bourse du diamant), téléphone, et adresse e-mail publique pour les questions et les demandes d'accès ou de rectification des données. Avez-vous une adresse à l'étranger, en France par exemple ? **→ 16/11 : téléphone +972 55-255-0455. Adresse et e-mail (« en création ») : sans réponse.**
+67. Forme juridique de l'activité : עוסק פטור, עוסק מורשה ou société ? Nom légal exact, nom commercial, et numéro à publier sur le site (ח.פ. pour une société, ע.מ. ou numéro d'identité pour un entrepreneur en nom propre). **→ 16/11 : osek patour (עוסק פטור), « Diamdor », n° 345837116 (écrit « חפ » par Yonathan [I : ce n'est pas un ח.פ.]). Nom légal du titulaire : à demander. Société plus tard.** **→ 1/12 : titulaire « כהן יונתן » (Yonathan Cohen) ; « Diamdor » gardé comme nom commercial [I], à confirmer par l'avocat.**
+68. Adresse postale à publier (immeuble et bureau à la Bourse du diamant), téléphone, et adresse e-mail publique pour les questions et les demandes d'accès ou de rectification des données. Avez-vous une adresse à l'étranger, en France par exemple ? **→ 16/11 : téléphone +972 55-255-0455. Adresse et e-mail (« en création ») : sans réponse.** **→ 1/12 : « הרקון 11 רמת גן » (11, rue HaRakon, Ramat Gan) ; immeuble et bureau non précisés. E-mail : toujours sans réponse (décision du propriétaire : WhatsApp seul en attendant).**
 69. Chiffre d'affaires annuel des trois derniers exercices, nombre de salariés, total du bilan. Ces chiffres décident de l'exemption d'accessibilité (100 000 ₪), du référent accessibilité obligatoire (25 salariés), du sous-titrage obligatoire des vidéos (5 M₪), du montant des amendes, et plus tard du statut de microentreprise en France (10 personnes, 2 M€).
-70. Qui sera le contact accessibilité publié sur le site (nom, téléphone, e-mail, WhatsApp) ? Qui s'engage à répondre, à proposer tout de suite une autre solution (devis par téléphone ou par e-mail) et à faire corriger un défaut signalé en 60 jours au plus ?
-71. Recevez-vous des clients à l'atelier de la Bourse ? Comment se passe l'accès : contrôle à l'entrée, pièce d'identité, ascenseur, toilettes accessibles, stationnement, transports ? Une autre solution est-elle possible (rendez-vous ailleurs, visite, visioconférence) ? S'il n'y a pas d'accueil du public, la page le dira.
+70. Qui sera le contact accessibilité publié sur le site (nom, téléphone, e-mail, WhatsApp) ? Qui s'engage à répondre, à proposer tout de suite une autre solution (devis par téléphone ou par e-mail) et à faire corriger un défaut signalé en 60 jours au plus ? **→ 1/12 : Yonathan, 055-255-0455. E-mail du contact et engagement de délai (60 jours) : sans réponse.**
+71. Recevez-vous des clients à l'atelier de la Bourse ? Comment se passe l'accès : contrôle à l'entrée, pièce d'identité, ascenseur, toilettes accessibles, stationnement, transports ? Une autre solution est-elle possible (rendez-vous ailleurs, visite, visioconférence) ? S'il n'y a pas d'accueil du public, la page le dira. **→ 1/12 : « m'appelez pour accéder » : l'atelier reçoit sur appel. Entrée, ascenseur, toilettes, stationnement, autre solution : sans réponse.**
 72. Les vidéos de fabrication auront-elles une voix ou un commentaire, ou seront-elles seulement visuelles ? Les PDF que vous voudriez publier (procédure, certificats) sont-ils créés par l'atelier ou reçus de tiers (GIA, IGI) ?
 73. Quelle messagerie recevra les demandes du site et enverra les e-mails : Gmail ou Google Workspace, Outlook, hébergeur israélien ? Dans quel pays sont ses serveurs ? Avez-vous un contrat ou un accord de traitement des données avec ce fournisseur ?
 74. Combien de personnes ont accès à la boîte des devis et au WhatsApp de l'atelier ? Jusqu'à 2 personnes en plus de vous, le règlement israélien de 2017 sur la sécurité des données prévoit un niveau allégé ; au-delà, un niveau plus exigeant.

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { getModel, MODELS } from '@/models';
 import { defaultState } from '@/lib/configurator/logic';
 import { buildQuoteEmail, checkPhotos, fieldsFromForm, parseQuote, PHOTO_LIMITS } from '@/lib/quote/request';
-import { buildWhatsAppLink, buildWhatsAppMessage, normalizeWhatsAppNumber } from '@/lib/quote/whatsapp';
+import { buildWhatsAppLink, buildWhatsAppMessage, isWhatsAppOnly, normalizeWhatsAppNumber } from '@/lib/quote/whatsapp';
 import { mailerStatus, smtpOptions } from '@/lib/quote/mailer';
 
 const model = MODELS['ring-001'];
@@ -194,6 +194,14 @@ describe('demande de devis : WhatsApp', () => {
 });
 
 describe('demande de devis : configuration de l’envoi', () => {
+  it('sans boîte e-mail, le formulaire ne propose que WhatsApp, si le numéro est connu', () => {
+    expect(isWhatsAppOnly(false, '972552550455')).toBe(true);
+    // Boîte branchée : les deux envois restent proposés.
+    expect(isWhatsAppOnly(true, '972552550455')).toBe(false);
+    // Ni boîte ni numéro : le formulaire d'origine reste (son envoi répond « indisponible »).
+    expect(isWhatsAppOnly(false, null)).toBe(false);
+  });
+
   it('simulation, SMTP ou non configuré', () => {
     expect(mailerStatus({ QUOTE_DRY_RUN: '1' })).toBe('dry-run');
     expect(mailerStatus({ SMTP_HOST: 'h', QUOTE_TO: 't@x.y', QUOTE_FROM: 'f@x.y' })).toBe('smtp');

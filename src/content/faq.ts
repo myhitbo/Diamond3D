@@ -556,18 +556,21 @@ export const FAQ: FaqCategory[] = [
           fr: [
             'Une fois le devis accepté, le bijou se paie intégralement à la commande. La fabrication démarre aussitôt ; le bijou est livré, ou retiré à l’atelier, une fois terminé.',
             'Moyens de paiement acceptés : carte bancaire en ligne et Bit.',
+            'Un paiement en plusieurs fois peut être convenu avec l’atelier, au cas par cas : parlez-en au moment du devis.',
           ],
           en: [
             'Once you accept the quote, the piece is paid in full when you order. Production starts at once; the piece is delivered, or collected from the workshop, when finished.',
             'Accepted payment methods: bank card online and Bit.',
+            'Payment in instalments can be agreed with the workshop, case by case: raise it when you ask for your quote.',
           ],
           he: [
             'לאחר אישור הצעת המחיר, התכשיט משולם במלואו בעת ההזמנה. הייצור מתחיל מיד, והתכשיט נשלח או נאסף מהסדנה כשהוא מוכן.',
             'אמצעי התשלום: כרטיס אשראי באתר ו־Bit.',
+            'ניתן לסכם עם הסדנה תשלום בכמה תשלומים, בכל מקרה לגופו: העלו זאת בעת בקשת הצעת המחיר.',
           ],
         },
         status: 'atelier',
-        basis: 'validée par l’atelier le 16/11 ; paiement intégral : 3/11 ; carte en ligne et Bit : 16/11 ; « une fois le devis accepté » : déduit de « pas de prix automatique » (16/11) ; paiement en plusieurs fois : sans réponse',
+        basis: 'validée par l’atelier le 16/11 ; paiement intégral : 3/11 ; carte en ligne et Bit : 16/11 ; « une fois le devis accepté » : déduit de « pas de prix automatique » (16/11) ; paiement en plusieurs fois : « possible, on verra avec le client », acompte de moitié et solde à la réception seulement pour un client connu ou eu au téléphone (réponse transmise le 1/12), d’où « au cas par cas » sans modalités',
       },
       {
         id: 'annulation',

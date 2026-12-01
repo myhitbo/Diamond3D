@@ -561,13 +561,14 @@
   font-size: 13px;
 }
 
-/* ---------- Styles des boutons : cinq versions à comparer avec l'atelier (26/11/2026) ----------
+/* ---------- Styles des boutons : dix versions à comparer avec l'atelier (cinq le 26/11/2026, cinq « en diamant » le 1/12) ----------
    La racine du configurateur porte `data-buttons` : « 1 » l'aspect d'origine (par défaut), « 2 » plaques noires cerclées d'or,
-   « 3 » plaques d'or, « 4 » haute joaillerie épurée, « 5 » verre et lumière. Le balisage est le même partout ; seule la
-   peau change. Règle commune aux versions 2 à 5 : rien ne déborde d'une plaque, ni sur son cadre ni sur le texte voisin.
+   « 3 » plaques d'or, « 4 » haute joaillerie épurée, « 5 » verre et lumière, « 6 » à « 10 » les pierres (plus bas). Le balisage
+   est le même partout ; seule la peau change. Règle commune aux versions 2 à 10 : rien ne déborde d'une plaque, ni sur son
+   cadre ni sur le texte voisin.
    Contrastes : texte toujours en --ink, --noir ou --ivory sur son fond ; précisions en --gold-text (5,2:1 sur fond clair). */
 
-/* --- Structure commune aux versions 2 à 5 (`:where` : même poids qu'une règle de base, chaque version peut la reprendre) --- */
+/* --- Structure commune aux versions 2 à 10 (`:where` : même poids qu'une règle de base, chaque version peut la reprendre) --- */
 
 /* Les plaques se partagent la ligne à parts égales ; le texte qui suit ne les touche jamais. */
 :where([data-buttons]:not([data-buttons='1'])) .choices {
@@ -1270,6 +1271,401 @@
   color: var(--noir);
 }
 
+/* ---------- Styles 6 à 10 : boutons « en diamant » (1/12/2026 ; le propriétaire : « rajoute une version où les boutons
+   sont en diamant », cinq propositions) ----------
+   Chaque bouton est une pierre vue de dessus. Sa couronne de facettes est un cadre dessiné par
+   `scripts/buttons/gem-frames.ts` et posé par `border-image` sur deux calques : `::before` la pierre au repos,
+   `::after` la pierre choisie, qui apparaît en fondu. La table de la pierre est le fond du bouton : le texte y garde un
+   contraste de 7:1 au moins. Le bouton n'est jamais découpé (`clip-path` rognerait l'indicateur de focus) : ses pans
+   coupés sont dans le dessin et son fond s'arrête au bord intérieur du cadre (`padding-box`).
+   Langage commun : une pierre au repos est libre ; la pierre choisie est sertie d'or (chaton, griffes) ou change de
+   matière (noir). Le choix ne tient donc jamais à une seule nuance.
+   « 6 » taille émeraude, « 7 » brillant, « 8 » pavé, « 9 » diamant noir, « 10 » serti rail. La racine porte `data-gem`.
+   Rien ne déborde d'une pierre : la marge du texte est comptée depuis l'intérieur du cadre. */
+
+/* gem-frames:début (écrit par scripts/buttons/gem-frames.ts, ne pas modifier à la main) */
+[data-gem] .panel {
+  --gem-emerald: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='m' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='32' y2='32'%3E%3Cstop offset='0' stop-color='%23d3dae1'/%3E%3Cstop offset='0.5' stop-color='%238b97a4'/%3E%3Cstop offset='1' stop-color='%236f7b88'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill-rule='evenodd' fill='%23cfd8e1' d='M9.41,1 22.59,1 31,9.41 31,22.59 22.59,31 9.41,31 1,22.59 1,9.41ZM12.73,9 19.27,9 23,12.73 23,19.27 19.27,23 12.73,23 9,19.27 9,12.73Z'/%3E%3Cpath d='M9.41,1 22.59,1 20.72,5.5 11.28,5.5Z' fill='%23ffffff'/%3E%3Cpath d='M22.59,1 31,9.41 26.5,11.28 20.72,5.5Z' fill='%23dfe6ee'/%3E%3Cpath d='M31,9.41 31,22.59 26.5,20.72 26.5,11.28Z' fill='%23c2ccd7'/%3E%3Cpath d='M31,22.59 22.59,31 20.72,26.5 26.5,20.72Z' fill='%23a9b5c2'/%3E%3Cpath d='M22.59,31 9.41,31 11.28,26.5 20.72,26.5Z' fill='%23b7c2ce'/%3E%3Cpath d='M9.41,31 1,22.59 5.5,20.72 11.28,26.5Z' fill='%23d5dde6'/%3E%3Cpath d='M1,22.59 1,9.41 5.5,11.28 5.5,20.72Z' fill='%23eef2f6'/%3E%3Cpath d='M1,9.41 9.41,1 11.28,5.5 5.5,11.28Z' fill='%23f8fafc'/%3E%3Cpath d='M11.28,5.5 20.72,5.5 19.27,9 12.73,9Z' fill='%23e6ecf2'/%3E%3Cpath d='M20.72,5.5 26.5,11.28 23,12.73 19.27,9Z' fill='%23cdd6df'/%3E%3Cpath d='M26.5,11.28 26.5,20.72 23,19.27 23,12.73Z' fill='%23b3bfcb'/%3E%3Cpath d='M26.5,20.72 20.72,26.5 19.27,23 23,19.27Z' fill='%23c3cdd7'/%3E%3Cpath d='M20.72,26.5 11.28,26.5 12.73,23 19.27,23Z' fill='%23d3dbe3'/%3E%3Cpath d='M11.28,26.5 5.5,20.72 9,19.27 12.73,23Z' fill='%23e3e9ef'/%3E%3Cpath d='M5.5,20.72 5.5,11.28 9,12.73 9,19.27Z' fill='%23f6f8fa'/%3E%3Cpath d='M5.5,11.28 11.28,5.5 12.73,9 9,12.73Z' fill='%23ffffff'/%3E%3Cg fill='none' stroke-width='.45'%3E%3Cpath d='M22.59,1L20.72,5.5M31,9.41L26.5,11.28M31,22.59L26.5,20.72M22.59,31L20.72,26.5M9.41,31L11.28,26.5M11.28,5.5 20.72,5.5 26.5,11.28 26.5,20.72 20.72,26.5 11.28,26.5 5.5,20.72 5.5,11.28ZM20.72,5.5L19.27,9M26.5,11.28L23,12.73M26.5,20.72L23,19.27M20.72,26.5L19.27,23M11.28,26.5L12.73,23M12.73,9 19.27,9 23,12.73 23,19.27 19.27,23 12.73,23 9,19.27 9,12.73Z' stroke='rgba(71,85,100,.38)'/%3E%3Cpath d='M9.41,1L11.28,5.5M1,22.59L5.5,20.72M1,9.41L5.5,11.28M11.28,5.5L12.73,9M5.5,20.72L9,19.27M5.5,11.28L9,12.73' stroke='rgba(255,255,255,.85)'/%3E%3C/g%3E%3Cpath fill-rule='evenodd' fill='url(%23m)' d='M9,0 23,0 32,9 32,23 23,32 9,32 0,23 0,9ZM9.41,1 22.59,1 31,9.41 31,22.59 22.59,31 9.41,31 1,22.59 1,9.41Z'/%3E%3C/svg%3E");
+  --gem-emerald-set: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='m' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='32' y2='32'%3E%3Cstop offset='0' stop-color='%23f6e7c0'/%3E%3Cstop offset='0.3' stop-color='%23b8915a'/%3E%3Cstop offset='0.55' stop-color='%23f3e4bd'/%3E%3Cstop offset='0.8' stop-color='%23a88347'/%3E%3Cstop offset='1' stop-color='%23dcc18a'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill-rule='evenodd' fill='%23dfe6ee' d='M9.83,2 22.17,2 30,9.83 30,22.17 22.17,30 9.83,30 2,22.17 2,9.83ZM12.73,9 19.27,9 23,12.73 23,19.27 19.27,23 12.73,23 9,19.27 9,12.73Z'/%3E%3Cpath d='M9.83,2 22.17,2 20.51,6 11.49,6Z' fill='%23ffffff'/%3E%3Cpath d='M22.17,2 30,9.83 26,11.49 20.51,6Z' fill='%23e6f0fb'/%3E%3Cpath d='M30,9.83 30,22.17 26,20.51 26,11.49Z' fill='%23d3dde8'/%3E%3Cpath d='M30,22.17 22.17,30 20.51,26 26,20.51Z' fill='%23bfcbd8'/%3E%3Cpath d='M22.17,30 9.83,30 11.49,26 20.51,26Z' fill='%23ccd6e0'/%3E%3Cpath d='M9.83,30 2,22.17 6,20.51 11.49,26Z' fill='%23fdeccb'/%3E%3Cpath d='M2,22.17 2,9.83 6,11.49 6,20.51Z' fill='%23ffffff'/%3E%3Cpath d='M2,9.83 9.83,2 11.49,6 6,11.49Z' fill='%23ffffff'/%3E%3Cpath d='M11.49,6 20.51,6 19.27,9 12.73,9Z' fill='%23f1f5fa'/%3E%3Cpath d='M20.51,6 26,11.49 23,12.73 19.27,9Z' fill='%23fff0d2'/%3E%3Cpath d='M26,11.49 26,20.51 23,19.27 23,12.73Z' fill='%23c9d4df'/%3E%3Cpath d='M26,20.51 20.51,26 19.27,23 23,19.27Z' fill='%23dbe4ed'/%3E%3Cpath d='M20.51,26 11.49,26 12.73,23 19.27,23Z' fill='%23e4ebf2'/%3E%3Cpath d='M11.49,26 6,20.51 9,19.27 12.73,23Z' fill='%23e3eefa'/%3E%3Cpath d='M6,20.51 6,11.49 9,12.73 9,19.27Z' fill='%23ffffff'/%3E%3Cpath d='M6,11.49 11.49,6 12.73,9 9,12.73Z' fill='%23f4f8fc'/%3E%3Cg fill='none' stroke-width='.45'%3E%3Cpath d='M22.17,2L20.51,6M30,9.83L26,11.49M30,22.17L26,20.51M22.17,30L20.51,26M9.83,30L11.49,26M11.49,6 20.51,6 26,11.49 26,20.51 20.51,26 11.49,26 6,20.51 6,11.49ZM20.51,6L19.27,9M26,11.49L23,12.73M26,20.51L23,19.27M20.51,26L19.27,23M11.49,26L12.73,23M12.73,9 19.27,9 23,12.73 23,19.27 19.27,23 12.73,23 9,19.27 9,12.73Z' stroke='rgba(71,85,100,.34)'/%3E%3Cpath d='M9.83,2L11.49,6M2,22.17L6,20.51M2,9.83L6,11.49M11.49,6L12.73,9M6,20.51L9,19.27M6,11.49L9,12.73' stroke='rgba(255,255,255,.9)'/%3E%3C/g%3E%3Cpath fill-rule='evenodd' fill='url(%23m)' d='M9,0 23,0 32,9 32,23 23,32 9,32 0,23 0,9ZM9.83,2 22.17,2 30,9.83 30,22.17 22.17,30 9.83,30 2,22.17 2,9.83Z'/%3E%3Cpath d='M23,0 32,9 27.5,10.86 21.14,4.5ZM32,23 23,32 21.14,27.5 27.5,21.14ZM9,32 0,23 4.5,21.14 10.86,27.5ZM0,9 9,0 10.86,4.5 4.5,10.86Z' fill='url(%23m)' stroke='rgba(88,62,22,.6)' stroke-width='.4' stroke-linejoin='round'/%3E%3C/svg%3E");
+  --gem-noir: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='m' gradientUnits='userSpaceOnUse' x1='0' y1='0' x2='32' y2='32'%3E%3Cstop offset='0' stop-color='%23f4f6f8'/%3E%3Cstop offset='0.35' stop-color='%238e97a1'/%3E%3Cstop offset='0.6' stop-color='%23e3e7eb'/%3E%3Cstop offset='1' stop-color='%236c7580'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill-rule='evenodd' fill='%231b1d20' d='M9.41,1 22.59,1 31,9.41 31,22.59 22.59,31 9.41,31 1,22.59 1,9.41ZM12.73,9 19.27,9 23,12.73 23,19.27 19.27,23 12.73,23 9,19.27 9,12.73Z'/%3E%3Cpath d='M9.41,1 22.59,1 20.72,5.5 11.28,5.5Z' fill='%235d626a'/%3E%3Cpath d='M22.59,1 31,9.41 26.5,11.28 20.72,5.5Z' fill='%233b3f45'/%3E%3Cpath d='M31,9.41 31,22.59 26.5,20.72 26.5,11.28Z' fill='%23232629'/%3E%3Cpath d='M31,22.59 22.59,31 20.72,26.5 26.5,20.72Z' fill='%23111214'/%3E%3Cpath d='M22.59,31 9.41,31 11.28,26.5 20.72,26.5Z' fill='%23191b1e'/%3E%3Cpath d='M9.41,31 1,22.59 5.5,20.72 11.28,26.5Z' fill='%232e3136'/%3E%3Cpath d='M1,22.59 1,9.41 5.5,11.28 5.5,20.72Z' fill='%23484c53'/%3E%3Cpath d='M1,9.41 9.41,1 11.28,5.5 5.5,11.28Z' fill='%2370757d'/%3E%3Cpath d='M11.28,5.5 20.72,5.5 19.27,9 12.73,9Z' fill='%232a2d32'/%3E%3Cpath d='M20.72,5.5 26.5,11.28 23,12.73 19.27,9Z' fill='%231c1e22'/%3E%3Cpath d='M26.5,11.28 26.5,20.72 23,19.27 23,12.73Z' fill='%230f1012'/%3E%3Cpath d='M26.5,20.72 20.72,26.5 19.27,23 23,19.27Z' fill='%2325282c'/%3E%3Cpath d='M20.72,26.5 11.28,26.5 12.73,23 19.27,23Z' fill='%2334373c'/%3E%3Cpath d='M11.28,26.5 5.5,20.72 9,19.27 12.73,23Z' fill='%2340444a'/%3E%3Cpath d='M5.5,20.72 5.5,11.28 9,12.73 9,19.27Z' fill='%231d1f23'/%3E%3Cpath d='M5.5,11.28 11.28,5.5 12.73,9 9,12.73Z' fill='%2335383d'/%3E%3Cg fill='none' stroke-width='.45'%3E%3Cpath d='M22.59,1L20.72,5.5M31,9.41L26.5,11.28M31,22.59L26.5,20.72M22.59,31L20.72,26.5M9.41,31L11.28,26.5M11.28,5.5 20.72,5.5 26.5,11.28 26.5,20.72 20.72,26.5 11.28,26.5 5.5,20.72 5.5,11.28ZM20.72,5.5L19.27,9M26.5,11.28L23,12.73M26.5,20.72L23,19.27M20.72,26.5L19.27,23M11.28,26.5L12.73,23M12.73,9 19.27,9 23,12.73 23,19.27 19.27,23 12.73,23 9,19.27 9,12.73Z' stroke='rgba(0,0,0,.55)'/%3E%3Cpath d='M9.41,1L11.28,5.5M1,22.59L5.5,20.72M1,9.41L5.5,11.28M11.28,5.5L12.73,9M5.5,20.72L9,19.27M5.5,11.28L9,12.73' stroke='rgba(255,255,255,.3)'/%3E%3C/g%3E%3Cpath fill-rule='evenodd' fill='url(%23m)' d='M9,0 23,0 32,9 32,23 23,32 9,32 0,23 0,9ZM9.41,1 22.59,1 31,9.41 31,22.59 22.59,31 9.41,31 1,22.59 1,9.41Z'/%3E%3C/svg%3E");
+  --gem-brilliant: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='r0' gradientUnits='userSpaceOnUse' x1='0' y1='14' x2='14' y2='0'%3E%3Cstop offset='0' stop-color='%23aeb8c2'/%3E%3Cstop offset='1' stop-color='%23c9d1d9'/%3E%3C/linearGradient%3E%3ClinearGradient id='r1' gradientUnits='userSpaceOnUse' x1='30' y1='0' x2='44' y2='14'%3E%3Cstop offset='0' stop-color='%23c9d1d9'/%3E%3Cstop offset='1' stop-color='%238d99a6'/%3E%3C/linearGradient%3E%3ClinearGradient id='r2' gradientUnits='userSpaceOnUse' x1='44' y1='30' x2='30' y2='44'%3E%3Cstop offset='0' stop-color='%238d99a6'/%3E%3Cstop offset='1' stop-color='%2376828f'/%3E%3C/linearGradient%3E%3ClinearGradient id='r3' gradientUnits='userSpaceOnUse' x1='14' y1='44' x2='0' y2='30'%3E%3Cstop offset='0' stop-color='%2376828f'/%3E%3Cstop offset='1' stop-color='%23aeb8c2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill-rule='evenodd' fill='%23cfd8e1' d='M14,1H30A13,13 0 0 1 43,14V30A13,13 0 0 1 30,43H14A13,13 0 0 1 1,30V14A13,13 0 0 1 14,1ZM14,9H30A5,5 0 0 1 35,14V30A5,5 0 0 1 30,35H14A5,5 0 0 1 9,30V14A5,5 0 0 1 14,9Z'/%3E%3Cg stroke='rgba(70,84,99,.3)' stroke-width='.35' stroke-linejoin='round'%3E%3Cpath d='M1,14A13,13 0 0 1 1.99,9.03L5,14Z' fill='%23c8d2dc'/%3E%3Cpath d='M1.99,9.03A13,13 0 0 1 9.03,1.99L7.64,7.64Z' fill='%23b7c3cf'/%3E%3Cpath d='M9.03,1.99A13,13 0 0 1 14,1L14,5Z' fill='%23cdd6df'/%3E%3Cpath d='M9,14A5,5 0 0 1 9.38,12.09L5,14Z' fill='%23f2f5f8'/%3E%3Cpath d='M9.38,12.09A5,5 0 0 1 12.09,9.38L7.64,7.64Z' fill='%23f6f9fb'/%3E%3Cpath d='M12.09,9.38A5,5 0 0 1 14,9L14,5Z' fill='%23f6f9fb'/%3E%3Cpath d='M5,14 1.99,9.03 7.64,7.64 9.38,12.09Z' fill='%23f4f7fa'/%3E%3Cpath d='M7.64,7.64 9.03,1.99 14,5 12.09,9.38Z' fill='%23ffffff'/%3E%3Cpath d='M14,1 18,1 14,5Z' fill='%23cdd6df'/%3E%3Cpath d='M18,1 26,1 22,5Z' fill='%23b7c3cf'/%3E%3Cpath d='M26,1 30,1 30,5Z' fill='%23cdd6df'/%3E%3Cpath d='M14,9 18,9 14,5Z' fill='%23f6f9fb'/%3E%3Cpath d='M18,9 26,9 22,5Z' fill='%23f6f9fb'/%3E%3Cpath d='M26,9 30,9 30,5Z' fill='%23f6f9fb'/%3E%3Cpath d='M14,5 18,1 22,5 18,9Z' fill='%23ffffff'/%3E%3Cpath d='M22,5 26,1 30,5 26,9Z' fill='%23e4ebf2'/%3E%3Cpath d='M30,1A13,13 0 0 1 34.97,1.99L30,5Z' fill='%23cdd6df'/%3E%3Cpath d='M34.97,1.99A13,13 0 0 1 42.01,9.03L36.36,7.64Z' fill='%2396a5b4'/%3E%3Cpath d='M42.01,9.03A13,13 0 0 1 43,14L39,14Z' fill='%23aebac7'/%3E%3Cpath d='M30,9A5,5 0 0 1 31.91,9.38L30,5Z' fill='%23f6f9fb'/%3E%3Cpath d='M31.91,9.38A5,5 0 0 1 34.62,12.09L36.36,7.64Z' fill='%23e8edf2'/%3E%3Cpath d='M34.62,12.09A5,5 0 0 1 35,14L39,14Z' fill='%23e8edf2'/%3E%3Cpath d='M30,5 34.97,1.99 36.36,7.64 31.91,9.38Z' fill='%23e9eef3'/%3E%3Cpath d='M36.36,7.64 42.01,9.03 39,14 34.62,12.09Z' fill='%23cfd8e1'/%3E%3Cpath d='M43,14 43,18 39,14Z' fill='%23aebac7'/%3E%3Cpath d='M43,18 43,26 39,22Z' fill='%2396a5b4'/%3E%3Cpath d='M43,26 43,30 39,30Z' fill='%23aebac7'/%3E%3Cpath d='M35,14 35,18 39,14Z' fill='%23e8edf2'/%3E%3Cpath d='M35,18 35,26 39,22Z' fill='%23e8edf2'/%3E%3Cpath d='M35,26 35,30 39,30Z' fill='%23e8edf2'/%3E%3Cpath d='M39,14 43,18 39,22 35,18Z' fill='%23dde5ec'/%3E%3Cpath d='M39,22 43,26 39,30 35,26Z' fill='%23c3ced9'/%3E%3Cpath d='M43,30A13,13 0 0 1 42.01,34.97L39,30Z' fill='%23aebac7'/%3E%3Cpath d='M42.01,34.97A13,13 0 0 1 34.97,42.01L36.36,36.36Z' fill='%23909faf'/%3E%3Cpath d='M34.97,42.01A13,13 0 0 1 30,43L30,39Z' fill='%23a8b5c2'/%3E%3Cpath d='M35,30A5,5 0 0 1 34.62,31.91L39,30Z' fill='%23e8edf2'/%3E%3Cpath d='M34.62,31.91A5,5 0 0 1 31.91,34.62L36.36,36.36Z' fill='%23e2e8ee'/%3E%3Cpath d='M31.91,34.62A5,5 0 0 1 30,35L30,39Z' fill='%23e2e8ee'/%3E%3Cpath d='M39,30 42.01,34.97 36.36,36.36 34.62,31.91Z' fill='%23c9d3dd'/%3E%3Cpath d='M36.36,36.36 34.97,42.01 30,39 31.91,34.62Z' fill='%23b9c5d1'/%3E%3Cpath d='M30,43 26,43 30,39Z' fill='%23a8b5c2'/%3E%3Cpath d='M26,43 18,43 22,39Z' fill='%23909faf'/%3E%3Cpath d='M18,43 14,43 14,39Z' fill='%23a8b5c2'/%3E%3Cpath d='M30,35 26,35 30,39Z' fill='%23e2e8ee'/%3E%3Cpath d='M26,35 18,35 22,39Z' fill='%23e2e8ee'/%3E%3Cpath d='M18,35 14,35 14,39Z' fill='%23e2e8ee'/%3E%3Cpath d='M30,39 26,43 22,39 26,35Z' fill='%23d3dce5'/%3E%3Cpath d='M22,39 18,43 14,39 18,35Z' fill='%23bcc8d3'/%3E%3Cpath d='M14,43A13,13 0 0 1 9.03,42.01L14,39Z' fill='%23a8b5c2'/%3E%3Cpath d='M9.03,42.01A13,13 0 0 1 1.99,34.97L7.64,36.36Z' fill='%23b2becb'/%3E%3Cpath d='M1.99,34.97A13,13 0 0 1 1,30L5,30Z' fill='%23c8d2dc'/%3E%3Cpath d='M14,35A5,5 0 0 1 12.09,34.62L14,39Z' fill='%23e2e8ee'/%3E%3Cpath d='M12.09,34.62A5,5 0 0 1 9.38,31.91L7.64,36.36Z' fill='%23f2f5f8'/%3E%3Cpath d='M9.38,31.91A5,5 0 0 1 9,30L5,30Z' fill='%23f2f5f8'/%3E%3Cpath d='M14,39 9.03,42.01 7.64,36.36 12.09,34.62Z' fill='%23d5dee6'/%3E%3Cpath d='M7.64,36.36 1.99,34.97 5,30 9.38,31.91Z' fill='%23eef2f6'/%3E%3Cpath d='M1,30 1,26 5,30Z' fill='%23c8d2dc'/%3E%3Cpath d='M1,26 1,18 5,22Z' fill='%23b2becb'/%3E%3Cpath d='M1,18 1,14 5,14Z' fill='%23c8d2dc'/%3E%3Cpath d='M9,30 9,26 5,30Z' fill='%23f2f5f8'/%3E%3Cpath d='M9,26 9,18 5,22Z' fill='%23f2f5f8'/%3E%3Cpath d='M9,18 9,14 5,14Z' fill='%23f2f5f8'/%3E%3Cpath d='M5,30 1,26 5,22 9,26Z' fill='%23f8fafc'/%3E%3Cpath d='M5,22 1,18 5,14 9,18Z' fill='%23e0e7ee'/%3E%3C/g%3E%3Cpath d='M14,0 30,0 30,1 14,1Z' fill='%23c9d1d9'/%3E%3Cpath d='M0,14A14,14 0 0 1 14,0L14,1A13,13 0 0 0 1,14Z' fill='url(%23r0)'/%3E%3Cpath d='M44,14 44,30 43,30 43,14Z' fill='%238d99a6'/%3E%3Cpath d='M30,0A14,14 0 0 1 44,14L43,14A13,13 0 0 0 30,1Z' fill='url(%23r1)'/%3E%3Cpath d='M30,44 14,44 14,43 30,43Z' fill='%2376828f'/%3E%3Cpath d='M44,30A14,14 0 0 1 30,44L30,43A13,13 0 0 0 43,30Z' fill='url(%23r2)'/%3E%3Cpath d='M0,30 0,14 1,14 1,30Z' fill='%23aeb8c2'/%3E%3Cpath d='M14,44A14,14 0 0 1 0,30L1,30A13,13 0 0 0 14,43Z' fill='url(%23r3)'/%3E%3C/svg%3E");
+  --gem-brilliant-set: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='132' height='132' viewBox='0 0 44 44'%3E%3Cdefs%3E%3ClinearGradient id='r0' gradientUnits='userSpaceOnUse' x1='0' y1='14' x2='14' y2='0'%3E%3Cstop offset='0' stop-color='%23d9c08f'/%3E%3Cstop offset='1' stop-color='%23ecd9aa'/%3E%3C/linearGradient%3E%3ClinearGradient id='r1' gradientUnits='userSpaceOnUse' x1='30' y1='0' x2='44' y2='14'%3E%3Cstop offset='0' stop-color='%23ecd9aa'/%3E%3Cstop offset='1' stop-color='%23b8915a'/%3E%3C/linearGradient%3E%3ClinearGradient id='r2' gradientUnits='userSpaceOnUse' x1='44' y1='30' x2='30' y2='44'%3E%3Cstop offset='0' stop-color='%23b8915a'/%3E%3Cstop offset='1' stop-color='%23a07c42'/%3E%3C/linearGradient%3E%3ClinearGradient id='r3' gradientUnits='userSpaceOnUse' x1='14' y1='44' x2='0' y2='30'%3E%3Cstop offset='0' stop-color='%23a07c42'/%3E%3Cstop offset='1' stop-color='%23d9c08f'/%3E%3C/linearGradient%3E%3CradialGradient id='p' cx='.36' cy='.3' r='.8'%3E%3Cstop offset='0' stop-color='%23fff6dc'/%3E%3Cstop offset='.5' stop-color='%23d9b877'/%3E%3Cstop offset='1' stop-color='%238d6d3a'/%3E%3C/radialGradient%3E%3C/defs%3E%3Cpath fill-rule='evenodd' fill='%23dfe6ee' d='M14,2H30A12,12 0 0 1 42,14V30A12,12 0 0 1 30,42H14A12,12 0 0 1 2,30V14A12,12 0 0 1 14,2ZM14,9H30A5,5 0 0 1 35,14V30A5,5 0 0 1 30,35H14A5,5 0 0 1 9,30V14A5,5 0 0 1 14,9Z'/%3E%3Cg stroke='rgba(70,84,99,.28)' stroke-width='.35' stroke-linejoin='round'%3E%3Cpath d='M2,14A12,12 0 0 1 2.91,9.41L5.5,14Z' fill='%23d3dce5'/%3E%3Cpath d='M2.91,9.41A12,12 0 0 1 9.41,2.91L7.99,7.99Z' fill='%23c3cedb'/%3E%3Cpath d='M9.41,2.91A12,12 0 0 1 14,2L14,5.5Z' fill='%23d9e6f5'/%3E%3Cpath d='M9,14A5,5 0 0 1 9.38,12.09L5.5,14Z' fill='%23f8fafc'/%3E%3Cpath d='M9.38,12.09A5,5 0 0 1 12.09,9.38L7.99,7.99Z' fill='%23ffffff'/%3E%3Cpath d='M12.09,9.38A5,5 0 0 1 14,9L14,5.5Z' fill='%23ffffff'/%3E%3Cpath d='M5.5,14 2.91,9.41 7.99,7.99 9.38,12.09Z' fill='%23ffffff'/%3E%3Cpath d='M7.99,7.99 9.41,2.91 14,5.5 12.09,9.38Z' fill='%23ffffff'/%3E%3Cpath d='M14,2 18,2 14,5.5Z' fill='%23d9e6f5'/%3E%3Cpath d='M18,2 26,2 22,5.5Z' fill='%23c3cedb'/%3E%3Cpath d='M26,2 30,2 30,5.5Z' fill='%23d9e6f5'/%3E%3Cpath d='M14,9 18,9 14,5.5Z' fill='%23ffffff'/%3E%3Cpath d='M18,9 26,9 22,5.5Z' fill='%23ffffff'/%3E%3Cpath d='M26,9 30,9 30,5.5Z' fill='%23ffffff'/%3E%3Cpath d='M14,5.5 18,2 22,5.5 18,9Z' fill='%23ffffff'/%3E%3Cpath d='M22,5.5 26,2 30,5.5 26,9Z' fill='%23fdebc8'/%3E%3Cpath d='M30,2A12,12 0 0 1 34.59,2.91L30,5.5Z' fill='%23d9e6f5'/%3E%3Cpath d='M34.59,2.91A12,12 0 0 1 41.09,9.41L36.01,7.99Z' fill='%23a9b7c5'/%3E%3Cpath d='M41.09,9.41A12,12 0 0 1 42,14L38.5,14Z' fill='%23bfcad6'/%3E%3Cpath d='M30,9A5,5 0 0 1 31.91,9.38L30,5.5Z' fill='%23ffffff'/%3E%3Cpath d='M31.91,9.38A5,5 0 0 1 34.62,12.09L36.01,7.99Z' fill='%23f0f4f8'/%3E%3Cpath d='M34.62,12.09A5,5 0 0 1 35,14L38.5,14Z' fill='%23f0f4f8'/%3E%3Cpath d='M30,5.5 34.59,2.91 36.01,7.99 31.91,9.38Z' fill='%23f3f6f9'/%3E%3Cpath d='M36.01,7.99 41.09,9.41 38.5,14 34.62,12.09Z' fill='%23dde7f3'/%3E%3Cpath d='M42,14 42,18 38.5,14Z' fill='%23bfcad6'/%3E%3Cpath d='M42,18 42,26 38.5,22Z' fill='%23a9b7c5'/%3E%3Cpath d='M42,26 42,30 38.5,30Z' fill='%23bfcad6'/%3E%3Cpath d='M35,14 35,18 38.5,14Z' fill='%23f0f4f8'/%3E%3Cpath d='M35,18 35,26 38.5,22Z' fill='%23f0f4f8'/%3E%3Cpath d='M35,26 35,30 38.5,30Z' fill='%23f0f4f8'/%3E%3Cpath d='M38.5,14 42,18 38.5,22 35,18Z' fill='%23e6edf4'/%3E%3Cpath d='M38.5,22 42,26 38.5,30 35,26Z' fill='%23d8e7f8'/%3E%3Cpath d='M42,30A12,12 0 0 1 41.09,34.59L38.5,30Z' fill='%23bfcad6'/%3E%3Cpath d='M41.09,34.59A12,12 0 0 1 34.59,41.09L36.01,36.01Z' fill='%23a3b1c0'/%3E%3Cpath d='M34.59,41.09A12,12 0 0 1 30,42L30,38.5Z' fill='%23b9c5d1'/%3E%3Cpath d='M35,30A5,5 0 0 1 34.62,31.91L38.5,30Z' fill='%23f0f4f8'/%3E%3Cpath d='M34.62,31.91A5,5 0 0 1 31.91,34.62L36.01,36.01Z' fill='%23ebf0f5'/%3E%3Cpath d='M31.91,34.62A5,5 0 0 1 30,35L30,38.5Z' fill='%23ebf0f5'/%3E%3Cpath d='M38.5,30 41.09,34.59 36.01,36.01 34.62,31.91Z' fill='%23d9e1e9'/%3E%3Cpath d='M36.01,36.01 34.59,41.09 30,38.5 31.91,34.62Z' fill='%23c9d3dd'/%3E%3Cpath d='M30,42 26,42 30,38.5Z' fill='%23b9c5d1'/%3E%3Cpath d='M26,42 18,42 22,38.5Z' fill='%23a3b1c0'/%3E%3Cpath d='M18,42 14,42 14,38.5Z' fill='%23b9c5d1'/%3E%3Cpath d='M30,35 26,35 30,38.5Z' fill='%23ebf0f5'/%3E%3Cpath d='M26,35 18,35 22,38.5Z' fill='%23ebf0f5'/%3E%3Cpath d='M18,35 14,35 14,38.5Z' fill='%23ebf0f5'/%3E%3Cpath d='M30,38.5 26,42 22,38.5 26,35Z' fill='%23dfe6ee'/%3E%3Cpath d='M22,38.5 18,42 14,38.5 18,35Z' fill='%23fff0d2'/%3E%3Cpath d='M14,42A12,12 0 0 1 9.41,41.09L14,38.5Z' fill='%23b9c5d1'/%3E%3Cpath d='M9.41,41.09A12,12 0 0 1 2.91,34.59L7.99,36.01Z' fill='%23bdc9d5'/%3E%3Cpath d='M2.91,34.59A12,12 0 0 1 2,30L5.5,30Z' fill='%23d3dce5'/%3E%3Cpath d='M14,35A5,5 0 0 1 12.09,34.62L14,38.5Z' fill='%23ebf0f5'/%3E%3Cpath d='M12.09,34.62A5,5 0 0 1 9.38,31.91L7.99,36.01Z' fill='%23f8fafc'/%3E%3Cpath d='M9.38,31.91A5,5 0 0 1 9,30L5.5,30Z' fill='%23f8fafc'/%3E%3Cpath d='M14,38.5 9.41,41.09 7.99,36.01 12.09,34.62Z' fill='%23fdeccb'/%3E%3Cpath d='M7.99,36.01 2.91,34.59 5.5,30 9.38,31.91Z' fill='%23f4f8fc'/%3E%3Cpath d='M2,30 2,26 5.5,30Z' fill='%23d3dce5'/%3E%3Cpath d='M2,26 2,18 5.5,22Z' fill='%23bdc9d5'/%3E%3Cpath d='M2,18 2,14 5.5,14Z' fill='%23d3dce5'/%3E%3Cpath d='M9,30 9,26 5.5,30Z' fill='%23f8fafc'/%3E%3Cpath d='M9,26 9,18 5.5,22Z' fill='%23f8fafc'/%3E%3Cpath d='M9,18 9,14 5.5,14Z' fill='%23f8fafc'/%3E%3Cpath d='M5.5,30 2,26 5.5,22 9,26Z' fill='%23ffffff'/%3E%3Cpath d='M5.5,22 2,18 5.5,14 9,18Z' fill='%23e1ecf8'/%3E%3C/g%3E%3Cpath d='M14,0 30,0 30,2 14,2Z' fill='%23ecd9aa'/%3E%3Cpath d='M0,14A14,14 0 0 1 14,0L14,2A12,12 0 0 0 2,14Z' fill='url(%23r0)'/%3E%3Cpath d='M44,14 44,30 42,30 42,14Z' fill='%23b8915a'/%3E%3Cpath d='M30,0A14,14 0 0 1 44,14L42,14A12,12 0 0 0 30,2Z' fill='url(%23r1)'/%3E%3Cpath d='M30,44 14,44 14,42 30,42Z' fill='%23a07c42'/%3E%3Cpath d='M44,30A14,14 0 0 1 30,44L30,42A12,12 0 0 0 42,30Z' fill='url(%23r2)'/%3E%3Cpath d='M0,30 0,14 2,14 2,30Z' fill='%23d9c08f'/%3E%3Cpath d='M14,44A14,14 0 0 1 0,30L2,30A12,12 0 0 0 14,42Z' fill='url(%23r3)'/%3E%3Cg fill='url(%23p)' stroke='rgba(88,62,22,.6)' stroke-width='.4'%3E%3Ccircle cx='7' cy='7' r='3.6'/%3E%3Ccircle cx='37' cy='7' r='3.6'/%3E%3Ccircle cx='37' cy='37' r='3.6'/%3E%3Ccircle cx='7' cy='37' r='3.6'/%3E%3C/g%3E%3C/svg%3E");
+  --gem-pave: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='87' height='87' viewBox='0 0 29 29'%3E%3Cdefs%3E%3Cg id='s'%3E%3Ccircle r='3.8' fill='%23b4c0cc' stroke='rgba(60,72,86,.6)' stroke-width='.45'/%3E%3Cpath d='M3.42,1.42 1.42,3.42 .71,1.71 1.71,.71Z' fill='%23c3ceda'/%3E%3Cpath d='M1.42,3.42 -1.42,3.42 -.71,1.71 .71,1.71Z' fill='%238796a6'/%3E%3Cpath d='M-1.42,3.42 -3.42,1.42 -1.71,.71 -.71,1.71Z' fill='%23dbe3ea'/%3E%3Cpath d='M-3.42,1.42 -3.42,-1.42 -1.71,-.71 -1.71,.71Z' fill='%23ffffff'/%3E%3Cpath d='M-3.42,-1.42 -1.42,-3.42 -.71,-1.71 -1.71,-.71Z' fill='%23f1f5f9'/%3E%3Cpath d='M-1.42,-3.42 1.42,-3.42 .71,-1.71 -.71,-1.71Z' fill='%23ffffff'/%3E%3Cpath d='M1.42,-3.42 3.42,-1.42 1.71,-.71 .71,-1.71Z' fill='%23e3e9ef'/%3E%3Cpath d='M3.42,-1.42 3.42,1.42 1.71,.71 1.71,-.71Z' fill='%23aab7c4'/%3E%3Cpath d='M1.71,.71 .71,1.71 -.71,1.71 -1.71,.71 -1.71,-.71 -.71,-1.71 .71,-1.71 1.71,-.71Z' fill='%23fbfdff'/%3E%3C/g%3E%3ClinearGradient id='r0' gradientUnits='userSpaceOnUse' x1='0' y1='10' x2='10' y2='0'%3E%3Cstop offset='0' stop-color='%23d9dde2'/%3E%3Cstop offset='1' stop-color='%23eef0f3'/%3E%3C/linearGradient%3E%3ClinearGradient id='r1' gradientUnits='userSpaceOnUse' x1='19' y1='0' x2='29' y2='10'%3E%3Cstop offset='0' stop-color='%23eef0f3'/%3E%3Cstop offset='1' stop-color='%23b9c0c8'/%3E%3C/linearGradient%3E%3ClinearGradient id='r2' gradientUnits='userSpaceOnUse' x1='29' y1='19' x2='19' y2='29'%3E%3Cstop offset='0' stop-color='%23b9c0c8'/%3E%3Cstop offset='1' stop-color='%23a4acb5'/%3E%3C/linearGradient%3E%3ClinearGradient id='r3' gradientUnits='userSpaceOnUse' x1='10' y1='29' x2='0' y2='19'%3E%3Cstop offset='0' stop-color='%23a4acb5'/%3E%3Cstop offset='1' stop-color='%23d9dde2'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10,0 19,0 19,10 10,10Z' fill='%23eef0f3'/%3E%3Cpath d='M0,0 10,0 10,10 0,10Z' fill='url(%23r0)'/%3E%3Cpath d='M29,10 29,19 19,19 19,10Z' fill='%23b9c0c8'/%3E%3Cpath d='M29,0 29,10 19,10 19,0Z' fill='url(%23r1)'/%3E%3Cpath d='M19,29 10,29 10,19 19,19Z' fill='%23a4acb5'/%3E%3Cpath d='M29,29 19,29 19,19 29,19Z' fill='url(%23r2)'/%3E%3Cpath d='M0,19 0,10 10,10 10,19Z' fill='%23d9dde2'/%3E%3Cpath d='M0,29 0,19 10,19 10,29Z' fill='url(%23r3)'/%3E%3Cpath fill='none' stroke='rgba(60,72,86,.6)' stroke-width='.5' d='M.25,.25 28.75,.25 28.75,28.75 .25,28.75ZM9.75,9.75 19.25,9.75 19.25,19.25 9.75,19.25Z'/%3E%3Cuse href='%23s' x='5' y='5'/%3E%3Cuse href='%23s' x='14.5' y='5'/%3E%3Cuse href='%23s' x='24' y='5'/%3E%3Cuse href='%23s' x='24' y='14.5'/%3E%3Cuse href='%23s' x='24' y='24'/%3E%3Cuse href='%23s' x='14.5' y='24'/%3E%3Cuse href='%23s' x='5' y='24'/%3E%3Cuse href='%23s' x='5' y='14.5'/%3E%3Cg fill='%23f7f9fa' stroke='rgba(60,72,86,.6)' stroke-width='.3'%3E%3Ccircle cx='10' cy='1.5' r='.9'/%3E%3Ccircle cx='10' cy='8.5' r='.9'/%3E%3Ccircle cx='19' cy='1.5' r='.9'/%3E%3Ccircle cx='19' cy='8.5' r='.9'/%3E%3Ccircle cx='27.5' cy='10' r='.9'/%3E%3Ccircle cx='20.5' cy='10' r='.9'/%3E%3Ccircle cx='27.5' cy='19' r='.9'/%3E%3Ccircle cx='20.5' cy='19' r='.9'/%3E%3Ccircle cx='19' cy='27.5' r='.9'/%3E%3Ccircle cx='19' cy='20.5' r='.9'/%3E%3Ccircle cx='10' cy='27.5' r='.9'/%3E%3Ccircle cx='10' cy='20.5' r='.9'/%3E%3Ccircle cx='1.5' cy='19' r='.9'/%3E%3Ccircle cx='8.5' cy='19' r='.9'/%3E%3Ccircle cx='1.5' cy='10' r='.9'/%3E%3Ccircle cx='8.5' cy='10' r='.9'/%3E%3C/g%3E%3C/svg%3E");
+  --gem-pave-gold: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='87' height='87' viewBox='0 0 29 29'%3E%3Cdefs%3E%3Cg id='s'%3E%3Ccircle r='3.8' fill='%23b4c0cc' stroke='rgba(88,62,22,.7)' stroke-width='.45'/%3E%3Cpath d='M3.42,1.42 1.42,3.42 .71,1.71 1.71,.71Z' fill='%23c3ceda'/%3E%3Cpath d='M1.42,3.42 -1.42,3.42 -.71,1.71 .71,1.71Z' fill='%238796a6'/%3E%3Cpath d='M-1.42,3.42 -3.42,1.42 -1.71,.71 -.71,1.71Z' fill='%23dbe3ea'/%3E%3Cpath d='M-3.42,1.42 -3.42,-1.42 -1.71,-.71 -1.71,.71Z' fill='%23ffffff'/%3E%3Cpath d='M-3.42,-1.42 -1.42,-3.42 -.71,-1.71 -1.71,-.71Z' fill='%23f1f5f9'/%3E%3Cpath d='M-1.42,-3.42 1.42,-3.42 .71,-1.71 -.71,-1.71Z' fill='%23ffffff'/%3E%3Cpath d='M1.42,-3.42 3.42,-1.42 1.71,-.71 .71,-1.71Z' fill='%23e3e9ef'/%3E%3Cpath d='M3.42,-1.42 3.42,1.42 1.71,.71 1.71,-.71Z' fill='%23aab7c4'/%3E%3Cpath d='M1.71,.71 .71,1.71 -.71,1.71 -1.71,.71 -1.71,-.71 -.71,-1.71 .71,-1.71 1.71,-.71Z' fill='%23fbfdff'/%3E%3C/g%3E%3ClinearGradient id='r0' gradientUnits='userSpaceOnUse' x1='0' y1='10' x2='10' y2='0'%3E%3Cstop offset='0' stop-color='%23d9c08f'/%3E%3Cstop offset='1' stop-color='%23ecd9aa'/%3E%3C/linearGradient%3E%3ClinearGradient id='r1' gradientUnits='userSpaceOnUse' x1='19' y1='0' x2='29' y2='10'%3E%3Cstop offset='0' stop-color='%23ecd9aa'/%3E%3Cstop offset='1' stop-color='%23b8915a'/%3E%3C/linearGradient%3E%3ClinearGradient id='r2' gradientUnits='userSpaceOnUse' x1='29' y1='19' x2='19' y2='29'%3E%3Cstop offset='0' stop-color='%23b8915a'/%3E%3Cstop offset='1' stop-color='%23a07c42'/%3E%3C/linearGradient%3E%3ClinearGradient id='r3' gradientUnits='userSpaceOnUse' x1='10' y1='29' x2='0' y2='19'%3E%3Cstop offset='0' stop-color='%23a07c42'/%3E%3Cstop offset='1' stop-color='%23d9c08f'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M10,0 19,0 19,10 10,10Z' fill='%23ecd9aa'/%3E%3Cpath d='M0,0 10,0 10,10 0,10Z' fill='url(%23r0)'/%3E%3Cpath d='M29,10 29,19 19,19 19,10Z' fill='%23b8915a'/%3E%3Cpath d='M29,0 29,10 19,10 19,0Z' fill='url(%23r1)'/%3E%3Cpath d='M19,29 10,29 10,19 19,19Z' fill='%23a07c42'/%3E%3Cpath d='M29,29 19,29 19,19 29,19Z' fill='url(%23r2)'/%3E%3Cpath d='M0,19 0,10 10,10 10,19Z' fill='%23d9c08f'/%3E%3Cpath d='M0,29 0,19 10,19 10,29Z' fill='url(%23r3)'/%3E%3Cpath fill='none' stroke='rgba(88,62,22,.7)' stroke-width='.5' d='M.25,.25 28.75,.25 28.75,28.75 .25,28.75ZM9.75,9.75 19.25,9.75 19.25,19.25 9.75,19.25Z'/%3E%3Cuse href='%23s' x='5' y='5'/%3E%3Cuse href='%23s' x='14.5' y='5'/%3E%3Cuse href='%23s' x='24' y='5'/%3E%3Cuse href='%23s' x='24' y='14.5'/%3E%3Cuse href='%23s' x='24' y='24'/%3E%3Cuse href='%23s' x='14.5' y='24'/%3E%3Cuse href='%23s' x='5' y='24'/%3E%3Cuse href='%23s' x='5' y='14.5'/%3E%3Cg fill='%23fbeecb' stroke='rgba(88,62,22,.7)' stroke-width='.3'%3E%3Ccircle cx='10' cy='1.5' r='.9'/%3E%3Ccircle cx='10' cy='8.5' r='.9'/%3E%3Ccircle cx='19' cy='1.5' r='.9'/%3E%3Ccircle cx='19' cy='8.5' r='.9'/%3E%3Ccircle cx='27.5' cy='10' r='.9'/%3E%3Ccircle cx='20.5' cy='10' r='.9'/%3E%3Ccircle cx='27.5' cy='19' r='.9'/%3E%3Ccircle cx='20.5' cy='19' r='.9'/%3E%3Ccircle cx='19' cy='27.5' r='.9'/%3E%3Ccircle cx='19' cy='20.5' r='.9'/%3E%3Ccircle cx='10' cy='27.5' r='.9'/%3E%3Ccircle cx='10' cy='20.5' r='.9'/%3E%3Ccircle cx='1.5' cy='19' r='.9'/%3E%3Ccircle cx='8.5' cy='19' r='.9'/%3E%3Ccircle cx='1.5' cy='10' r='.9'/%3E%3Ccircle cx='8.5' cy='10' r='.9'/%3E%3C/g%3E%3C/svg%3E");
+  --gem-baguette: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' fill='%23cfd8e1' d='M0,0 20,0 20,20 0,20ZM7,7 13,7 13,13 7,13Z'/%3E%3Cpath d='M0,0 20,0 16,4 4,4Z' fill='%23ffffff'/%3E%3Cpath d='M20,0 20,20 16,16 16,4Z' fill='%23c6d0db'/%3E%3Cpath d='M20,20 0,20 4,16 16,16Z' fill='%23b3bfcb'/%3E%3Cpath d='M0,20 0,0 4,4 4,16Z' fill='%23eef2f6'/%3E%3Cpath d='M4,4 16,4 13,7 7,7Z' fill='%23e3e9f0'/%3E%3Cpath d='M16,4 16,16 13,13 13,7Z' fill='%23b9c4d0'/%3E%3Cpath d='M16,16 4,16 7,13 13,13Z' fill='%23d3dbe3'/%3E%3Cpath d='M4,16 4,4 7,7 7,13Z' fill='%23f8fafc'/%3E%3Cg fill='none' stroke-width='.45'%3E%3Cpath d='M20,0L16,4M20,20L16,16M4,4 16,4 16,16 4,16ZM16,4L13,7M16,16L13,13M7,7 13,7 13,13 7,13Z' stroke='rgba(71,85,100,.38)'/%3E%3Cpath d='M0,0L4,4M0,20L4,16M4,4L7,7M4,16L7,13' stroke='rgba(255,255,255,.85)'/%3E%3Cpath d='M.3,.3 19.7,.3 19.7,19.7 .3,19.7Z' stroke='rgba(88,62,22,.65)' stroke-width='.6'/%3E%3C/g%3E%3C/svg%3E");
+  --gem-onyx: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 20 20'%3E%3Cpath fill-rule='evenodd' fill='%2317181b' d='M0,0 20,0 20,20 0,20ZM7,7 13,7 13,13 7,13Z'/%3E%3Cpath d='M0,0 20,0 16,4 4,4Z' fill='%235d626a'/%3E%3Cpath d='M20,0 20,20 16,16 16,4Z' fill='%23232629'/%3E%3Cpath d='M20,20 0,20 4,16 16,16Z' fill='%23191b1e'/%3E%3Cpath d='M0,20 0,0 4,4 4,16Z' fill='%23484c53'/%3E%3Cpath d='M4,4 16,4 13,7 7,7Z' fill='%232a2d32'/%3E%3Cpath d='M16,4 16,16 13,13 13,7Z' fill='%230f1012'/%3E%3Cpath d='M16,16 4,16 7,13 13,13Z' fill='%2334373c'/%3E%3Cpath d='M4,16 4,4 7,7 7,13Z' fill='%231d1f23'/%3E%3Cg fill='none' stroke-width='.45'%3E%3Cpath d='M20,0L16,4M20,20L16,16M4,4 16,4 16,16 4,16ZM16,4L13,7M16,16L13,13M7,7 13,7 13,13 7,13Z' stroke='rgba(0,0,0,.6)'/%3E%3Cpath d='M0,0L4,4M0,20L4,16M4,4L7,7M4,16L7,13' stroke='rgba(255,255,255,.28)'/%3E%3Cpath d='M.3,.3 19.7,.3 19.7,19.7 .3,19.7Z' stroke='rgba(40,28,8,.85)' stroke-width='.6'/%3E%3C/g%3E%3C/svg%3E");
+}
+/* gem-frames:fin */
+
+/* Réglages d'une taille : cadre au repos, cadre choisi, cadre du bouton principal ; largeur de la bande (bordure du
+   bouton), taille d'un coin du dessin, la même en pixels de l'image (trois fois plus), côtés étirés ou répétés. */
+[data-buttons='6'] .panel {
+  --gem-frame: var(--gem-emerald);
+  --gem-frame-on: var(--gem-emerald-set);
+  --gem-frame-cta: var(--gem-noir);
+  --gem-frame-cta-hover: var(--gem-emerald-set);
+  --gem-band: 9px;
+  --gem-slice: 13px;
+  --gem-cut: 39;
+  --gem-repeat: stretch;
+  --gem-radius: 0px;
+  --gem-table: linear-gradient(118deg, #f6f9fb 0%, #e6ecf2 26%, #fbfcfd 44%, #dde5ed 66%, #f1f5f8 84%, #e2e9f0 100%);
+  --gem-table-on: linear-gradient(118deg, #ffffff 0%, #fff5e0 24%, #ffffff 44%, #e7f0fa 64%, #ffffff 82%, #fdf0d6 100%);
+  --gem-ink: var(--ink);
+  --gem-ink-on: var(--ink);
+  --gem-detail: #3d4853;
+  --gem-detail-on: #3d4853;
+  --gem-glint: linear-gradient(112deg, transparent 46%, rgba(255, 255, 255, 0.95) 49%, rgba(205, 230, 255, 0.75) 50.5%, rgba(255, 233, 196, 0.7) 52%, transparent 55%);
+  --gem-cta-table: linear-gradient(118deg, #1f2124 0%, #0d0e10 28%, #2b2d31 48%, #0c0d0e 70%, #1b1d20 100%);
+  --gem-cta-ink: var(--ivory);
+  --gem-cta-table-hover: linear-gradient(118deg, #ffffff 0%, #fff5e0 24%, #ffffff 44%, #e7f0fa 64%, #ffffff 82%, #fdf0d6 100%);
+  --gem-cta-ink-hover: var(--noir);
+}
+
+[data-buttons='7'] .panel {
+  --gem-frame: var(--gem-brilliant);
+  --gem-frame-on: var(--gem-brilliant-set);
+  --gem-frame-cta: var(--gem-brilliant-set);
+  --gem-frame-cta-hover: var(--gem-brilliant-set);
+  --gem-band: 9px;
+  --gem-slice: 14px;
+  --gem-cut: 42;
+  --gem-repeat: round;
+  --gem-radius: 14px;
+  --gem-table: radial-gradient(120% 150% at 26% 16%, #ffffff 0%, #eef3f7 46%, #dde5ed 100%);
+  --gem-table-on: radial-gradient(120% 150% at 26% 16%, #ffffff 0%, #fffaf0 38%, #eaf2fa 76%, #fdf1da 100%);
+  --gem-ink: var(--ink);
+  --gem-ink-on: var(--ink);
+  --gem-detail: #3d4853;
+  --gem-detail-on: #3d4853;
+  --gem-glint: linear-gradient(112deg, transparent 46%, rgba(255, 255, 255, 0.95) 49%, rgba(205, 230, 255, 0.75) 50.5%, rgba(255, 233, 196, 0.7) 52%, transparent 55%);
+  --gem-cta-table: radial-gradient(130% 180% at 50% -20%, #2b2418 0%, var(--noir-soft) 45%, var(--noir) 100%);
+  --gem-cta-ink: var(--ivory);
+  --gem-cta-table-hover: var(--foil);
+  --gem-cta-ink-hover: var(--noir);
+}
+
+[data-buttons='8'] .panel {
+  --gem-frame: var(--gem-pave);
+  --gem-frame-on: var(--gem-pave-gold);
+  --gem-frame-cta: var(--gem-pave-gold);
+  --gem-frame-cta-hover: var(--gem-pave-gold);
+  --gem-band: 10px;
+  --gem-slice: 10px;
+  --gem-cut: 30;
+  --gem-repeat: round;
+  --gem-radius: 0px;
+  --gem-table: linear-gradient(180deg, #fffefb 0%, var(--paper) 55%, #f4eee3 100%);
+  --gem-table-on: radial-gradient(130% 160% at 50% -10%, #2b2418 0%, var(--noir-soft) 45%, var(--noir) 100%);
+  --gem-ink: var(--ink);
+  --gem-ink-on: var(--ivory);
+  --gem-detail: var(--gold-text);
+  --gem-detail-on: var(--champagne);
+  --gem-glint: linear-gradient(112deg, transparent 46%, rgba(255, 244, 214, 0.28) 50%, transparent 54%);
+  --gem-cta-table: radial-gradient(130% 180% at 50% -20%, #2b2418 0%, var(--noir-soft) 45%, var(--noir) 100%);
+  --gem-cta-ink: var(--ivory);
+  --gem-cta-table-hover: var(--foil);
+  --gem-cta-ink-hover: var(--noir);
+}
+
+[data-buttons='9'] .panel {
+  --gem-frame: var(--gem-noir);
+  --gem-frame-on: var(--gem-emerald-set);
+  --gem-frame-cta: var(--gem-emerald-set);
+  --gem-frame-cta-hover: var(--gem-noir);
+  --gem-band: 9px;
+  --gem-slice: 13px;
+  --gem-cut: 39;
+  --gem-repeat: stretch;
+  --gem-radius: 0px;
+  --gem-table: linear-gradient(118deg, #1f2124 0%, #0d0e10 28%, #2b2d31 48%, #0c0d0e 70%, #1b1d20 100%);
+  --gem-table-on: linear-gradient(118deg, #ffffff 0%, #fff5e0 24%, #ffffff 44%, #e7f0fa 64%, #ffffff 82%, #fdf0d6 100%);
+  --gem-ink: var(--ivory);
+  --gem-ink-on: var(--ink);
+  --gem-detail: var(--champagne);
+  --gem-detail-on: #3d4853;
+  --gem-glint: linear-gradient(112deg, transparent 46%, rgba(255, 255, 255, 0.26) 50%, transparent 54%);
+  --gem-ghost: 0.3;
+  --gem-cta-table: linear-gradient(118deg, #ffffff 0%, #fff5e0 24%, #ffffff 44%, #e7f0fa 64%, #ffffff 82%, #fdf0d6 100%);
+  --gem-cta-ink: var(--noir);
+  --gem-cta-table-hover: linear-gradient(118deg, #1f2124 0%, #0d0e10 28%, #2b2d31 48%, #0c0d0e 70%, #1b1d20 100%);
+  --gem-cta-ink-hover: var(--ivory);
+}
+
+[data-buttons='10'] .panel {
+  --gem-frame: var(--gem-baguette);
+  --gem-frame-on: var(--gem-onyx);
+  --gem-frame-cta: var(--gem-onyx);
+  --gem-frame-cta-hover: var(--gem-baguette);
+  --gem-band: 7px;
+  --gem-slice: 8px;
+  --gem-cut: 24;
+  --gem-repeat: stretch;
+  --gem-radius: 0px;
+  --gem-table: linear-gradient(118deg, #f6f9fb 0%, #e6ecf2 26%, #fbfcfd 44%, #dde5ed 66%, #f1f5f8 84%, #e2e9f0 100%);
+  --gem-table-on: linear-gradient(118deg, #1f2124 0%, #0d0e10 28%, #2b2d31 48%, #0c0d0e 70%, #1b1d20 100%);
+  --gem-ink: var(--ink);
+  --gem-ink-on: var(--ivory);
+  --gem-detail: #3d4853;
+  --gem-detail-on: var(--champagne);
+  --gem-glint: linear-gradient(112deg, transparent 46%, rgba(255, 255, 255, 0.3) 50%, transparent 54%);
+  --gem-cta-table: linear-gradient(118deg, #1f2124 0%, #0d0e10 28%, #2b2d31 48%, #0c0d0e 70%, #1b1d20 100%);
+  --gem-cta-ink: var(--ivory);
+  --gem-cta-table-hover: linear-gradient(118deg, #f6f9fb 0%, #e6ecf2 26%, #fbfcfd 44%, #dde5ed 66%, #f1f5f8 84%, #e2e9f0 100%);
+  --gem-cta-ink-hover: var(--noir);
+}
+
+/* --- Structure commune aux styles 6 à 10 --- */
+
+[data-gem] .choice,
+[data-gem] .choiceOnRequest,
+[data-gem] .primary {
+  position: relative;
+  isolation: isolate;
+  border: var(--gem-band) solid transparent;
+  border-radius: var(--gem-radius);
+  box-shadow: none;
+}
+
+/* Les deux calques du cadre : ils couvrent le bouton jusqu'au bord extérieur de sa bordure, sous le texte. */
+[data-gem] .choice::before,
+[data-gem] .choice::after,
+[data-gem] .choiceOnRequest::before,
+[data-gem] .primary::before,
+[data-gem] .primary::after {
+  content: '';
+  position: absolute;
+  inset: calc(-1 * var(--gem-band));
+  z-index: -1;
+  border: var(--gem-slice) solid transparent;
+  border-image-source: var(--gem-frame);
+  border-image-slice: var(--gem-cut);
+  border-image-width: var(--gem-slice);
+  border-image-repeat: var(--gem-repeat);
+  pointer-events: none;
+}
+
+[data-gem] .choice::after {
+  border-image-source: var(--gem-frame-on);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+[data-gem] .choice[aria-checked='true']::after {
+  opacity: 1;
+}
+
+/* La table : un reflet la traverse une fois, au survol et quand la pierre est choisie (jamais sans geste du visiteur). */
+[data-gem] .choice {
+  padding: 4px 6px;
+  background:
+    var(--gem-glint) 0% 0 / 300% 100% no-repeat padding-box,
+    var(--gem-table) padding-box;
+  color: var(--gem-ink);
+  transition: none;
+}
+
+[data-gem] .choice:hover {
+  border-color: transparent;
+  background-position: 100% 0, 0 0;
+  transition: background-position 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-gem] .choice[aria-checked='true'] {
+  border-color: transparent;
+  background:
+    var(--gem-glint) 100% 0 / 300% 100% no-repeat padding-box,
+    var(--gem-table-on) padding-box;
+  box-shadow: none;
+  color: var(--gem-ink-on);
+  transition: background-position 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-gem] .choiceText {
+  font-size: 18px;
+}
+
+[data-gem] .choiceSub,
+[data-gem] .choiceIcon {
+  color: var(--gem-detail);
+}
+
+[data-gem] .choice[aria-checked='true'] .choiceSub,
+[data-gem] .choice[aria-checked='true'] .choiceIcon {
+  color: var(--gem-detail-on);
+}
+
+/* « Sur demande » : la même pierre, encore à l'état d'épure (son cadre à demi effacé, pas de table) ; elle prend corps au survol. */
+[data-gem] .choiceOnRequest {
+  padding: 9px 2px 7px;
+  background: none;
+  color: var(--ink);
+  font-size: 15px;
+}
+
+[data-gem] .choiceOnRequest::before {
+  opacity: var(--gem-ghost, 0.5);
+  transition: opacity 0.3s ease;
+}
+
+[data-gem] .requestIcon,
+[data-gem] .onRequestTag {
+  color: #3d4853;
+}
+
+[data-gem] .choiceOnRequest:hover:not(:disabled) {
+  border-color: transparent;
+  background: var(--gem-table) padding-box;
+  color: var(--gem-ink);
+}
+
+[data-gem] .choiceOnRequest:hover:not(:disabled)::before {
+  opacity: 1;
+}
+
+[data-gem] .choiceOnRequest:hover:not(:disabled) .requestIcon,
+[data-gem] .choiceOnRequest:hover:not(:disabled) .onRequestTag {
+  color: var(--gem-detail);
+}
+
+/* Un petit diamant devant le titre de chaque rubrique. */
+[data-gem] .fieldTitle > span:first-child::before {
+  content: '';
+  display: inline-block;
+  width: 7px;
+  height: 7px;
+  margin-inline-end: 12px;
+  background: linear-gradient(135deg, #ffffff 0 50%, #b9c5d1 50% 100%);
+  box-shadow: 0 0 0 1px #8b97a4;
+  transform: translateY(-1px) rotate(45deg);
+}
+
+/* Métaux : sphères polies ; la sphère choisie est sertie d'un triple jonc d'or. */
+[data-gem] .swatchBall {
+  border-color: rgba(31, 28, 24, 0.22);
+  background:
+    radial-gradient(circle at 30% 26%, rgba(255, 255, 255, 0.95) 0 9%, rgba(255, 255, 255, 0.35) 18%, transparent 40%),
+    radial-gradient(circle at 70% 80%, rgba(255, 255, 255, 0.3) 0 9%, transparent 28%),
+    radial-gradient(circle at 50% 50%, transparent 52%, rgba(0, 0, 0, 0.3) 100%),
+    linear-gradient(145deg, color-mix(in srgb, var(--swatch) 86%, #ffffff) 0%, var(--swatch) 45%, color-mix(in srgb, var(--swatch) 60%, #3d3122) 100%);
+  box-shadow: 0 0 0 4px var(--ivory), 0 0 0 5px rgba(139, 151, 164, 0.6), 0 14px 12px -9px rgba(31, 28, 24, 0.5);
+}
+
+[data-gem] .swatch[aria-checked='true'] .swatchBall {
+  box-shadow: 0 0 0 4px var(--ivory), 0 0 0 6px #b8915a, 0 0 0 7px #f3e4bd, 0 0 0 8px #8d6d3a, 0 16px 12px -9px rgba(31, 28, 24, 0.6);
+}
+
+/* Modèles : liens sobres, le modèle en cours marqué d'un losange d'or et d'un filet. */
+[data-gem] .models {
+  gap: 0 24px;
+}
+
+[data-gem] .models a {
+  min-height: 34px;
+  padding: 4px 0;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  font-family: var(--font-display);
+  font-size: 16px;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+[data-gem] .models a:hover {
+  color: var(--ink);
+}
+
+[data-gem] .models a[aria-current='page'] {
+  border-bottom-color: var(--gold);
+  color: var(--ink);
+}
+
+[data-gem] .models a[aria-current='page']::before {
+  content: '';
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-inline-end: 9px;
+  background: linear-gradient(135deg, #f3e4bd 0%, #b8915a 55%, #8d6d3a 100%);
+  transform: rotate(45deg);
+}
+
+[data-gem] .summary {
+  border-color: #b9c2cb;
+  background: linear-gradient(180deg, #ffffff 0%, var(--paper) 100%);
+}
+
+/* Bouton principal : la plus grande pierre du panneau, dans la matière opposée à celle des choix. */
+[data-gem] .primary {
+  min-height: 64px;
+  padding: 6px 10px;
+  background:
+    var(--gem-glint) 0% 0 / 300% 100% no-repeat padding-box,
+    var(--gem-cta-table) padding-box;
+  color: var(--gem-cta-ink);
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  transition: none;
+}
+
+[data-gem] .primary::before {
+  border-image-source: var(--gem-frame-cta);
+}
+
+[data-gem] .primary::after {
+  border-image-source: var(--gem-frame-cta-hover);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+[data-gem] .primary:hover:not(:disabled) {
+  border-color: transparent;
+  background:
+    var(--gem-glint) 100% 0 / 300% 100% no-repeat padding-box,
+    var(--gem-cta-table-hover) padding-box;
+  color: var(--gem-cta-ink-hover);
+  transition: background-position 0.9s cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+[data-gem] .primary:hover:not(:disabled)::after {
+  opacity: 1;
+}
+
+/* --- Style 10, serti rail : un groupe de choix est un rail d'or où les baguettes se touchent ; la baguette choisie est en onyx --- */
+
+[data-buttons='10'] .choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  padding: 4px 3px;
+  background: linear-gradient(180deg, #f3e4bd 0%, #b8915a 28%, #e8d3a2 52%, #a88347 78%, #dcc18a 100%);
+  box-shadow: inset 0 0 0 1px rgba(88, 62, 22, 0.6), 0 10px 14px -10px rgba(31, 28, 24, 0.5);
+}
+
+/* En ligne souple plutôt qu'en grille : une dernière rangée incomplète s'étire, le rail ne montre jamais une case vide. */
+[data-buttons='10'] .choice {
+  flex: 1 1 96px;
+}
+
+/* Focus dans le rail : l'indicateur brun du site se perdrait sur l'or. Deux anneaux, un blanc puis un noir : l'un des deux
+   tranche toujours, sur l'or du rail, sur une baguette blanche comme sur l'onyx. */
+[data-buttons='10'] .choice:focus-visible {
+  z-index: 1;
+  outline: 2px solid #ffffff;
+  outline-offset: 1px;
+  box-shadow: 0 0 0 5px var(--noir);
+}
+
+/* Bouton principal : une baguette d'onyx dans son rail d'or (l'indicateur de focus passe au-delà du rail). */
+[data-buttons='10'] .primary {
+  box-shadow: 0 0 0 1px rgba(88, 62, 22, 0.6), 0 0 0 4px #c9a96e, 0 0 0 5px rgba(88, 62, 22, 0.6), 0 12px 14px -8px rgba(31, 28, 24, 0.5);
+}
+
+[data-buttons='10'] .primary:focus-visible {
+  outline-offset: 8px;
+}
+
 /* Animations réduites : aucune transition sur les plaques, dans toutes les versions. */
 @media (prefers-reduced-motion: reduce) {
   [data-buttons] .choice,
@@ -1277,6 +1673,16 @@
   [data-buttons] .swatchBall,
   [data-buttons] .models a,
   [data-buttons] .primary {
+    transition: none;
+  }
+
+  /* Pierres : ni fondu du cadre, ni reflet qui traverse la table. */
+  [data-gem] .choice:hover,
+  [data-gem] .choice[aria-checked='true'],
+  [data-gem] .choice::after,
+  [data-gem] .choiceOnRequest::before,
+  [data-gem] .primary:hover:not(:disabled),
+  [data-gem] .primary::after {
     transition: none;
   }
 }
@@ -1289,27 +1695,48 @@
   bottom: 0;
   z-index: 6;
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 8px;
-  padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+  gap: 6px 16px;
+  padding: 8px 12px calc(8px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--line-noir);
   background: var(--noir);
   color: var(--ivory);
 }
 
+/* « Style des boutons », puis le nom du style en cours (dix numéros ne disent pas lequel on regarde). */
 .styleBarLabel {
-  margin-inline-end: 6px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 10px;
   font-size: 11px;
   letter-spacing: 0.14em;
+  line-height: 1.4;
   text-transform: uppercase;
   color: var(--on-noir-muted);
 }
 
+.styleBarName {
+  font-weight: 400;
+  color: var(--champagne);
+}
+
+/* Dix boutons sur un seul rang : ils se partagent la largeur (26 px au moins sur un écran de 320 px, cible WCAG de 24 px). */
+.styleBarButtons {
+  display: flex;
+  gap: 4px;
+  min-width: 0;
+  max-width: 100%;
+}
+
 .styleBar button {
-  min-width: 40px;
-  min-height: 36px;
-  padding: 4px 10px;
+  flex: 1 1 40px;
+  min-width: 26px;
+  max-width: 44px;
+  min-height: 34px;
+  padding: 0;
   border: 1px solid var(--line-noir);
   border-radius: 999px;
   background: transparent;
@@ -1324,14 +1751,14 @@
   color: var(--noir);
 }
 
-/* La barre fixe ne recouvre pas la fin de la page. */
+/* La barre fixe ne recouvre pas la fin de la page (deux rangs sur un téléphone : 71 px, plus la marge du bas de l'écran). */
 .withStyleBar {
-  padding-bottom: 72px;
+  padding-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
 /* Ni un élément qui reçoit le focus ou que l'on fait défiler jusqu'à lui (WCAG 2.4.11, focus non masqué) : il s'arrête au-dessus de la barre. */
 .withStyleBar :where(a, button, input, textarea, select, summary, [role='radio'], [tabindex]) {
-  scroll-margin-bottom: 88px;
+  scroll-margin-bottom: calc(96px + env(safe-area-inset-bottom));
 }
 
 .showcase {
@@ -1340,6 +1767,33 @@
   max-width: 520px;
   margin: 0 auto;
   padding: 28px 0 80px;
+}
+
+/* Sommaire : un lien par style (cibles de 32 px de haut). */
+.showcaseIndex {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 8px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.showcaseIndex a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 2px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  font-size: 13px;
+  line-height: 1.3;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.showcaseIndex a:hover {
+  border-color: var(--gold);
 }
 
 .showcaseIntro {
@@ -1463,7 +1917,7 @@
     height: 44px;
   }
 
-  /* Versions 2 à 5 : leurs dimensions priment sur celles de l'aspect d'origine ci-dessus. */
+  /* Versions 2 à 10 : leurs dimensions priment sur celles de l'aspect d'origine ci-dessus. */
   :where([data-buttons]:not([data-buttons='1'])) .choice {
     min-height: 70px;
     padding-inline: 10px;
@@ -1486,6 +1940,11 @@
   :where([data-buttons]:not([data-buttons='1'])) .swatches {
     gap: 6px 4px;
     justify-content: space-between;
+  }
+
+  /* Pierres (styles 6 à 10) : le cadre prend sa place sur la plaque, le texte est un peu plus petit. */
+  [data-gem] .choiceText {
+    font-size: 16px;
   }
 }
 

@@ -4,6 +4,7 @@ import Configurator from '@/components/configurator/Configurator';
 import SiteHeader, { MAIN_ID } from '@/components/site/SiteHeader';
 import { LOCALES, type Locale } from '@/lib/configurator/schema';
 import { notFoundMetadata, pageMetadata } from '@/lib/metadata';
+import { mailerStatus } from '@/lib/quote/mailer';
 import { configuratorPath, languageAlternates } from '@/lib/routes';
 import { MODELS, getModel } from '@/models';
 
@@ -33,7 +34,8 @@ export default async function Page({ params }: { params: Params }) {
     <>
       <SiteHeader locale={locale as Locale} path={`/configurateur/${modelId}`} />
       <main id={MAIN_ID}>
-        <Configurator modelId={modelId} locale={locale as Locale} />
+        {/* Sans boîte e-mail branchée (état lu à la construction du site), le devis ne propose que WhatsApp. */}
+        <Configurator modelId={modelId} locale={locale as Locale} emailQuotes={mailerStatus() !== 'unconfigured'} />
       </main>
     </>
   );

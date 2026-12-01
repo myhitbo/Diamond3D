@@ -91,3 +91,32 @@ jobs:
           name: echecs-${{ matrix.projet }}
           path: test-results/
           retention-days: 7
+
+  whatsapp:
+    name: Mode « WhatsApp seul » (état de la production)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      # Build fait comme sur Vercel tant qu'aucune boîte e-mail n'est branchée : numéro WhatsApp connu (public, affiché
+      # sur le site), aucune variable SMTP. Les formulaires n'y proposent alors que WhatsApp (décision du 1/12/2026).
+      - name: Build avec le numéro WhatsApp, sans e-mail
+        run: npm run build || (sleep 15 && npm run build) || (sleep 30 && npm run build)
+        env:
+          NEXT_PUBLIC_WHATSAPP_NUMBER: '+972552550455'
+      - run: npx playwright test tests/e2e/whatsapp-only.spec.ts --project=desktop --project=mobile
+        env:
+          E2E_WHATSAPP_ONLY: '1'
+      - name: Captures et traces en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: echecs-whatsapp
+          path: test-results/
+          retention-days: 7

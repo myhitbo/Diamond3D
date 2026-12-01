@@ -7,14 +7,14 @@ import type { Locale, MetalFamily, MetalId, MetalTitre } from '@/lib/configurato
 import { configuratorPath } from '@/lib/routes';
 import { ring001 } from '@/models/ring-001/definition';
 import { GemIcon, ShapeIcon } from './ChoiceIcons';
-import { BUTTON_STYLES, Choices, Field, HALLMARK, OnRequest, radioKeys, radioTabIndex, type ButtonStyle } from './Configurator';
+import { BUTTON_STYLES, Choices, Field, HALLMARK, OnRequest, gemAttribute, radioKeys, radioTabIndex, type ButtonStyle } from './Configurator';
 import styles from './Configurator.module.css';
 
 /**
- * Page de comparaison des styles de boutons (26/11/2026, à choisir avec l'atelier) : les mêmes choix que le configurateur,
- * affichés cinq fois, une fois par style. Chaque bloc fonctionne (on voit l'état « choisi »), mais rien n'est envoyé ni
- * mémorisé : ce sont les composants du configurateur, avec les libellés du modèle pilote. Les boutons « sur demande »
- * n'ouvrent rien ici (pas de devis dans cette page).
+ * Page de comparaison des styles de boutons (26/11/2026, à choisir avec l'atelier ; dix styles depuis le 1/12, dont cinq
+ * « en diamant ») : les mêmes choix que le configurateur, affichés une fois par style, sous un sommaire. Chaque bloc
+ * fonctionne (on voit l'état « choisi »), mais rien n'est envoyé ni mémorisé : ce sont les composants du configurateur,
+ * avec les libellés du modèle pilote. Les boutons « sur demande » n'ouvrent rien ici (pas de devis dans cette page).
  */
 
 const FAMILIES: { family: MetalFamily; metal: MetalId }[] = [
@@ -41,7 +41,7 @@ function Sample({ n, locale }: { n: ButtonStyle; locale: Locale }) {
         </h2>
         <a href={`${configuratorPath(locale, 'ring-002')}?boutons=${n}`}>{t.buttonStyles.open}</a>
       </div>
-      <div data-buttons={n}>
+      <div data-buttons={n} data-gem={gemAttribute(n)}>
         <div className={`${styles.panel} ${styles.showcasePanel}`}>
           <Field title={t.composition}>
             <Choices
@@ -122,8 +122,20 @@ function Sample({ n, locale }: { n: ButtonStyle; locale: Locale }) {
 }
 
 export default function ButtonStylesShowcase({ locale }: { locale: Locale }) {
+  const t = DICTIONARIES[locale];
   return (
     <div className={styles.showcase}>
+      <nav aria-label={t.buttonStyles.index}>
+        <ul className={styles.showcaseIndex}>
+          {BUTTON_STYLES.map((n) => (
+            <li key={n}>
+              <a href={`#style-${n}`}>
+                {n} · {t.buttonStyles.names[n]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
       {BUTTON_STYLES.map((n) => (
         <Sample key={n} n={n} locale={locale} />
       ))}

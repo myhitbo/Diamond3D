@@ -5,13 +5,17 @@ import { TRANSLATED_REDIRECTS_PERMANENT } from '../../src/config/site';
 // Déclaration d'accessibilité et politique de confidentialité : trois langues, adresses traduites, pied de page, lien d'évitement,
 // et ce que la politique affirme du site (aucun cookie, aucun stockage, aucune requête vers un autre domaine).
 
+// `marks` : nombre minimal de marques « à compléter » attendues. Depuis les réponses de l'atelier du 1/12/2026 (titulaire,
+// adresse, contact d'accessibilité, accès au local), la déclaration n'en garde qu'une, l'e-mail du contact ; la politique en
+// garde onze (e-mail, fournisseur de la messagerie, base du transfert, durées de conservation, devis, garantie, annulation).
+// Quand une page n'en a plus, mettre `marks: 0` : le contrôle du texte de la marque ne s'y fait plus.
 const PAGES = [
-  { url: '/fr/accessibilite', lang: 'fr', dir: 'ltr', h1: 'Déclaration d’accessibilité', todo: '[à compléter :', alt: { en: '/en/accessibility', he: '/he/accessibility' } },
-  { url: '/en/accessibility', lang: 'en', dir: 'ltr', h1: 'Accessibility statement', todo: '[to be completed:', alt: { fr: '/fr/accessibilite', he: '/he/accessibility' } },
-  { url: '/he/accessibility', lang: 'he', dir: 'rtl', h1: 'הצהרת נגישות', todo: '[להשלמה:', alt: { fr: '/fr/accessibilite', en: '/en/accessibility' } },
-  { url: '/fr/confidentialite', lang: 'fr', dir: 'ltr', h1: 'Politique de confidentialité', todo: '[à compléter :', alt: { en: '/en/privacy', he: '/he/privacy' } },
-  { url: '/en/privacy', lang: 'en', dir: 'ltr', h1: 'Privacy policy', todo: '[to be completed:', alt: { fr: '/fr/confidentialite', he: '/he/privacy' } },
-  { url: '/he/privacy', lang: 'he', dir: 'rtl', h1: 'מדיניות פרטיות', todo: '[להשלמה:', alt: { fr: '/fr/confidentialite', en: '/en/privacy' } },
+  { url: '/fr/accessibilite', lang: 'fr', dir: 'ltr', h1: 'Déclaration d’accessibilité', todo: '[à compléter :', marks: 1, alt: { en: '/en/accessibility', he: '/he/accessibility' } },
+  { url: '/en/accessibility', lang: 'en', dir: 'ltr', h1: 'Accessibility statement', todo: '[to be completed:', marks: 1, alt: { fr: '/fr/accessibilite', he: '/he/accessibility' } },
+  { url: '/he/accessibility', lang: 'he', dir: 'rtl', h1: 'הצהרת נגישות', todo: '[להשלמה:', marks: 1, alt: { fr: '/fr/accessibilite', en: '/en/accessibility' } },
+  { url: '/fr/confidentialite', lang: 'fr', dir: 'ltr', h1: 'Politique de confidentialité', todo: '[à compléter :', marks: 3, alt: { en: '/en/privacy', he: '/he/privacy' } },
+  { url: '/en/privacy', lang: 'en', dir: 'ltr', h1: 'Privacy policy', todo: '[to be completed:', marks: 3, alt: { fr: '/fr/confidentialite', he: '/he/privacy' } },
+  { url: '/he/privacy', lang: 'he', dir: 'rtl', h1: 'מדיניות פרטיות', todo: '[להשלמה:', marks: 3, alt: { fr: '/fr/confidentialite', en: '/en/privacy' } },
 ];
 
 const FOOTER = {
@@ -32,9 +36,11 @@ test('pages légales en français, anglais et hébreu : 200, titre, langue, badg
     await expect(page.locator('main p').filter({ hasText: /Brouillon|Draft|טיוטה/ }).first()).toBeVisible();
     // Informations de l'entreprise pas encore fournies : marquées, visibles, dans la langue de la page.
     const todo = page.locator('main mark');
-    expect(await todo.count(), c.url).toBeGreaterThan(2);
-    await expect(todo.first()).toContainText(c.todo);
-    await expect(todo.first()).toBeVisible();
+    expect(await todo.count(), c.url).toBeGreaterThanOrEqual(c.marks);
+    if (c.marks > 0) {
+      await expect(todo.first()).toContainText(c.todo);
+      await expect(todo.first()).toBeVisible();
+    }
     // Adresse canonique et versions des autres langues, adresses traduites comprises.
     await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', new RegExp(`${c.url}$`));
     for (const [l, href] of Object.entries(c.alt)) await expect(page.locator(`link[rel="alternate"][hreflang="${l}"]`)).toHaveAttribute('href', new RegExp(`${href}$`));
@@ -108,7 +114,7 @@ test('déclaration : état de conformité daté ; formulaires : lien vers la pol
   const status = page.locator('section#etat');
   await expect(status.getByRole('heading', { level: 2 })).toHaveText('État de conformité');
   await expect(status).toContainText('Dernière vérification');
-  await expect(status).toContainText('30 novembre 2026');
+  await expect(status).toContainText('1 décembre 2026');
   // Vérification du 15/11, refaite les 16, 17, 20, 26 et 30/11 : contrôles automatiques (axe-core et contrôles complémentaires), pas de lecteur d'écran.
   await expect(status).toContainText('Partielle au niveau AA');
   await expect(status).toContainText('axe-core 4.14.0');

@@ -239,7 +239,7 @@ export const GUIDES_EN: Guide[] = [
         title: 'At JR Diamond',
         list: [
           'From 0.50 carat, the stone comes with its certificate: GIA for a natural diamond, IGI for a lab-grown diamond.',
-          'Below 0.50 carat, like the marquise of about 0.25 carat in our first model, a certificate is not automatic. The workshop films the stone so that you can see it before you choose it.',
+          'Below 0.50 carat, like the marquise of 0.18 to 0.20 carat in our first model, a certificate is not automatic. The workshop films the stone so that you can see it before you choose it.',
           'The configurator shows the estimated weight of the stone. Colour and clarity are chosen with the workshop, in the quote.',
         ],
       },
@@ -287,7 +287,7 @@ export const GUIDES_EN: Guide[] = [
           'Colour. Copper reddens the alloy, silver makes it paler. With more gold, an 18 karat yellow is usually a deeper yellow than a 14 karat.',
           'Weight. 18 karat gold is denser: according to one supplier’s data sheets, about 15.5 g/cm³ against 13.0 g/cm³ for a 14 karat yellow gold. The same ring therefore weighs nearly 20% more in 18 karat.',
           'Price. 18 karat costs more: it contains more gold per gram, and the same ring takes more grams.',
-          'Strength. You often read that 14 karat is harder. Suppliers’ data sheets mostly show that hardness depends on the recipe of the alloy: from the same supplier, an annealed 18 karat yellow gold can be harder than a 14 karat yellow gold, and a nickel white gold is harder than both. Both suit a ring worn every day.',
+          'Strength. You often read that 14 karat is harder. Suppliers’ data sheets mostly show that hardness depends on the recipe of the alloy: from the same supplier, an annealed 18 karat yellow gold can be harder than a 14 karat yellow gold, and a nickel white gold is harder than both. In the workshop’s experience, 14 karat is the harder of the two. Both suit a ring worn every day.',
         ],
       },
       {

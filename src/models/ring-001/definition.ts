@@ -61,12 +61,13 @@ export const ring001 = {
           name: { fr: 'Marquise 6,0 × 3,0 mm', en: 'Marquise 6.0 × 3.0 mm', he: 'מרקיזה 6.0 × 3.0 מ״מ' },
           // La pierre et sa tête (panier + griffes de pointe) forment un tout indissociable.
           nodes: ['A__gem_center', 'A__metal_head_center'],
-          // Tableau Stuller : marquise 6 × 3 mm ≈ 0,25 ct. Source unique ; poids réel à fournir par l'atelier.
-          // Le volume du modèle donne 0,18 ct : l'écart vient des proportions de taille, à confirmer.
+          // Atelier (réponse transmise le 1/12/2026) : « 6 × 3 en marquise, c'est une pierre de 0,18-0,20 carat ».
+          // Le volume du modèle donne 0,18 ct. Le tableau Stuller, affiché jusque-là (≈ 0,25 ct pour 6 × 3 mm), donnait plus.
           nominalCarat: {
-            value: 0.25,
-            source: 'https://blog.stuller.com/wp-content/uploads/2023/12/Millimeter-to-Diamond-Carat-Weight-Conversion-Chart-2.pdf',
-            confirmedByWorkshop: false,
+            value: 0.18,
+            max: 0.2,
+            source: 'Atelier, réponse transmise le 1/12/2026 (docs/atelier/2026-12-01_reponses.md)',
+            confirmedByWorkshop: true,
           },
         },
       ],

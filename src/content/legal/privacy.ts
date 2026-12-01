@@ -18,7 +18,7 @@ import type { Locale } from '@/lib/configurator/schema';
 import type { LegalLink, LegalPage } from './types';
 
 /** Date de mise à jour de la politique, AAAA-MM-JJ : à changer à chaque modification. */
-export const PRIVACY_UPDATED = '2026-11-26';
+export const PRIVACY_UPDATED = '2026-12-01';
 
 const links = (vercel: string, speed: string, whatsapp: string): LegalLink[] => [
   { label: vercel, url: 'https://vercel.com/legal/privacy-notice' },
@@ -61,6 +61,7 @@ export const PRIVACY: Record<Locale, LegalPage> = {
           'Transformation d’un bijou de famille : nom, e-mail et description du bijou (obligatoires) ; téléphone, souhait et photos (facultatifs). La langue de la page est jointe à la demande.',
           'Photos : 3 au plus, aux formats JPEG, PNG, WebP ou HEIC, 3 Mo chacune et 4 Mo en tout. Leur nom de fichier est transmis avec elles. Photographiez de préférence le bijou seul, ou votre main, sans votre visage.',
           'Dans les deux formulaires, une case à cocher obligatoire recueille votre accord pour que vos coordonnées servent uniquement à répondre à votre demande.',
+          'Quand un formulaire ne propose que WhatsApp, il ne demande ni e-mail, ni téléphone, ni photos, ni case d’accord : voir « Si vous choisissez WhatsApp ».',
         ],
       },
       {
@@ -75,7 +76,7 @@ export const PRIVACY: Record<Locale, LegalPage> = {
         id: 'acheminement',
         title: 'Comment votre demande nous parvient',
         paragraphs: [
-          'Votre demande est envoyée par e-mail à l’atelier, vos photos en pièces jointes. L’e-mail reprend tout ce que vous avez saisi, ainsi que le nom et la taille de chaque photo et l’adresse de la page d’où vous écrivez. Quand l’atelier répond, il vous écrit directement à votre adresse.',
+          'Quand le formulaire propose l’envoi par e-mail (bouton «\u00a0Envoyer la demande\u00a0»), votre demande est envoyée par e-mail à l’atelier, vos photos en pièces jointes. L’e-mail reprend tout ce que vous avez saisi, ainsi que le nom et la taille de chaque photo et l’adresse de la page d’où vous écrivez. Quand l’atelier répond, il vous écrit directement à votre adresse.',
           'Le site lui-même n’enregistre ni vos messages ni vos photos : ils ne sont stockés ni sur ses serveurs ni dans une base de données. Les photos ne restent en mémoire que le temps de l’envoi.',
           'Vos demandes sont ensuite conservées dans la messagerie de l’atelier, chez son fournisseur : {emailProvider}.',
           'Pour limiter les envois répétés, le serveur garde en mémoire votre adresse IP et l’heure de vos envois : 5 demandes au plus en 10 minutes, tous formulaires confondus. Ces données ne sont ni écrites sur disque ni transmises ; elles s’effacent au redémarrage du serveur.',
@@ -87,6 +88,7 @@ export const PRIVACY: Record<Locale, LegalPage> = {
         title: 'Si vous choisissez WhatsApp',
         paragraphs: [
           'Quand il est proposé, le bouton «\u00a0Envoyer sur WhatsApp\u00a0» ouvre une conversation avec l’atelier, avec un message déjà rédigé à partir de ce que vous avez saisi : configuration ou description du bijou, souhait, taille de doigt, date souhaitée, budget indicatif, mention « c’est une surprise », nom, message et adresse de la page. Ce texte est transmis à WhatsApp, service de la société Meta, dès l’ouverture du lien. Rien n’est envoyé à l’atelier tant que vous n’appuyez pas sur Envoyer, et vous joignez vous-même vos photos. La conversation relève ensuite des conditions de WhatsApp.',
+          'Quand un formulaire ne propose que WhatsApp, rien de ce que vous y écrivez n’est envoyé au site : le message est préparé dans votre navigateur, puis transmis à WhatsApp à l’ouverture du lien.',
         ],
       },
       {
@@ -183,6 +185,7 @@ export const PRIVACY: Record<Locale, LegalPage> = {
           'Family jewellery transformation: name, email and description of the piece (required); phone, wish and photos (optional). The page language is attached to the request.',
           'Photos: up to 3, in JPEG, PNG, WebP or HEIC format, 3 MB each and 4 MB in total. Each photo’s file name is sent with it. Preferably photograph the piece alone, or your hand, without your face.',
           'On both forms, a required tick box records your agreement that your details are used only to answer your request.',
+          'When a form offers WhatsApp only, it asks for no email address, phone number, photos or consent box: see “If you choose WhatsApp”.',
         ],
       },
       {
@@ -197,7 +200,7 @@ export const PRIVACY: Record<Locale, LegalPage> = {
         id: 'acheminement',
         title: 'How your request reaches us',
         paragraphs: [
-          'Your request is sent to the workshop by email, with your photos attached. The email contains everything you entered, plus the name and size of each photo and the address of the page you wrote from. When the workshop replies, it writes to your address directly.',
+          'When the form offers sending by email (the “Send request” button), your request is sent to the workshop by email, with your photos attached. The email contains everything you entered, plus the name and size of each photo and the address of the page you wrote from. When the workshop replies, it writes to your address directly.',
           'The site itself does not record your messages or your photos: they are stored neither on its servers nor in a database. Photos are only held in memory while they are being sent.',
           'Your requests are then kept in the workshop’s mailbox, with its email provider: {emailProvider}.',
           'To prevent repeated sending, the server keeps your IP address and the times of your requests in memory: at most 5 requests in 10 minutes, across both forms. This data is neither written to disk nor passed on; it is erased when the server restarts.',
@@ -209,6 +212,7 @@ export const PRIVACY: Record<Locale, LegalPage> = {
         title: 'If you choose WhatsApp',
         paragraphs: [
           'When it is offered, the “Send on WhatsApp” button opens a conversation with the workshop, with a message already written from what you entered: configuration or description of the piece, wish, ring size, needed-by date, approximate budget, the “it’s a surprise” note, name, message and page address. This text is passed to WhatsApp, a service of Meta, as soon as the link opens. Nothing is sent to the workshop until you press Send, and you attach your photos yourself. The conversation is then governed by WhatsApp’s terms.',
+          'When a form offers WhatsApp only, nothing you write in it is sent to the site: the message is prepared in your browser, then passed to WhatsApp when the link opens.',
         ],
       },
       {
@@ -306,6 +310,7 @@ export const PRIVACY: Record<Locale, LegalPage> = {
           'חיים חדשים לתכשיט משפחתי: שם, דוא״ל ותיאור התכשיט (חובה); טלפון, משאלה ותמונות (לא חובה). שפת הדף מצורפת לפנייה.',
           'תמונות: עד 3, בפורמטים JPEG,‏ PNG,‏ WebP או HEIC, עד 3 MB כל אחת ו־4 MB בסך הכול. שם הקובץ של כל תמונה נשלח יחד איתה. מומלץ לצלם את התכשיט בלבד, או את היד, ללא הפנים.',
           'בשני הטפסים, תיבת סימון שחובה לסמן מתעדת את הסכמתכם לכך שפרטיכם ישמשו רק כדי להשיב לפנייתכם.',
+          'כשטופס מציע וואטסאפ בלבד, הוא אינו מבקש דוא״ל, טלפון, תמונות או תיבת הסכמה: ראו „אם תבחרו בוואטסאפ”.',
         ],
       },
       {
@@ -320,7 +325,7 @@ export const PRIVACY: Record<Locale, LegalPage> = {
         id: 'acheminement',
         title: 'איך הפנייה מגיעה אלינו',
         paragraphs: [
-          'הפנייה נשלחת לסדנה בדוא״ל, והתמונות מצורפות אליו. הדוא״ל כולל את כל מה שהזנתם, את שמה וגודלה של כל תמונה ואת כתובת הדף שממנו פניתם. כשהסדנה עונה, היא כותבת ישירות לכתובת שלכם.',
+          'כשהטופס מציע שליחה בדוא״ל (הלחצן „שליחת הבקשה”), הפנייה נשלחת לסדנה בדוא״ל, והתמונות מצורפות אליו. הדוא״ל כולל את כל מה שהזנתם, את שמה וגודלה של כל תמונה ואת כתובת הדף שממנו פניתם. כשהסדנה עונה, היא כותבת ישירות לכתובת שלכם.',
           'האתר עצמו אינו שומר את ההודעות או את התמונות שלכם: הן אינן נשמרות בשרתים שלו או במאגר נתונים. התמונות נשמרות בזיכרון רק בזמן השליחה.',
           'לאחר מכן הפניות נשמרות בתיבת הדוא״ל של הסדנה, אצל ספק הדוא״ל שלה: {emailProvider}.',
           'כדי למנוע שליחה חוזרת ונשנית, השרת שומר בזיכרון את כתובת ה־IP שלכם ואת שעות השליחה: עד 5 פניות ב־10 דקות, בשני הטפסים יחד. נתונים אלה אינם נכתבים לדיסק ואינם מועברים לאיש; הם נמחקים כשהשרת מופעל מחדש.',
@@ -332,6 +337,7 @@ export const PRIVACY: Record<Locale, LegalPage> = {
         title: 'אם תבחרו בוואטסאפ',
         paragraphs: [
           'כשהלחצן „שליחה בוואטסאפ” מוצג, הוא פותח שיחה עם הסדנה ובה הודעה כתובה מראש לפי מה שהזנתם: התצורה או תיאור התכשיט, המשאלה, מידת הטבעת, התאריך הרצוי, התקציב המשוער, הסימון „זו הפתעה”, השם, ההודעה וכתובת הדף. הטקסט מועבר לוואטסאפ, שירות של חברת Meta, ברגע שהקישור נפתח. שום דבר אינו נשלח לסדנה עד שתלחצו על שליחה, ואת התמונות אתם מצרפים בעצמכם. מכאן ואילך השיחה כפופה לתנאים של וואטסאפ.',
+          'כשטופס מציע וואטסאפ בלבד, דבר ממה שכתבתם בו אינו נשלח לאתר: ההודעה מוכנה בדפדפן שלכם ומועברת לוואטסאפ עם פתיחת הקישור.',
         ],
       },
       {

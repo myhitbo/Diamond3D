@@ -246,7 +246,7 @@ export const GUIDES_FR: Guide[] = [
         title: 'Chez JR Diamond',
         list: [
           'À partir de 0,50 carat, la pierre est livrée avec son certificat : GIA pour un diamant naturel, IGI pour un diamant synthétique.',
-          'Sous 0,50 carat, comme la marquise d’environ 0,25 carat de notre premier modèle, il n’y a pas de certificat systématique. L’atelier filme la pierre pour que vous la voyiez avant de la choisir.',
+          'Sous 0,50 carat, comme la marquise de 0,18 à 0,20 carat de notre premier modèle, il n’y a pas de certificat systématique. L’atelier filme la pierre pour que vous la voyiez avant de la choisir.',
           'Le configurateur affiche le poids estimé de la pierre. Couleur et pureté se définissent avec vous, dans le devis.',
         ],
       },
@@ -294,7 +294,7 @@ export const GUIDES_FR: Guide[] = [
           'La couleur. Le cuivre rougit l’alliage, l’argent le pâlit. Avec plus d’or, un 18 carats jaune est d’ordinaire d’un jaune plus soutenu qu’un 14 carats.',
           'Le poids. L’or 18 carats est plus dense : d’après les fiches d’un fondeur, environ 15,5 g/cm³ contre 13,0 g/cm³ pour un or jaune 14 carats. La même bague pèse donc près de 20 % de plus en 18 carats.',
           'Le prix. Le 18 carats coûte plus cher : il contient plus d’or par gramme, et il faut plus de grammes pour la même bague.',
-          'La solidité. On lit souvent que le 14 carats est plus dur. Les fiches des fondeurs montrent surtout que la dureté dépend de la recette de l’alliage : chez un même fondeur, un or jaune 18 carats recuit peut être plus dur qu’un or jaune 14 carats, et un or blanc au nickel est plus dur que les deux. Les deux titres conviennent à une bague portée tous les jours.',
+          'La solidité. On lit souvent que le 14 carats est plus dur. Les fiches des fondeurs montrent surtout que la dureté dépend de la recette de l’alliage : chez un même fondeur, un or jaune 18 carats recuit peut être plus dur qu’un or jaune 14 carats, et un or blanc au nickel est plus dur que les deux. À l’atelier, l’expérience est que le 14 carats est le plus dur des deux. Les deux titres conviennent à une bague portée tous les jours.',
         ],
       },
       {

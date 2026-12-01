@@ -59,28 +59,34 @@ describe('informations de l’entreprise (src/config/business.ts)', () => {
     expect(businessText('email', 'en')).toEqual({ text: '[to be completed: email address]', missing: true });
     expect(businessText('email', 'he')).toEqual({ text: '[להשלמה: כתובת דוא״ל]', missing: true });
     BUSINESS.email = 'atelier@example.com';
-    BUSINESS.address = { fr: 'Ramat Gan', en: 'Ramat Gan', he: 'רמת גן' };
     try {
       expect(businessText('email', 'he')).toEqual({ text: 'atelier@example.com', missing: false });
-      expect(businessText('address', 'he')).toEqual({ text: 'רמת גן', missing: false });
       expect(missingBusinessFields()).not.toContain('email');
     } finally {
       BUSINESS.email = null;
-      BUSINESS.address = null;
     }
+    // Valeur traduite : chaque langue reçoit son texte.
+    expect(businessText('address', 'he')).toEqual({ text: 'הרקון 11, רמת גן', missing: false });
+    expect(businessText('address', 'fr')).toEqual({ text: '11, rue HaRakon, Ramat Gan, Israël', missing: false });
   });
 
   it('informations de l’atelier du 16/11 : nom, numéro d’osek patour, téléphone, paiement, livraison', () => {
-    expect(BUSINESS.legalName).toBe('Diamdor');
+    // Titulaire de l'osek patour (réponse transmise le 1/12) ; « Diamdor » reste cité comme nom commercial.
+    expect(businessText('legalName', 'fr').text).toBe('Yonathan Cohen (nom commercial : Diamdor)');
+    expect(businessText('legalName', 'he').text).toBe('יונתן כהן (שם מסחרי: Diamdor)');
     expect(businessText('registrationNumber', 'fr').text).toBe('Osek patour (עוסק פטור) n° 345837116');
     expect(businessText('registrationNumber', 'en').text).toBe('Exempt dealer (עוסק פטור) No. 345837116');
     expect(businessText('registrationNumber', 'he').text).toBe('עוסק פטור מס׳ 345837116');
     expect(BUSINESS.phone).toBe('+972 55-255-0455');
-    expect(businessText('payment', 'fr').text).toBe('carte bancaire en ligne et Bit');
+    expect(businessText('payment', 'fr').text).toBe('carte bancaire en ligne et Bit ; un paiement en plusieurs fois peut être convenu avec l’atelier, au cas par cas');
     expect(businessText('delivery', 'fr').text).toMatch(/^en Israël, par coursier .*150 à 200 ₪.*retrait à l’atelier/);
-    // Rien sur l'étranger tant que l'atelier ne l'a pas confirmé ; e-mail, adresse et annulation restent à compléter.
+    // Rien sur l'étranger tant que l'atelier ne l'a pas confirmé (France : « compliqué », réponse transmise le 1/12).
     for (const l of ['fr', 'en', 'he'] as const) expect(businessText('delivery', l).text).not.toMatch(/France|étranger|abroad|חו״ל/);
-    for (const f of ['email', 'address', 'cancellation'] as const) expect(BUSINESS[f]).toBeNull();
+    // Réponses transmises le 1/12 : contact d'accessibilité et accès au local ; e-mail et annulation restent à compléter.
+    expect(businessText('accessibilityContactName', 'he').text).toBe('יונתן כהן');
+    expect(BUSINESS.accessibilityContactPhone).toBe('+972 55-255-0455');
+    for (const l of ['fr', 'en', 'he'] as const) expect(businessText('premisesAccess', l).text).toMatch(/55-255-0455/);
+    for (const f of ['email', 'accessibilityContactEmail', 'cancellation'] as const) expect(BUSINESS[f]).toBeNull();
   });
 });
 

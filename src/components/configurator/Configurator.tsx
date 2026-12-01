@@ -13,6 +13,7 @@ import {
   buildRequestMessage,
   configFromParams,
   configToParams,
+  nominalCaratText,
   defaultState,
   hasConfigParams,
   metalFamilies,
@@ -41,13 +42,17 @@ export const HALLMARK = { '14k': '585', '18k': '750', platinum: '950' } as const
 /**
  * Styles des boutons à comparer avec l'atelier (26/11/2026) : « 1 » l'aspect d'origine, par défaut tant que le propriétaire
  * n'a pas choisi ; « 2 » plaques noires cerclées d'or ; « 3 » plaques d'or ; « 4 » haute joaillerie épurée ; « 5 » verre et
- * lumière. Le paramètre d'adresse `boutons` choisit le style et affiche la barre de comparaison ; rien n'est mémorisé
- * ailleurs que dans l'adresse (la politique de confidentialité annonce un site sans stockage).
+ * lumière. Depuis le 1/12/2026, cinq styles « en diamant » (`GEM_STYLES`) : « 6 » taille émeraude, « 7 » brillant, « 8 » pavé,
+ * « 9 » diamant noir, « 10 » serti rail. Le paramètre d'adresse `boutons` choisit le style et affiche la barre de
+ * comparaison ; rien n'est mémorisé ailleurs que dans l'adresse (la politique de confidentialité annonce un site sans stockage).
  */
-export const BUTTON_STYLES = ['1', '2', '3', '4', '5'] as const;
+export const BUTTON_STYLES = ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10'] as const;
 export type ButtonStyle = (typeof BUTTON_STYLES)[number];
 export const DEFAULT_BUTTON_STYLE: ButtonStyle = '1';
 const isButtonStyle = (v: string | null): v is ButtonStyle => BUTTON_STYLES.includes(v as ButtonStyle);
+/** Styles dont les boutons sont des pierres : la racine porte alors `data-gem` (structure commune dans la feuille de style). */
+export const GEM_STYLES: readonly ButtonStyle[] = ['6', '7', '8', '9', '10'];
+export const gemAttribute = (n: ButtonStyle): '' | undefined => (GEM_STYLES.includes(n) ? '' : undefined);
 
 type Action = { type: 'change'; change: Partial<ConfigState> } | { type: 'reset' };
 
@@ -95,6 +100,7 @@ export default function Configurator({
   modelId,
   locale,
   quoteEnabled = true,
+  emailQuotes = true,
   diagnostic = false,
 }: {
   modelId: string;
@@ -102,6 +108,8 @@ export default function Configurator({
   /** Faux dans la préversion autonome, qui n'a pas de serveur pour envoyer la demande. */
   quoteEnabled?: boolean;
   /** Page cachée /diagnostic : sonde activée d'office et panneau de mesure sous le configurateur. */
+  /** Faux quand aucune boîte e-mail n'est branchée : avec un numéro WhatsApp, le devis ne propose alors que WhatsApp. */
+  emailQuotes?: boolean;
   diagnostic?: boolean;
 }) {
   const model = getModel(modelId)!;
@@ -200,7 +208,7 @@ export default function Configurator({
   const weight = metalWeightEstimateG(model, state);
   const stoneLine = (g: (typeof stones)[number]) =>
     `${g.count} × ${t.shapes[g.shape as keyof typeof t.shapes]} ${g.sizesMm.map((x) => (locale === 'fr' ? x.replaceAll('.', ',') : x)).join(' – ')} ${t.mm}` +
-    (centerVariant?.nominalCarat && g.shape === centerVariant.shape && g.count === 1 ? ` · ≈ ${formatNumber(locale, centerVariant.nominalCarat.value, 2)} ct` : '');
+    (centerVariant?.nominalCarat && g.shape === centerVariant.shape && g.count === 1 ? ` · ≈ ${nominalCaratText(centerVariant.nominalCarat, (v) => formatNumber(locale, v, 2))} ct` : '');
   // Équivalent textuel de la vue 3D (WCAG 1.1.1) : ce qu'elle montre, mis à jour à chaque choix et annoncé poliment.
   const viewerDescription = [
     `${model.name[locale]}.`,
@@ -243,7 +251,7 @@ export default function Configurator({
   };
 
   return (
-    <div className={compare ? `${styles.shell} ${styles.withStyleBar}` : styles.shell} data-buttons={buttons}>
+    <div className={compare ? `${styles.shell} ${styles.withStyleBar}` : styles.shell} data-buttons={buttons} data-gem={gemAttribute(buttons)}>
       <section className={styles.stage} aria-label={model.name[locale]}>
         {/* Placée avant la scène 3D, donc dessous : la première image 3D la recouvre exactement (même cadrage, même éclairage),
             puis elle est retirée. Affichée une fois la configuration de l'adresse lue, pour ne jamais montrer un autre métal. */}
@@ -438,7 +446,7 @@ export default function Configurator({
             />
             {centerVariant?.nominalCarat && (
               <p className={styles.value} data-testid="center-carat">
-                {t.nominalCarat(formatNumber(locale, centerVariant.nominalCarat.value, 2), centerVariant.nominalCarat.confirmedByWorkshop)}
+                {t.nominalCarat(nominalCaratText(centerVariant.nominalCarat, (v) => formatNumber(locale, v, 2)), centerVariant.nominalCarat.confirmedByWorkshop)}
               </p>
             )}
             {centerSlot.otherSizesOnRequest && <p className={styles.note}>{t.otherSizesNote}</p>}
@@ -596,6 +604,7 @@ export default function Configurator({
                 state={state}
                 t={t.quote}
                 suggestedMessage={buildRequestMessage(t, model, state, request)}
+                emailEnabled={emailQuotes}
                 scrollRequest={requestCount}
                 onClose={() => {
                   setQuoteOpen(false);
@@ -640,14 +649,18 @@ export default function Configurator({
       {/* Comparaison des styles de boutons avec l'atelier : barre fixe, seulement si l'adresse porte `boutons`. */}
       {compare && (
         <div className={styles.styleBar} role="group" aria-label={t.buttonStyles.label}>
+          {/* Décoratif : le groupe porte déjà ce libellé, et le bouton enfoncé dit le style en cours. */}
           <span className={styles.styleBarLabel} aria-hidden="true">
-            {t.buttonStyles.label}
+            <span>{t.buttonStyles.label}</span>
+            <b className={styles.styleBarName}>{t.buttonStyles.names[buttons]}</b>
           </span>
-          {BUTTON_STYLES.map((n) => (
-            <button key={n} type="button" aria-pressed={buttons === n} aria-label={`${n} · ${t.buttonStyles.names[n]}`} onClick={() => pickButtons(n)}>
-              {n}
-            </button>
-          ))}
+          <div className={styles.styleBarButtons}>
+            {BUTTON_STYLES.map((n) => (
+              <button key={n} type="button" aria-pressed={buttons === n} aria-label={`${n} · ${t.buttonStyles.names[n]}`} onClick={() => pickButtons(n)}>
+                {n}
+              </button>
+            ))}
+          </div>
         </div>
       )}
     </div>

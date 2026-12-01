@@ -43,6 +43,11 @@ export function metalWeightEstimateG(m: ModelDefinition, s: ConfigState): number
 
 export type StoneGroup = { shape: string; count: number; sizesMm: string[]; caratEstimate: number };
 
+/** Poids commercial d'une pierre, écrit pour la langue : une valeur (« 0,25 ») ou la fourchette de l'atelier (« 0,18–0,20 »). */
+export function nominalCaratText(n: { value: number; max?: number }, format: (v: number) => string): string {
+  return n.max !== undefined && n.max > n.value ? `${format(n.value)}–${format(n.max)}` : format(n.value);
+}
+
 /** Récapitulatif des pierres visibles, regroupées par forme. */
 export function stoneSummary(m: ModelDefinition, s: ConfigState): StoneGroup[] {
   const visible = new Set(visibleNodes(m, s));

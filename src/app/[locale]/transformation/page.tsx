@@ -5,6 +5,7 @@ import TransformationForm from '@/components/site/TransformationForm';
 import { TRANSFORMATION } from '@/content/transformation';
 import { LOCALES, type Locale } from '@/lib/configurator/schema';
 import { notFoundMetadata, pageMetadata } from '@/lib/metadata';
+import { mailerStatus } from '@/lib/quote/mailer';
 import { languageAlternates, localizedPath } from '@/lib/routes';
 import styles from '../prose.module.css';
 
@@ -55,7 +56,7 @@ export default async function TransformationPage({ params }: { params: Params })
         </div>
 
         <div className={styles.formWrap}>
-          <TransformationForm locale={locale} />
+          <TransformationForm locale={locale} emailEnabled={mailerStatus() !== 'unconfigured'} />
         </div>
       </main>
     </>

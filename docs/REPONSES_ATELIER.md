@@ -6,6 +6,37 @@ Légende : **[V]** vérifié · **[I]** inféré · **[?]** à confirmer.
 
 ---
 
+## 1er décembre 2026 — Yonathan Cohen (réponses à la relance du 16/11, transmises par le propriétaire)
+
+### Source
+- Texte collé par le propriétaire dans la session du 1/12, recopié tel quel dans `docs/atelier/2026-12-01_reponses.md` (avec la lecture point par point). Il répond aux 11 points de `docs/atelier/2026-11-16_relance.md`. La date exacte de la réponse de l'atelier n'est pas connue (entre le 26/11 et le 1/12).
+- Deux décisions du propriétaire, prises le 1/12 dans la session : devis par **WhatsApp seul** tant qu'aucune boîte e-mail n'est branchée ; fichiers des alliances de kiddouchin : « Go », on peut les utiliser.
+
+### Ce qui est acquis
+
+| Sujet | Réponse | Statut | Ce qui en est fait |
+|---|---|---|---|
+| Titulaire de l'osek patour | « כהן יונתן » : Yonathan Cohen | [V] | `legalName` : « Yonathan Cohen (nom commercial : Diamdor) ». Que « Diamdor » soit un nom commercial est une lecture [I], à confirmer par l'avocat (questions 40 et 46 du dossier). |
+| Adresse | « הרקון 11 רמת גן » : 11, rue HaRakon, Ramat Gan | [V] | `address`. La rue existe à Ramat Gan (Waze, page de lieu « Harakon street », lus le 1/12). Immeuble et bureau non précisés [?]. |
+| Contact d'accessibilité | « יונתן 0552550455 » | [V] | `accessibilityContactName`, `accessibilityContactPhone`. E-mail du contact : toujours manquant. |
+| Accès au local | « m'appelez pour accéder » | [V] | `premisesAccess` : l'atelier reçoit sur appel. Rien sur l'entrée, l'ascenseur, les toilettes, le stationnement [?] (question 71). |
+| Poids de la marquise 6 × 3 mm | « une pierre de 018020 » carat | [I] lu : 0,18 à 0,20 ct | `nominalCarat` de `ring-001` : 0,18–0,20 ct, confirmé par l'atelier. Le volume du modèle donnait 0,18 ct ; le site affichait « ≈ 0,25 ct, à confirmer » d'après un tableau de Stuller. |
+| Paiement en plusieurs fois | Possible, « on verra plus tard avec le client » : moitié en acompte, solde à la réception, pour un client connu ou eu au téléphone ; pas pour un inconnu | [V] | Site : « peut être convenu avec l'atelier, au cas par cas », sans modalités (`payment`, FAQ « paiement »). |
+| France | « compliqué », il doit se renseigner | [V] | Rien de changé : livraison en Israël seulement. |
+| Tailles | Toute taille ; le devis se fait sur la taille précise (elle peut beaucoup changer le prix) | [V] | Déjà le cas : champ « taille de doigt » du devis. |
+| Baguier | Pas d'envoi ; « une bonne idée » pour les grosses sommes ; un PDF à cercles à imprimer permet de mesurer une bague que l'on a déjà | [V] | Gabarit à imprimer : question posée au propriétaire (faire ou non). |
+| Mot hébreu du synthétique | « יהלומי מעבדה » | [V] | C'est le terme du site (« יהלום מעבדה », « מעבדה ») : rien à changer. |
+| 14 ou 18 carats | « Le 14 carats est plus dur que le 18 » | [V] | Guide de l'or, en français et en anglais : ajouté comme l'expérience de l'atelier, à côté des fiches des fondeurs (la dureté dépend de l'alliage). |
+| Fichiers des alliances de kiddouchin | Phrase inachevée (« Pour le fichier des Bague Kidou »), puis « Go » | [V] (propriétaire : on peut les utiliser) | Les deux fichiers viennent de CGTrader : l'adresse des deux fiches n'a pas été donnée, leur licence reste à relever avant toute mise en ligne (`docs/atelier/2026-11-17_fichiers_drive.md`). Ils ne sont pas versionnés (dépôt public). |
+
+### Toujours sans réponse
+- E-mail des devis et e-mail du contact d'accessibilité.
+- Poids des 16 petites pierres de `ring-001`, couleur et pureté par défaut.
+- Longueur des griffes des deux solitaires (question posée le 26/11), style des boutons et version de l'accueil (à choisir avec l'atelier).
+- Questions 69 à 84 (sauf 70 et 71, en partie) et 85 à 117 de `docs/QUESTIONS_ATELIER.md`.
+
+---
+
 ## 16 novembre 2026 — Yonathan Cohen (réponses au message du 14/11, et WhatsApp)
 
 ### Sources

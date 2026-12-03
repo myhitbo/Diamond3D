@@ -1,0 +1,15 @@
+{
+  "id": "head-round-4",
+  "type": "head",
+  "units": "mm",
+  "author": "Avraham",
+  "createdOn": "2026-12-02",
+  "tool": "Blender 5.3 (script Python bpy, sans module tiers)",
+  "license": "création JR Diamond",
+  "sourceUrl": null,
+  "shape": "round",
+  "referenceStone": {
+    "lengthMm": 6.5,
+    "widthMm": 6.5
+  }
+}

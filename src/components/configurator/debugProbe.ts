@@ -14,6 +14,10 @@ export type DebugProbe = {
   renders: number;
   info: () => { calls: number; triangles: number; dpr: number; programs: number };
   visibleNodes: () => string[];
+  /** Pièces affichées avec leur fichier et leur matrice de placement (ET-09). */
+  pieces: () => { key: string; url: string; matrix: number[] }[];
+  /** Compteurs de mémoire du moteur (ET-09, ET-10) : géométries et textures du moteur de rendu, géométries de pierres gardées. */
+  memory: () => { geometries: number; textures: number; gemCache: number };
   metalColor: () => string;
   orbit: (azimuthDeg: number) => void;
   cameraDistance: () => number;
@@ -34,6 +38,8 @@ export function initProbe() {
     renders: 0,
     info: () => ({ calls: 0, triangles: 0, dpr: 0, programs: 0 }),
     visibleNodes: () => [],
+    pieces: () => [],
+    memory: () => ({ geometries: 0, textures: 0, gemCache: 0 }),
     metalColor: () => '',
     orbit: () => undefined,
     cameraDistance: () => NaN,

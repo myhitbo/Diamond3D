@@ -1,0 +1,15 @@
+{
+  "id": "head-oval-4",
+  "type": "head",
+  "units": "mm",
+  "author": "Avraham",
+  "createdOn": "2026-12-02",
+  "tool": "Blender 5.3 (script Python bpy, sans module tiers)",
+  "license": "création JR Diamond",
+  "sourceUrl": null,
+  "shape": "oval",
+  "referenceStone": {
+    "lengthMm": 8.0,
+    "widthMm": 6.0
+  }
+}

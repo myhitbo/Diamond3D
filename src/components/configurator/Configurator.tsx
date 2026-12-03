@@ -7,6 +7,7 @@ import { MODELS, getModel } from '@/models';
 import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
 import { configuratorPath } from '@/lib/routes';
+import { assembleWorkshop } from '@/lib/configurator/assembly';
 import type { ConfigState, Locale, ModelDefinition } from '@/lib/configurator/schema';
 import {
   applyChange,
@@ -23,7 +24,6 @@ import {
   posterPath,
   shareUrl,
   stoneSummary,
-  visibleNodes,
   type StoneRequest,
 } from '@/lib/configurator/logic';
 import type { Quality, ViewName } from './Viewer';
@@ -210,8 +210,8 @@ export default function Configurator({
     if (debug) setProbe({ quality });
   }, [debug, quality]);
 
-  const nodes = useMemo(() => Object.values(model.geometry.pieces).flatMap((p) => p.parts.map((x) => ({ name: x.node, kind: x.kind }))), [model]);
-  const visible = useMemo(() => visibleNodes(model, state), [model, state]);
+  // Liste des pièces à dessiner (ET-03) : pour un modèle de l'atelier, les nœuds visibles du fichier, sans déplacement.
+  const scene = useMemo(() => assembleWorkshop(model, state), [model, state]);
   const framing = useMemo(() => sceneFraming(model), [model]);
   const metal = METALS[state.metal];
   // Pendant le chargement de la 3D, puis jamais plus ; sans WebGL, elle suit les choix de métal (une image par métal).
@@ -290,9 +290,7 @@ export default function Configurator({
           </p>
         ) : webgl ? (
           <Viewer
-            url={model.asset.glb}
-            nodes={nodes}
-            visible={visible}
+            pieces={scene}
             metal={metal.render}
             view={view}
             quality={quality}

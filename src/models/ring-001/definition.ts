@@ -11,6 +11,7 @@ import asset from './asset.json';
  */
 export const ring001 = {
   id: 'ring-001',
+  source: 'workshop-cad',
   status: 'draft',
   workshopValidated: false,
   category: 'ring-set',

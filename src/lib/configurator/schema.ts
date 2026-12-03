@@ -142,6 +142,8 @@ const StoneSlot = z.object({
 
 export const ModelDefinition = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
+  /** Famille (R-02) : une bague d'atelier vient d'un fichier de fabrication de l'atelier ; sa mention est TXT-01. */
+  source: z.literal('workshop-cad'),
   status: z.enum(['draft', 'review', 'published']),
   /** Une publication exige la validation explicite de l'atelier. */
   workshopValidated: z.boolean(),

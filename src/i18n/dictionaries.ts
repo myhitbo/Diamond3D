@@ -183,6 +183,39 @@ const fr = {
   faqSources: 'Sources',
   faqContact: 'Une autre question ? Écrivez-nous : l’atelier vous répond directement.',
   faqBack: 'Configurer un bijou',
+  /** Configurateur à éléments (cahier du configurateur, section 16 : textes TXT-01 à TXT-08 imposés ; ne pas les réécrire sans accord d'Avraham). */
+  library: {
+    /** TXT-08 : titres des nouveaux groupes. Le groupe des têtes s'appelle « Serti ». */
+    stoneShape: 'Forme de la pierre',
+    stoneSize: 'Taille de la pierre',
+    head: 'Serti',
+    band: 'Anneau',
+    /** Lignes du récapitulatif (DVS-02) et de la fiche d'aperçu. */
+    model: 'Modèle',
+    centerStone: 'Pierre centrale',
+    metal: 'Métal',
+    origin: 'Origine',
+    bandWidth: 'Largeur de l’anneau',
+    /** TXT-01 : bague d'atelier (validé par l'atelier le 29/11, question 88). */
+    workshopMention: 'Modèle tiré du fichier de fabrication de l’atelier. Griffes retouchées pour l’affichage. La finition à la main peut faire varier les cotes de ± 0,1 mm.',
+    /** TXT-02 : bague assemblée. */
+    libraryMention: 'Aperçu 3D d’illustration, non contractuel. L’atelier modélise votre bague après votre commande ; vous la validez sur une maquette 3D et une vidéo avant la fonte.',
+    /** TXT-06 : boutons de la fiche d'aperçu. */
+    viewIn3d: 'Voir en 3D et personnaliser',
+    requestQuote: 'Demander un devis',
+    /** TXT-07 : fiche d'une option retirée (C-4). */
+    retired: 'Cette option n’est plus proposée.',
+    retiredBack: 'Voir le modèle',
+    /** ACC-03 : chargement d'un élément, annoncé sans déplacer le focus. */
+    elementLoading: 'Chargement de l’élément choisi',
+    elementLoaded: 'Aperçu 3D mis à jour.',
+    elementError: 'Cet élément n’a pas pu être chargé. La bague précédente reste affichée.',
+    previewTitle: 'Aperçu de votre configuration',
+    previewImageAlt: (model: string, lines: string) => `${model} : ${lines}.`,
+    sheetTitle: 'Images d’aperçu',
+    sheetIntro: 'Toutes les images d’aperçu, classées par modèle, avec leur clé. Planche de contrôle non indexée.',
+    sheetCount: (n: number) => `${n} image${n > 1 ? 's' : ''}`,
+  },
 };
 
 type Dict = typeof fr;
@@ -361,6 +394,31 @@ const en: Dict = {
   faqSources: 'Sources',
   faqContact: 'Another question? Write to us: the workshop answers you directly.',
   faqBack: 'Configure a piece',
+  library: {
+    stoneShape: 'Stone shape',
+    stoneSize: 'Stone size',
+    head: 'Setting',
+    band: 'Band',
+    model: 'Model',
+    centerStone: 'Centre stone',
+    metal: 'Metal',
+    origin: 'Origin',
+    bandWidth: 'Band width',
+    workshopMention: 'Model taken from the workshop’s production file. Claws retouched for display. Hand finishing may vary dimensions by ± 0.1 mm.',
+    libraryMention: 'Illustrative 3D preview, not contractual. The workshop models your ring once you have ordered; you approve it on a 3D model and a video before casting.',
+    viewIn3d: 'View in 3D and customise',
+    requestQuote: 'Request a quote',
+    retired: 'This option is no longer offered.',
+    retiredBack: 'See the model',
+    elementLoading: 'Loading the chosen element',
+    elementLoaded: '3D preview updated.',
+    elementError: 'This element could not be loaded. The previous ring is still shown.',
+    previewTitle: 'Preview of your configuration',
+    previewImageAlt: (model: string, lines: string) => `${model}: ${lines}.`,
+    sheetTitle: 'Preview images',
+    sheetIntro: 'All preview images, sorted by model, with their key. Unindexed check sheet.',
+    sheetCount: (n: number) => `${n} image${n > 1 ? 's' : ''}`,
+  },
 };
 
 const he: Dict = {
@@ -535,6 +593,32 @@ const he: Dict = {
   faqSources: 'מקורות',
   faqContact: 'שאלה אחרת? כתבו לנו: הסדנה עונה לכם ישירות.',
   faqBack: 'עיצוב תכשיט',
+  /** טיוטה ראשונה בעברית, לבדיקת אברהם (LNG-03). */
+  library: {
+    stoneShape: 'צורת האבן',
+    stoneSize: 'גודל האבן',
+    head: 'שיבוץ',
+    band: 'טבעת',
+    model: 'דגם',
+    centerStone: 'אבן מרכזית',
+    metal: 'מתכת',
+    origin: 'מקור',
+    bandWidth: 'רוחב הטבעת',
+    workshopMention: 'דגם שנלקח מקובץ הייצור של הסדנה. השיניים עובדו מחדש לצורך התצוגה. הגימור בעבודת יד עשוי לשנות את המידות ב־± 0.1 מ״מ.',
+    libraryMention: 'תצוגה תלת־ממדית להמחשה בלבד, ללא התחייבות. הסדנה מתכננת את הטבעת שלכם לאחר ההזמנה; אתם מאשרים אותה על מודל תלת־ממדי ועל סרטון לפני היציקה.',
+    viewIn3d: 'צפייה בתלת־ממד והתאמה אישית',
+    requestQuote: 'בקשת הצעת מחיר',
+    retired: 'אפשרות זו כבר אינה מוצעת.',
+    retiredBack: 'לצפייה בדגם',
+    elementLoading: 'טוען את הרכיב שנבחר',
+    elementLoaded: 'התצוגה התלת־ממדית עודכנה.',
+    elementError: 'לא ניתן היה לטעון את הרכיב. הטבעת הקודמת עדיין מוצגת.',
+    previewTitle: 'תצוגה מקדימה של התצורה שלכם',
+    previewImageAlt: (model: string, lines: string) => `${model}: ${lines}.`,
+    sheetTitle: 'תמונות תצוגה מקדימה',
+    sheetIntro: 'כל תמונות התצוגה המקדימה, לפי דגם, עם המפתח שלהן. דף בקרה שאינו מאונדקס.',
+    sheetCount: (n: number) => `${n} תמונות`,
+  },
 };
 
 export const DICTIONARIES: Record<Locale, Dict> = { fr, en, he };

@@ -1,0 +1,56 @@
+{
+  "$comment": "Fichier généré par npm run library:build. Ne pas modifier à la main.",
+  "id": "stone-round",
+  "type": "stone",
+  "glb": "/models/library/stone-round/stone-round.glb",
+  "glbBytes": 3744,
+  "source": {
+    "file": "assets/library/originals/stone-round.glb",
+    "sha256": "d6ec5893bef6d99c3f2d8d5a4124981abccd4efb0582c2d95f62b2fc08a922f7",
+    "bytes": 7620,
+    "units": "mm"
+  },
+  "recipe": {
+    "sha256": "c3e75203385e4e3f38d3af1c6f2fb04fa940d35881730d1a0cb0e00267f5149f"
+  },
+  "pieces": [
+    {
+      "name": "gem_center",
+      "kind": "gem",
+      "trianglesRaw": 110,
+      "trianglesWeb": 110,
+      "boundsMm": [
+        [
+          -3.25,
+          -2.9218,
+          -3.25
+        ],
+        [
+          3.25,
+          1.0757,
+          3.25
+        ]
+      ]
+    }
+  ],
+  "trianglesWeb": 110,
+  "drawCalls": 1,
+  "boundsMm": [
+    [
+      -3.25,
+      -2.9218,
+      -3.25
+    ],
+    [
+      3.25,
+      1.0757,
+      3.25
+    ]
+  ],
+  "anchors": {},
+  "measured": {
+    "lengthMm": 6.5,
+    "widthMm": 6.5,
+    "depthBelowGirdleMm": 2.922
+  }
+}

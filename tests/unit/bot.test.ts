@@ -54,7 +54,8 @@ describe('GET /api/apercu', () => {
   it('erreurs : jamais de remplacement silencieux (BOT-05), paramètre inconnu refusé (BOT-06)', () => {
     expect(err('model=lib-solitaire&locale=fr&metal=silver')).toMatchObject({ field: 'metal', value: 'silver', allowed: expect.arrayContaining(['white-gold-18k']) });
     expect(err('model=lib-solitaire&locale=fr&head=head-oval-4&stone-size=650')).toMatchObject({ field: 'stone-size', allowed: ['700x500', '800x600', '900x700'] });
-    expect(err('model=lib-solitaire&locale=fr&head=head-oval-4&carat=1').field).toBe('carat');
+    // Ovales pesés par l'atelier le 04/12 : 1 ct tombe à égale distance de 0,75 et 1,25, la plus petite est prise.
+    expect(ok('model=lib-solitaire&locale=fr&head=head-oval-4&carat=1').adjusted).toEqual({ field: 'carat', requested: 1, stoneSize: '700x500' });
     expect(err('model=lib-solitaire&locale=fr&phone=0500000000')).toMatchObject({ field: 'phone', error: 'paramètre inconnu' });
     expect(err('model=lib-solitaire&locale=de').field).toBe('locale');
     expect(err('locale=fr').field).toBe('model');
@@ -81,8 +82,8 @@ describe('/catalogue/v1.json', () => {
     expect(lib.defaults.key).toBe('band-classic-18_head-round-4_650_yellow-gold-14k_natural');
     expect(cat.urlTemplates.page).toEqual({ fr: '/fr/apercu/{model}/{key}', en: '/en/preview/{model}/{key}', he: '/he/preview/{model}/{key}' });
     expect(cat.urlTemplates.image).toBe('/images/apercus/v1/{model}/{visualKey}.jpg');
-    expect(cat.stoneSizes.find((s) => s.id === '650')!.nominalCarat).toMatchObject({ value: 1, provisional: true });
-    expect(cat.stoneSizes.find((s) => s.id === '800x600')!.nominalCarat).toBeNull();
+    expect(cat.stoneSizes.find((s) => s.id === '650')!.nominalCarat).toMatchObject({ value: 1, provisional: false, confirmedByWorkshop: true });
+    expect(cat.stoneSizes.find((s) => s.id === '800x600')!.nominalCarat).toMatchObject({ value: 1.25, confirmedByWorkshop: true });
     expect(cat.mentions.assembled.en).toMatch(/^Illustrative 3D preview/);
     expect(JSON.stringify(cat)).not.toMatch(/prix|price|₪/i);
   });

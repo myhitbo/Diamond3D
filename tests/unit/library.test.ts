@@ -42,10 +42,10 @@ const m = libSolitaire as LibraryModelDefinition;
 const d = libraryDefault(m);
 
 describe('modèle assemblé lib-solitaire', () => {
-  it('suit le schéma, en brouillon tant que l’atelier n’a pas validé (C-5)', () => {
+  it('suit le schéma, validé par l’atelier le 04/12, encore en brouillon (C-5)', () => {
     expect(LibraryModelDefinition.parse(m)).toBeTruthy();
     expect(m.status).toBe('draft');
-    expect(m.workshopValidated).toBe(false);
+    expect(m.workshopValidated).toBe(true);
   });
   it('s’ouvre sur l’anneau classique, quatre griffes, ronde de 6,5 mm, or jaune 14 carats (bordereau)', () => {
     expect(d).toEqual({ band: 'band-classic-18', head: 'head-round-4', stoneSize: '650', metal: 'yellow-gold-14k', origin: 'natural' });
@@ -120,21 +120,18 @@ describe('assemblage (ET-03, ET-04)', () => {
 });
 
 describe('règles de transition (EF-08)', () => {
-  it('T-1 : une autre forme prend la première tête de cette forme et la taille au poids le plus proche, sinon la taille par défaut', () => {
-    const oval = changeShape(m, { ...d, stoneSize: '520' }, 'oval');
-    // Les ovales n'ont pas de poids sourcé : taille par défaut de la tête.
-    expect(oval).toMatchObject({ head: 'head-oval-4', stoneSize: '800x600' });
-    const back = changeShape(m, oval, 'round');
-    expect(back).toMatchObject({ head: 'head-round-4', stoneSize: '650' });
+  it('T-1 : une autre forme prend la première tête de cette forme et la taille au poids le plus proche (à égalité, le plus petit)', () => {
+    // Poids de l'atelier (04/12) : rondes 0,50 / 0,75 / 1,00 ; ovales 0,75 / 1,25 / 2,00.
+    expect(changeShape(m, { ...d, stoneSize: '520' }, 'oval')).toMatchObject({ head: 'head-oval-4', stoneSize: '700x500' });
+    expect(changeShape(m, { ...d, stoneSize: '580' }, 'oval').stoneSize).toBe('700x500');
+    expect(changeShape(m, { ...d, stoneSize: '650' }, 'oval').stoneSize).toBe('700x500'); // 1,00 : 0,25 de chaque côté → la plus petite
+    expect(changeShape(m, { ...d, head: 'head-oval-4', stoneSize: '800x600' }, 'round')).toMatchObject({ head: 'head-round-4', stoneSize: '650' });
   });
-  it('T-1 : avec des poids des deux côtés, prend le poids le plus proche (à égalité, le plus petit)', () => {
+  it('T-1 : sans poids d’un côté, la taille par défaut de la tête', () => {
     const sizes = { ...STONE_SIZES };
     try {
-      STONE_SIZES['700x500'] = { ...sizes['700x500'], nominalCarat: { value: 0.75, source: 'essai', confirmedByWorkshop: false, provisional: true } };
-      STONE_SIZES['800x600'] = { ...sizes['800x600'], nominalCarat: { value: 1.25, source: 'essai', confirmedByWorkshop: false, provisional: true } };
-      STONE_SIZES['900x700'] = { ...sizes['900x700'], nominalCarat: { value: 2, source: 'essai', confirmedByWorkshop: false, provisional: true } };
-      expect(changeShape(m, { ...d, stoneSize: '580' }, 'oval').stoneSize).toBe('700x500');
-      expect(changeShape(m, { ...d, stoneSize: '650' }, 'oval').stoneSize).toBe('700x500'); // 1,00 : 0,25 de chaque côté → la plus petite
+      for (const id of ['700x500', '800x600', '900x700']) STONE_SIZES[id] = { ...sizes[id], nominalCarat: undefined };
+      expect(changeShape(m, { ...d, stoneSize: '520' }, 'oval')).toMatchObject({ head: 'head-oval-4', stoneSize: '800x600' });
     } finally {
       Object.assign(STONE_SIZES, sizes);
     }
@@ -236,8 +233,8 @@ describe('textes (EF-03, DVS-02, section 16)', () => {
   it('écrit une taille selon la langue, avec le poids s’il est sourcé (EF-03)', () => {
     expect(stoneSizeLabel(STONE_SIZES['650'], 'fr')).toBe('6,5 mm ≈ 1,00 ct');
     expect(stoneSizeLabel(STONE_SIZES['650'], 'en')).toBe('6.5 mm ≈ 1.00 ct');
-    expect(stoneSizeLabel(STONE_SIZES['800x600'], 'fr')).toBe('8,0 × 6,0 mm');
-    expect(stoneSizeLabel(STONE_SIZES['800x600'], 'en')).toBe('8.0 × 6.0 mm');
+    expect(stoneSizeLabel(STONE_SIZES['800x600'], 'fr')).toBe('8,0 × 6,0 mm ≈ 1,25 ct');
+    expect(stoneSizeLabel(STONE_SIZES['800x600'], 'en')).toBe('8.0 × 6.0 mm ≈ 1.25 ct');
     expect(stoneSizeText(STONE_SIZES['800x600'], 'he')).toBe('⁦8.0 × 6.0⁩ מ״מ');
     expect(caratText(STONE_SIZES['520'], 'he')).toBe('≈ 0.50 קראט');
   });

@@ -102,7 +102,7 @@ describe('models:validate, bibliothèque (ET-06)', () => {
   });
 
   describe('provenance et statut', () => {
-    it('modèle publié sans validation de l’atelier (C-5)', () => fails((d) => (d.models[0].status = 'published'), /publié sans workshopValidated.*\(C-5\)/));
+    it('modèle publié sans validation de l’atelier (C-5)', () => fails((d) => ((d.models[0].status = 'published'), (d.models[0].workshopValidated = false)), /publié sans workshopValidated.*\(C-5\)/));
   });
 
   describe('identifiants conformes (C-3) et jamais réutilisés (C-4)', () => {

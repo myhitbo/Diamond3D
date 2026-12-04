@@ -5,24 +5,21 @@ import { StoneSize } from '@/lib/library/schema';
  * Identifiant : dimensions en centièmes de mm, longueur puis largeur (« 650 », « 800x600 »).
  * Poids indicatif (R-07) : jamais sans source ; précédé de « ≈ » à l'affichage.
  *
- * État au 03/12/2026 : tailles **provisoires** (cahier, section 9 ; bordereau d'Avraham du 02/12), en attente de la réponse de
- * l'atelier aux questions 2 et 3 (message d'Avraham à Yonathan). Poids des rondes : tableaux publiés relevés par Avraham le 02/12,
- * marqués provisoires. Ovales : aucune source, aucun poids affiché. Une taille n'est jamais renommée ni supprimée une fois publiée
- * (C-4).
+ * État au 04/12/2026 : tailles et poids **confirmés par l'atelier** (Yonathan, réponse « ok » aux questions 2 et 3 du message
+ * d'Avraham, rapportée par le propriétaire le 04/12 ; capture du message à garder comme preuve avant la mise en ligne, C-5).
+ * Les poids restent indicatifs : « ≈ » à l'affichage. Une taille n'est jamais renommée ni supprimée une fois publiée (C-4).
  */
-const KRIKAWA = 'https://www.krikawa.com/ring-advice/glossary/stone-size';
-const CULET = 'https://www.culetdiamonds.com/education-diamond-sizes.html';
-const provisional = (value: number, source: string) => ({ value, source, readOn: '2026-12-02', confirmedByWorkshop: false, provisional: true });
+const workshop = (value: number) => ({ value, source: 'Yonathan (atelier), 04/12/2026', readOn: '2026-12-04', confirmedByWorkshop: true, provisional: false });
 
 export const STONE_SIZES: Record<string, StoneSize> = Object.fromEntries(
   (
     [
-      { id: '520', shape: 'round', lengthMm: 5.2, widthMm: 5.2, nominalCarat: provisional(0.5, KRIKAWA) },
-      { id: '580', shape: 'round', lengthMm: 5.8, widthMm: 5.8, nominalCarat: provisional(0.75, CULET) },
-      { id: '650', shape: 'round', lengthMm: 6.5, widthMm: 6.5, nominalCarat: provisional(1.0, CULET) },
-      { id: '700x500', shape: 'oval', lengthMm: 7.0, widthMm: 5.0 },
-      { id: '800x600', shape: 'oval', lengthMm: 8.0, widthMm: 6.0 },
-      { id: '900x700', shape: 'oval', lengthMm: 9.0, widthMm: 7.0 },
+      { id: '520', shape: 'round', lengthMm: 5.2, widthMm: 5.2, nominalCarat: workshop(0.5) },
+      { id: '580', shape: 'round', lengthMm: 5.8, widthMm: 5.8, nominalCarat: workshop(0.75) },
+      { id: '650', shape: 'round', lengthMm: 6.5, widthMm: 6.5, nominalCarat: workshop(1.0) },
+      { id: '700x500', shape: 'oval', lengthMm: 7.0, widthMm: 5.0, nominalCarat: workshop(0.75) },
+      { id: '800x600', shape: 'oval', lengthMm: 8.0, widthMm: 6.0, nominalCarat: workshop(1.25) },
+      { id: '900x700', shape: 'oval', lengthMm: 9.0, widthMm: 7.0, nominalCarat: workshop(2.0) },
     ] satisfies StoneSize[]
   ).map((s) => [s.id, StoneSize.parse(s)]),
 );

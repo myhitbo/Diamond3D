@@ -77,10 +77,10 @@ test('chaque groupe change les pièces affichées (sonde)', async ({ page }) => 
   await expect.poll(() => pieces(page)).toContain('head-round-6__metal_head');
   await expect(group(page, 'Taille de la pierre').getByRole('radio', { name: /^5,2 mm/ })).toHaveAttribute('aria-checked', 'true');
 
-  // Forme : ovale, première tête ovale, taille par défaut faute de poids sourcés pour les ovales (T-1).
+  // Forme : ovale, première tête ovale, taille au poids le plus proche : 0,50 ct → 0,75 ct (T-1 ; poids de l'atelier, 04/12).
   await group(page, 'Forme de la pierre').getByRole('radio', { name: 'Ovale' }).click();
   await expect.poll(() => pieces(page)).toEqual(['band-classic-18__metal_shank', 'head-oval-4__metal_head', 'stone-oval__gem_center']);
-  await expect(group(page, 'Taille de la pierre').getByRole('radio', { name: /^8,0 × 6,0 mm/ })).toHaveAttribute('aria-checked', 'true');
+  await expect(group(page, 'Taille de la pierre').getByRole('radio', { name: /^7,0 × 5,0 mm/ })).toHaveAttribute('aria-checked', 'true');
 
   // Anneau : pavé, avec ses pierres ; rien d'autre ne change (T-3).
   await group(page, 'Anneau').getByRole('radio', { name: /pavé/i }).click();
@@ -96,7 +96,7 @@ test('chaque groupe change les pièces affichées (sonde)', async ({ page }) => 
 
   // L'adresse porte toute la configuration (EF-09).
   const q = new URL(page.url()).searchParams;
-  expect(Object.fromEntries(q)).toMatchObject({ band: 'band-pave-18', head: 'head-oval-4', 'stone-size': '800x600', metal: 'rose-gold-14k', origin: 'natural' });
+  expect(Object.fromEntries(q)).toMatchObject({ band: 'band-pave-18', head: 'head-oval-4', 'stone-size': '700x500', metal: 'rose-gold-14k', origin: 'natural' });
 
   // Réinitialiser (T-5).
   await page.getByRole('button', { name: 'Réinitialiser' }).click();

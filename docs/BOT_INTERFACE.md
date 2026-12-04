@@ -31,7 +31,7 @@ un ; un choix absent prend la valeur par défaut.
 
 - Bague assemblée : `band`, `head`, `stone-size`, `metal`, `origin`. À la place de `stone-size` : `carat` ou `width-mm` ; le site
   prend la taille proposée la plus proche pour la tête choisie et le dit dans `adjusted` (BOT-03). `carat` n'est admis que si
-  toutes les tailles de la tête ont un poids indicatif (au 3/12 : les rondes, poids provisoires ; pas les ovales).
+  toutes les tailles de la tête ont un poids indicatif (depuis le 4/12 : les six tailles, poids donnés par l'atelier).
 - Bague d'atelier : `composition`, `metal`, `origin`, `stone-<emplacement>`.
 
 Exemple (annexe C) :

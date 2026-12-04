@@ -5,15 +5,16 @@ import type { LibraryModelDefinition } from '@/lib/library/schema';
  * deux anneaux, trois têtes, deux pierres, sept métaux, soit 126 combinaisons visibles.
  *
  * Bague assemblée (R-02) : une illustration composée d'éléments de la bibliothèque, jamais un fichier de fabrication (R-01) ;
- * sa mention est TXT-02. Tailles et poids provisoires (`src/config/stones.ts`). L'atelier n'a pas encore confirmé qu'il sait
- * fabriquer chaque combinaison (question 1 du message d'Avraham) : `workshopValidated: false`, modèle en `draft` (C-5).
+ * sa mention est TXT-02 (acceptée par Avraham le 03/12 et par Yonathan le 04/12). Tailles et poids confirmés par l'atelier le
+ * 04/12 (`src/config/stones.ts`). Yonathan a confirmé le 04/12 qu'il fabrique chaque combinaison, rien à retirer (question 1) :
+ * `workshopValidated: true`. Le modèle reste en `draft` : mise en ligne après la signature de D-04 et la capture du message (C-5).
  * Noms hébreux : propositions du bordereau, à relire (LNG-03).
  */
 export const libSolitaire = {
   id: 'lib-solitaire',
   source: 'library',
   status: 'draft',
-  workshopValidated: false,
+  workshopValidated: true,
   category: 'engagement-ring',
   name: { fr: 'Solitaire à composer', en: 'Build-your-own solitaire', he: 'סוליטר בעיצוב אישי' },
   description: {

@@ -1,0 +1,128 @@
+{
+  "date": "2026-12-04T00:20:31.382Z",
+  "fiche": "/fr/apercu/lib-solitaire/band-pave-18_head-oval-4_800x600_white-gold-18k_lab-grown",
+  "results": [
+    {
+      "scenario": "ordinateur",
+      "runs": [
+        {
+          "lcpMs": 108,
+          "lcpIsImage": true,
+          "transferredKB": 649,
+          "loadKB": 382,
+          "glb": [],
+          "scripts": 13,
+          "byTypeKB": {
+            "Font": 150,
+            "Document": 6,
+            "Stylesheet": 24,
+            "Image": 61,
+            "Script": 328,
+            "Fetch": 64,
+            "Other": 15
+          }
+        },
+        {
+          "lcpMs": 76,
+          "lcpIsImage": true,
+          "transferredKB": 649,
+          "loadKB": 382,
+          "glb": [],
+          "scripts": 13,
+          "byTypeKB": {
+            "Document": 6,
+            "Font": 150,
+            "Stylesheet": 24,
+            "Image": 61,
+            "Script": 328,
+            "Other": 15,
+            "Fetch": 64
+          }
+        },
+        {
+          "lcpMs": 108,
+          "lcpIsImage": true,
+          "transferredKB": 649,
+          "loadKB": 382,
+          "glb": [],
+          "scripts": 13,
+          "byTypeKB": {
+            "Document": 6,
+            "Font": 150,
+            "Stylesheet": 24,
+            "Image": 61,
+            "Script": 328,
+            "Other": 15,
+            "Fetch": 64
+          }
+        }
+      ],
+      "imageShownMs": 108,
+      "limitMs": 1000,
+      "loadKB": 382,
+      "transferredKB": 649,
+      "ok": true
+    },
+    {
+      "scenario": "mobile (CPU ×4, 4G lente)",
+      "runs": [
+        {
+          "lcpMs": 2084,
+          "lcpIsImage": true,
+          "transferredKB": 430,
+          "loadKB": 391,
+          "glb": [],
+          "scripts": 7,
+          "byTypeKB": {
+            "Document": 6,
+            "Stylesheet": 23,
+            "Font": 150,
+            "Script": 145,
+            "Image": 70,
+            "Other": 15,
+            "Fetch": 21
+          }
+        },
+        {
+          "lcpMs": 2040,
+          "lcpIsImage": true,
+          "transferredKB": 430,
+          "loadKB": 391,
+          "glb": [],
+          "scripts": 7,
+          "byTypeKB": {
+            "Document": 6,
+            "Stylesheet": 23,
+            "Font": 150,
+            "Script": 145,
+            "Image": 70,
+            "Other": 15,
+            "Fetch": 21
+          }
+        },
+        {
+          "lcpMs": 1688,
+          "lcpIsImage": true,
+          "transferredKB": 430,
+          "loadKB": 391,
+          "glb": [],
+          "scripts": 7,
+          "byTypeKB": {
+            "Document": 6,
+            "Font": 150,
+            "Stylesheet": 23,
+            "Script": 145,
+            "Image": 70,
+            "Fetch": 21,
+            "Other": 15
+          }
+        }
+      ],
+      "imageShownMs": 2040,
+      "limitMs": 2500,
+      "loadKB": 391,
+      "transferredKB": 430,
+      "ok": true
+    }
+  ]
+}

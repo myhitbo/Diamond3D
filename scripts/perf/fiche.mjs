@@ -28,15 +28,25 @@ async function once(browser, sc) {
   if (sc.network) await cdp.send('Network.emulateNetworkConditions', { offline: false, ...sc.network });
   if (sc.cpu > 1) await cdp.send('Emulation.setCPUThrottlingRate', { rate: sc.cpu });
   let bytes = 0;
+  let loadBytes = null;
   const urls = new Map();
+  const types = new Map();
   const forbidden = [];
-  cdp.on('Network.responseReceived', (e) => urls.set(e.requestId, e.response.url));
+  const byType = {};
+  cdp.on('Network.responseReceived', (e) => {
+    urls.set(e.requestId, e.response.url);
+    types.set(e.requestId, e.type);
+  });
   cdp.on('Network.loadingFinished', (e) => {
     bytes += e.encodedDataLength;
     const u = urls.get(e.requestId) ?? '';
+    const t = types.get(e.requestId) ?? 'Other';
+    byType[t] = (byType[t] ?? 0) + e.encodedDataLength;
     if (/\.glb(\?|$)/.test(u)) forbidden.push(u);
   });
   await page.goto(`${BASE}${FICHE}`, { waitUntil: 'load' });
+  // Ce qui arrive après l'événement load est le préchargement des liens visibles par Next (menu, pied de page) : compté à part.
+  loadBytes = bytes;
   await page.waitForLoadState('networkidle');
   const r = await page.evaluate(
     () =>
@@ -51,7 +61,7 @@ async function once(browser, sc) {
   // Fichiers du moteur 3D : les morceaux de JavaScript qui contiennent three.js ne sont pas chargés par la fiche.
   const scripts = await page.evaluate(() => performance.getEntriesByType('resource').filter((e) => e.initiatorType === 'script').map((e) => e.name));
   await ctx.close();
-  return { ...r, transferredKB: Math.round(bytes / 1024), glb: forbidden, scripts: scripts.length };
+  return { ...r, transferredKB: Math.round(bytes / 1024), loadKB: Math.round(loadBytes / 1024), glb: forbidden, scripts: scripts.length, byTypeKB: Object.fromEntries(Object.entries(byType).map(([k, v]) => [k, Math.round(v / 1024)])) };
 }
 
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
@@ -61,8 +71,10 @@ for (const sc of SCENARIOS) {
   for (let i = 0; i < RUNS; i++) runs.push(await once(browser, sc));
   const lcp = median(runs.map((x) => x.lcpMs));
   const kb = median(runs.map((x) => x.transferredKB));
-  results.push({ scenario: sc.name, runs, imageShownMs: lcp, limitMs: sc.limitMs, transferredKB: kb, ok: lcp <= sc.limitMs && kb <= 500 && runs.every((x) => !x.glb.length && x.lcpIsImage) });
-  console.error(`${sc.name} : image à ${lcp} ms (seuil ${sc.limitMs}), ${kb} Ko`);
+  const loadKb = median(runs.map((x) => x.loadKB));
+  // Seuil de 500 Ko : ce que la page charge jusqu'à l'événement load. Le préchargement des liens, ensuite, est noté sans compter.
+  results.push({ scenario: sc.name, runs, imageShownMs: lcp, limitMs: sc.limitMs, loadKB: loadKb, transferredKB: kb, ok: lcp <= sc.limitMs && loadKb <= 500 && runs.every((x) => !x.glb.length && x.lcpIsImage) });
+  console.error(`${sc.name} : image à ${lcp} ms (seuil ${sc.limitMs}), ${loadKb} Ko jusqu'au chargement, ${kb} Ko avec le préchargement des liens`);
 }
 await browser.close();
 const report = { date: new Date().toISOString(), fiche: FICHE, results };

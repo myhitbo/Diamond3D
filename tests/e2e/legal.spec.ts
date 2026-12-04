@@ -155,6 +155,13 @@ test('ce que dit la politique : aucun cookie, aucun stockage, aucune requête ve
   await page.goto('/fr/versions/boutons');
   await page.waitForLoadState('networkidle');
   await page.goto('/he/faq');
+  // Bagues assemblées (IMG-20) : fiche d'aperçu et configurateur, avec l'interrupteur ouvert seulement.
+  if (process.env.E2E_LIBRARY) {
+    await page.goto('/fr/apercu/lib-solitaire/band-pave-18_head-oval-4_800x600_white-gold-18k_lab-grown');
+    await page.waitForLoadState('networkidle');
+    await page.goto('/fr/configurateur/lib-solitaire?debug=1');
+    await page.waitForFunction(() => window.__jr?.ready === true, null, { timeout: 60_000 });
+  }
   // Versions de l'accueil à l'essai : même modèle 3D, polices servies par le site.
   for (const id of ['a', 'b', 'c']) {
     await page.goto(`/fr/versions/${id}`);
@@ -174,4 +181,21 @@ test('ce que dit la politique : aucun cookie, aucun stockage, aucune requête ve
   expect(foreign).toEqual([]);
   expect(await page.context().cookies()).toEqual([]);
   expect(await page.evaluate(() => localStorage.length + sessionStorage.length)).toBe(0);
+});
+
+test('interrupteur fermé (SEC-07) : ni fiche d’aperçu, ni planche, ni bague assemblée', async ({ request }) => {
+  test.skip(!!process.env.E2E_LIBRARY, 'Build avec l’interrupteur ouvert.');
+  for (const url of [
+    '/fr/apercu/ring-001/set_yellow-gold-14k_natural',
+    '/en/preview/ring-001/set_yellow-gold-14k_natural',
+    '/fr/versions/apercus',
+    '/fr/configurateur/lib-solitaire',
+  ])
+    expect((await request.get(url)).status(), url).toBe(404);
+});
+
+test('interrupteur fermé (SEC-07) : ni adresse du bot, ni catalogue', async ({ request }) => {
+  test.skip(!!process.env.E2E_LIBRARY, 'Build avec l’interrupteur ouvert.');
+  expect((await request.get('/api/apercu?model=ring-001&locale=fr')).status()).toBe(404);
+  expect((await request.get('/catalogue/v1.json')).status()).toBe(404);
 });

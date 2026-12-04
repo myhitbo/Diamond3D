@@ -1,0 +1,14 @@
+{
+  "$comment": "Registre des identifiants publiés (cahier du configurateur, C-4). On y ajoute une ligne par nouvel élément, modèle ou taille ; on n'y retire ni ne renomme rien. Un élément abandonné est marqué retired dans son modèle, jamais supprimé.",
+  "elements": {
+    "band-classic-18": "band",
+    "band-pave-18": "band",
+    "head-round-4": "head",
+    "head-round-6": "head",
+    "head-oval-4": "head",
+    "stone-round": "stone",
+    "stone-oval": "stone"
+  },
+  "models": ["lib-solitaire"],
+  "stoneSizes": ["520", "580", "650", "700x500", "800x600", "900x700"]
+}

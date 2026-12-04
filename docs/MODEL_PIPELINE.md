@@ -70,6 +70,11 @@ Sans ces deux options, le comportement est celui de ring-002, inchangé.
 
 ## Ajouter un nouveau modèle
 
+Ce qui suit concerne les bagues d'atelier (fichiers `.3dm`). Les éléments des bagues assemblées (GLB d'Avraham) suivent
+`docs/LIBRARY_PIPELINE.md` (`npm run library:build`) ; leur anneau (`metal_shank`) n'est jamais simplifié (3/12/2026 : la
+simplification, qui ne regarde que les positions, faisait des facettes dans les reflets de l'anneau pavé).
+
+
 1. Copier les fichiers dans `cad/originals/`.
 2. Inventorier le fichier : calques, groupes, blocs de pierres. Le script d'audit de la phase 0 peut servir de base.
 3. Écrire `pipeline/recipes/<id>.json` : empreinte, calques de production, pièces et sélecteurs.

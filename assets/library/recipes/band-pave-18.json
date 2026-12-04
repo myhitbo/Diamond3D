@@ -1,0 +1,11 @@
+{
+  "id": "band-pave-18",
+  "type": "band",
+  "units": "mm",
+  "author": "Avraham",
+  "createdOn": "2026-12-02",
+  "tool": "Blender 5.3 (script Python bpy, sans module tiers)",
+  "license": "création JR Diamond",
+  "sourceUrl": null,
+  "nominalWidthMm": 1.8
+}

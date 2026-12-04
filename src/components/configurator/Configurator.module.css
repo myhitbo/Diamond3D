@@ -99,6 +99,42 @@
   color: var(--on-noir-muted);
 }
 
+/* Mention de la famille de la bague, sous la 3D (cahier du configurateur, EF-10) : texte clair sur la scène sombre (7,6:1). */
+.mention {
+  max-width: 62ch;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--on-noir-muted);
+}
+
+/* Élément 3D qui ne se charge pas (EF-06) : la bague précédente reste ; l'avis se pose en haut de la scène, sans la couvrir. */
+.elementError {
+  position: absolute;
+  inset: 16px 16px auto;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 16px;
+  padding: 10px 16px;
+  background: var(--noir);
+  border: 1px solid var(--line-noir);
+  color: var(--ivory);
+  font-size: 13px;
+}
+
+.elementError p {
+  margin: 0;
+}
+
+.elementError .textButton {
+  margin: 0;
+  color: var(--champagne);
+}
+
 .loader {
   position: absolute;
   inset: 0;
@@ -1876,6 +1912,11 @@
 
   .hint {
     display: none;
+  }
+
+  .mention {
+    font-size: 11px;
+    line-height: 1.35;
   }
 
   .viewButton {

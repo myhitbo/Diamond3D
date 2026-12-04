@@ -1,0 +1,484 @@
+{
+  "date": "2026-12-04T00:16:16.048Z",
+  "page": "/fr/configurateur/ring-002",
+  "renderer": "SwiftShader (logiciel, sans GPU)",
+  "durationS": 89,
+  "results": [
+    {
+      "scenario": "ordinateur",
+      "runs": 3,
+      "ttfbMs": 8,
+      "fcpMs": 204,
+      "domContentLoadedMs": 50,
+      "glbDurationMs": 10,
+      "model3dReadyMs": 2603,
+      "firstFrameAtMs": 2376,
+      "viewerMountToFirstFrameMs": 2193,
+      "drawCalls": 7,
+      "triangles": 39966,
+      "pixelRatio": 1,
+      "drawCallsAfterRotation": 7,
+      "trianglesAfterRotation": 39966,
+      "fpsSoftwareGL": 4.7,
+      "p95FrameMsSoftwareGL": 250,
+      "qualityAtReady": [
+        "high",
+        "high",
+        "high"
+      ],
+      "qualityAfterRotation": [
+        "high",
+        "high",
+        "high"
+      ],
+      "transferredKB": {
+        "HTML": 9,
+        "polices": 150,
+        "CSS": 23,
+        "autres": 93,
+        "JavaScript": 550,
+        "modèle 3D": 182
+      },
+      "transferredTotalKB": 1008,
+      "failures": []
+    },
+    {
+      "scenario": "mobile (CPU ×4, 4G lente)",
+      "runs": 3,
+      "ttfbMs": 152,
+      "fcpMs": 1224,
+      "domContentLoadedMs": 1047,
+      "glbDurationMs": 1044,
+      "model3dReadyMs": 8449,
+      "firstFrameAtMs": 8425,
+      "viewerMountToFirstFrameMs": 5308,
+      "drawCalls": 7,
+      "triangles": 39966,
+      "pixelRatio": 2,
+      "drawCallsAfterRotation": 7,
+      "trianglesAfterRotation": 39966,
+      "fpsSoftwareGL": 3.8,
+      "p95FrameMsSoftwareGL": 317,
+      "qualityAtReady": [
+        "high",
+        "high",
+        "high"
+      ],
+      "qualityAfterRotation": [
+        "high",
+        "high",
+        "high"
+      ],
+      "transferredKB": {
+        "HTML": 9,
+        "CSS": 22,
+        "polices": 150,
+        "JavaScript": 543,
+        "autres": 78,
+        "modèle 3D": 182
+      },
+      "transferredTotalKB": 985,
+      "failures": []
+    },
+    {
+      "scenario": "mobile, qualité réduite",
+      "runs": 3,
+      "ttfbMs": 152,
+      "fcpMs": 1240,
+      "domContentLoadedMs": 1059,
+      "glbDurationMs": 1042,
+      "model3dReadyMs": 7971,
+      "firstFrameAtMs": 7945,
+      "viewerMountToFirstFrameMs": 4791,
+      "drawCalls": 7,
+      "triangles": 39966,
+      "pixelRatio": 1.25,
+      "drawCallsAfterRotation": 7,
+      "trianglesAfterRotation": 39966,
+      "fpsSoftwareGL": 29.6,
+      "p95FrameMsSoftwareGL": 50,
+      "qualityAtReady": [
+        "low",
+        "low",
+        "low"
+      ],
+      "qualityAfterRotation": [
+        "low",
+        "low",
+        "low"
+      ],
+      "transferredKB": {
+        "HTML": 9,
+        "CSS": 22,
+        "polices": 150,
+        "JavaScript": 543,
+        "autres": 78,
+        "modèle 3D": 182
+      },
+      "transferredTotalKB": 985,
+      "failures": []
+    }
+  ],
+  "raw": [
+    {
+      "scenario": "ordinateur",
+      "runs": [
+        {
+          "timing": {
+            "ttfbMs": 15,
+            "fcpMs": 124,
+            "domContentLoadedMs": 50,
+            "glbStartMs": 605,
+            "glbDurationMs": 13,
+            "model3dReadyMs": 2603,
+            "firstFrameAtMs": 2376,
+            "viewerMountToFirstFrameMs": 2193,
+            "qualityAtReady": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1,
+              "programs": 11
+            }
+          },
+          "interaction": {
+            "fps": 4.7,
+            "p95FrameMs": 250,
+            "qualityAfter": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1,
+              "programs": 11
+            }
+          },
+          "bytes": {
+            "HTML": 9322,
+            "polices": 154071,
+            "CSS": 23941,
+            "autres": 95406,
+            "JavaScript": 563202,
+            "modèle 3D": 186303
+          }
+        },
+        {
+          "timing": {
+            "ttfbMs": 5,
+            "fcpMs": 204,
+            "domContentLoadedMs": 30,
+            "glbStartMs": 608,
+            "glbDurationMs": 10,
+            "model3dReadyMs": 2597,
+            "firstFrameAtMs": 2372,
+            "viewerMountToFirstFrameMs": 2193,
+            "qualityAtReady": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1,
+              "programs": 11
+            }
+          },
+          "interaction": {
+            "fps": 4.8,
+            "p95FrameMs": 267,
+            "qualityAfter": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1,
+              "programs": 11
+            }
+          },
+          "bytes": {
+            "HTML": 9322,
+            "CSS": 23941,
+            "polices": 154071,
+            "autres": 95406,
+            "JavaScript": 563202,
+            "modèle 3D": 186303
+          }
+        },
+        {
+          "timing": {
+            "ttfbMs": 8,
+            "fcpMs": 224,
+            "domContentLoadedMs": 68,
+            "glbStartMs": 606,
+            "glbDurationMs": 10,
+            "model3dReadyMs": 2662,
+            "firstFrameAtMs": 2437,
+            "viewerMountToFirstFrameMs": 2250,
+            "qualityAtReady": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1,
+              "programs": 11
+            }
+          },
+          "interaction": {
+            "fps": 4.7,
+            "p95FrameMs": 250,
+            "qualityAfter": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1,
+              "programs": 11
+            }
+          },
+          "bytes": {
+            "HTML": 9322,
+            "polices": 154071,
+            "CSS": 23941,
+            "autres": 96263,
+            "JavaScript": 563202,
+            "modèle 3D": 186303
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "scenario": "mobile (CPU ×4, 4G lente)",
+      "runs": [
+        {
+          "timing": {
+            "ttfbMs": 151,
+            "fcpMs": 884,
+            "domContentLoadedMs": 700,
+            "glbStartMs": 5361,
+            "glbDurationMs": 1045,
+            "model3dReadyMs": 8449,
+            "firstFrameAtMs": 8425,
+            "viewerMountToFirstFrameMs": 5308,
+            "qualityAtReady": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 2,
+              "programs": 11
+            }
+          },
+          "interaction": {
+            "fps": 3.7,
+            "p95FrameMs": 333,
+            "qualityAfter": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 2,
+              "programs": 11
+            }
+          },
+          "bytes": {
+            "HTML": 9322,
+            "CSS": 22637,
+            "polices": 154071,
+            "JavaScript": 556360,
+            "autres": 79590,
+            "modèle 3D": 186303
+          }
+        },
+        {
+          "timing": {
+            "ttfbMs": 152,
+            "fcpMs": 1224,
+            "domContentLoadedMs": 1060,
+            "glbStartMs": 5355,
+            "glbDurationMs": 1043,
+            "model3dReadyMs": 8353,
+            "firstFrameAtMs": 8330,
+            "viewerMountToFirstFrameMs": 5215,
+            "qualityAtReady": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 2,
+              "programs": 11
+            }
+          },
+          "interaction": {
+            "fps": 3.8,
+            "p95FrameMs": 317,
+            "qualityAfter": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 2,
+              "programs": 11
+            }
+          },
+          "bytes": {
+            "HTML": 9322,
+            "CSS": 22637,
+            "polices": 154071,
+            "JavaScript": 556360,
+            "autres": 79590,
+            "modèle 3D": 186303
+          }
+        },
+        {
+          "timing": {
+            "ttfbMs": 153,
+            "fcpMs": 1244,
+            "domContentLoadedMs": 1047,
+            "glbStartMs": 5392,
+            "glbDurationMs": 1044,
+            "model3dReadyMs": 8562,
+            "firstFrameAtMs": 8516,
+            "viewerMountToFirstFrameMs": 5344,
+            "qualityAtReady": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 2,
+              "programs": 11
+            }
+          },
+          "interaction": {
+            "fps": 3.8,
+            "p95FrameMs": 317,
+            "qualityAfter": "high",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 2,
+              "programs": 11
+            }
+          },
+          "bytes": {
+            "HTML": 9322,
+            "CSS": 22637,
+            "polices": 154071,
+            "JavaScript": 556360,
+            "autres": 79590,
+            "modèle 3D": 186303
+          }
+        }
+      ],
+      "failures": []
+    },
+    {
+      "scenario": "mobile, qualité réduite",
+      "runs": [
+        {
+          "timing": {
+            "ttfbMs": 152,
+            "fcpMs": 1240,
+            "domContentLoadedMs": 1059,
+            "glbStartMs": 5400,
+            "glbDurationMs": 1042,
+            "model3dReadyMs": 7971,
+            "firstFrameAtMs": 7950,
+            "viewerMountToFirstFrameMs": 4806,
+            "qualityAtReady": "low",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1.25,
+              "programs": 10
+            }
+          },
+          "interaction": {
+            "fps": 29.6,
+            "p95FrameMs": 50,
+            "qualityAfter": "low",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1.25,
+              "programs": 10
+            }
+          },
+          "bytes": {
+            "HTML": 9322,
+            "CSS": 22637,
+            "polices": 154071,
+            "JavaScript": 556360,
+            "autres": 79590,
+            "modèle 3D": 186303
+          }
+        },
+        {
+          "timing": {
+            "ttfbMs": 151,
+            "fcpMs": 896,
+            "domContentLoadedMs": 719,
+            "glbStartMs": 5404,
+            "glbDurationMs": 1044,
+            "model3dReadyMs": 7882,
+            "firstFrameAtMs": 7860,
+            "viewerMountToFirstFrameMs": 4731,
+            "qualityAtReady": "low",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1.25,
+              "programs": 10
+            }
+          },
+          "interaction": {
+            "fps": 30.9,
+            "p95FrameMs": 50,
+            "qualityAfter": "low",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1.25,
+              "programs": 10
+            }
+          },
+          "bytes": {
+            "HTML": 9322,
+            "CSS": 22637,
+            "polices": 154071,
+            "JavaScript": 556360,
+            "autres": 79590,
+            "modèle 3D": 186303
+          }
+        },
+        {
+          "timing": {
+            "ttfbMs": 152,
+            "fcpMs": 1264,
+            "domContentLoadedMs": 1088,
+            "glbStartMs": 5436,
+            "glbDurationMs": 1041,
+            "model3dReadyMs": 7981,
+            "firstFrameAtMs": 7945,
+            "viewerMountToFirstFrameMs": 4791,
+            "qualityAtReady": "low",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1.25,
+              "programs": 10
+            }
+          },
+          "interaction": {
+            "fps": 29,
+            "p95FrameMs": 50,
+            "qualityAfter": "low",
+            "info": {
+              "calls": 7,
+              "triangles": 39966,
+              "dpr": 1.25,
+              "programs": 10
+            }
+          },
+          "bytes": {
+            "HTML": 9322,
+            "CSS": 22637,
+            "polices": 154071,
+            "JavaScript": 556360,
+            "autres": 79590,
+            "modèle 3D": 186303
+          }
+        }
+      ],
+      "failures": []
+    }
+  ]
+}

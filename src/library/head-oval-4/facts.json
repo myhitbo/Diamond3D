@@ -1,0 +1,58 @@
+{
+  "$comment": "Fichier généré par npm run library:build. Ne pas modifier à la main.",
+  "id": "head-oval-4",
+  "type": "head",
+  "glb": "/models/library/head-oval-4/head-oval-4.glb",
+  "glbBytes": 23600,
+  "source": {
+    "file": "assets/library/originals/head-oval-4.glb",
+    "sha256": "20ab264b19d233e899a70f9f0990aa3787373e7d5ad56d4e8df2e2d16f284a0f",
+    "bytes": 125508,
+    "units": "mm"
+  },
+  "recipe": {
+    "sha256": "99d5f6a371360cd22058e585659a7af33bb50362ab37de201a86150c0bdddece"
+  },
+  "pieces": [
+    {
+      "name": "metal_head",
+      "kind": "metal",
+      "trianglesRaw": 6672,
+      "trianglesWeb": 4498,
+      "boundsMm": [
+        [
+          -2.8276,
+          -0.45,
+          -3.7702
+        ],
+        [
+          2.8276,
+          4.3757,
+          3.7702
+        ]
+      ]
+    }
+  ],
+  "trianglesWeb": 4498,
+  "drawCalls": 1,
+  "boundsMm": [
+    [
+      -2.8276,
+      -0.45,
+      -3.7702
+    ],
+    [
+      2.8276,
+      4.3757,
+      3.7702
+    ]
+  ],
+  "anchors": {
+    "anchor_stone": [
+      0,
+      3.55,
+      0
+    ]
+  },
+  "measured": {}
+}

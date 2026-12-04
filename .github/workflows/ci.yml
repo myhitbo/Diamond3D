@@ -120,3 +120,43 @@ jobs:
           name: echecs-whatsapp
           path: test-results/
           retention-days: 7
+
+  bibliotheque:
+    name: Bagues assemblées (interrupteur ouvert, ${{ matrix.projet }})
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        projet: [desktop, mobile, iphone]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install --with-deps ${{ matrix.projet == 'iphone' && 'webkit' || 'chromium' }}
+      # Cahier du configurateur, REC-07 : le site construit avec l'interrupteur ouvert (comme les liens de prévisualisation),
+      # puis les tests nouveaux. Les autres tâches, sans la variable, prouvent que le site public est inchangé.
+      - name: Build avec NEXT_PUBLIC_LIBRARY_MODELS=1
+        run: npm run build || (sleep 15 && npm run build) || (sleep 30 && npm run build)
+        env:
+          NEXT_PUBLIC_LIBRARY_MODELS: '1'
+      - run: npx playwright test tests/e2e/library.spec.ts tests/e2e/library-preview.spec.ts tests/e2e/legal.spec.ts --project=${{ matrix.projet }}
+        env:
+          E2E_LIBRARY: '1'
+          NEXT_PUBLIC_LIBRARY_MODELS: '1'
+      - name: Accessibilité des pages nouvelles
+        if: matrix.projet != 'iphone'
+        run: npx playwright test tests/e2e/accessibility.spec.ts --project=${{ matrix.projet }} -g "fiche d’aperçu|planche des aperçus|lib-solitaire"
+        env:
+          E2E_LIBRARY: '1'
+          NEXT_PUBLIC_LIBRARY_MODELS: '1'
+      - name: Captures et traces en cas d'échec
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: echecs-bibliotheque-${{ matrix.projet }}
+          path: test-results/
+          retention-days: 7

@@ -6,6 +6,21 @@ Légende : **[V]** vérifié · **[I]** inféré · **[?]** à confirmer.
 
 ---
 
+## 4 décembre 2026 — Yonathan Cohen (réponse au message B d'Avraham sur le solitaire à composer)
+
+### Source
+- Réponse rapportée par le propriétaire le 04/12, recopiée telle quelle : « Réponse de yonathan / 1 ok / 2ok / 3ok / 4ok / 5ok ».
+  **[?]** Capture du message de Yonathan à garder avant la mise en ligne (preuve de C-5).
+
+### Lecture
+1. Combinaisons fabricables : oui, rien à retirer (anneau lisse ou pavé de 1,8 mm ; quatre ou six griffes en rond, quatre en ovale ; sept métaux) **[V]** → `workshopValidated: true` (`src/models/lib-solitaire/definition.ts`) ; le modèle reste en `draft`.
+2. Tailles : rondes 5,2, 5,8 et 6,5 mm ; ovales 7 × 5, 8 × 6 et 9 × 7 mm **[V]**.
+3. Poids, affichés avec « ≈ » : rondes 0,50, 0,75 et 1,00 ct ; ovales 0,75, 1,25 et 2,00 ct **[V]** → `src/config/stones.ts`, source « Yonathan (atelier), 04/12/2026 ». Les poids des ovales s'affichent désormais ; changer de forme prend la taille au poids le plus proche.
+4. Pavé de 1,3 mm sur la moitié haute de l'anneau : confirmé **[V]**.
+5. Mention TXT-02 : acceptée **[V]** (Avraham l'avait acceptée le 03/12).
+
+---
+
 ## 29 novembre 2026 — Yonathan Cohen (WhatsApp, réponses au message du 24/11, points 23 à 46)
 
 ### Sources

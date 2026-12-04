@@ -14,11 +14,22 @@ export type DebugProbe = {
   renders: number;
   info: () => { calls: number; triangles: number; dpr: number; programs: number };
   visibleNodes: () => string[];
+  /** Pièces affichées avec leur fichier et leur matrice de placement (ET-09). */
+  pieces: () => { key: string; url: string; matrix: number[] }[];
+  /** Compteurs de mémoire du moteur (ET-09, ET-10) : géométries et textures du moteur de rendu, géométries de pierres gardées. */
+  memory: () => { geometries: number; textures: number; gemCache: number };
   metalColor: () => string;
   orbit: (azimuthDeg: number) => void;
   cameraDistance: () => number;
   /** Angles de la caméra, en radians : azimut (autour du bijou) et angle polaire (0 : vue de dessus). */
   cameraAngles: () => { azimuth: number; polar: number };
+  /**
+   * Applique une configuration écrite comme les paramètres de l'adresse (`metal=…&band=…`), sans recharger la page : sert au
+   * script des images d'aperçu (`scripts/render/previews.ts`), qui photographie toutes les combinaisons dans la même scène.
+   */
+  apply: (query: string) => void;
+  /** Un élément est en cours de chargement (bague assemblée) : l'ancienne bague est encore à l'écran. */
+  pending: boolean;
 };
 
 declare global {
@@ -34,10 +45,14 @@ export function initProbe() {
     renders: 0,
     info: () => ({ calls: 0, triangles: 0, dpr: 0, programs: 0 }),
     visibleNodes: () => [],
+    pieces: () => [],
+    memory: () => ({ geometries: 0, textures: 0, gemCache: 0 }),
     metalColor: () => '',
     orbit: () => undefined,
     cameraDistance: () => NaN,
     cameraAngles: () => ({ azimuth: NaN, polar: NaN }),
+    apply: () => undefined,
+    pending: false,
   };
 }
 

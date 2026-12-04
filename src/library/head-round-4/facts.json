@@ -1,0 +1,58 @@
+{
+  "$comment": "Fichier généré par npm run library:build. Ne pas modifier à la main.",
+  "id": "head-round-4",
+  "type": "head",
+  "glb": "/models/library/head-round-4/head-round-4.glb",
+  "glbBytes": 24748,
+  "source": {
+    "file": "assets/library/originals/head-round-4.glb",
+    "sha256": "a45443497dc1a3f1afb921ce54797f5d457dfcfe168cc0196a803c90fedc31ce",
+    "bytes": 124724,
+    "units": "mm"
+  },
+  "recipe": {
+    "sha256": "76c0427be3ff1585fb59f0af764ea623a57770af200b7eee5ce3bcdf5fce32ea"
+  },
+  "pieces": [
+    {
+      "name": "metal_head",
+      "kind": "metal",
+      "trianglesRaw": 6672,
+      "trianglesWeb": 4556,
+      "boundsMm": [
+        [
+          -3.0045,
+          -0.45,
+          -3.0045
+        ],
+        [
+          3.0045,
+          4.5845,
+          3.0045
+        ]
+      ]
+    }
+  ],
+  "trianglesWeb": 4556,
+  "drawCalls": 1,
+  "boundsMm": [
+    [
+      -3.0045,
+      -0.45,
+      -3.0045
+    ],
+    [
+      3.0045,
+      4.5845,
+      3.0045
+    ]
+  ],
+  "anchors": {
+    "anchor_stone": [
+      0,
+      3.75,
+      0
+    ]
+  },
+  "measured": {}
+}

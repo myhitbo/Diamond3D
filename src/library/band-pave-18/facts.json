@@ -1,0 +1,97 @@
+{
+  "$comment": "Fichier généré par npm run library:build. Ne pas modifier à la main.",
+  "id": "band-pave-18",
+  "type": "band",
+  "glb": "/models/library/band-pave-18/band-pave-18.glb",
+  "glbBytes": 95576,
+  "source": {
+    "file": "assets/library/originals/band-pave-18.glb",
+    "sha256": "faa32a73fc0a0f0bf4ab35a20a2d9a0a0fe090fe40bea1750e9dee0ba236d6bc",
+    "bytes": 369736,
+    "units": "mm"
+  },
+  "recipe": {
+    "sha256": "93c5de9d264322a3902b87dc8d3e582b1473327077e79518bd3f71b6de2b5a2b"
+  },
+  "pieces": [
+    {
+      "name": "gem_side",
+      "kind": "gem",
+      "trianglesRaw": 1980,
+      "trianglesWeb": 1980,
+      "boundsMm": [
+        [
+          -10.4209,
+          0.705,
+          -0.65
+        ],
+        [
+          10.4209,
+          10.1632,
+          0.65
+        ]
+      ]
+    },
+    {
+      "name": "metal_settings_side",
+      "kind": "metal",
+      "trianglesRaw": 4000,
+      "trianglesWeb": 3984,
+      "boundsMm": [
+        [
+          -10.5285,
+          0.459,
+          -0.76
+        ],
+        [
+          10.5285,
+          10.3596,
+          0.76
+        ]
+      ]
+    },
+    {
+      "name": "metal_shank",
+      "kind": "metal",
+      "trianglesRaw": 9504,
+      "trianglesWeb": 9504,
+      "boundsMm": [
+        [
+          -10.27,
+          -10.195,
+          -1.05
+        ],
+        [
+          10.27,
+          10.495,
+          1.05
+        ]
+      ]
+    }
+  ],
+  "trianglesWeb": 15468,
+  "drawCalls": 3,
+  "boundsMm": [
+    [
+      -10.5285,
+      -10.195,
+      -1.05
+    ],
+    [
+      10.5285,
+      10.495,
+      1.05
+    ]
+  ],
+  "anchors": {
+    "anchor_head": [
+      0,
+      10.295,
+      0
+    ]
+  },
+  "measured": {
+    "innerDiameterMm": 17.19,
+    "baseWidthMm": 1.8
+  }
+}

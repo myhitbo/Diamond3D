@@ -19,6 +19,8 @@ export const TRANSLATED_SEGMENTS = {
   configurateur: { segments: { fr: 'configurateur', en: 'configurator', he: 'configurator' }, params: '/:modelId' },
   accessibilite: { segments: { fr: 'accessibilite', en: 'accessibility', he: 'accessibility' }, params: '' },
   confidentialite: { segments: { fr: 'confidentialite', en: 'privacy', he: 'privacy' }, params: '' },
+  /** Fiche d'aperçu d'une configuration (cahier du configurateur, section 11) : modèle, puis clé de configuration. */
+  apercu: { segments: { fr: 'apercu', en: 'preview', he: 'preview' }, params: '/:modelId/:key' },
 } as const satisfies Record<string, { segments: Record<Locale, string>; params: string }>;
 
 type InternalSegment = keyof typeof TRANSLATED_SEGMENTS;

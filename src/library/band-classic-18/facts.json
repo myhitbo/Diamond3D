@@ -1,0 +1,61 @@
+{
+  "$comment": "Fichier généré par npm run library:build. Ne pas modifier à la main.",
+  "id": "band-classic-18",
+  "type": "band",
+  "glb": "/models/library/band-classic-18/band-classic-18.glb",
+  "glbBytes": 47624,
+  "source": {
+    "file": "assets/library/originals/band-classic-18.glb",
+    "sha256": "839e695c33f1025a2fd320be59b6f7b048c9bf88878654ef7c6a59c0c4ee6ac3",
+    "bytes": 172024,
+    "units": "mm"
+  },
+  "recipe": {
+    "sha256": "d0ac99b63971cc1e812f7dfdabe8267b959f66a7de05ecc7241b61723c905f51"
+  },
+  "pieces": [
+    {
+      "name": "metal_shank",
+      "kind": "metal",
+      "trianglesRaw": 9504,
+      "trianglesWeb": 9504,
+      "boundsMm": [
+        [
+          -10.27,
+          -10.195,
+          -1.05
+        ],
+        [
+          10.27,
+          10.495,
+          1.05
+        ]
+      ]
+    }
+  ],
+  "trianglesWeb": 9504,
+  "drawCalls": 1,
+  "boundsMm": [
+    [
+      -10.27,
+      -10.195,
+      -1.05
+    ],
+    [
+      10.27,
+      10.495,
+      1.05
+    ]
+  ],
+  "anchors": {
+    "anchor_head": [
+      0,
+      10.295,
+      0
+    ]
+  },
+  "measured": {
+    "innerDiameterMm": 17.19,
+    "baseWidthMm": 1.8
+  }
+}

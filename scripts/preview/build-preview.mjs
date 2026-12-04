@@ -39,8 +39,12 @@ await build({
   alias: { '@': './src', 'next/dynamic': './preview/next-dynamic-shim.tsx' },
   loader: { '.glb': 'binary', '.module.css': 'local-css' },
   // Pas de `process` dans le navigateur : toute variable lue par le code client doit être remplacée ici.
-  // Pas de devis dans la préversion, donc pas de numéro WhatsApp.
-  define: { 'process.env.NODE_ENV': '"production"', 'process.env.NEXT_PUBLIC_WHATSAPP_NUMBER': 'undefined' },
+  // Pas de devis dans la préversion, donc pas de numéro WhatsApp. Pas de bague assemblée non plus : interrupteur fermé.
+  define: {
+    'process.env.NODE_ENV': '"production"',
+    'process.env.NEXT_PUBLIC_WHATSAPP_NUMBER': 'undefined',
+    'process.env.NEXT_PUBLIC_LIBRARY_MODELS': 'undefined',
+  },
   tsconfig: 'tsconfig.json',
   logLevel: 'warning',
 });

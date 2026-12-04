@@ -45,11 +45,15 @@ export type PageShare = {
   languages: Partial<Record<Locale, string>>;
   /** Article daté (guides) : `og:type` article et date de dernière vérification. */
   modifiedTime?: string;
+  /** Image d'aperçu propre à la page (fiche d'aperçu, IMG-17), à la place de l'image commune du site. */
+  image?: { url: string; width: number; height: number; type: string; alt: string };
+  /** Page jamais indexée, quel que soit l'interrupteur de lancement (fiche d'aperçu, IMG-18). */
+  noindex?: boolean;
 };
 
 /** Métadonnées complètes d'une page qui a son propre titre. */
 export function pageMetadata(locale: Locale, p: PageShare): Metadata {
-  const image = shareImage(locale);
+  const image = p.image ?? shareImage(locale);
   const shareTitle = p.shareTitle ?? p.title;
   const og = {
     siteName: SITE_NAME,
@@ -66,6 +70,7 @@ export function pageMetadata(locale: Locale, p: PageShare): Metadata {
     alternates: { canonical: p.path, languages: p.languages },
     openGraph: p.modifiedTime ? { ...og, type: 'article', modifiedTime: p.modifiedTime } : { ...og, type: 'website' },
     twitter: { card: 'summary_large_image', title: shareTitle, description: p.description, images: [image] },
+    ...(p.noindex ? { robots: { index: false, follow: false } } : {}),
   };
 }
 

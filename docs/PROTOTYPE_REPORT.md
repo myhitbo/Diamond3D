@@ -154,6 +154,22 @@ Même outil, mêmes trois scénarios, même machine, trois builds mesurés à la
 - **Le ralentissement date d'avant** : entre le 15/11 et le 26/11, la première image 3D sur mobile ralenti est passée de 6,5 à 8,5 s et le volume de 828 à 886 Ko (refonte visuelle des 17 et 20/11 : polices, studio d'éclairage plus fin, logo). Cause non recherchée le 1/12 [S] : à mesurer commit par commit.
 - Les chiffres du 15/11 (2,2 s, 6,5 s, 828 Ko) ne décrivent donc plus le site : au 1/12, 2,6 s, 8,8 s et 951 Ko dans la même mesure.
 
+### Mesures du 4/12 : bibliothèque d'éléments (branche `ishay/2-6-configurateur`, interrupteur ouvert)
+
+Rendu logiciel (SwiftShader, sans GPU) ; trois passes, médianes. Fichiers : `docs/perf/2026-12-04_*.json`.
+
+| Mesure | Ordinateur | Mobile (CPU ×4, 4G lente) | Seuil du cahier |
+|---|---|---|---|
+| Fiche d'aperçu : image affichée (LCP) | 84 ms | 1 680 ms | 1 000 / 2 500 ms (PRF-01) |
+| Fiche : transféré jusqu'à l'événement load | 384 Ko | 393 Ko | 500 Ko (PRF-02) |
+| Fiche : transféré avec le préchargement des liens | 642 Ko | 422 Ko | non compté |
+| Fiche : fichiers GLB chargés | 0 | 0 | 0 |
+| `lib-solitaire` : première image 3D | 2,0 s | 7,2 s | PRF-03 |
+| `lib-solitaire` : transféré | — | 844 Ko | PRF-04 |
+| `ring-002` (repère) : première image 3D | 2,6 s | 8,4 s | — |
+
+La fiche est rendue à chaque demande depuis le 4/12 (voir `docs/PREVIEWS.md`). Les 258 Ko d'écart sur ordinateur sont le préchargement par Next des pages liées dans le menu et le pied de page (FAQ, accessibilité, confidentialité, configurateur), après l'affichage : le menu est replié sur téléphone, d'où l'écart. Choix de mesure [I] : le seuil de 500 Ko porte sur ce que la page charge pour s'afficher ; si le cahier vise aussi le préchargement, il faut passer `prefetch={false}` aux liens de l'en-tête sur la fiche. `scripts/perf/fiche.mjs` relève les deux valeurs et la répartition par type.
+
 ## D. Résultats des tests (exécutés)
 
 | Suite | Résultat |

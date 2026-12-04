@@ -3,6 +3,7 @@
 // la remplacent (`posterPath`, src/lib/configurator/logic.ts).
 //
 // Usage, après `npm run build` : CHROMIUM_PATH=… npm run render:posters [modèle…]
+// Bagues assemblées : NEXT_PUBLIC_LIBRARY_MODELS=1 au build et au lancement du script.
 // (serveur de production sur le port 3100 via scripts/perf/serve-and-run.sh).
 //
 // Capture : le canevas lui-même (`toDataURL`, tampon conservé par `?debug=1`), donc sans l'interface ni le fond de la page,
@@ -12,7 +13,8 @@
 import { mkdirSync } from 'node:fs';
 import { chromium } from 'playwright';
 import sharp from 'sharp';
-import { MODELS } from '@/models';
+import { ALL_LIBRARY_MODELS, MODELS } from '@/models';
+import { LIBRARY_ENABLED } from '@/config/library';
 import { POSTER_DIR } from '@/lib/configurator/logic';
 
 type Probe = { ready?: boolean; quality?: string };
@@ -29,7 +31,8 @@ const browser = await chromium.launch({
 // Écran de 1440 × 900 : scène d'environ 1019 × 763 px CSS ; facteur 2 pour une marge de netteté avant la réduction à 800 px.
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2 });
 let count = 0;
-for (const m of Object.values(MODELS)) {
+// Bagues assemblées (IMG-11) : seulement sur un build fait avec l'interrupteur ouvert, où leur page existe.
+for (const m of [...Object.values(MODELS), ...(LIBRARY_ENABLED ? Object.values(ALL_LIBRARY_MODELS) : [])]) {
   if (only.length && !only.includes(m.id)) continue;
   for (const metal of m.metals.options) {
     await page.goto(`http://localhost:3100/fr/configurateur/${m.id}?metal=${metal}&debug=1&quality=high&affiche=1`, { waitUntil: 'networkidle' });

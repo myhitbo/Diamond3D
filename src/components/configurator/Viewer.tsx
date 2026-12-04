@@ -1,10 +1,12 @@
 'use client';
 
-import { Component, Suspense, useEffect, useLayoutEffect, useMemo, useRef, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
+import { Component, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { Canvas, useThree } from '@react-three/fiber';
-import { CameraControls, ContactShadows, Environment, MeshRefractionMaterial, PerformanceMonitor, useGLTF } from '@react-three/drei';
+import { CameraControls, Environment, MeshRefractionMaterial, PerformanceMonitor, useGLTF } from '@react-three/drei';
+import ContactShadow from './ContactShadow';
 import { createStudioEnvironment } from './studioEnvironment';
+import type { ScenePiece } from '@/lib/configurator/assembly';
 import { instrumentRenderer, markReady, setProbe } from './debugProbe';
 
 export type ViewName = 'hero' | 'top' | 'side' | 'front';
@@ -34,9 +36,17 @@ const KEY_DOLLY = 0.15;
 type KeyHandler = (key: string) => boolean;
 
 export type ViewerProps = {
-  url: string;
-  nodes: { name: string; kind: 'metal' | 'gem' }[];
-  visible: string[];
+  /**
+   * Pièces à afficher, données par la fonction d'assemblage (`assembleWorkshop`, `assembleLibrary`) : l'afficheur ne connaît
+   * aucun modèle, il dessine cette liste (ET-03). Une liste qui demande un fichier pas encore chargé laisse l'ancienne bague à
+   * l'écran jusqu'à ce que tous les fichiers de la nouvelle soient là, puis la remplace d'un coup (EF-04, EF-05).
+   */
+  pieces: ScenePiece[];
+  /**
+   * Centre de la scène, en mm : calculé une fois par modèle sur sa plus grande combinaison (EF-07). Absent pour une bague
+   * d'atelier : le centre de son fichier unique, comme avant.
+   */
+  centerMm?: number[];
   metal: { color: string; roughness: number };
   view: { name: ViewName; nonce: number };
   quality: Quality;
@@ -48,6 +58,15 @@ export type ViewerProps = {
   className?: string;
   onReady?: () => void;
   onQualityDrop?: () => void;
+  /** Vrai pendant le téléchargement d'un élément, l'ancienne bague restant affichée (EF-04). */
+  onPending?: (pending: boolean) => void;
+  /** Liste de pièces désormais à l'écran (tous ses fichiers chargés) : la même référence que celle passée dans `pieces`. */
+  onShown?: (pieces: ScenePiece[]) => void;
+  /**
+   * Échec du chargement d'un élément alors qu'une bague est déjà à l'écran (EF-06) : elle reste en place ; `retry` relance.
+   * Au premier chargement, `errorFallback` remplace la scène, comme avant.
+   */
+  onElementError?: (retry: () => void) => void;
   /** Lumière au sol et ombre de contact (retirées pour les images fixes, `?affiche=1` : leur dégradé y faisait des bandes). */
   floor?: boolean;
 };
@@ -92,10 +111,27 @@ function useStudio() {
  * - dispersion : 0,005 au lieu de 0,012, qui dessinait des blocs rouges et bleus sur les grandes facettes.
  */
 const GEM = { centerBounces: 4, paveBounces: 2, aberration: 0.005 } as const;
-const isCenterStone = (node: string) => node.endsWith('__gem_center');
 
-function Model({ url, nodes, visible, metal, quality, debug, onReady, env, envCenter }: ViewerProps & { env: THREE.Texture; envCenter: THREE.Texture }) {
-  const gltf = useGLTF(url);
+const matrixKey = (m: number[]) => m.map((v) => +v.toFixed(6)).join(',');
+
+/** Géométries des pierres, intégrées une fois par fichier, pièce et placement : un second tour des options n'en crée aucune (ET-10). */
+type GemCache = Map<string, THREE.BufferGeometry>;
+
+function Model({
+  pieces,
+  centerMm,
+  metal,
+  quality,
+  debug,
+  onReady,
+  env,
+  envCenter,
+  gemCache,
+}: Pick<ViewerProps, 'pieces' | 'centerMm' | 'metal' | 'quality' | 'debug' | 'onReady'> & { env: THREE.Texture; envCenter: THREE.Texture; gemCache: GemCache }) {
+  const urls = useMemo(() => [...new Set(pieces.map((p) => p.url))], [pieces]);
+  // Fichiers déjà chargés par `Preload` : aucun chargement ici, donc jamais de bague incomplète (EF-05).
+  const gltfs = useGLTF(urls) as unknown as { scene: THREE.Group }[];
+  const scenes = useMemo(() => new Map(urls.map((u, i) => [u, gltfs[i].scene])), [urls, gltfs]);
   const invalidate = useThree((s) => s.invalidate);
   const gl = useThree((s) => s.gl);
 
@@ -116,32 +152,43 @@ function Model({ url, nodes, visible, metal, quality, debug, onReady, env, envCe
     invalidate();
   }, [metal.color, metal.roughness, metalMat, invalidate]);
 
-  // Centre l'ensemble à l'origine une fois pour toutes : la caméra tourne autour du bijou.
+  // Centre l'ensemble à l'origine une fois pour toutes : la caméra tourne autour du bijou. Bague d'atelier : le centre de son
+  // fichier (toutes ses pièces, visibles ou non) ; bague assemblée : celui de toutes ses combinaisons (EF-07).
+  const firstScene = scenes.get(urls[0]);
   const offset = useMemo(() => {
-    const box = new THREE.Box3().setFromObject(gltf.scene);
+    if (centerMm) return new THREE.Vector3(-centerMm[0], -centerMm[1], -centerMm[2]);
+    const box = new THREE.Box3().setFromObject(firstScene!);
     return box.getCenter(new THREE.Vector3()).multiplyScalar(-1000);
-  }, [gltf.scene]);
+  }, [centerMm, firstScene]);
 
   const meshes = useMemo(() => {
-    gltf.scene.updateMatrixWorld(true);
-    return nodes.map((n) => {
-      const obj = gltf.scene.getObjectByName(n.name) as THREE.Mesh | undefined;
-      if (!obj?.isMesh) throw new Error(`Nœud absent du modèle 3D : ${n.name}`);
-      // La matrice du nœud porte la déquantification (KHR_mesh_quantization) : à conserver.
-      const toMm = M_TO_MM.clone().multiply(obj.matrixWorld);
-      if (n.kind === 'metal') return { ...n, geometry: obj.geometry, matrix: toMm };
+    for (const sc of scenes.values()) sc.updateMatrixWorld(true);
+    return pieces.map((p) => {
+      const obj = scenes.get(p.url)?.getObjectByName(p.node) as THREE.Mesh | undefined;
+      if (!obj?.isMesh) throw new Error(`Nœud absent du modèle 3D : ${p.node} (${p.url})`);
+      // Placement (mm) × passage en mm × matrice du nœud, qui porte la déquantification (KHR_mesh_quantization) : à conserver.
+      const full = new THREE.Matrix4().fromArray(p.matrix).multiply(M_TO_MM).multiply(obj.matrixWorld);
+      if (p.kind === 'metal') return { ...p, geometry: obj.geometry, matrix: full };
       // Pierres : le lancer de rayons de MeshRefractionMaterial exige des positions flottantes
       // dans le repère de l'objet. On convertit et on intègre la transformation (≈ 5 000 triangles).
-      return { ...n, geometry: bakeToFloat(obj.geometry, toMm), matrix: new THREE.Matrix4() };
+      const key = `${p.url}|${p.node}|${matrixKey(p.matrix)}`;
+      let geometry = gemCache.get(key);
+      if (!geometry) gemCache.set(key, (geometry = bakeToFloat(obj.geometry, full)));
+      return { ...p, geometry, matrix: new THREE.Matrix4() };
     });
-  }, [gltf.scene, nodes]);
+  }, [scenes, pieces, gemCache]);
 
-  const visibleSet = useMemo(() => new Set(visible), [visible]);
-  useEffect(() => invalidate(), [visibleSet, invalidate]);
+  useEffect(() => invalidate(), [meshes, invalidate]);
 
   useLayoutEffect(() => {
-    if (debug) setProbe({ visibleNodes: () => [...visibleSet].sort(), metalColor: () => `#${metalMat.color.getHexString()}` });
-  }, [debug, visibleSet, metalMat]);
+    if (debug)
+      setProbe({
+        visibleNodes: () => pieces.map((p) => p.key).sort(),
+        pieces: () => pieces.map((p) => ({ key: p.key, url: p.url, matrix: [...p.matrix] })),
+        memory: () => ({ geometries: gl.info.memory.geometries, textures: gl.info.memory.textures, gemCache: gemCache.size }),
+        metalColor: () => `#${metalMat.color.getHexString()}`,
+      });
+  }, [debug, pieces, metalMat, gl, gemCache]);
 
   useEffect(() => {
     // Premier rendu effectif : deux images après le montage, pour inclure la compilation des shaders.
@@ -159,25 +206,52 @@ function Model({ url, nodes, visible, metal, quality, debug, onReady, env, envCe
     <group position={offset}>
       {meshes.map((m) =>
         m.kind === 'metal' ? (
-          <mesh key={m.name} name={m.name} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={metalMat} visible={visibleSet.has(m.name)} />
+          <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={metalMat} />
         ) : quality === 'high' ? (
-          <mesh key={m.name} name={m.name} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} visible={visibleSet.has(m.name)}>
+          <GemMesh key={`${m.key}|${m.geometry.uuid}`} name={m.key} geometry={m.geometry} matrix={m.matrix}>
             <MeshRefractionMaterial
-              envMap={isCenterStone(m.name) ? envCenter : env}
-              bounces={isCenterStone(m.name) ? GEM.centerBounces : GEM.paveBounces}
+              envMap={m.gem === 'center' ? envCenter : env}
+              bounces={m.gem === 'center' ? GEM.centerBounces : GEM.paveBounces}
               ior={2.42}
               fresnel={0.9}
               aberrationStrength={GEM.aberration}
               fastChroma
               toneMapped={false}
             />
-          </mesh>
+          </GemMesh>
         ) : (
-          <mesh key={m.name} name={m.name} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={gemFallback} visible={visibleSet.has(m.name)} />
+          <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={gemFallback} />
         ),
       )}
     </group>
   );
+}
+
+/**
+ * Pierre en rendu complet. `MeshRefractionMaterial` de drei calcule au montage la structure de lancer de rayons de la pierre
+ * (quatre textures de données) et ne la libère pas : chaque nouvelle taille de pierre en laissait quatre dans la mémoire du
+ * moteur (mesuré le 3/12 ; ET-10). Elle est libérée ici au démontage.
+ */
+function GemMesh({ children, ...props }: { name: string; geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; children: ReactNode }) {
+  const ref = useRef<THREE.Mesh>(null);
+  useEffect(() => {
+    // Matériau pris au montage : au démontage, R3F l'a déjà détaché de la pierre.
+    const material = ref.current?.material as { bvh?: { dispose?: () => void } } | undefined;
+    return () => material?.bvh?.dispose?.();
+  }, []);
+  return (
+    <mesh ref={ref} {...props} matrixAutoUpdate={false}>
+      {children}
+    </mesh>
+  );
+}
+
+/** Charge les fichiers d'une liste de pièces (suspend tant qu'ils ne sont pas là), puis la signale prête. */
+function Preload({ pieces, onLoaded }: { pieces: ScenePiece[]; onLoaded: (pieces: ScenePiece[]) => void }) {
+  const urls = useMemo(() => [...new Set(pieces.map((p) => p.url))], [pieces]);
+  useGLTF(urls);
+  useEffect(() => onLoaded(pieces), [pieces, onLoaded]);
+  return null;
 }
 
 function Rig({ view, debug, radius, keysRef }: { view: ViewerProps['view']; debug?: boolean; radius: number; keysRef: MutableRefObject<KeyHandler | null> }) {
@@ -289,74 +363,110 @@ function DebugInfo({ debug }: { debug?: boolean }) {
   return null;
 }
 
-class LoadBoundary extends Component<{ fallback: (retry: () => void) => ReactNode; children: ReactNode; url: string }, { failed: boolean }> {
+class LoadBoundary extends Component<{ onError: (error: unknown) => void; children: ReactNode }, { failed: boolean }> {
   state = { failed: false };
   static getDerivedStateFromError() {
     return { failed: true };
   }
   componentDidCatch(error: unknown) {
     console.error('Échec du chargement du modèle 3D', error);
+    this.props.onError(error);
   }
-  retry = () => {
-    useGLTF.clear(this.props.url);
-    this.setState({ failed: false });
-  };
   render() {
-    return this.state.failed ? this.props.fallback(this.retry) : this.props.children;
+    return this.state.failed ? null : this.props.children;
   }
 }
 
 export default function Viewer(props: ViewerProps & { errorFallback: (retry: () => void) => ReactNode; radiusMm: number; shadowYMm: number }) {
   const env = useStudio();
-  const shadowKey = props.visible.join('|');
   const keysRef = useRef<KeyHandler | null>(null);
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (keysRef.current?.(e.key)) e.preventDefault();
   };
+  /** Pièces à l'écran : celles de la dernière liste dont tous les fichiers sont chargés. */
+  const [shown, setShown] = useState<ScenePiece[] | null>(null);
+  /** Échec au premier chargement : la scène est remplacée par le message et « Réessayer », comme avant. */
+  const [initialError, setInitialError] = useState(false);
+  const [attempt, setAttempt] = useState(0);
+  const wanted = props.pieces;
+  const wantedUrls = [...new Set(wanted.map((p) => p.url))].join(' ');
+  const gemCache = useMemo<GemCache>(() => new Map(), []);
+  useEffect(() => () => gemCache.forEach((g) => g.dispose()), [gemCache]);
+
+  const { onPending, onElementError, onShown } = props;
+  const pending = shown !== wanted;
+  useEffect(() => onPending?.(shown !== null && pending), [pending, shown, onPending]);
+  useEffect(() => {
+    if (shown) onShown?.(shown);
+  }, [shown, onShown]);
+  const onLoaded = useCallback((p: ScenePiece[]) => setShown(p), []);
+  const retry = useCallback(() => {
+    // Le cache des chargements est indexé par la liste entière des fichiers (`useGLTF(urls)` dans `Preload`) : un échec y reste
+    // tant que cette même liste n'est pas effacée. Les fichiers seuls aussi (chargements d'avant les listes).
+    const urls = [...new Set(wanted.map((p) => p.url))];
+    useGLTF.clear(urls);
+    for (const url of urls) useGLTF.clear(url);
+    setInitialError(false);
+    setAttempt((n) => n + 1);
+  }, [wanted]);
+  const onError = useCallback(() => {
+    if (shown === null) setInitialError(true);
+    else onElementError?.(retry);
+  }, [shown, onElementError, retry]);
+
+  if (initialError) return <>{props.errorFallback(retry)}</>;
+  const shadowKey = (shown ?? []).map((p) => `${p.key}:${matrixKey(p.matrix)}`).join('|');
 
   return (
-    <LoadBoundary url={props.url} fallback={props.errorFallback}>
-      <Canvas
-        frameloop="demand"
-        dpr={props.quality === 'high' ? [1, 2] : [1, 1.25]}
-        gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: THREE.NeutralToneMapping, preserveDrawingBuffer: !!props.debug }}
-        camera={{ fov: FOV, near: 2, far: 1000, position: [50, 40, 50] }}
-        // Zone focalisable (Tab) : les flèches, + et − y pilotent la caméra. Nom court ; la description (configuration affichée,
-        // touches) est lue à la suite. Tab et Maj + Tab ne sont jamais interceptés : pas de piège au clavier.
-        aria-label={props.label}
-        aria-describedby={props.describedBy}
-        role="img"
-        tabIndex={0}
-        className={props.className}
-        onKeyDown={onKeyDown}
-      >
-        {/* Ne bascule en rendu simplifié que si l'appareil reste nettement sous 24 images/s. */}
-        <PerformanceMonitor bounds={() => [24, 50]} iterations={8} threshold={0.8} onDecline={props.onQualityDrop} />
-        <Environment map={env.metal} environmentIntensity={1} />
+    <Canvas
+      frameloop="demand"
+      dpr={props.quality === 'high' ? [1, 2] : [1, 1.25]}
+      gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: THREE.NeutralToneMapping, preserveDrawingBuffer: !!props.debug }}
+      camera={{ fov: FOV, near: 2, far: 1000, position: [50, 40, 50] }}
+      // Zone focalisable (Tab) : les flèches, + et − y pilotent la caméra. Nom court ; la description (configuration affichée,
+      // touches) est lue à la suite. Tab et Maj + Tab ne sont jamais interceptés : pas de piège au clavier.
+      aria-label={props.label}
+      aria-describedby={props.describedBy}
+      role="img"
+      tabIndex={0}
+      className={props.className}
+      onKeyDown={onKeyDown}
+    >
+      {/* Ne bascule en rendu simplifié que si l'appareil reste nettement sous 24 images/s. */}
+      <PerformanceMonitor bounds={() => [24, 50]} iterations={8} threshold={0.8} onDecline={props.onQualityDrop} />
+      <Environment map={env.metal} environmentIntensity={1} />
+      {/* Remonté à chaque essai et à chaque nouvelle liste de fichiers : après un échec, revenir à la bague précédente (EF-06)
+          relance son chargement, déjà en cache. */}
+      <LoadBoundary key={`${attempt}|${wantedUrls}`} onError={onError}>
         <Suspense fallback={null}>
-          <Model {...props} env={env.gem} envCenter={env.center} />
+          <Preload pieces={wanted} onLoaded={onLoaded} />
+        </Suspense>
+      </LoadBoundary>
+      {shown && (
+        <Suspense fallback={null}>
+          <Model
+            pieces={shown}
+            centerMm={props.centerMm}
+            metal={props.metal}
+            quality={props.quality}
+            debug={props.debug}
+            onReady={props.onReady}
+            env={env.gem}
+            envCenter={env.center}
+            gemCache={gemCache}
+          />
           {props.floor !== false && <FloorGlow y={props.shadowYMm} radius={props.radiusMm} />}
           {props.floor !== false && (
             <>
               {/* Ombre noire à 60 % : l'ancienne (#4a3b26 à 32 %) était plus claire que le fond de la scène, donc invisible. */}
-              <ContactShadows
-                key={shadowKey}
-                position={[0, props.shadowYMm, 0]}
-                scale={90}
-                far={30}
-                blur={2.6}
-                opacity={0.6}
-                resolution={512}
-                frames={1}
-                color="#000000"
-              />
+              <ContactShadow version={shadowKey} position={[0, props.shadowYMm, 0]} scale={90} far={30} blur={2.6} opacity={0.6} resolution={512} color="#000000" />
             </>
           )}
         </Suspense>
-        <Rig view={props.view} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} />
-        <DebugInfo debug={props.debug} />
-      </Canvas>
-    </LoadBoundary>
+      )}
+      <Rig view={props.view} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} />
+      <DebugInfo debug={props.debug} />
+    </Canvas>
   );
 }

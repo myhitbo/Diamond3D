@@ -1,0 +1,56 @@
+{
+  "$comment": "Fichier généré par npm run library:build. Ne pas modifier à la main.",
+  "id": "stone-oval",
+  "type": "stone",
+  "glb": "/models/library/stone-oval/stone-oval.glb",
+  "glbBytes": 3720,
+  "source": {
+    "file": "assets/library/originals/stone-oval.glb",
+    "sha256": "3b8b37d581fa631e6320c12a6bb0e0626eae58114f5cb08817b847b3c27d30b9",
+    "bytes": 7608,
+    "units": "mm"
+  },
+  "recipe": {
+    "sha256": "aa0da187e1975a08381df0694c06633f0d6c8705b0853e4025a4053b482fa2df"
+  },
+  "pieces": [
+    {
+      "name": "gem_center",
+      "kind": "gem",
+      "trianglesRaw": 110,
+      "trianglesWeb": 110,
+      "boundsMm": [
+        [
+          -3,
+          -2.697,
+          -4
+        ],
+        [
+          3,
+          0.993,
+          4
+        ]
+      ]
+    }
+  ],
+  "trianglesWeb": 110,
+  "drawCalls": 1,
+  "boundsMm": [
+    [
+      -3,
+      -2.697,
+      -4
+    ],
+    [
+      3,
+      0.993,
+      4
+    ]
+  ],
+  "anchors": {},
+  "measured": {
+    "lengthMm": 8,
+    "widthMm": 6,
+    "depthBelowGirdleMm": 2.697
+  }
+}

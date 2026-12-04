@@ -258,7 +258,15 @@ test('rien ne fuit : mêmes compteurs du moteur après un second tour de toutes 
         }
     await page.evaluate(() => window.__jr!.apply('band=band-classic-18&head=head-round-4&stone-size=650&metal=yellow-gold-14k&origin=natural'));
     await page.waitForFunction(() => !window.__jr!.pending && window.__jr!.visibleNodes().includes('head-round-4__metal_head'));
-    return page.evaluate(() => window.__jr!.memory());
+    // Compteurs relevés une fois stables : une image en cours (ombre recalculée) peut tenir une géométrie de plus un instant.
+    let last = await page.evaluate(() => window.__jr!.memory());
+    for (let k = 0; k < 10; k++) {
+      await page.waitForTimeout(300);
+      const now = await page.evaluate(() => window.__jr!.memory());
+      if (JSON.stringify(now) === JSON.stringify(last)) return now;
+      last = now;
+    }
+    return last;
   };
   const first = await tour();
   const second = await tour();

@@ -72,6 +72,8 @@ test('clé courte : redirection vers la clé complète ; clé inconnue : 404 (IM
 test('bague d’atelier : fiche avec la mention TXT-01', async ({ page }) => {
   await page.goto('/fr/apercu/ring-001/set_yellow-gold-14k_natural');
   await expect(page).toHaveURL(/\/fr\/apercu\/ring-001\/set_yellow-gold-14k_natural_.+/);
+  // Diagnostic (échec sous WebKit seulement, 4/12) : ce que montre la page.
+  console.log('TXT-01', page.url(), JSON.stringify((await page.locator('body').innerText()).slice(0, 600)));
   await expect(page.getByTestId('family-mention')).toHaveText(/^Modèle tiré du fichier de fabrication de l’atelier\./);
   await expect(page.locator('main img')).toHaveAttribute('src', /^\/images\/apercus\/v1\/ring-001\/set_yellow-gold-14k_/);
 });

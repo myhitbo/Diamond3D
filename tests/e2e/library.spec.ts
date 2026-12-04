@@ -129,18 +129,15 @@ test('lien partagé : configuration lue dans l’adresse, valeurs inconnues igno
   expect(new URL(page.url()).searchParams.get('band')).toBe('band-pave-18');
 });
 
-test('« Partager » donne le lien de la fiche d’aperçu (EF-14)', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write']).catch(() => {});
+test('« Partager » donne le lien de la fiche d’aperçu (EF-14)', async ({ page }) => {
   await page.addInitScript(() => {
-    // Partage du système absent : copie dans le presse-papiers, ou lien affiché.
+    // Ni partage du système ni presse-papiers (WebKit refuse la lecture aux tests) : le lien s'affiche, le même partout.
     Object.defineProperty(navigator, 'share', { value: undefined });
+    Object.defineProperty(navigator, 'clipboard', { value: { writeText: () => Promise.reject(new Error('refusé')) } });
   });
   await page.goto(`${PAGE}?band=band-pave-18&metal=platinum-950`);
   await page.getByRole('button', { name: 'Partager cette configuration' }).click();
-  const expected = /\/fr\/apercu\/lib-solitaire\/band-pave-18_head-round-4_650_platinum-950_natural$/;
-  const field = page.locator('#share-link');
-  if (await field.count()) await expect(field).toHaveValue(expected);
-  else expect(await page.evaluate(() => navigator.clipboard.readText())).toMatch(expected);
+  await expect(page.locator('#share-link')).toHaveValue(/\/fr\/apercu\/lib-solitaire\/band-pave-18_head-round-4_650_platinum-950_natural$/);
 });
 
 test('devis : la configuration assemblée part au serveur, qui la revérifie (DVS-01)', async ({ page, request }) => {

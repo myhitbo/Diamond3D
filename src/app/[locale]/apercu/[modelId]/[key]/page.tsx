@@ -6,41 +6,32 @@ import { PREVIEW_TEMPLATE } from '@/config/previews';
 import { DICTIONARIES } from '@/i18n/dictionaries';
 import { LOCALES, type Locale } from '@/lib/configurator/schema';
 import {
-  type AnyConfig,
-  type AnyModel,
   configKey,
   configuratorUrl,
-  isLibrary,
   parseKey,
   previewImagePath,
   previewPagePath,
   shareTexts,
   summarize,
 } from '@/lib/configurator/share';
-import { libraryDefault } from '@/lib/configurator/library';
-import { defaultState } from '@/lib/configurator/logic';
 import { notFoundMetadata, pageMetadata } from '@/lib/metadata';
 import { hasPreviewImage } from '@/lib/previews/available';
 import { configuratorPath, languageAlternates } from '@/lib/routes';
-import { getAnyModel, listModels } from '@/models';
+import { getAnyModel } from '@/models';
 import styles from './apercu.module.css';
 
 /*
  * Fiche d'aperçu d'une configuration (cahier du configurateur, section 11, IMG-12 à IMG-20) : image, nom du modèle, résumé,
  * mention de la famille, « Voir en 3D et personnaliser » et « Demander un devis ». C'est le lien de « Partager » et du bot.
- * Page statique : la configuration par défaut de chaque modèle est construite avec le site, les autres à la première visite,
- * puis gardées en cache (IMG-13). Aucun moteur 3D, aucun fichier GLB (IMG-16). Jamais indexée (IMG-18).
+ * Page rendue à chaque demande (voir `dynamic` plus bas ; écart à IMG-13, qui demandait un cache). Aucun moteur 3D, aucun fichier GLB (IMG-16). Jamais indexée (IMG-18).
  * Servie seulement avec l'interrupteur ouvert (SEC-07) : sinon, 404.
  */
 
 type Params = Promise<{ locale: string; modelId: string; key: string }>;
 
-const defaultConfig = (m: AnyModel): AnyConfig => (isLibrary(m) ? libraryDefault(m) : defaultState(m));
-
-export function generateStaticParams() {
-  if (!LIBRARY_ENABLED) return [];
-  return LOCALES.flatMap((locale) => listModels().map((m) => ({ locale, modelId: m.id, key: configKey(m, defaultConfig(m)) })));
-}
+// Rendu à chaque demande. En rendu statique à la demande, Next 16.4 garde la redirection d'une clé courte un an en cache
+// et envoie l'en-tête Location en double au premier passage : WebKit lit alors une adresse fausse (404). Mesuré le 4/12.
+export const dynamic = 'force-dynamic';
 
 function resolve(locale: string, modelId: string, key: string) {
   if (!LIBRARY_ENABLED || !LOCALES.includes(locale as Locale)) return null;

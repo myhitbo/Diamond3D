@@ -69,11 +69,20 @@ test('clé courte : redirection vers la clé complète ; clé inconnue : 404 (IM
   expect((await page.goto('/fr/apercu/modele-inconnu/x'))?.status()).toBe(404);
 });
 
+test('redirection d’une clé courte : un seul en-tête Location, jamais mis en cache (WebKit)', async ({ request }) => {
+  // Clé jamais demandée dans cette suite : premier passage, celui où Next 16.4 doublait l'en-tête en rendu statique.
+  for (let i = 0; i < 2; i++) {
+    const res = await request.get('/fr/apercu/ring-001/set_rose-gold-18k_lab-grown', { maxRedirects: 0 });
+    expect(res.status()).toBe(307);
+    const locations = res.headersArray().filter((h) => h.name.toLowerCase() === 'location');
+    expect(locations.map((h) => h.value)).toEqual(['/fr/apercu/ring-001/set_rose-gold-18k_lab-grown_marquise-6x3']);
+    expect(res.headers()['cache-control']).toMatch(/no-store/);
+  }
+});
+
 test('bague d’atelier : fiche avec la mention TXT-01', async ({ page }) => {
   await page.goto('/fr/apercu/ring-001/set_yellow-gold-14k_natural');
   await expect(page).toHaveURL(/\/fr\/apercu\/ring-001\/set_yellow-gold-14k_natural_.+/);
-  // Diagnostic (échec sous WebKit seulement, 4/12) : ce que montre la page.
-  console.log('TXT-01', page.url(), JSON.stringify((await page.locator('body').innerText()).slice(0, 600)));
   await expect(page.getByTestId('family-mention')).toHaveText(/^Modèle tiré du fichier de fabrication de l’atelier\./);
   await expect(page.locator('main img')).toHaveAttribute('src', /^\/images\/apercus\/v1\/ring-001\/set_yellow-gold-14k_/);
 });

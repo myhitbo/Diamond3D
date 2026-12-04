@@ -12,6 +12,9 @@ Cahier du configurateur, section 11 (IMG-01 à IMG-11).
   n'est ni refaite ni signalée périmée.
 - Le gabarit, un seul fichier : `src/config/previews.ts` (fond en dégradé sombre, place de la bague, qualité JPEG, aucun
   monogramme). Validé par Avraham le 3/12 sur six images d'essai.
+- La fiche `/fr/apercu/<modèle>/<clé>` est rendue à chaque demande (`force-dynamic`), pas mise en cache : en rendu statique,
+  Next 16.4 doublait l'en-tête `Location` de la redirection d'une clé courte (404 sous WebKit). Écart à IMG-13, à revoir avec une
+  version de Next corrigée.
 - La planche de contrôle `/fr/versions/apercus` (interrupteur ouvert) : toutes les images, par modèle, avec leur clé.
 
 ## Fabriquer

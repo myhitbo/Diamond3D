@@ -237,8 +237,8 @@ test('anglais : adresse traduite et mention en anglais', async ({ page }) => {
   await expect(page.getByRole('radiogroup', { name: 'Stone size', exact: true })).toBeVisible();
 });
 
-test('rien ne fuit : mêmes compteurs du moteur après un second tour de toutes les options (ET-10)', async ({ page }) => {
-  test.setTimeout(180_000);
+test('rien ne fuit : mêmes compteurs du moteur d’un tour de toutes les options au suivant (ET-10)', async ({ page }) => {
+  test.setTimeout(240_000);
   await page.goto(`${PAGE}?debug=1&quality=high`);
   await ready(page);
   const heads: [string, string[]][] = [
@@ -268,7 +268,10 @@ test('rien ne fuit : mêmes compteurs du moteur après un second tour de toutes 
     }
     return last;
   };
-  const first = await tour();
+  // Le premier tour remplit les caches (sous WebKit, deux géométries de plus au second tour, puis plus rien) : une fuite, elle,
+  // grandit à chaque tour. On compare donc le deuxième et le troisième tour.
+  await tour();
   const second = await tour();
-  expect(second).toEqual(first);
+  const third = await tour();
+  expect(third).toEqual(second);
 });

@@ -3,10 +3,11 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import { useProgress } from '@react-three/drei';
-import { MODELS, getModel } from '@/models';
+import { getModel, listModels } from '@/models';
 import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
 import { configuratorPath } from '@/lib/routes';
+import { LIBRARY_ENABLED } from '@/config/library';
 import { assembleWorkshop } from '@/lib/configurator/assembly';
 import type { ConfigState, Locale, ModelDefinition } from '@/lib/configurator/schema';
 import {
@@ -62,7 +63,7 @@ type Action = { type: 'change'; change: Partial<ConfigState> } | { type: 'reset'
  * faisait ignorer : à sa mise à jour suivante, il rétablissait son adresse à lui, sans la configuration, voire avec un autre
  * métal que celui affiché (vu en intégration continue le 1/12/2026 ; test « l'adresse tient » de `configurator.spec.ts`).
  */
-function replaceUrl(href: string) {
+export function replaceUrl(href: string) {
   if (href !== window.location.href) window.history.replaceState(null, '', href);
 }
 
@@ -97,7 +98,7 @@ export function radioKeys(e: KeyboardEvent<HTMLElement>) {
 /** Arrêt de tabulation d'un bouton radio : le choix en cours (ou le premier si aucun n'est choisi). */
 export const radioTabIndex = (checked: boolean, index: number, anyChecked: boolean) => (checked || (!anyChecked && index === 0) ? 0 : -1);
 
-function hasWebGL() {
+export function hasWebGL() {
   try {
     const c = document.createElement('canvas');
     return !!c.getContext('webgl2') || !!c.getContext('webgl');
@@ -128,7 +129,7 @@ export default function Configurator({
   const guideLinks = quoteEnabled ? t.guideLinks : null;
   // Autres modèles du catalogue : liens simples (page rechargée, la scène 3D repart de zéro). Ni dans la préversion autonome,
   // qui n'a que cette page, ni sur la page de diagnostic.
-  const otherModels = quoteEnabled && !diagnostic && Object.keys(MODELS).length > 1 ? Object.values(MODELS) : null;
+  const otherModels = quoteEnabled && !diagnostic && listModels().length > 1 ? listModels() : null;
   const [state, dispatch] = useReducer(
     (s: ConfigState, a: Action) => (a.type === 'reset' ? defaultState(model) : applyChange(model, s, a.change)),
     model,
@@ -174,12 +175,16 @@ export default function Configurator({
     if (probe) initProbe();
     setDebug(probe);
     if (q.get('quality') === 'low') setQuality('low');
+    // `?quality=high` : jamais de rendu simplifié (fabrication des images fixes et d'aperçu, en rendu logiciel lent).
+    if (q.get('quality') === 'high') lockQuality.current = true;
     if (q.has('affiche')) setBare(true);
     const wanted = q.get('boutons');
     if (q.has('boutons')) setCompare(true);
     if (isButtonStyle(wanted)) setButtons(wanted);
     // Lien partagé : la configuration de l'adresse remplace celle par défaut (valeurs non prévues ignorées).
     if (hasConfigParams(model, q)) dispatch({ type: 'change', change: configFromParams(model, q) });
+    // Arrivée depuis la fiche d'aperçu par « Demander un devis » (cahier du configurateur, IMG-15) : formulaire ouvert.
+    if (q.get('devis') === '1') setQuoteOpen(true);
     setWebgl(hasWebGL());
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [diagnostic, model]);
@@ -209,6 +214,9 @@ export default function Configurator({
   useEffect(() => {
     if (debug) setProbe({ quality });
   }, [debug, quality]);
+  useEffect(() => {
+    if (debug) setProbe({ apply: (query: string) => dispatch({ type: 'change', change: configFromParams(model, new URLSearchParams(query)) }) });
+  }, [debug, model]);
 
   // Liste des pièces à dessiner (ET-03) : pour un modèle de l'atelier, les nœuds visibles du fichier, sans déplacement.
   const scene = useMemo(() => assembleWorkshop(model, state), [model, state]);
@@ -234,7 +242,10 @@ export default function Configurator({
     `${t.origin}${t.colon}${t.origins[state.diamondOrigin]}.`,
   ].join(' ');
   const onReady = useCallback(() => setReady(true), []);
-  const onQualityDrop = useCallback(() => setQuality('low'), []);
+  const lockQuality = useRef(false);
+  const onQualityDrop = useCallback(() => {
+    if (!lockQuality.current) setQuality('low');
+  }, []);
 
   const share = async () => {
     const link = shareUrl(model, state, window.location.href);
@@ -348,6 +359,12 @@ export default function Configurator({
             <a className={styles.stageQuote} href="#summary-title" data-testid="sticky-quote">
               {t.requestQuote}
             </a>
+          )}
+          {/* Mention de la famille sous la 3D (EF-10, TXT-01), avec les bagues assemblées : interrupteur fermé, rien ne change. */}
+          {LIBRARY_ENABLED && (
+            <p className={styles.mention} data-testid="family-mention">
+              {t.library.workshopMention}
+            </p>
           )}
         </div>
       </section>
@@ -779,7 +796,7 @@ export function OnRequest<T extends string>({
   );
 }
 
-function Loader({ label, overPoster }: { label: string; overPoster: boolean }) {
+export function Loader({ label, overPoster }: { label: string; overPoster: boolean }) {
   const { progress } = useProgress();
   return (
     // Sur l'image fixe, l'indicateur se place en haut de la scène pour ne pas couvrir la bague.

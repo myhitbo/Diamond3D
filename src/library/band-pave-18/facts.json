@@ -3,7 +3,7 @@
   "id": "band-pave-18",
   "type": "band",
   "glb": "/models/library/band-pave-18/band-pave-18.glb",
-  "glbBytes": 64884,
+  "glbBytes": 95576,
   "source": {
     "file": "assets/library/originals/band-pave-18.glb",
     "sha256": "faa32a73fc0a0f0bf4ab35a20a2d9a0a0fe090fe40bea1750e9dee0ba236d6bc",
@@ -54,7 +54,7 @@
       "name": "metal_shank",
       "kind": "metal",
       "trianglesRaw": 9504,
-      "trianglesWeb": 3386,
+      "trianglesWeb": 9504,
       "boundsMm": [
         [
           -10.27,
@@ -69,7 +69,7 @@
       ]
     }
   ],
-  "trianglesWeb": 9350,
+  "trianglesWeb": 15468,
   "drawCalls": 3,
   "boundsMm": [
     [

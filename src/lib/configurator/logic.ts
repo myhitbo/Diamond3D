@@ -197,7 +197,7 @@ export function pickMetal(m: ModelDefinition, family: MetalFamily, titre: MetalT
  * Configuration dans l'adresse de la page : un lien partagé (WhatsApp, e-mail du devis) rouvre la même bague, sans compte.
  * Paramètres courts et lisibles ; aucune donnée personnelle, seulement les choix du configurateur.
  */
-const SLOT_PARAM = 'stone-';
+export const SLOT_PARAM = 'stone-';
 export const CONFIG_PARAMS = ['composition', 'metal', 'origin'] as const;
 
 /** Paramètres d'adresse qui décrivent la configuration (tous les choix, même ceux par défaut, pour qu'un lien reste stable). */

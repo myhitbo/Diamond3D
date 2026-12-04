@@ -174,3 +174,20 @@ export function sizeFitsHead(h: HeadDefinition, size: StoneSize): string | null 
 }
 
 export const metalName = (id: MetalId) => METALS[id].name;
+
+/**
+ * Message pré-rempli d'un bouton « sur demande » (EF-12), comme sur les bagues d'atelier (`buildRequestMessage`) : forme et pierre
+ * se cumulent. En « synthétique », si l'anneau porte des pierres, elles restent des diamants synthétiques. Rien pour une alliance.
+ */
+export function libraryRequestMessage(
+  t: { shapes: Record<string, string>; requestMessage: { shape: (s: string) => string; stone: (stone: string, shape?: string) => string; stones: Record<string, string>; labGrownOthers: string } },
+  c: LibraryConfig,
+  r: { shape?: string; stone?: string },
+): string | undefined {
+  if (!c.head) return undefined;
+  const shape = r.shape && t.shapes[r.shape];
+  if (!r.stone) return shape ? t.requestMessage.shape(shape) : undefined;
+  const text = t.requestMessage.stone(t.requestMessage.stones[r.stone], shape || undefined);
+  const sideStones = band(c.band)?.facts.pieces.some((p) => p.name === 'gem_side');
+  return r.stone !== 'colored-diamond' && c.origin === 'lab-grown' && sideStones ? `${text} ${t.requestMessage.labGrownOthers}` : text;
+}

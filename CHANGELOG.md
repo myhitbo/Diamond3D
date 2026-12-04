@@ -1,5 +1,17 @@
 # Historique
 
+## 2026-12-03 et 04 — Configurateur à éléments, lots 1 à 6 (branche `ishay/1-bibliotheque`, interrupteur fermé en production)
+
+- **Cahier du configurateur v1.0** (https://claude.ai/artifact/TxLHggenbDfxm5QZWM42P2), travail d'Ishay fait par Claude. Tout est servi seulement avec `NEXT_PUBLIC_LIBRARY_MODELS=1` (SEC-07) ; sans la variable, le site public est inchangé (tests « interrupteur fermé » dans `legal.spec.ts`).
+- **Bibliothèque et moteur** (lot 1) : sept éléments d'Avraham préparés par `npm run library:build`, modèle `lib-solitaire`, assemblage pur, `models:validate` étendu (ET-06, pénétration des griffes 0,000 mm).
+- **Page de la bague assemblée** (lot 2) : groupes forme, taille, serti, anneau, métal, origine (règles T-1 à T-5), adresse, partage vers la fiche, devis (DVS-01 à DVS-07, ligne TXT-04), échec de chargement d'un élément (EF-06), mention TXT-02.
+- **Images d'aperçu** (lot 3) : 161 JPEG 1080 × 1080 (`public/images/apercus/v1/`, manifeste incrémental), 7 affiches de `lib-solitaire`, planche `/fr/versions/apercus`. Gabarit validé par Avraham le 3/12. Sa réserve (facettes sur l'anneau pavé) venait de la simplification : `metal_shank` n'est plus simplifié.
+- **Fiche d'aperçu** (lot 4) : `/fr/apercu/<modèle>/<clé>`, `/en|he/preview/…` (ligne `apercu` de `TRANSLATED_SEGMENTS`), balises d'aperçu de lien, noindex, redirection d'une clé courte, avis d'option retirée.
+- **Bot** (lot 5) : `/catalogue/v1.json`, `/api/apercu` ; notices `docs/BOT_INTERFACE.md`, `docs/LIBRARY_PIPELINE.md`, `docs/PREVIEWS.md`.
+- **Défauts corrigés en route** : « Réessayer » après l'échec d'un élément ne relançait rien (cache de chargement indexé par la liste des fichiers) ; fuite de mémoire du moteur à chaque changement d'option (ombre de contact de drei et structure de lancer de rayons des pierres jamais libérées : 1 géométrie et jusqu'à 6 textures par changement ; `ContactShadow.tsx`, `GemMesh`). Ombre identique à l'ancienne (comparaison d'images). Ces deux corrections touchent aussi les bagues d'atelier.
+- **Intégration continue** : septième tâche « Bagues assemblées » (build avec l'interrupteur ouvert ; ordinateur, mobile, iPhone).
+- Textes du site à réaligner avant toute mise en ligne : `docs/configurateur/TEXTES_A_REALIGNER.md` (à Avraham et Alex).
+
 ## 2026-12-01 (fin) — Revérification des commits de l'autre compte et de l'autre session
 
 - **Commits contrôlés** (demande du propriétaire) : `fe93fc4` et `ca019e1` (autre compte Claude, 30/11 : rendu 3D revu, images fixes) et `eb18836` (autre session : réponses de l'atelier du 29/11, documents seulement). Rien à corriger ; un commentaire rectifié.

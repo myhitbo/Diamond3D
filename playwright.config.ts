@@ -11,7 +11,9 @@ export default defineConfig({
   testDir: 'tests/e2e',
   // Le mode « WhatsApp seul » demande un build fait avec le numéro WhatsApp et sans e-mail (en-tête de
   // tests/e2e/whatsapp-only.spec.ts) : ses tests ne sont lus que si `E2E_WHATSAPP_ONLY` est défini.
-  testIgnore: process.env.E2E_WHATSAPP_ONLY ? [] : ['**/whatsapp-only.spec.ts'],
+  // De même, les bagues assemblées demandent un build avec l'interrupteur ouvert (NEXT_PUBLIC_LIBRARY_MODELS=1) : leurs tests
+  // ne sont lus que si `E2E_LIBRARY` est défini (en-tête de tests/e2e/library.spec.ts).
+  testIgnore: [...(process.env.E2E_WHATSAPP_ONLY ? [] : ['**/whatsapp-only.spec.ts']), ...(process.env.E2E_LIBRARY ? [] : ['**/library*.spec.ts'])],
   timeout: 90_000,
   fullyParallel: false,
   workers: 1,

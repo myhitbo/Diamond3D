@@ -17,6 +17,13 @@ import { ElementRecipe, ElementFacts, ElementId, OWN_LICENSE, type PieceName } f
 import { BUDGETS, FINGER_54_INNER_DIAMETER_MM, PIECES_BY_TYPE, TOL } from '../../src/lib/library/contract';
 
 const ERROR = 0.0005; // erreur relative de simplification du métal, comme optimize-glb.mjs
+/**
+ * Pièces de métal gardées telles que livrées. L'anneau est la plus grande surface lisse de la bague : la simplification, qui ne
+ * regarde que les positions, y laisse de grands triangles dont les normales interpolées font des facettes dans les reflets
+ * (band-pave-18, 3/12 : 9 504 → 3 386 triangles, taches triangulaires sur le dessus ; lisse sans simplification, comme le rendu
+ * Cycles d'Avraham). Exception à ET-05 pour respecter REN-08 ; le budget FIC-11 reste contrôlé.
+ */
+const UNSIMPLIFIED = new Set(['metal_shank']);
 const MAX_SOURCE_BYTES = 10 * 1024 * 1024; // FIC-01
 
 export class ContractError extends Error {}
@@ -300,7 +307,7 @@ export async function buildElement(id: string, opts: { root?: string; write?: bo
     let web = 0;
     for (const prim of n.getMesh()!.listPrimitives()) {
       raw += prim.getIndices()!.getCount() / 3;
-      if (!n.getName().startsWith('gem_')) simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: 0, error: ERROR, lockBorder: true });
+      if (!n.getName().startsWith('gem_') && !UNSIMPLIFIED.has(n.getName())) simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: 0, error: ERROR, lockBorder: true });
       web += prim.getIndices()!.getCount() / 3;
     }
     stats[n.getName()] = { raw, web };

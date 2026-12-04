@@ -80,6 +80,21 @@ const PAGES: { name: string; urls: Partial<Record<Locale, string>>; status?: num
   { name: 'version C', urls: { fr: '/fr/versions/c', en: '/en/versions/c', he: '/he/versions/c' } },
   // Dix styles de boutons du configurateur à comparer (les dix peaux sont sur cette page, dont les cinq « en diamant »).
   { name: 'styles des boutons', urls: { fr: '/fr/versions/boutons', en: '/en/versions/boutons', he: '/he/versions/boutons' } },
+  // Bagues assemblées (cahier du configurateur, IMG-20, ACC-07) : servies seulement par un build fait avec l'interrupteur ouvert.
+  ...(process.env.E2E_LIBRARY
+    ? [
+        {
+          name: 'fiche d’aperçu',
+          urls: {
+            fr: '/fr/apercu/lib-solitaire/band-pave-18_head-oval-4_800x600_white-gold-18k_lab-grown',
+            en: '/en/preview/lib-solitaire/band-pave-18_head-oval-4_800x600_white-gold-18k_lab-grown',
+            he: '/he/preview/lib-solitaire/band-pave-18_head-oval-4_800x600_white-gold-18k_lab-grown',
+          },
+        },
+        { name: 'fiche d’aperçu, bague d’atelier', urls: { fr: '/fr/apercu/ring-002/solitaire_yellow-gold-14k_natural_marquise-16.5x8.5' } },
+        { name: 'planche des aperçus', urls: { fr: '/fr/versions/apercus' } },
+      ]
+    : []),
 ];
 
 const CONFIGURATOR: Record<Locale, string> = { fr: '/fr/configurateur/ring-001', en: '/en/configurator/ring-001', he: '/he/configurator/ring-001' };
@@ -143,8 +158,9 @@ test.describe('axe-core, WCAG 2.0 à 2.2, niveaux A et AA', () => {
       await expectNoViolations(page, `${locale} configurateur, devis avec erreurs`);
     });
 
-    // Autres modèles : des solitaires, sans choix de composition, avec le choix du modèle en tête du panneau.
-    for (const modelId of ['ring-002', 'ring-003']) {
+    // Autres modèles : des solitaires, sans choix de composition, avec le choix du modèle en tête du panneau. Bague assemblée
+    // (lib-solitaire) : avec l'interrupteur ouvert seulement (IMG-20, ACC-07).
+    for (const modelId of ['ring-002', 'ring-003', ...(process.env.E2E_LIBRARY ? ['lib-solitaire'] : [])]) {
       test(`configurateur du solitaire (${modelId}) : 3D chargée, devis ouvert (${locale})`, async ({ page }) => {
         await openConfigurator(page, locale, modelId);
         await openAllDetails(page);

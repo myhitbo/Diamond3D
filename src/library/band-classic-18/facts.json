@@ -3,7 +3,7 @@
   "id": "band-classic-18",
   "type": "band",
   "glb": "/models/library/band-classic-18/band-classic-18.glb",
-  "glbBytes": 20464,
+  "glbBytes": 47624,
   "source": {
     "file": "assets/library/originals/band-classic-18.glb",
     "sha256": "839e695c33f1025a2fd320be59b6f7b048c9bf88878654ef7c6a59c0c4ee6ac3",
@@ -18,7 +18,7 @@
       "name": "metal_shank",
       "kind": "metal",
       "trianglesRaw": 9504,
-      "trianglesWeb": 4264,
+      "trianglesWeb": 9504,
       "boundsMm": [
         [
           -10.27,
@@ -33,7 +33,7 @@
       ]
     }
   ],
-  "trianglesWeb": 4264,
+  "trianglesWeb": 9504,
   "drawCalls": 1,
   "boundsMm": [
     [

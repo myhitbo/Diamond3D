@@ -1,4 +1,4 @@
-import type { ConfigState, ModelDefinition } from '@/lib/configurator/schema';
+import type { AnyConfig, AnyModel } from '@/lib/configurator/share';
 import { configurationLines } from './request';
 
 /**
@@ -16,7 +16,7 @@ export function normalizeWhatsAppNumber(raw: string | undefined | null): string 
 
 export type WhatsAppFields = { name?: string; ringSize?: string; wantedDate?: string; budget?: string; surprise?: boolean; message?: string };
 
-export function buildWhatsAppMessage(model: ModelDefinition, state: ConfigState, f: WhatsAppFields, pageUrl?: string): string {
+export function buildWhatsAppMessage(model: AnyModel, state: AnyConfig, f: WhatsAppFields, pageUrl?: string): string {
   const clean = (s: string | undefined, max: number) => (s ?? '').replace(/\s+/g, ' ').trim().slice(0, max);
   const name = clean(f.name, 100);
   const ringSize = clean(f.ringSize, 40);

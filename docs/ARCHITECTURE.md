@@ -62,4 +62,15 @@ L'hébreu (RTL) est prévu : `dir` est déjà posé sur `<html>`, mais la mise e
 
 ## Ajouter un modèle
 
+Bague d'atelier : voir ci-dessous et `docs/MODEL_PIPELINE.md`. Bague assemblée à partir d'éléments : `docs/LIBRARY_PIPELINE.md`.
+
+### Bagues assemblées (cahier du configurateur, 3/12/2026)
+
+- Éléments (`src/library/<id>/` : `facts.json` généré, `definition.ts` à la main ; GLB dans `public/models/library/`), modèles assemblés (`src/models/lib-*/`), tailles de pierre (`src/config/stones.ts`). Registre des identifiants publiés : `src/library/published.json` (C-4).
+- Assemblage pur : `src/lib/configurator/assembly.ts` renvoie la liste des pièces (fichier, nœud, type, matrice) ; `Viewer.tsx` ne dessine que cette liste, pour les deux familles.
+- Clés, chemins d'image, adresses de fiche et résumé : un seul module, `src/lib/configurator/share.ts`.
+- Pages : configurateur (`LibraryConfigurator.tsx`), fiche d'aperçu (`src/app/[locale]/apercu/[modelId]/[key]`), planche (`/versions/apercus`). Bot : `src/lib/bot/` (`/api/apercu`, `/catalogue/v1.json`).
+- Interrupteur `NEXT_PUBLIC_LIBRARY_MODELS` (`src/config/library.ts`), lu à la construction.
+
+
 Voir [`MODEL_PIPELINE.md`](MODEL_PIPELINE.md). En résumé : recette JSON, `npm run models:extract`, `definition.ts`, une ligne dans `src/models/index.ts`, puis `npm run models:validate`.

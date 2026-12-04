@@ -69,7 +69,11 @@ describe('adresses traduites', () => {
       '/he/accessibilite',
       '/en/confidentialite',
       '/he/confidentialite',
+      // Fiche d'aperçu (cahier du configurateur, section 11) : modèle et clé après le segment.
+      '/en/apercu/:modelId/:key',
+      '/he/apercu/:modelId/:key',
     ]);
+    expect(rewrites).toContainEqual({ source: '/en/preview/:modelId/:key', destination: '/en/apercu/:modelId/:key' });
     expect(redirects).toContainEqual({ source: '/en/confidentialite', destination: '/en/privacy', permanent: false });
     // Aucune règle ne touche le français, et une redirection ne pointe jamais vers une autre source de redirection.
     for (const r of [...rewrites, ...redirects]) expect(r.source.startsWith('/fr/')).toBe(false);

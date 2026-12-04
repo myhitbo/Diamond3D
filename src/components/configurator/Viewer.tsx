@@ -3,7 +3,8 @@
 import { Component, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { Canvas, useThree } from '@react-three/fiber';
-import { CameraControls, ContactShadows, Environment, MeshRefractionMaterial, PerformanceMonitor, useGLTF } from '@react-three/drei';
+import { CameraControls, Environment, MeshRefractionMaterial, PerformanceMonitor, useGLTF } from '@react-three/drei';
+import ContactShadow from './ContactShadow';
 import { createStudioEnvironment } from './studioEnvironment';
 import type { ScenePiece } from '@/lib/configurator/assembly';
 import { instrumentRenderer, markReady, setProbe } from './debugProbe';
@@ -59,6 +60,8 @@ export type ViewerProps = {
   onQualityDrop?: () => void;
   /** Vrai pendant le téléchargement d'un élément, l'ancienne bague restant affichée (EF-04). */
   onPending?: (pending: boolean) => void;
+  /** Liste de pièces désormais à l'écran (tous ses fichiers chargés) : la même référence que celle passée dans `pieces`. */
+  onShown?: (pieces: ScenePiece[]) => void;
   /**
    * Échec du chargement d'un élément alors qu'une bague est déjà à l'écran (EF-06) : elle reste en place ; `retry` relance.
    * Au premier chargement, `errorFallback` remplace la scène, comme avant.
@@ -205,7 +208,7 @@ function Model({
         m.kind === 'metal' ? (
           <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={metalMat} />
         ) : quality === 'high' ? (
-          <mesh key={`${m.key}|${m.geometry.uuid}`} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false}>
+          <GemMesh key={`${m.key}|${m.geometry.uuid}`} name={m.key} geometry={m.geometry} matrix={m.matrix}>
             <MeshRefractionMaterial
               envMap={m.gem === 'center' ? envCenter : env}
               bounces={m.gem === 'center' ? GEM.centerBounces : GEM.paveBounces}
@@ -215,12 +218,31 @@ function Model({
               fastChroma
               toneMapped={false}
             />
-          </mesh>
+          </GemMesh>
         ) : (
           <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={gemFallback} />
         ),
       )}
     </group>
+  );
+}
+
+/**
+ * Pierre en rendu complet. `MeshRefractionMaterial` de drei calcule au montage la structure de lancer de rayons de la pierre
+ * (quatre textures de données) et ne la libère pas : chaque nouvelle taille de pierre en laissait quatre dans la mémoire du
+ * moteur (mesuré le 3/12 ; ET-10). Elle est libérée ici au démontage.
+ */
+function GemMesh({ children, ...props }: { name: string; geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; children: ReactNode }) {
+  const ref = useRef<THREE.Mesh>(null);
+  useEffect(() => {
+    // Matériau pris au montage : au démontage, R3F l'a déjà détaché de la pierre.
+    const material = ref.current?.material as { bvh?: { dispose?: () => void } } | undefined;
+    return () => material?.bvh?.dispose?.();
+  }, []);
+  return (
+    <mesh ref={ref} {...props} matrixAutoUpdate={false}>
+      {children}
+    </mesh>
   );
 }
 
@@ -368,15 +390,23 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
   const [initialError, setInitialError] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const wanted = props.pieces;
+  const wantedUrls = [...new Set(wanted.map((p) => p.url))].join(' ');
   const gemCache = useMemo<GemCache>(() => new Map(), []);
   useEffect(() => () => gemCache.forEach((g) => g.dispose()), [gemCache]);
 
-  const { onPending, onElementError } = props;
+  const { onPending, onElementError, onShown } = props;
   const pending = shown !== wanted;
   useEffect(() => onPending?.(shown !== null && pending), [pending, shown, onPending]);
+  useEffect(() => {
+    if (shown) onShown?.(shown);
+  }, [shown, onShown]);
   const onLoaded = useCallback((p: ScenePiece[]) => setShown(p), []);
   const retry = useCallback(() => {
-    for (const url of new Set(wanted.map((p) => p.url))) useGLTF.clear(url);
+    // Le cache des chargements est indexé par la liste entière des fichiers (`useGLTF(urls)` dans `Preload`) : un échec y reste
+    // tant que cette même liste n'est pas effacée. Les fichiers seuls aussi (chargements d'avant les listes).
+    const urls = [...new Set(wanted.map((p) => p.url))];
+    useGLTF.clear(urls);
+    for (const url of urls) useGLTF.clear(url);
     setInitialError(false);
     setAttempt((n) => n + 1);
   }, [wanted]);
@@ -406,7 +436,9 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
       {/* Ne bascule en rendu simplifié que si l'appareil reste nettement sous 24 images/s. */}
       <PerformanceMonitor bounds={() => [24, 50]} iterations={8} threshold={0.8} onDecline={props.onQualityDrop} />
       <Environment map={env.metal} environmentIntensity={1} />
-      <LoadBoundary key={attempt} onError={onError}>
+      {/* Remonté à chaque essai et à chaque nouvelle liste de fichiers : après un échec, revenir à la bague précédente (EF-06)
+          relance son chargement, déjà en cache. */}
+      <LoadBoundary key={`${attempt}|${wantedUrls}`} onError={onError}>
         <Suspense fallback={null}>
           <Preload pieces={wanted} onLoaded={onLoaded} />
         </Suspense>
@@ -428,17 +460,7 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
           {props.floor !== false && (
             <>
               {/* Ombre noire à 60 % : l'ancienne (#4a3b26 à 32 %) était plus claire que le fond de la scène, donc invisible. */}
-              <ContactShadows
-                key={shadowKey}
-                position={[0, props.shadowYMm, 0]}
-                scale={90}
-                far={30}
-                blur={2.6}
-                opacity={0.6}
-                resolution={512}
-                frames={1}
-                color="#000000"
-              />
+              <ContactShadow version={shadowKey} position={[0, props.shadowYMm, 0]} scale={90} far={30} blur={2.6} opacity={0.6} resolution={512} color="#000000" />
             </>
           )}
         </Suspense>

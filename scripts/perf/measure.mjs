@@ -1,6 +1,8 @@
 // Mesures de performance du configurateur (serveur de production local requis sur :3100).
 // Usage : CHROMIUM_PATH=… scripts/perf/serve-and-run.sh scripts/perf/measure.mjs [sortie.json]
-// Variables : RUNS (passes réussies par scénario, 3 par défaut), BASE_URL, CHROMIUM_PATH.
+// Variables : RUNS (passes réussies par scénario, 3 par défaut), BASE_URL, CHROMIUM_PATH, PAGE (page mesurée, sans paramètre ;
+// `/fr/configurateur/ring-001` par défaut ; par exemple `/fr/configurateur/lib-solitaire`, cahier du configurateur, PRF-03).
+// La fiche d'aperçu, sans 3D, se mesure avec scripts/perf/fiche.mjs (PRF-01, PRF-02).
 //
 // Limite importante : le rendu WebGL est logiciel (SwiftShader, sans GPU). Les images par
 // seconde mesurées ici sont donc un plancher très pessimiste, pas une mesure d'appareil réel.
@@ -21,6 +23,7 @@ const MAX_ATTEMPTS = RUNS + 2;
 /** Attente du modèle (180 s) + rotation (3 s) + marge. */
 const RUN_TIMEOUT_MS = 240_000;
 const out = process.argv[2];
+const PAGE = process.env.PAGE ?? '/fr/configurateur/ring-001';
 
 const SCENARIOS = [
   { name: 'ordinateur', context: { viewport: { width: 1440, height: 900 } }, cpu: 1, network: null, quality: 'high' },
@@ -71,7 +74,7 @@ async function measure(ctx, sc) {
   });
 
   const q = sc.quality === 'low' ? '&quality=low' : '';
-  await page.goto(`${BASE}/fr/configurateur/ring-001?debug=1${q}`, { waitUntil: 'commit' });
+  await page.goto(`${BASE}${PAGE}?debug=1${q}`, { waitUntil: 'commit' });
   await page.waitForFunction(() => window.__jr?.ready === true, null, { timeout: 180_000 });
   const timing = await page.evaluate(() => {
     const nav = performance.getEntriesByType('navigation')[0];
@@ -185,6 +188,7 @@ const results = [];
 const raw = [];
 const report = () => ({
   date: new Date().toISOString(),
+  page: PAGE,
   renderer: 'SwiftShader (logiciel, sans GPU)',
   durationS: Math.round((Date.now() - t0) / 1000),
   results,

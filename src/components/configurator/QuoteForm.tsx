@@ -3,9 +3,9 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ErrorSummary, FieldMessages, collectErrors, commonFieldError, fieldAria, photoFiles, scrollBehavior, useFieldErrors } from '@/components/site/FormFeedback';
 import type { Dict } from '@/i18n/dictionaries';
-import type { ConfigState, Locale } from '@/lib/configurator/schema';
-import { getModel } from '@/models';
-import { shareUrl } from '@/lib/configurator/logic';
+import type { Locale } from '@/lib/configurator/schema';
+import { getAnyModel } from '@/models';
+import { shareLink, type AnyConfig } from '@/lib/configurator/share';
 import { checkPhotos, PHOTO_LIMITS, type QuoteError } from '@/lib/quote/request';
 import { buildWhatsAppLink, buildWhatsAppMessage, isWhatsAppOnly, normalizeWhatsAppNumber } from '@/lib/quote/whatsapp';
 import { privacyPath } from '@/lib/routes';
@@ -42,7 +42,8 @@ export default function QuoteForm({
 }: {
   modelId: string;
   locale: Locale;
-  state: ConfigState;
+  /** Configuration d'une bague d'atelier ou d'une bague assemblée : le serveur la rejoue sur la définition (DVS-01). */
+  state: AnyConfig;
   t: Dict['quote'];
   /** Texte proposé pour le message (ex. forme de pierre demandée). N'écrase jamais ce que la personne a écrit. */
   suggestedMessage?: string;
@@ -116,11 +117,11 @@ export default function QuoteForm({
 
   /** Ouvre WhatsApp avec la configuration et les champs déjà saisis ; l'envoi reste à la main de la personne. */
   function openWhatsApp(form: HTMLFormElement) {
-    const model = getModel(modelId);
+    const model = getAnyModel(modelId);
     if (!WHATSAPP || !model) return;
     const data = new FormData(form);
     const get = (k: string) => String(data.get(k) ?? '');
-    const text = buildWhatsAppMessage(model, state, { name: get('name'), ringSize: get('ringSize'), wantedDate: get('wantedDate'), budget: get('budget'), surprise: get('surprise') === 'on', message: get('message') }, shareUrl(model, state, window.location.href));
+    const text = buildWhatsAppMessage(model, state, { name: get('name'), ringSize: get('ringSize'), wantedDate: get('wantedDate'), budget: get('budget'), surprise: get('surprise') === 'on', message: get('message') }, shareLink(locale, model, state, window.location.href));
     window.open(buildWhatsAppLink(WHATSAPP, text), '_blank', 'noopener');
   }
 

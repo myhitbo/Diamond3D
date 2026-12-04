@@ -23,6 +23,13 @@ export type DebugProbe = {
   cameraDistance: () => number;
   /** Angles de la caméra, en radians : azimut (autour du bijou) et angle polaire (0 : vue de dessus). */
   cameraAngles: () => { azimuth: number; polar: number };
+  /**
+   * Applique une configuration écrite comme les paramètres de l'adresse (`metal=…&band=…`), sans recharger la page : sert au
+   * script des images d'aperçu (`scripts/render/previews.ts`), qui photographie toutes les combinaisons dans la même scène.
+   */
+  apply: (query: string) => void;
+  /** Un élément est en cours de chargement (bague assemblée) : l'ancienne bague est encore à l'écran. */
+  pending: boolean;
 };
 
 declare global {
@@ -44,6 +51,8 @@ export function initProbe() {
     orbit: () => undefined,
     cameraDistance: () => NaN,
     cameraAngles: () => ({ azimuth: NaN, polar: NaN }),
+    apply: () => undefined,
+    pending: false,
   };
 }
 

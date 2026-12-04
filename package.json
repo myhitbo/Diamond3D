@@ -19,7 +19,8 @@
     "guides:gauge": "tsx scripts/guides/ring-gauge.ts",
     "models:retouch": "node scripts/models/retouch-published.mjs",
     "preview:build": "node scripts/preview/build-preview.mjs",
-    "render:posters": "scripts/perf/serve-and-run.sh node_modules/tsx/dist/cli.mjs scripts/render/posters.ts"
+    "render:posters": "scripts/perf/serve-and-run.sh node_modules/tsx/dist/cli.mjs scripts/render/posters.ts",
+    "render:previews": "scripts/perf/serve-and-run.sh node_modules/tsx/dist/cli.mjs scripts/render/previews.ts"
   },
   "dependencies": {
     "@react-three/drei": "10.7.9",

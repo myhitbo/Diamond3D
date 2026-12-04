@@ -1,10 +1,11 @@
 import { STONE_SIZES } from '../../config/stones';
 import { METALS } from '../../config/metals';
 import { DICTIONARIES, formatNumber } from '../../i18n/dictionaries';
-import { configuratorPath } from '../routes';
+import { TRANSLATED_SEGMENTS, configuratorPath } from '../routes';
+import { LIBRARY_ENABLED } from '../../config/library';
 import type { ConfigState, Locale, MetalId, ModelDefinition } from './schema';
 import type { LibraryConfig, LibraryModelDefinition, StoneSize } from '../library/schema';
-import { configToParams, defaultState, nominalCaratText } from './logic';
+import { configToParams, defaultState, nominalCaratText, shareUrl } from './logic';
 import { band, head, headOptions, libraryDefault, libraryToParams, sizeOptions, bandOptions } from './library';
 
 /*
@@ -28,7 +29,7 @@ export const PREVIEW_VERSION = 'v1';
 export const PREVIEW_DIR = `/images/apercus/${PREVIEW_VERSION}`;
 
 /** Segment public de la fiche d'aperçu, par langue (une ligne dans `TRANSLATED_SEGMENTS`). */
-export const PREVIEW_SEGMENT: Record<Locale, string> = { fr: 'apercu', en: 'preview', he: 'preview' };
+export const PREVIEW_SEGMENT: Record<Locale, string> = TRANSLATED_SEGMENTS.apercu.segments;
 
 const SEP = '_';
 
@@ -147,6 +148,16 @@ export function configuratorUrl(locale: Locale, m: AnyModel, c: AnyConfig, { quo
 /** Adresse absolue, sans barre finale en double. */
 export const absolute = (base: string, path: string) => `${base.replace(/\/$/, '')}${path}`;
 
+/**
+ * Lien donné par « Partager » et joint au devis (EF-14, DVS-04) : la fiche d'aperçu de la configuration. Interrupteur fermé
+ * (SEC-07), une bague d'atelier garde l'ancien lien du configurateur : le site public ne change pas.
+ * `pageUrl` : adresse de la page en cours (son origine sert de base).
+ */
+export function shareLink(locale: Locale, m: AnyModel, c: AnyConfig, pageUrl: string): string {
+  if (isLibrary(m) || LIBRARY_ENABLED) return absolute(new URL(pageUrl).origin, previewPagePath(locale, m, c));
+  return shareUrl(m, c as ConfigState, pageUrl);
+}
+
 /* ---------- Résumé (DVS-02, DVS-07) ---------- */
 
 const lowerFirst = (s: string, locale: Locale) => (locale === 'he' ? s : s.charAt(0).toLocaleLowerCase(locale) + s.slice(1));
@@ -213,4 +224,28 @@ export function summarize(m: AnyModel, c: AnyConfig, locale: Locale): Summary {
 export function summaryText(s: Summary): string {
   const text = [s.title, ...s.lines, s.mention].join('\n');
   return text.length <= 900 ? text : `${text.slice(0, 899)}…`;
+}
+
+/* ---------- Aperçu de lien (IMG-17) ---------- */
+
+const clip = (s: string, max: number) => (s.length <= max ? s : `${s.slice(0, max - 1).trimEnd()}…`);
+const valueOf = (line: string, locale: Locale) => line.slice(line.indexOf(DICTIONARIES[locale].colon) + DICTIONARIES[locale].colon.length);
+
+/**
+ * Textes de l'aperçu d'un lien de fiche : `og:title` (modèle et choix principaux, sans la marque, 70 caractères au plus) et
+ * `og:description` (80 caractères au plus). Tirés des lignes du résumé : aucun texte nouveau.
+ * Choix principaux : pierre centrale et métal d'une bague assemblée (l'anneau et le métal pour une alliance) ; composition et
+ * métal d'une bague d'atelier. Description : les autres lignes.
+ */
+export function shareTexts(m: AnyModel, c: AnyConfig, locale: Locale): { title: string; description: string; alt: string } {
+  const s = summarize(m, c, locale);
+  const values = s.lines.map((l) => valueOf(l, locale));
+  const metalIndex = s.lines.findIndex((l) => l.startsWith(`${DICTIONARIES[locale].library.metal}${DICTIONARIES[locale].colon}`));
+  const main = isLibrary(m) ? [values[(c as LibraryConfig).head ? 2 : 0], values[metalIndex]] : [values[0], values[metalIndex]];
+  const rest = values.filter((v) => !main.includes(v));
+  return {
+    title: clip([s.title, ...main].join(' · '), 70),
+    description: clip(rest.join(' · '), 80),
+    alt: DICTIONARIES[locale].library.previewImageAlt(s.title, s.lines.join(' ; ')),
+  };
 }

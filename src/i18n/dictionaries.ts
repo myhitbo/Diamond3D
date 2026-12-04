@@ -215,6 +215,10 @@ const fr = {
     sheetTitle: 'Images d’aperçu',
     sheetIntro: 'Toutes les images d’aperçu, classées par modèle, avec leur clé. Planche de contrôle non indexée.',
     sheetCount: (n: number) => `${n} image${n > 1 ? 's' : ''}`,
+    /** TXT-04 (DVS-03) : ligne du message à l'atelier pour une bague assemblée. Toujours en français, langue de l'atelier (DVS-05). */
+    /** Formes non proposées par une bague assemblée (EF-12) : la 3D ne change pas. */
+    otherShapesNote: 'Une autre forme demande un serti dédié, pas encore proposé ici : l’aperçu 3D ne change pas. Choisissez une forme pour la demander à l’atelier dans votre devis.',
+    atelierNote: 'Visuel d’illustration composé sur le site : ce n’est pas un fichier de fabrication.',
   },
 };
 
@@ -418,6 +422,9 @@ const en: Dict = {
     sheetTitle: 'Preview images',
     sheetIntro: 'All preview images, sorted by model, with their key. Unindexed check sheet.',
     sheetCount: (n: number) => `${n} image${n > 1 ? 's' : ''}`,
+    /** TXT-04 (DVS-03) : ligne du message à l'atelier pour une bague assemblée. Toujours en français, langue de l'atelier (DVS-05). */
+    otherShapesNote: 'Another shape needs its own setting, not offered here yet: the 3D preview does not change. Choose a shape to ask the workshop for it in your quote.',
+    atelierNote: 'Visuel d’illustration composé sur le site : ce n’est pas un fichier de fabrication.',
   },
 };
 
@@ -618,6 +625,9 @@ const he: Dict = {
     sheetTitle: 'תמונות תצוגה מקדימה',
     sheetIntro: 'כל תמונות התצוגה המקדימה, לפי דגם, עם המפתח שלהן. דף בקרה שאינו מאונדקס.',
     sheetCount: (n: number) => `${n} תמונות`,
+    /** TXT-04 (DVS-03) : ligne du message à l'atelier pour une bague assemblée. Toujours en français, langue de l'atelier (DVS-05). */
+    otherShapesNote: 'צורה אחרת דורשת שיבוץ ייעודי שעדיין אינו מוצע כאן: התצוגה התלת־ממדית אינה משתנה. בחרו צורה כדי לבקש אותה מהסדנה בבקשת הצעת המחיר.',
+    atelierNote: 'Visuel d’illustration composé sur le site : ce n’est pas un fichier de fabrication.',
   },
 };
 

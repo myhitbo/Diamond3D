@@ -1,9 +1,12 @@
 import { z } from 'zod';
 import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
-import { applyChange, configToParams, defaultState, metalWeightEstimateG, stoneSummary } from '@/lib/configurator/logic';
+import { applyChange, defaultState, metalWeightEstimateG, stoneSummary } from '@/lib/configurator/logic';
 import { configuratorPath } from '@/lib/routes';
 import { LOCALES, MetalId, type ConfigState, type Locale, type ModelDefinition } from '@/lib/configurator/schema';
+import type { LibraryConfig, LibraryModelDefinition } from '@/lib/library/schema';
+import { libraryFromParams, libraryToParams, sameConfig } from '@/lib/configurator/library';
+import { isLibrary, shareLink, summarize, type AnyConfig, type AnyModel } from '@/lib/configurator/share';
 
 /* ---------- Limites (une seule source pour le formulaire et le serveur) ---------- */
 
@@ -17,12 +20,21 @@ export const PHOTO_LIMITS = {
 
 /* ---------- Schéma de la demande ---------- */
 
-const ConfigInput = z.object({
+const WorkshopInput = z.object({
   composition: z.string().max(64),
   metal: MetalId,
   stones: z.record(z.string().max(64), z.string().max(64)),
   diamondOrigin: z.enum(['natural', 'lab-grown']),
 });
+/** Bague assemblée (DVS-01) : anneau, tête, taille, métal, origine ; `null` pour une alliance sans tête ou sans origine. */
+const LibraryInput = z.strictObject({
+  band: z.string().max(64),
+  head: z.string().max(64).nullable(),
+  stoneSize: z.string().max(16).nullable(),
+  metal: MetalId,
+  origin: z.enum(['natural', 'lab-grown']).nullable(),
+});
+const ConfigInput = z.union([LibraryInput, WorkshopInput]);
 
 export const QuoteFields = z.object({
   modelId: z.string().regex(/^[a-z0-9-]+$/).max(64),
@@ -98,32 +110,52 @@ export function checkPhotos(photos: PhotoMeta[]): QuoteError | null {
  * Valide une demande. La configuration reçue est rejouée sur la définition du modèle :
  * toute valeur non prévue (composition, métal, pierre) est refusée.
  */
-export function parseQuote(
+export type ConfigOf<M extends AnyModel> = M extends LibraryModelDefinition ? LibraryConfig : ConfigState;
+
+export function parseQuote<M extends AnyModel>(
   raw: Record<string, unknown>,
-  getModel: (id: string) => ModelDefinition | undefined,
-): { ok: true; fields: QuoteFields; model: ModelDefinition; state: ConfigState } | { ok: false; error: QuoteError } {
+  getModel: (id: string) => M | undefined,
+): { ok: true; fields: QuoteFields; model: M; state: ConfigOf<M> } | { ok: false; error: QuoteError } {
   const parsed = QuoteFields.safeParse(raw);
   if (!parsed.success) {
     return { ok: false, error: { code: 'invalid', fields: [...new Set(parsed.error.issues.map((i) => String(i.path[0])))] } };
   }
   const model = getModel(parsed.data.modelId);
   if (!model) return { ok: false, error: { code: 'unknown_model' } };
-  const base = defaultState(model);
-  const state = applyChange(model, base, parsed.data.config);
+  const cfg = parsed.data.config;
+  if (isLibrary(model)) {
+    // Rejouée sur la définition (T-4) : toute valeur non prévue, retirée ou incohérente remplace la valeur reçue, donc refus.
+    if (!('band' in cfg)) return { ok: false, error: { code: 'invalid_config' } };
+    const input = cfg as LibraryConfig;
+    const replayed = libraryFromParams(model, libraryToParams(input));
+    if (!sameConfig(replayed, input)) return { ok: false, error: { code: 'invalid_config' } };
+    return { ok: true, fields: parsed.data, model, state: replayed as ConfigOf<M> };
+  }
+  if (!('composition' in cfg)) return { ok: false, error: { code: 'invalid_config' } };
+  const base = defaultState(model as ModelDefinition);
+  const state = applyChange(model as ModelDefinition, base, cfg);
   const same =
-    state.composition === parsed.data.config.composition &&
-    state.metal === parsed.data.config.metal &&
-    state.diamondOrigin === parsed.data.config.diamondOrigin &&
-    Object.keys(parsed.data.config.stones).every((k) => model.stoneSlots.some((s) => s.id === k)) &&
-    Object.entries(state.stones).every(([k, v]) => parsed.data.config.stones[k] === v);
+    state.composition === cfg.composition &&
+    state.metal === cfg.metal &&
+    state.diamondOrigin === cfg.diamondOrigin &&
+    Object.keys(cfg.stones).every((k) => (model as ModelDefinition).stoneSlots.some((s) => s.id === k)) &&
+    Object.entries(state.stones).every(([k, v]) => cfg.stones[k] === v);
   if (!same) return { ok: false, error: { code: 'invalid_config' } };
-  return { ok: true, fields: parsed.data, model, state };
+  return { ok: true, fields: parsed.data, model, state: state as ConfigOf<M> };
 }
 
 /* ---------- Contenu de l'e-mail (toujours en français pour l'atelier) ---------- */
 
-/** Récapitulatif recalculé côté serveur à partir du modèle, jamais repris du navigateur. */
-export function configurationLines(model: ModelDefinition, state: ConfigState): string[] {
+/** Ligne imposée dans tout message à l'atelier pour une bague assemblée (DVS-03, TXT-04 ; français seulement). */
+export const LIBRARY_ATELIER_NOTE = () => DICTIONARIES.fr.library.atelierNote;
+
+/**
+ * Récapitulatif recalculé côté serveur à partir du modèle, jamais repris du navigateur. Bague assemblée : les lignes du résumé
+ * (DVS-02, mêmes que la fiche et le bot, DVS-07), puis TXT-04 ; pas de poids du métal (EF-11).
+ */
+export function configurationLines(model: AnyModel, config: AnyConfig): string[] {
+  if (isLibrary(model)) return [`Modèle : ${model.name.fr} (${model.id})`, ...summarize(model, config, 'fr').lines, LIBRARY_ATELIER_NOTE()];
+  const state = config as ConfigState;
   const t = DICTIONARIES.fr;
   const comp = model.compositions.find((c) => c.id === state.composition)!;
   const lines = [
@@ -147,14 +179,17 @@ export function configurationLines(model: ModelDefinition, state: ConfigState): 
 }
 
 export function buildQuoteEmail(
-  model: ModelDefinition,
-  state: ConfigState,
+  model: AnyModel,
+  state: AnyConfig,
   f: QuoteFields,
   photos: PhotoMeta[],
   siteUrl?: string,
 ): { subject: string; text: string } {
   const lang: Record<Locale, string> = { fr: 'français', en: 'anglais', he: 'hébreu' };
-  const comp = model.compositions.find((c) => c.id === state.composition)!;
+  // Objet : modèle, puis composition (bague d'atelier) ou anneau (bague assemblée), métal et nom du client.
+  const variant = isLibrary(model)
+    ? summarize(model, state, 'fr').lines[0].replace(/^[^:]+ : /, '')
+    : (model as ModelDefinition).compositions.find((c) => c.id === (state as ConfigState).composition)!.name.fr;
   const text = [
     'Nouvelle demande de devis',
     '',
@@ -171,7 +206,8 @@ export function buildQuoteEmail(
     '',
     '— Configuration —',
     ...configurationLines(model, state),
-    ...(siteUrl ? [`Page : ${siteUrl.replace(/\/$/, '')}${configuratorPath(f.locale, model.id)}?${configToParams(model, state)}`] : []),
+    // Lien de la fiche d'aperçu (DVS-04) ; interrupteur fermé, l'ancien lien du configurateur pour une bague d'atelier.
+    ...(siteUrl ? [`Page : ${shareLink(f.locale, model, state, `${siteUrl.replace(/\/$/, '')}${configuratorPath(f.locale, model.id)}`)}`] : []),
     `Configuration brute : ${JSON.stringify(state)}`,
     '',
     '— Message —',
@@ -182,6 +218,6 @@ export function buildQuoteEmail(
     '',
     'Répondre directement à cet e-mail pour écrire au client.',
   ].join('\n');
-  const subject = `Devis ${model.name.fr} · ${comp.name.fr} · ${METALS[state.metal].name.fr} — ${f.name}`;
+  const subject = `Devis ${model.name.fr} · ${variant} · ${METALS[state.metal].name.fr} — ${f.name}`;
   return { subject: subject.replace(/[\r\n]+/g, ' '), text };
 }

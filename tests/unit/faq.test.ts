@@ -1,3 +1,4 @@
+import { VAT_NOTICE } from '@/config/business';
 import { describe, expect, it } from 'vitest';
 import { FAQ, allFaqItems } from '@/content/faq';
 import { LOCALES } from '@/lib/configurator/schema';
@@ -24,10 +25,14 @@ describe('FAQ', () => {
     }
   });
 
-  it('aucun prix de bijou : seuls les montants communiqués par l’atelier pour la mise à taille et la livraison (16/11)', () => {
+  it('aucun prix de bijou : seuls les montants communiqués par l’atelier pour la mise à taille et la livraison (16/11), et le plafond légal de l’osek patour', () => {
     for (const i of allFaqItems())
       for (const l of LOCALES)
-        for (const p of i.a[l]) if (/[€$₪]/.test(p)) expect(['mise-a-taille', 'livraison'], `${i.id} : ${p}`).toContain(i.id);
+        for (const p of i.a[l]) {
+          // Réponse « prix » : le seul montant permis est le plafond de chiffre d'affaires cité par la mention de TVA (5/12).
+          const text = i.id === 'prix' ? p.replace(VAT_NOTICE.exempt[l], '') : p;
+          if (/[€$₪]/.test(text)) expect(['mise-a-taille', 'livraison'], `${i.id} : ${p}`).toContain(i.id);
+        }
   });
 
   it('le mot « laboratoire » ne qualifie jamais un diamant en français (décret 2002-65)', () => {

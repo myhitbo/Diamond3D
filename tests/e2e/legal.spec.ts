@@ -16,12 +16,15 @@ const PAGES = [
   { url: '/fr/confidentialite', lang: 'fr', dir: 'ltr', h1: 'Politique de confidentialité', todo: '[à compléter :', marks: 3, alt: { en: '/en/privacy', he: '/he/privacy' } },
   { url: '/en/privacy', lang: 'en', dir: 'ltr', h1: 'Privacy policy', todo: '[to be completed:', marks: 3, alt: { fr: '/fr/confidentialite', he: '/he/privacy' } },
   { url: '/he/privacy', lang: 'he', dir: 'rtl', h1: 'מדיניות פרטיות', todo: '[להשלמה:', marks: 3, alt: { fr: '/fr/confidentialite', en: '/en/privacy' } },
+  { url: '/fr/cgv', lang: 'fr', dir: 'ltr', h1: 'Conditions générales de vente', todo: '[à compléter :', marks: 5, alt: { en: '/en/terms', he: '/he/terms' } },
+  { url: '/en/terms', lang: 'en', dir: 'ltr', h1: 'Terms of sale', todo: '[to be completed:', marks: 5, alt: { fr: '/fr/cgv', he: '/he/terms' } },
+  { url: '/he/terms', lang: 'he', dir: 'rtl', h1: 'תנאי מכירה', todo: '[להשלמה:', marks: 5, alt: { fr: '/fr/cgv', en: '/en/terms' } },
 ];
 
 const FOOTER = {
-  fr: { accessibility: ['Déclaration d’accessibilité', '/fr/accessibilite'], privacy: ['Politique de confidentialité', '/fr/confidentialite'] },
-  en: { accessibility: ['Accessibility statement', '/en/accessibility'], privacy: ['Privacy policy', '/en/privacy'] },
-  he: { accessibility: ['הצהרת נגישות', '/he/accessibility'], privacy: ['מדיניות פרטיות', '/he/privacy'] },
+  fr: { accessibility: ['Déclaration d’accessibilité', '/fr/accessibilite'], privacy: ['Politique de confidentialité', '/fr/confidentialite'], terms: ['Conditions générales de vente', '/fr/cgv'] },
+  en: { accessibility: ['Accessibility statement', '/en/accessibility'], privacy: ['Privacy policy', '/en/privacy'], terms: ['Terms of sale', '/en/terms'] },
+  he: { accessibility: ['הצהרת נגישות', '/he/accessibility'], privacy: ['מדיניות פרטיות', '/he/privacy'], terms: ['תנאי מכירה', '/he/terms'] },
 } as const;
 
 test('pages légales en français, anglais et hébreu : 200, titre, langue, badge, marques « à compléter », pied de page', async ({ page }) => {
@@ -57,6 +60,8 @@ test('adresses françaises sous /en et /he : redirection vers l’adresse tradui
     ['/he/accessibilite', '/he/accessibility'],
     ['/en/confidentialite', '/en/privacy'],
     ['/he/confidentialite', '/he/privacy'],
+    ['/en/cgv', '/en/terms'],
+    ['/he/cgv', '/he/terms'],
   ];
   for (const [from, to] of cases) {
     const res = await request.get(from, { maxRedirects: 0 });
@@ -198,4 +203,22 @@ test('interrupteur fermé (SEC-07) : ni adresse du bot, ni catalogue', async ({ 
   test.skip(!!process.env.E2E_LIBRARY, 'Build avec l’interrupteur ouvert.');
   expect((await request.get('/api/apercu?model=ring-001&locale=fr')).status()).toBe(404);
   expect((await request.get('/catalogue/v1.json')).status()).toBe(404);
+});
+
+test('FAQ : les conditions générales de vente sont annoncées au-dessus du titre « Questions fréquentes »', async ({ page }) => {
+  for (const [url, label, href] of [
+    ['/fr/faq', 'Lire les conditions générales de vente', '/fr/cgv'],
+    ['/en/faq', 'Read the terms of sale', '/en/terms'],
+    ['/he/faq', 'לקריאת תנאי המכירה', '/he/terms'],
+  ]) {
+    await page.goto(url);
+    const link = page.getByRole('main').getByRole('link', { name: label, exact: true });
+    await expect(link).toHaveAttribute('href', href);
+    const h1 = page.getByRole('heading', { level: 1 });
+    expect((await link.boundingBox())!.y, url).toBeLessThan((await h1.boundingBox())!.y);
+  }
+  await page.goto('/fr/faq');
+  await page.getByRole('link', { name: 'Lire les conditions générales de vente' }).click();
+  await expect(page).toHaveURL(/\/fr\/cgv$/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Conditions générales de vente');
 });

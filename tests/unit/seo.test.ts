@@ -49,11 +49,14 @@ describe('plan du site', () => {
         '/fr/confidentialite',
         '/en/privacy',
         '/he/privacy',
+        '/fr/cgv',
+        '/en/terms',
+        '/he/terms',
       ]),
     );
     // 3 accueils, un configurateur par modèle et par langue, 3 transformations, 3 FAQ, 2 listes de guides,
-    // 3 déclarations d'accessibilité, 3 politiques de confidentialité, 6 guides en français et 6 en anglais.
-    expect(urls).toHaveLength(17 + 3 * Object.keys(MODELS).length + GUIDE_LOCALES.length * GUIDES.fr.length);
+    // 3 déclarations d'accessibilité, 3 politiques de confidentialité, 3 conditions de vente, 6 guides en français et 6 en anglais.
+    expect(urls).toHaveLength(20 + 3 * Object.keys(MODELS).length + GUIDE_LOCALES.length * GUIDES.fr.length);
     expect(new Set(urls).size).toBe(urls.length);
   });
 
@@ -61,7 +64,7 @@ describe('plan du site', () => {
     for (const u of urls) {
       expect(u).not.toMatch(/^\/he\/guides/);
       expect(u).not.toMatch(/diagnostic/);
-      expect(u).not.toMatch(/^\/(en|he)\/(configurateur|accessibilite|confidentialite)/);
+      expect(u).not.toMatch(/^\/(en|he)\/(configurateur|accessibilite|confidentialite|cgv)/);
       expect(u).not.toMatch(/^\/api/);
       expect(u).not.toMatch(/\/$/);
     }

@@ -25,6 +25,7 @@ export const SITEMAP_PAGES: { path: string; locales: readonly Locale[] }[] = [
   // Adresses traduites hors du français (`/en/accessibility`, `/he/privacy`) : `languageAlternates` les donne.
   { path: '/accessibilite', locales: LOCALES },
   { path: '/confidentialite', locales: LOCALES },
+  { path: '/cgv', locales: LOCALES },
 ];
 
 /** Chaque page dans chaque langue, avec l'adresse des autres langues (`hreflang`, la page elle-même comprise). */

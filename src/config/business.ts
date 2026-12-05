@@ -1,7 +1,8 @@
 import type { Locale } from '@/lib/configurator/schema';
 
 /**
- * Informations sur l'entreprise affichées par les pages légales (déclaration d'accessibilité, politique de confidentialité).
+ * Informations sur l'entreprise affichées par les pages légales (déclaration d'accessibilité, politique de confidentialité,
+ * conditions générales de vente).
  *
  * À REMPLIR AVANT LA VENTE (voir TODO.md et les questions 67 à 79 de `docs/QUESTIONS_ATELIER.md`). Remplis le 16/11 d'après
  * l'atelier : nom, numéro, téléphone, paiement, livraison ; le 1/12 : titulaire, adresse, contact d'accessibilité, accès au
@@ -29,12 +30,36 @@ export const vatStatus: VatStatus = 'exempt';
 /** TVA israélienne depuis le 1/1/2025 (18 %). */
 export const VAT_RATE_PERCENT = 18;
 
-/** Mention de TVA selon le statut, dans chaque langue. */
+/**
+ * Plafond de chiffre d'affaires annuel de l'osek patour, en ₪ (définition de « עוסק פטור », article 1 de la loi sur la TVA),
+ * revalorisé chaque 1er janvier selon l'indice des prix (article 126). 122 833 ₪ au 1/1/2026 (tableau « סכומים ושיעורים
+ * במע״מ » de l'autorité fiscale, gov.il/he/pages/vat-rate-amount-new, et texte de l'article 1 sur Nevo, lus le 5/12/2026).
+ * À METTRE À JOUR CHAQUE JANVIER, avec `VAT_EXEMPT_CEILING_YEAR`.
+ */
+export const VAT_EXEMPT_CEILING_ILS = 122_833;
+export const VAT_EXEMPT_CEILING_YEAR = 2026;
+
+const ceiling: Record<Locale, string> = {
+  fr: new Intl.NumberFormat('fr-FR').format(VAT_EXEMPT_CEILING_ILS).replace(/\u202f/g, '\u00a0'),
+  en: new Intl.NumberFormat('en-GB').format(VAT_EXEMPT_CEILING_ILS),
+  he: new Intl.NumberFormat('he-IL').format(VAT_EXEMPT_CEILING_ILS),
+};
+
+/**
+ * Mention de TVA selon le statut, dans chaque langue. Version « exempt » développée le 5/12 (remarque d'Alex : « expliquer
+ * plus pourquoi il n'y a pas de TVA », « citer la loi ») ; textes vérifiés le 5/12/2026 :
+ * - loi sur la TVA (חוק מס ערך מוסף, התשל״ו-1975), article 1 : « עוסק פטור – עוסק שמחזור העסקאות שלו בכל עסקיו אינו עולה
+ *   על 122,833 שקלים חדשים לשנה » ; article 31 : « אלה עסקאות הפטורות ממס: […] (3) עסקאות של עוסק פטור » (sauf immeubles
+ *   et certains équipements, sans objet ici) ;
+ * - autorité fiscale, guide du nouveau commerçant (gov.il/he/pages/vat-to-the-new-dealer) : l'osek patour est dispensé de
+ *   l'impôt, n'a pas le droit d'émettre de facture fiscale (חשבונית מס), seulement des reçus, et ne déduit pas la TVA de ses
+ *   achats.
+ */
 export const VAT_NOTICE: Record<VatStatus, Record<Locale, string>> = {
   exempt: {
-    fr: 'L’atelier est osek patour (עוסק פטור) : il ne facture pas de TVA, aucune TVA ne s’ajoute au prix du devis.',
-    en: 'The workshop is a VAT-exempt dealer (עוסק פטור): it does not charge VAT, and no VAT is added to the quoted price.',
-    he: 'הסדנה היא עוסק פטור: היא אינה גובה מע״מ, ולא מתווסף מע״מ למחיר שבהצעת המחיר.',
+    fr: `Pourquoi il n’y a pas de TVA : l’atelier est osek patour (עוסק פטור) : il ne facture pas de TVA. C’est le statut que la loi israélienne de 1975 sur la TVA (חוק מס ערך מוסף) donne au commerçant dont le chiffre d’affaires annuel ne dépasse pas un plafond, ${ceiling.fr} ₪ en ${VAT_EXEMPT_CEILING_YEAR} (article 1 de la loi). Ses ventes sont exonérées de TVA (article 31, alinéa 3). Il n’émet donc pas de facture fiscale (חשבונית מס), seulement une facture et un reçu, et ne récupère pas non plus la TVA payée sur ses propres achats. Aucune TVA ne s’ajoute au prix du devis : c’est le prix final.`,
+    en: `Why there is no VAT: the workshop is a VAT-exempt dealer (עוסק פטור): it does not charge VAT. This is the status Israel’s Value Added Tax Law of 1975 (חוק מס ערך מוסף) gives a trader whose annual turnover does not exceed a ceiling, ₪${ceiling.en} in ${VAT_EXEMPT_CEILING_YEAR} (section 1 of the Law). Its sales are exempt from VAT (section 31(3)). It therefore issues no tax invoice (חשבונית מס), only an invoice and a receipt, and it cannot reclaim the VAT it pays on its own purchases either. No VAT is added to the quoted price: it is the final price.`,
+    he: `למה אין מע״מ: הסדנה היא עוסק פטור, ואינה גובה מע״מ. זה המעמד שחוק מס ערך מוסף, התשל״ו–1975, נותן לעוסק שמחזור העסקאות השנתי שלו אינו עולה על תקרה, ${ceiling.he} ₪ בשנת ${VAT_EXEMPT_CEILING_YEAR} (סעיף 1 לחוק). העסקאות שלו פטורות ממס (סעיף 31(3)). לכן הוא אינו מוציא חשבונית מס, אלא חשבונית עסקה וקבלה בלבד, וגם אינו מקזז את המע״מ ששילם על רכישותיו. לא מתווסף מע״מ למחיר שבהצעת המחיר: זהו המחיר הסופי.`,
   },
   registered: {
     fr: `Le prix du devis comprend la TVA (${VAT_RATE_PERCENT} %).`,
@@ -62,7 +87,9 @@ export type BusinessField =
   | 'vatNotice'
   | 'quoteValidity'
   | 'warranty'
-  | 'cancellation';
+  | 'cancellation'
+  | 'transportRisk'
+  | 'governingLaw';
 
 export const BUSINESS: Record<BusinessField, BusinessValue> = {
   /**
@@ -152,6 +179,14 @@ export const BUSINESS: Record<BusinessField, BusinessValue> = {
   warranty: null,
   /** Droit d'annulation et ses exceptions (bijou fabriqué sur mesure) : rédaction de l'avocat. */
   cancellation: null,
+  /**
+   * Qui porte le risque de perte ou de vol pendant le transport vers le client, et l'assurance (conditions de vente, 5/12).
+   * Atelier (16/11) : envoi organisé par le client, assurance à sa charge ; envoi international organisé par l'atelier, assuré
+   * par lui. Pour le coursier en Israël, rien n'a été dit : question 47 de `docs/juridique/DOSSIER_AVOCAT_IL.md`.
+   */
+  transportRisk: null,
+  /** Droit applicable, tribunal compétent et langue qui fait foi (conditions de vente, 5/12) : à fixer par l'avocat. */
+  governingLaw: null,
 };
 
 /** Libellé de chaque information, affiché dans la marque « à compléter » tant qu'elle manque. */
@@ -183,6 +218,16 @@ export const BUSINESS_LABELS: Record<BusinessField, Record<Locale, string>> = {
   quoteValidity: { fr: 'durée de validité d’un devis', en: 'how long a quote remains valid', he: 'תוקף הצעת המחיר' },
   warranty: { fr: 'garantie', en: 'warranty', he: 'אחריות' },
   cancellation: { fr: 'droit d’annulation, rédigé par l’avocat', en: 'cancellation rights, to be drafted by the lawyer', he: 'זכות הביטול, בנוסח עורך הדין' },
+  transportRisk: {
+    fr: 'qui porte le risque de perte pendant le transport, et l’assurance, à fixer avec l’avocat',
+    en: 'who bears the risk of loss in transit, and insurance, to be set with the lawyer',
+    he: 'מי נושא בסיכון אובדן במהלך ההובלה, והביטוח, ייקבע עם עורך הדין',
+  },
+  governingLaw: {
+    fr: 'droit applicable, tribunal compétent et version linguistique qui fait foi, à fixer par l’avocat',
+    en: 'governing law, competent court and which language version prevails, to be set by the lawyer',
+    he: 'הדין החל, בית המשפט המוסמך ואיזה נוסח לשוני גובר, ייקבע על ידי עורך הדין',
+  },
 };
 
 /** Marque visible d'une information manquante. */

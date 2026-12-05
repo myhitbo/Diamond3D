@@ -72,6 +72,7 @@ const PAGES: { name: string; urls: Partial<Record<Locale, string>>; status?: num
   ...GUIDE_PAGES,
   { name: 'déclaration d’accessibilité', urls: { fr: '/fr/accessibilite', en: '/en/accessibility', he: '/he/accessibility' } },
   { name: 'confidentialité', urls: { fr: '/fr/confidentialite', en: '/en/privacy', he: '/he/privacy' } },
+  { name: 'conditions de vente', urls: { fr: '/fr/cgv', en: '/en/terms', he: '/he/terms' } },
   { name: '404', urls: { fr: '/fr/page-inexistante', en: '/en/page-inexistante', he: '/he/page-inexistante' }, status: 404 },
   // Trois versions de l'accueil à comparer (bague 3D pilotée par le défilement ; sans WebGL, un rendu fixe la remplace).
   { name: 'versions', urls: { fr: '/fr/versions', en: '/en/versions', he: '/he/versions' } },

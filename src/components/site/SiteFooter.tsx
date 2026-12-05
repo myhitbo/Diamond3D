@@ -3,7 +3,7 @@ import Monogram from './Monogram';
 import { DICTIONARIES } from '@/i18n/dictionaries';
 import type { Locale } from '@/lib/configurator/schema';
 import { isGuideLocale } from '@/content/guides/types';
-import { accessibilityPath, configuratorPath, privacyPath } from '@/lib/routes';
+import { accessibilityPath, configuratorPath, privacyPath, termsPath } from '@/lib/routes';
 import { normalizeWhatsAppNumber } from '@/lib/quote/whatsapp';
 
 // Coordonnées de l'atelier (variables publiques, fixées au build). Chacune n'apparaît que si elle est renseignée.
@@ -29,6 +29,7 @@ export default function SiteFooter({ locale }: { locale: Locale }) {
         <Link href={configuratorPath(locale)}>{t.navConfigurator}</Link>
         <Link href={`/${locale}/transformation`}>{t.navTransformation}</Link>
         {isGuideLocale(locale) && <Link href={`/${locale}/guides`}>{t.navGuides}</Link>}
+        <Link href={termsPath(locale)}>{t.navTerms}</Link>
         <Link href={`/${locale}/faq`}>{t.navFaqShort}</Link>
         <Link href={accessibilityPath(locale)}>{t.navAccessibility}</Link>
         <Link href={privacyPath(locale)}>{t.navPrivacy}</Link>

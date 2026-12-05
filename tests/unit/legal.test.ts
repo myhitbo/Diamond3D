@@ -2,7 +2,7 @@ import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BUSINESS, BUSINESS_LABELS, businessText, missingBusinessFields, type BusinessField } from '@/config/business';
-import { ACCESSIBILITY, ACCESSIBILITY_STATUS, ACCESSIBILITY_UPDATED, PRIVACY, PRIVACY_UPDATED, sectionTexts, tokensOf, type LegalPage } from '@/content/legal';
+import { ACCESSIBILITY, ACCESSIBILITY_STATUS, ACCESSIBILITY_UPDATED, PRIVACY, PRIVACY_UPDATED, TERMS, TERMS_UPDATED, sectionTexts, tokensOf, type LegalPage } from '@/content/legal';
 import { LOCALES } from '@/lib/configurator/schema';
 import { defaultState } from '@/lib/configurator/logic';
 import { MAX_PER_WINDOW, WINDOW_MS } from '@/lib/quote/rateLimit';
@@ -10,7 +10,7 @@ import { PHOTO_LIMITS, QuoteFields } from '@/lib/quote/request';
 import { TransformationFields } from '@/lib/quote/transformation';
 import { MODELS } from '@/models';
 
-const PAGES: Record<string, Record<(typeof LOCALES)[number], LegalPage>> = { accessibilité: ACCESSIBILITY, confidentialité: PRIVACY };
+const PAGES: Record<string, Record<(typeof LOCALES)[number], LegalPage>> = { accessibilité: ACCESSIBILITY, confidentialité: PRIVACY, 'conditions de vente': TERMS };
 
 describe('pages légales : les trois langues se suivent', () => {
   for (const [name, page] of Object.entries(PAGES)) {
@@ -127,11 +127,32 @@ describe('politique de confidentialité : conforme au code', () => {
   });
 });
 
+describe('conditions générales de vente : brouillon fidèle à la FAQ', () => {
+  const fr = TERMS.fr.sections.flatMap(sectionTexts).join(' ');
+
+  it('les points juridiques restent à compléter tant que l’avocat ne les a pas fixés', () => {
+    for (const f of ['cancellation', 'warranty', 'quoteValidity', 'transportRisk', 'governingLaw'] as const) {
+      expect(BUSINESS[f], f).toBeNull();
+      expect(fr, f).toContain(`{${f}}`);
+    }
+  });
+
+  it('reprend les engagements déjà publiés : délai, paiement intégral, mise à taille, poids du métal', () => {
+    expect(fr).toContain('14 jours ouvrés');
+    expect(fr).toContain('se paie intégralement à la commande');
+    expect(fr).toContain('La première mise à taille est offerte pendant la première année');
+    expect(fr).toContain('± 5 %');
+    // Décret 2002-65 : « synthétique », jamais « de laboratoire ».
+    expect(fr).not.toMatch(/de laboratoire|véritable|vrai diamant/);
+  });
+});
+
 describe('déclaration d’accessibilité : état de conformité', () => {
   it('dates cohérentes ; un résultat « partiel » ou « conforme » s’appuie sur des résultats', () => {
     expect(ACCESSIBILITY_STATUS.checkedOn).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     expect(ACCESSIBILITY_STATUS.checkedOn <= ACCESSIBILITY_UPDATED).toBe(true);
     expect(PRIVACY_UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+    expect(TERMS_UPDATED).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     if (ACCESSIBILITY_STATUS.conformance !== 'not-evaluated') expect(ACCESSIBILITY_STATUS.results.length).toBeGreaterThan(0);
     for (const item of [...ACCESSIBILITY_STATUS.methods, ...ACCESSIBILITY_STATUS.results, ...ACCESSIBILITY_STATUS.limits])
       for (const l of LOCALES) expect(item[l].length, l).toBeGreaterThan(0);

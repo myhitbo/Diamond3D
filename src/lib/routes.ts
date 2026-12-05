@@ -19,6 +19,8 @@ export const TRANSLATED_SEGMENTS = {
   configurateur: { segments: { fr: 'configurateur', en: 'configurator', he: 'configurator' }, params: '/:modelId' },
   accessibilite: { segments: { fr: 'accessibilite', en: 'accessibility', he: 'accessibility' }, params: '' },
   confidentialite: { segments: { fr: 'confidentialite', en: 'privacy', he: 'privacy' }, params: '' },
+  /** Conditions générales de vente. */
+  cgv: { segments: { fr: 'cgv', en: 'terms', he: 'terms' }, params: '' },
   /** Fiche d'aperçu d'une configuration (cahier du configurateur, section 11) : modèle, puis clé de configuration. */
   apercu: { segments: { fr: 'apercu', en: 'preview', he: 'preview' }, params: '/:modelId/:key' },
 } as const satisfies Record<string, { segments: Record<Locale, string>; params: string }>;
@@ -54,6 +56,8 @@ export function localizedPath(locale: Locale, internalPath: string): string {
 /** Déclaration d'accessibilité et politique de confidentialité (pied de page, lien d'évitement, formulaires). */
 export const accessibilityPath = (locale: Locale) => localizedPath(locale, '/accessibilite');
 export const privacyPath = (locale: Locale) => localizedPath(locale, '/confidentialite');
+/** Conditions générales de vente (`/fr/cgv`, `/en/terms`, `/he/terms`) : pied de page et haut de la FAQ. */
+export const termsPath = (locale: Locale) => localizedPath(locale, '/cgv');
 
 /** Page d'accueil d'une langue (`/fr`, `/en`, `/he`). */
 export const homePath = (locale: Locale) => localizedPath(locale, '/');

@@ -69,6 +69,8 @@ describe('adresses traduites', () => {
       '/he/accessibilite',
       '/en/confidentialite',
       '/he/confidentialite',
+      '/en/cgv',
+      '/he/cgv',
       // Fiche d'aperçu (cahier du configurateur, section 11) : modèle et clé après le segment.
       '/en/apercu/:modelId/:key',
       '/he/apercu/:modelId/:key',

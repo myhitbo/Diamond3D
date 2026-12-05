@@ -542,8 +542,17 @@ export const FAQ: FaqCategory[] = [
           he: 'איך נקבע המחיר?',
         },
         a: prixAnswer(vatStatus),
+        // Sources de la mention de TVA (osek patour) ; liens vérifiés le 5/12/2026 par la recherche web (le proxy de la session
+        // refuse curl vers ces trois sites). Sans objet après le passage en société : à retirer avec `vatStatus`.
+        ...(vatStatus === 'exempt' && {
+          sources: [
+            { label: 'Israel VAT Law 1975, sections 1 and 31 (Hebrew)', url: 'https://he.wikisource.org/wiki/חוק_מס_ערך_מוסף' },
+            { label: 'Israel Tax Authority, VAT amounts and rates (Hebrew)', url: 'https://www.gov.il/he/pages/vat-rate-amount-new' },
+            { label: 'Israel Tax Authority, guide for new dealers: exempt dealer (Hebrew)', url: 'https://www.gov.il/he/pages/vat-to-the-new-dealer' },
+          ],
+        }),
         status: 'atelier',
-        basis: 'atelier 16/11 : aucun prix automatique, chaque prix fixé à la main pour la pièce ; postes : atelier 3/11 ; TVA : `vatStatus` (osek patour, 16/11)',
+        basis: 'atelier 16/11 : aucun prix automatique, chaque prix fixé à la main pour la pièce ; postes : atelier 3/11 ; TVA : `vatStatus` (osek patour, 16/11), explication et articles de loi ajoutés le 5/12 (remarque d’Alex)',
       },
       {
         id: 'paiement',

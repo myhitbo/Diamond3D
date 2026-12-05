@@ -8,6 +8,35 @@
   margin-bottom: 40px;
 }
 
+/* Encadré des conditions générales de vente, au-dessus du titre de la FAQ. */
+.terms {
+  margin: 0 0 clamp(32px, 5vw, 56px);
+  padding: 20px 24px;
+  border: 1px solid var(--gold-soft);
+  background: var(--paper);
+}
+
+.termsTitle {
+  margin: 0 0 6px;
+  font-family: var(--font-display);
+  font-size: 24px;
+  line-height: 1.2;
+}
+
+.termsNote {
+  margin: 0 0 14px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+
+.termsLink {
+  display: inline-block;
+  min-height: 24px;
+  color: var(--gold-text);
+  font-size: 15px;
+}
+
 .title {
   font-family: var(--font-display);
   font-weight: 400;

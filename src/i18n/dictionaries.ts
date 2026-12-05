@@ -173,6 +173,10 @@ const fr = {
   /** Même libellé partout où la page est liée (pied de page, lien d'évitement) : guide de la Commission. */
   navAccessibility: 'Déclaration d’accessibilité',
   navPrivacy: 'Politique de confidentialité',
+  /** Conditions générales de vente : pied de page et encadré en haut de la FAQ. */
+  navTerms: 'Conditions générales de vente',
+  faqTermsNote: 'Devis, prix, paiement, fabrication, livraison, annulation, mise à taille et garantie : les règles qui s’appliquent à votre commande.',
+  faqTermsLink: 'Lire les conditions générales de vente',
   skipToContent: 'Aller au contenu',
   /** Texte de l'image des aperçus de liens (`og:image:alt`) : mot-symbole et rendu 3D de ring-001. */
   shareImageAlt: 'JR Diamond : rendu 3D de l’ensemble marquise en or jaune, bague solitaire et alliance.',
@@ -389,6 +393,9 @@ const en: Dict = {
   footerEmail: 'Email',
   navAccessibility: 'Accessibility statement',
   navPrivacy: 'Privacy policy',
+  navTerms: 'Terms of sale',
+  faqTermsNote: 'Quote, price, payment, production, delivery, cancellation, resizing and warranty: the rules that apply to your order.',
+  faqTermsLink: 'Read the terms of sale',
   skipToContent: 'Skip to content',
   shareImageAlt: 'JR Diamond: 3D render of the marquise set in yellow gold, solitaire ring and band.',
   faqTitle: 'Frequently asked questions',
@@ -591,6 +598,9 @@ const he: Dict = {
   footerEmail: 'דוא״ל',
   navAccessibility: 'הצהרת נגישות',
   navPrivacy: 'מדיניות פרטיות',
+  navTerms: 'תנאי מכירה',
+  faqTermsNote: 'הצעת מחיר, מחיר, תשלום, ייצור, משלוח, ביטול, התאמת מידה ואחריות: הכללים החלים על ההזמנה שלכם.',
+  faqTermsLink: 'לקריאת תנאי המכירה',
   skipToContent: 'דילוג לתוכן',
   shareImageAlt: 'JR Diamond: הדמיה בתלת־ממד של סט המרקיזה בזהב צהוב, טבעת סוליטר וטבעת נישואין.',
   faqTitle: 'שאלות נפוצות',

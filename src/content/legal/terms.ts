@@ -64,7 +64,7 @@ export const TERMS: Record<Locale, LegalPage> = {
         id: 'paiement',
         title: 'Paiement',
         paragraphs: [
-          'Une fois le devis accepté, le bijou se paie intégralement à la commande, sauf accord écrit de l’atelier pour un paiement en plusieurs fois.',
+          'Une fois le devis accepté, le bijou se paie intégralement à la commande, sauf si un paiement en plusieurs fois a été convenu avec l’atelier.',
           'Moyens et modalités : {payment}.',
         ],
       },
@@ -72,7 +72,8 @@ export const TERMS: Record<Locale, LegalPage> = {
         id: 'fabrication',
         title: 'Fabrication et délai',
         paragraphs: [
-          'La fabrication démarre à la commande. Délai : 14 jours ouvrés pour une pièce du catalogue. Une création entièrement sur mesure a son propre délai, indiqué dans le devis.',
+          'La fabrication démarre au paiement. Délai : 14 jours ouvrés, du paiement à la bague prête à l’atelier, pour une pièce du catalogue ; la livraison s’y ajoute. Les jours ouvrés vont du dimanche au jeudi, hors fêtes juives. Une création entièrement sur mesure a son propre délai, indiqué dans le devis.',
+          'Si le délai doit être dépassé, l’atelier vous prévient le jour même, avec la nouvelle date.',
         ],
       },
       {
@@ -165,7 +166,7 @@ export const TERMS: Record<Locale, LegalPage> = {
         id: 'paiement',
         title: 'Payment',
         paragraphs: [
-          'Once you accept the quote, the piece is paid in full when you order, unless the workshop agrees in writing to payment in instalments.',
+          'Once you accept the quote, the piece is paid in full when you order, unless payment in instalments has been agreed with the workshop.',
           'Methods and terms: {payment}.',
         ],
       },
@@ -173,7 +174,8 @@ export const TERMS: Record<Locale, LegalPage> = {
         id: 'fabrication',
         title: 'Production and lead time',
         paragraphs: [
-          'Production starts when you order. Lead time: 14 business days for a piece from the catalogue. A fully bespoke design has its own lead time, given in the quote.',
+          'Production starts on payment. Lead time: 14 business days, from payment to the ring being ready at the workshop, for a piece from the catalogue; delivery comes on top. Business days run from Sunday to Thursday, excluding Jewish holidays. A fully bespoke design has its own lead time, given in the quote.',
+          'If the lead time has to slip, the workshop tells you the same day, with the new date.',
         ],
       },
       {
@@ -262,12 +264,15 @@ export const TERMS: Record<Locale, LegalPage> = {
       {
         id: 'paiement',
         title: 'תשלום',
-        paragraphs: ['לאחר אישור הצעת המחיר, התכשיט משולם במלואו בעת ההזמנה, אלא אם הסדנה הסכימה בכתב לתשלום בכמה תשלומים.', 'אמצעים ותנאים: {payment}.'],
+        paragraphs: ['לאחר אישור הצעת המחיר, התכשיט משולם במלואו בעת ההזמנה, אלא אם סוכם עם הסדנה על תשלום בכמה תשלומים.', 'אמצעים ותנאים: {payment}.'],
       },
       {
         id: 'fabrication',
         title: 'ייצור וזמן אספקה',
-        paragraphs: ['הייצור מתחיל עם ההזמנה. זמן אספקה: 14 ימי עבודה לתכשיט מהקטלוג. לעיצוב אישי לגמרי יש זמן אספקה משלו, שמצוין בהצעת המחיר.'],
+        paragraphs: [
+          'הייצור מתחיל עם התשלום. זמן אספקה: 14 ימי עבודה, מהתשלום ועד שהטבעת מוכנה בסדנה, לתכשיט מהקטלוג; המשלוח מתווסף לכך. ימי העבודה הם ראשון עד חמישי, לא כולל חגים. לעיצוב אישי לגמרי יש זמן אספקה משלו, שמצוין בהצעת המחיר.',
+          'אם זמן האספקה צריך להתארך, הסדנה תודיע לכם באותו יום, עם המועד החדש.',
+        ],
       },
       {
         id: 'livraison',

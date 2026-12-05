@@ -20,7 +20,7 @@ describe('TVA : un seul réglage, `vatStatus` (src/config/business.ts)', () => {
     expect(a.fr.join(' ')).toContain('122\u00a0833 ₪ en 2026 (article 1 de la loi)');
     expect(a.fr.join(' ')).toContain('article 31, alinéa 3');
     expect(a.en.join(' ')).toContain('₪122,833 in 2026 (section 1 of the Law)');
-    expect(a.he.join(' ')).toContain('סעיף 31(3)');
+    expect(a.he.join(' ')).toContain('סעיף 31, פסקה 3');
   });
 
   it('plafond de l’osek patour : celui de l’année en cours (à mettre à jour chaque janvier)', () => {

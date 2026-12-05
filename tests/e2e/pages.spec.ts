@@ -12,7 +12,7 @@ test('accueil : « / » mène à /fr, appel vers le configurateur, retour par le
   await page.goto('/');
   await expect(page).toHaveURL(/\/fr$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-  await expect(page).toHaveTitle('JR Diamond · Joaillerie à la Bourse du diamant de Ramat Gan');
+  await expect(page).toHaveTitle('JR Diamond · Joaillerie du quartier de la Bourse du diamant, Ramat Gan');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Votre bague, vue en 3D, fabriquée à Ramat Gan');
   await expect(page.getByText('Brouillon · page en attente de relecture par l’atelier')).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/fr$/);
@@ -285,8 +285,8 @@ test('aperçu de lien partagé : balises Open Graph dans le HTML du serveur, ima
   for (const p of ['og:title', 'og:description', 'og:url', 'og:image', 'og:site_name', 'og:locale']) expect(head, p).toContain(`property="${p}"`);
   expect(head).toMatch(/<meta property="og:image" content="https:\/\/[^"]+\/images\/apercu-partage\.jpg"/);
   // Accueil : la marque est dans l'onglet et dans og:site_name, pas répétée dans le titre de l'aperçu.
-  expect(head).toContain('<title>JR Diamond · Joaillerie à la Bourse du diamant de Ramat Gan</title>');
-  expect(head).toContain('<meta property="og:title" content="Joaillerie à la Bourse du diamant de Ramat Gan"/>');
+  expect(head).toContain('<title>JR Diamond · Joaillerie du quartier de la Bourse du diamant, Ramat Gan</title>');
+  expect(head).toContain('<meta property="og:title" content="Joaillerie du quartier de la Bourse du diamant, Ramat Gan"/>');
   expect(head).toContain('<meta property="og:site_name" content="JR Diamond"/>');
 
   await page.goto('/he/faq');

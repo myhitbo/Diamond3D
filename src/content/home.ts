@@ -6,7 +6,7 @@ import type { Locale } from '@/lib/configurator/schema';
  * Sources des affirmations (CLAUDE.md, « Réponses de l'atelier déjà acquises », et la FAQ, qui dit la même chose) :
  * - modèle 3D tiré du fichier de fabrication : vrai pour ring-001, le seul modèle en ligne (pipeline `.3dm` → GLB, retouche web
  *   demandée par l'atelier) ; formulation reprise de la FAQ (`3d-fidele`) ;
- * - atelier à la Bourse du diamant de Ramat Gan ; 14 jours ouvrés pour une pièce du catalogue (atelier, 3/11) ;
+ * - atelier dans le quartier de la Bourse du diamant de Ramat Gan (rue HaRakon, atelier 29/11) ; 14 jours ouvrés pour une pièce du catalogue (atelier, 3/11) ;
  * - métaux, pierres et certificats (atelier, 22/10 et 3/11) ;
  * - première mise à taille offerte, payante après un an (atelier, 3/11 : « Première mise à taille offerte. Après un an,
  *   payante ») ; point de départ de l'année à confirmer (question 81 de `docs/QUESTIONS_ATELIER.md`) ;
@@ -60,13 +60,13 @@ export type HomeContent = {
 
 export const HOME: Record<Locale, HomeContent> = {
   fr: {
-    shareTitle: 'Joaillerie à la Bourse du diamant de Ramat Gan',
+    shareTitle: 'Joaillerie du quartier de la Bourse du diamant, Ramat Gan',
     description:
-      'Bagues en or et en platine, diamants naturels ou synthétiques, fabriquées par notre atelier de la Bourse du diamant de Ramat Gan. Configurez votre bague en 3D, prix sur devis.',
+      'Bagues en or et en platine, diamants naturels ou synthétiques, fabriquées par notre atelier du quartier de la Bourse du diamant de Ramat Gan. Configurez votre bague en 3D, prix sur devis.',
     eyebrow: 'L’atelier en direct',
     title: ['Votre bague, ', 'vue en 3D', ', fabriquée à Ramat Gan'],
-    heroFacts: ['Or 14 et 18 carats, platine', 'Diamants naturels ou synthétiques', '14 jours ouvrés à partir de la commande'],
-    lede: 'JR Diamond est un atelier de joaillerie installé à la Bourse du diamant de Ramat Gan. Choisissez en 3D le métal et le diamant de votre bague : l’atelier vous répond avec un devis, puis la fabrique.',
+    heroFacts: ['Or 14 et 18 carats, platine', 'Diamants naturels ou synthétiques', '14 jours ouvrés après le paiement'],
+    lede: 'JR Diamond est un atelier de joaillerie installé dans le quartier de la Bourse du diamant de Ramat Gan. Choisissez en 3D le métal et le diamant de votre bague : l’atelier vous répond avec un devis, puis la fabrique.',
     draft: 'Brouillon · page en attente de relecture par l’atelier',
     cta: 'Configurer une bague',
     ctaNote: 'Premier modèle en ligne : l’ensemble marquise, en solitaire, en alliance ou les deux. Prix sur devis, sans engagement.',
@@ -87,8 +87,8 @@ export const HOME: Record<Locale, HomeContent> = {
         text: 'La bague que vous faites tourner est tirée du fichier CAO avec lequel l’atelier la fabrique. Elle n’est pas redessinée pour le site : seuls quelques détails sont simplifiés pour l’écran. Les couleurs, elles, restent celles d’un écran.',
       },
       {
-        title: 'Un atelier à la Bourse du diamant de Ramat Gan',
-        text: 'C’est notre atelier qui fabrique votre bijou. Comptez 14 jours ouvrés à partir de la commande pour un modèle du catalogue.',
+        title: 'Un atelier dans le quartier de la Bourse du diamant',
+        text: 'C’est notre atelier qui fabrique votre bijou. Comptez 14 jours ouvrés, du paiement à la bague prête, pour un modèle du catalogue.',
       },
       {
         title: 'Un prix sur devis',
@@ -112,13 +112,13 @@ export const HOME: Record<Locale, HomeContent> = {
     },
   },
   en: {
-    shareTitle: 'Fine jewellery from the Diamond Exchange, Ramat Gan',
+    shareTitle: 'Fine jewellery from the Diamond Exchange district, Ramat Gan',
     description:
-      'Gold and platinum rings with natural or lab-grown diamonds, made by our workshop at the Diamond Exchange in Ramat Gan. Configure your ring in 3D, priced on quote.',
+      'Gold and platinum rings with natural or lab-grown diamonds, made by our workshop in the Diamond Exchange district of Ramat Gan. Configure your ring in 3D, priced on quote.',
     eyebrow: 'Straight from the workshop',
     title: ['Your ring, ', 'seen in 3D', ', made in Ramat Gan'],
-    heroFacts: ['14 or 18 karat gold, platinum', 'Natural or lab-grown diamonds', '14 working days from your order'],
-    lede: 'JR Diamond is a jewellery workshop at the Diamond Exchange in Ramat Gan. Choose the metal and the diamond of your ring in 3D: the workshop replies with a quote, then makes it.',
+    heroFacts: ['14 or 18 karat gold, platinum', 'Natural or lab-grown diamonds', '14 working days after payment'],
+    lede: 'JR Diamond is a jewellery workshop in the Diamond Exchange district of Ramat Gan. Choose the metal and the diamond of your ring in 3D: the workshop replies with a quote, then makes it.',
     draft: 'Draft · page awaiting review by the workshop',
     cta: 'Configure a ring',
     ctaNote: 'First piece online: the marquise set, as a solitaire, a band or both. Priced on quote, with no obligation.',
@@ -139,8 +139,8 @@ export const HOME: Record<Locale, HomeContent> = {
         text: 'The ring you turn on screen is taken from the CAD file the workshop makes it from. It is not redrawn for the website: only a few details are simplified for the screen. Colours, however, remain those of a screen.',
       },
       {
-        title: 'A workshop at the Diamond Exchange in Ramat Gan',
-        text: 'Your piece is made by our own workshop. Allow 14 working days from your order for a piece from our catalogue.',
+        title: 'A workshop in the Diamond Exchange district',
+        text: 'Your piece is made by our own workshop. Allow 14 working days, from payment to the ring being ready, for a piece from our catalogue.',
       },
       {
         title: 'Priced on quote',
@@ -164,12 +164,12 @@ export const HOME: Record<Locale, HomeContent> = {
     },
   },
   he: {
-    shareTitle: 'תכשיטים מבורסת היהלומים ברמת גן',
-    description: 'טבעות זהב ופלטינה עם יהלומים טבעיים או יהלומי מעבדה, בייצור הסדנה שלנו בבורסת היהלומים ברמת גן. עצבו את הטבעת בתלת־ממד, המחיר לפי הצעת מחיר.',
+    shareTitle: 'תכשיטים ממתחם הבורסה ברמת גן',
+    description: 'טבעות זהב ופלטינה עם יהלומים טבעיים או יהלומי מעבדה, בייצור הסדנה שלנו במתחם הבורסה ברמת גן. עצבו את הטבעת בתלת־ממד, המחיר לפי הצעת מחיר.',
     eyebrow: 'ישר מהסדנה',
     title: ['הטבעת שלכם, ', 'בתלת־ממד', ', מיוצרת ברמת גן'],
-    heroFacts: ['זהב 14 או 18 קראט, פלטינה', 'יהלומים טבעיים או יהלומי מעבדה', '14 ימי עבודה מיום ההזמנה'],
-    lede: 'JR Diamond היא סדנת תכשיטים בבורסת היהלומים ברמת גן. בחרו בתלת־ממד את המתכת ואת היהלום של הטבעת: הסדנה משיבה בהצעת מחיר, ואחר כך מייצרת אותה.',
+    heroFacts: ['זהב 14 או 18 קראט, פלטינה', 'יהלומים טבעיים או יהלומי מעבדה', '14 ימי עבודה מהתשלום'],
+    lede: 'JR Diamond היא סדנת תכשיטים במתחם הבורסה ברמת גן. בחרו בתלת־ממד את המתכת ואת היהלום של הטבעת: הסדנה משיבה בהצעת מחיר, ואחר כך מייצרת אותה.',
     draft: 'טיוטה · העמוד ממתין לאישור הסדנה · תרגום ממתין להגהה',
     cta: 'עיצוב טבעת',
     ctaNote: 'הדגם הראשון באתר: סט המרקיזה, כטבעת סוליטר, כטבעת נישואין או שתיהן יחד. המחיר לפי הצעת מחיר, ללא התחייבות.',
@@ -189,7 +189,7 @@ export const HOME: Record<Locale, HomeContent> = {
         title: 'המודל התלת־ממדי נלקח מקובץ הייצור',
         text: 'הטבעת שאתם מסובבים על המסך נלקחה מקובץ ה־CAD שממנו הסדנה מייצרת אותה. היא לא שורטטה מחדש לאתר: רק כמה פרטים פושטו לתצוגה. הצבעים, לעומת זאת, הם צבעי מסך.',
       },
-      { title: 'סדנה בבורסת היהלומים ברמת גן', text: 'הסדנה שלנו היא שמייצרת את התכשיט שלכם. זמן הייצור: 14 ימי עבודה מיום ההזמנה, לתכשיט מהקטלוג שלנו.' },
+      { title: 'סדנה במתחם הבורסה ברמת גן', text: 'הסדנה שלנו היא שמייצרת את התכשיט שלכם. זמן הייצור: 14 ימי עבודה, מהתשלום ועד שהטבעת מוכנה, לתכשיט מהקטלוג שלנו.' },
       { title: 'מחיר לפי הצעת מחיר', text: 'המחיר תלוי במתכת, בקראט הזהב ובאבנים שבחרתם. הסדנה משיבה בהצעת מחיר תוך 24 עד 48 שעות עבודה, ללא התחייבות.' },
       { title: 'התאמת המידה הראשונה חינם', text: 'אם הטבעת לא במידה, התאמת המידה הראשונה חינם במהלך השנה הראשונה.' },
     ],

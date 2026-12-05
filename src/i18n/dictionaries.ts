@@ -4,7 +4,7 @@ import type { Locale } from '@/lib/configurator/schema';
 type GuideLinks = { titre: { label: string; href: string }; size: { label: string; href: string } };
 
 const fr = {
-  brandTagline: 'Haute joaillerie · Atelier à la Bourse du Diamant, Ramat Gan',
+  brandTagline: 'Haute joaillerie · Atelier du quartier de la Bourse du diamant, Ramat Gan',
   eyebrow: 'Configurateur · prototype',
   composition: 'Composition',
   metal: 'Métal',
@@ -165,7 +165,7 @@ const fr = {
   navTransformation: 'Bijou de famille',
   navGuides: 'Guides',
   footerLabel: 'Pied de page',
-  footerNote: 'Atelier à la Bourse du diamant, Ramat Gan.',
+  footerNote: 'Atelier rue HaRakon, quartier de la Bourse du diamant, Ramat Gan.',
   footerContact: 'Contact',
   footerWhatsApp: 'WhatsApp',
   footerPhone: 'Téléphone',
@@ -229,7 +229,7 @@ const fr = {
 type Dict = typeof fr;
 
 const en: Dict = {
-  brandTagline: 'Fine jewellery · Workshop at the Diamond Exchange, Ramat Gan',
+  brandTagline: 'Fine jewellery · Workshop in the Diamond Exchange district, Ramat Gan',
   eyebrow: 'Configurator · prototype',
   composition: 'Composition',
   metal: 'Metal',
@@ -386,7 +386,7 @@ const en: Dict = {
   navTransformation: 'Family jewellery',
   navGuides: 'Guides',
   footerLabel: 'Footer',
-  footerNote: 'Workshop at the Diamond Exchange, Ramat Gan.',
+  footerNote: 'Workshop on HaRakon Street, Diamond Exchange district, Ramat Gan.',
   footerContact: 'Contact',
   footerWhatsApp: 'WhatsApp',
   footerPhone: 'Phone',
@@ -436,7 +436,7 @@ const en: Dict = {
 };
 
 const he: Dict = {
-  brandTagline: 'תכשיטי יוקרה · סדנה בבורסת היהלומים, רמת גן',
+  brandTagline: 'תכשיטי יוקרה · סדנה במתחם הבורסה, רמת גן',
   eyebrow: 'מעצב תכשיטים · אב טיפוס',
   composition: 'הרכב',
   metal: 'מתכת',
@@ -591,7 +591,7 @@ const he: Dict = {
   navTransformation: 'תכשיט משפחתי',
   navGuides: 'מדריכים',
   footerLabel: 'כותרת תחתונה',
-  footerNote: 'סדנה בבורסת היהלומים, רמת גן.',
+  footerNote: 'סדנה ברחוב הרקון, מתחם הבורסה, רמת גן.',
   footerContact: 'יצירת קשר',
   footerWhatsApp: 'וואטסאפ',
   footerPhone: 'טלפון',

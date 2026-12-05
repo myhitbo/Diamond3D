@@ -131,7 +131,7 @@ describe('conditions générales de vente : brouillon fidèle à la FAQ', () => 
   const fr = TERMS.fr.sections.flatMap(sectionTexts).join(' ');
 
   it('les points juridiques restent à compléter tant que l’avocat ne les a pas fixés', () => {
-    for (const f of ['cancellation', 'warranty', 'quoteValidity', 'transportRisk', 'governingLaw'] as const) {
+    for (const f of ['cancellation', 'transportRisk', 'governingLaw'] as const) {
       expect(BUSINESS[f], f).toBeNull();
       expect(fr, f).toContain(`{${f}}`);
     }
@@ -142,6 +142,10 @@ describe('conditions générales de vente : brouillon fidèle à la FAQ', () => 
     expect(fr).toContain('se paie intégralement à la commande');
     expect(fr).toContain('La première mise à taille est offerte pendant la première année');
     expect(fr).toContain('± 5 %');
+    // Réponses de l'atelier du 29/11 (questions 97 et 99), ajoutées le 5/12.
+    expect(businessText('quoteValidity', 'fr').text).toBe('7 jours');
+    expect(businessText('warranty', 'fr').text).toMatch(/^un an sur la fabrication et le sertissage/);
+    expect(fr).toContain('Garantie : {warranty}.');
     // Décret 2002-65 : « synthétique », jamais « de laboratoire ».
     expect(fr).not.toMatch(/de laboratoire|véritable|vrai diamant/);
   });

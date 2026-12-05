@@ -2,9 +2,10 @@
  * Conditions générales de vente (`/fr/cgv`, `/en/terms`, `/he/terms`). Règles de rédaction : `types.ts`.
  *
  * Demandées le 5/12/2026 (remarque d'Alex : « lister les conditions dans la FAQ ne semble pas suffisant »), placées au-dessus
- * des questions fréquentes. BROUILLON : n'y figure que ce que l'atelier a déjà dit et que publient la FAQ
+ * des questions fréquentes. Validité du devis et garantie : réponses de l'atelier du 29/11, ajoutées le 5/12 à la demande du
+ * propriétaire. BROUILLON : n'y figure que ce que l'atelier a déjà dit et que publient la FAQ
  * (`src/content/faq.ts`) et le configurateur (délai, paiement, livraison, mise à taille, poids du métal ± 5 %). Tout le reste
- * (annulation, garantie, validité du devis, risque du transport, droit applicable) est une information `{…}` de
+ * (annulation, risque du transport, droit applicable) est une information `{…}` de
  * `src/config/business.ts`, marquée « à compléter » jusqu'à la rédaction ou la validation de l'avocat
  * (`docs/juridique/DOSSIER_AVOCAT_IL.md`, questions 40, 44, 47 et section « conditions de vente »).
  */
@@ -50,7 +51,7 @@ export const TERMS: Record<Locale, LegalPage> = {
         id: 'devis',
         title: 'Devis et commande',
         paragraphs: [
-          'Le site n’affiche pas de prix : chaque prix est fixé par l’atelier dans un devis, envoyé en général sous 24 à 48 heures ouvrées après votre demande. Le devis est valable {quoteValidity}.',
+          'Le site n’affiche pas de prix : chaque prix est fixé par l’atelier dans un devis, envoyé en général sous 24 à 48 heures ouvrées après votre demande. Le devis est valable {quoteValidity} à compter de son envoi.',
           'La commande est passée quand vous acceptez le devis et réglez le prix (voir « Paiement »).',
         ],
       },
@@ -95,7 +96,7 @@ export const TERMS: Record<Locale, LegalPage> = {
       {
         id: 'garantie',
         title: 'Garantie',
-        paragraphs: ['{warranty}.', 'Cette garantie s’ajoute aux droits que vous donne la loi.'],
+        paragraphs: ['Garantie : {warranty}.', 'Cette garantie s’ajoute aux droits que vous donne la loi.'],
       },
       {
         id: 'reclamations',
@@ -151,7 +152,7 @@ export const TERMS: Record<Locale, LegalPage> = {
         id: 'devis',
         title: 'Quote and order',
         paragraphs: [
-          'The website shows no prices: each price is set by the workshop in a quote, usually sent within 24 to 48 business hours of your request. The quote is valid for {quoteValidity}.',
+          'The website shows no prices: each price is set by the workshop in a quote, usually sent within 24 to 48 business hours of your request. The quote is valid for {quoteValidity} from when it is sent.',
           'The order is placed when you accept the quote and pay the price (see “Payment”).',
         ],
       },
@@ -196,7 +197,7 @@ export const TERMS: Record<Locale, LegalPage> = {
       {
         id: 'garantie',
         title: 'Warranty',
-        paragraphs: ['{warranty}.', 'This warranty is in addition to your statutory rights.'],
+        paragraphs: ['Warranty: {warranty}.', 'This warranty is in addition to your statutory rights.'],
       },
       {
         id: 'reclamations',
@@ -249,7 +250,7 @@ export const TERMS: Record<Locale, LegalPage> = {
         id: 'devis',
         title: 'הצעת מחיר והזמנה',
         paragraphs: [
-          'האתר אינו מציג מחירים: כל מחיר נקבע על ידי הסדנה בהצעת מחיר, שנשלחת בדרך כלל תוך 24 עד 48 שעות עבודה מהפנייה. הצעת המחיר תקפה {quoteValidity}.',
+          'האתר אינו מציג מחירים: כל מחיר נקבע על ידי הסדנה בהצעת מחיר, שנשלחת בדרך כלל תוך 24 עד 48 שעות עבודה מהפנייה. הצעת המחיר תקפה {quoteValidity} ממועד שליחתה.',
           'ההזמנה נעשית כשאתם מאשרים את הצעת המחיר ומשלמים את המחיר (ראו „תשלום”).',
         ],
       },
@@ -289,7 +290,7 @@ export const TERMS: Record<Locale, LegalPage> = {
       {
         id: 'garantie',
         title: 'אחריות',
-        paragraphs: ['{warranty}.', 'אחריות זו נוספת על הזכויות שמעניק לכם החוק.'],
+        paragraphs: ['אחריות: {warranty}.', 'אחריות זו נוספת על הזכויות שמעניק לכם החוק.'],
       },
       {
         id: 'reclamations',

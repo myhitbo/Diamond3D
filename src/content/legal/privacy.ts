@@ -18,7 +18,7 @@ import type { Locale } from '@/lib/configurator/schema';
 import type { LegalLink, LegalPage } from './types';
 
 /** Date de mise à jour de la politique, AAAA-MM-JJ : à changer à chaque modification. */
-export const PRIVACY_UPDATED = '2026-12-01';
+export const PRIVACY_UPDATED = '2026-12-05';
 
 const links = (vercel: string, speed: string, whatsapp: string): LegalLink[] => [
   { label: vercel, url: 'https://vercel.com/legal/privacy-notice' },

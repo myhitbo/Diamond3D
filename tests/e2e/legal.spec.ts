@@ -7,7 +7,7 @@ import { TRANSLATED_REDIRECTS_PERMANENT } from '../../src/config/site';
 
 // `marks` : nombre minimal de marques « à compléter » attendues. Depuis les réponses de l'atelier du 1/12/2026 (titulaire,
 // adresse, contact d'accessibilité, accès au local), la déclaration n'en garde qu'une, l'e-mail du contact ; la politique en
-// garde onze (e-mail, fournisseur de la messagerie, base du transfert, durées de conservation, devis, garantie, annulation).
+// garde neuf depuis le 5/12 (e-mail, fournisseur de la messagerie, base du transfert, durées de conservation, annulation ; devis et garantie remplis).
 // Quand une page n'en a plus, mettre `marks: 0` : le contrôle du texte de la marque ne s'y fait plus.
 const PAGES = [
   { url: '/fr/accessibilite', lang: 'fr', dir: 'ltr', h1: 'Déclaration d’accessibilité', todo: '[à compléter :', marks: 1, alt: { en: '/en/accessibility', he: '/he/accessibility' } },

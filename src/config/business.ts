@@ -173,10 +173,19 @@ export const BUSINESS: Record<BusinessField, BusinessValue> = {
   },
   /** Mention de TVA : découle de `vatStatus`, ne pas la saisir ici. */
   vatNotice: VAT_NOTICE[vatStatus],
-  /** Durée de validité d'un devis. */
-  quoteValidity: null,
-  /** Garantie : durée et couverture. */
-  warranty: null,
+  /** Durée de validité d'un devis : 7 jours (atelier, 29/11, question 97 ; reportée dans les CGV à la demande du propriétaire, 5/12). */
+  quoteValidity: { fr: '7 jours', en: '7 days', he: '7 ימים' },
+  /**
+   * Garantie (atelier, 29/11, question 99 de `docs/QUESTIONS_ATELIER.md` : un an, fabrication et sertissage, réparation gratuite ;
+   * exclus : choc, mauvais usage, intervention d'un autre bijoutier ; contrôle des griffes gratuit chaque année, question 100).
+   * La formule de l'atelier, « dans la mesure du normal », est écrite « dans la limite d'un usage normal » : à faire valider par
+   * l'avocat. Point de départ de l'année non précisé par l'atelier. Reportée dans les CGV à la demande du propriétaire (5/12).
+   */
+  warranty: {
+    fr: 'un an sur la fabrication et le sertissage (pierre qui tombe, griffe qui casse, défaut de fonte), réparation gratuite, dans la limite d’un usage normal ; sont exclus les chocs, le mauvais usage et l’intervention d’un autre bijoutier. Le contrôle des griffes est gratuit chaque année',
+    en: 'one year on workmanship and setting (a stone coming loose, a broken prong, a casting defect), repaired free of charge, within the limits of normal wear; impacts, misuse and work by another jeweller are excluded. A prong check is free every year',
+    he: 'שנה אחת על הייצור והשיבוץ (אבן שנופלת, ציפורן שנשברת, פגם ביציקה), תיקון ללא תשלום, במסגרת שימוש רגיל; לא כלולים מכות, שימוש לא נכון ועבודה של צורף אחר. בדיקת הציפורניים ללא תשלום מדי שנה',
+  },
   /** Droit d'annulation et ses exceptions (bijou fabriqué sur mesure) : rédaction de l'avocat. */
   cancellation: null,
   /**

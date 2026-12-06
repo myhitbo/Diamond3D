@@ -1036,3 +1036,55 @@
 :global(html[dir='rtl']) .points li:hover .num {
   transform: translateX(-6px);
 }
+
+/*
+ * « Réduire les animations » (Android : « Supprimer les animations », souvent avec l'économiseur de batterie) : globals.css coupe
+ * tout. Le premier écran garde une entrée douce, sans déplacement : rideaux sur le texte, fondu de la bague et du halo, un éclat.
+ */
+@media (prefers-reduced-motion: reduce) {
+  .eyebrow,
+  .title,
+  .lede,
+  .badge,
+  .facts li {
+    animation: soft-in 0.9s var(--ease-soft) both !important;
+  }
+  .title {
+    animation-delay: 0.1s !important;
+  }
+  .lede {
+    animation-delay: 0.25s !important;
+  }
+  .badge,
+  .facts li {
+    animation-delay: 0.4s !important;
+  }
+  .ringTilt {
+    transform: none;
+    animation: fade-in 1.4s var(--ease-soft) both !important;
+  }
+  .halo {
+    animation: fade-in 1.8s var(--ease-soft) both !important;
+  }
+  .ringTilt .glint {
+    animation: glint 2.4s var(--ease-soft) 1s both !important;
+  }
+  .ringDepth {
+    transform: none;
+  }
+}
+
+@keyframes soft-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(-40px -40px -60px -40px);
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}

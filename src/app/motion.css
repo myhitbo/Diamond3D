@@ -6,7 +6,7 @@
  *   fin (WCAG 2.2.2) ;
  * - un texte est découvert par découpe et glissement, jamais par son opacité (les contrôles de contraste la liraient à mi-course) ;
  * - les masques n'existent que sous `html[data-motion]`, posé par le script : sans lui, la page est entière ;
- * - « réduire les animations » : globals.css coupe animations et transitions, et le script ne pose pas `data-motion`.
+ * - « réduire les animations » : version douce en fin de fichier (découpe et fondus, aucun déplacement).
  */
 :root {
   /* Courbes « joaillerie » : départ franc, arrivée très lente. */
@@ -116,12 +116,6 @@ html[data-motion] [data-reveal='line'][data-revealed]:not([data-settled]) {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .page-veil {
-    display: none;
-  }
-}
-
 /* ---------- Micro-interactions communes ---------- */
 /* Menu de l'en-tête : un filet d'or naît sous le lien survolé, depuis son centre. */
 .site-nav a,
@@ -163,4 +157,35 @@ html[data-motion] [data-reveal='line'][data-revealed]:not([data-settled]) {
 .wordmark:hover .monogram {
   transform: rotate(-8deg) scale(1.06);
   filter: brightness(1.18);
+}
+
+/*
+ * ---------- Version douce : « réduire les animations » ----------
+ * Android propose « Supprimer les animations » (souvent avec l'économiseur de batterie), iPhone « Réduire les animations ».
+ * globals.css y coupe tout ; ici on rend des transitions sans déplacement : rideaux (découpe) et fondus, plus courts. Ni
+ * profondeur, ni inclinaison, ni soulèvement au survol. `!important` : il faut passer devant la règle générale de globals.css.
+ */
+html[data-motion='soft'] [data-reveal],
+html[data-motion='soft'] [data-stagger] > * {
+  transition: clip-path 0.9s var(--ease-soft) !important;
+  transition-delay: calc(var(--i, 0) * 80ms) !important;
+}
+
+html[data-motion='soft'] [data-reveal]:not([data-revealed]),
+html[data-motion='soft'] [data-stagger]:not([data-revealed]) > * {
+  transform: none;
+}
+
+html[data-motion='soft'] [data-reveal='frame'] img {
+  transform: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-veil {
+    display: block;
+    animation: veil-lift 0.6s var(--ease-soft) forwards !important;
+  }
+  .page-veil::after {
+    display: none;
+  }
 }

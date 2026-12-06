@@ -11,7 +11,7 @@ import { useEffect } from 'react';
  * - Profondeur : un élément `data-parallax="0.12"` glisse plus lentement que la page (`--parallax`, en px) ; un élément
  *   `data-tilt` s'incline de quelques degrés vers le pointeur (souris seulement, `--tilt-x`, `--tilt-y`).
  *
- * Tout part de `html[data-motion]`, posé ici après l'hydratation : sans JavaScript ou avec « réduire les animations », la page reste entière et immobile. Ce qui est déjà à l'écran à ce moment est marqué découvert avant que le
+ * Tout part de `html[data-motion]`, posé ici après l'hydratation : sans JavaScript, la page reste entière et immobile ; avec « réduire les animations », version douce (`data-motion="soft"`). Ce qui est déjà à l'écran à ce moment est marqué découvert avant que le
  * masque n'existe : rien ne clignote au chargement. Attributs, pas classes : React ne les connaît pas et ne les efface pas.
  * Les éléments ajoutés par une navigation interne sont pris en charge par un MutationObserver (ils entrent alors en scène).
  */
@@ -19,7 +19,9 @@ export default function MotionRuntime() {
   useEffect(() => {
     const root = document.documentElement;
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduce.matches) return;
+    // « Réduire les animations » (Android : « Supprimer les animations », souvent activé avec l'économiseur de batterie) : on garde
+    // une version douce, sans déplacement (`data-motion="soft"` : découpe et fondus seulement, ni profondeur ni inclinaison).
+    const soft = reduce.matches;
 
     const SELECTOR = '[data-reveal], [data-stagger]';
     const seen = new WeakSet<Element>();
@@ -74,7 +76,7 @@ export default function MotionRuntime() {
     };
 
     scan(document, true);
-    root.setAttribute('data-motion', '');
+    root.setAttribute('data-motion', soft ? 'soft' : '');
 
     const mo = new MutationObserver((records) => {
       for (const r of records) r.addedNodes.forEach((n) => n instanceof Element && scan(n, false));
@@ -89,6 +91,7 @@ export default function MotionRuntime() {
       frame = 0;
       revealVisible();
       const vh = window.innerHeight;
+      if (root.getAttribute('data-motion') === 'soft') return;
       document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.bottom < -200 || r.top > vh + 200) return;
@@ -102,12 +105,13 @@ export default function MotionRuntime() {
       if (!frame) frame = requestAnimationFrame(update);
     };
     window.addEventListener('scroll', schedule, { passive: true });
+    // En version douce, `update` ne sert qu'à découvrir les éléments : la profondeur n'est pas écrite.
     window.addEventListener('resize', schedule);
     schedule();
 
     const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
     const onPointer = (ev: PointerEvent) => {
-      if (!fine.matches || ev.pointerType !== 'mouse') return;
+      if (!fine.matches || ev.pointerType !== 'mouse' || root.getAttribute('data-motion') === 'soft') return;
       document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
         const r = el.getBoundingClientRect();
         if (r.bottom < 0 || r.top > window.innerHeight) return;
@@ -119,14 +123,10 @@ export default function MotionRuntime() {
     };
     window.addEventListener('pointermove', onPointer, { passive: true });
 
-    // « Réduire les animations » activé en cours de visite : tout est découvert et figé.
+    // Réglage changé en cours de visite : on passe de l'une à l'autre version.
     const onReduce = () => {
-      if (!reduce.matches) return;
-      document.querySelectorAll(SELECTOR).forEach((el) => {
-        el.setAttribute('data-revealed', '');
-        el.setAttribute('data-settled', '');
-      });
-      root.removeAttribute('data-motion');
+      root.setAttribute('data-motion', reduce.matches ? 'soft' : '');
+      if (reduce.matches) document.querySelectorAll<HTMLElement>('[data-parallax], [data-tilt]').forEach((el) => el.removeAttribute('style'));
     };
     reduce.addEventListener('change', onReduce);
 

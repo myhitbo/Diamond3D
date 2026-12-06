@@ -19,7 +19,7 @@
 3. **Mesure** (`pipeline/measure_deviation.py`) : écart réel entre GLB brut et GLB simplifié, par échantillonnage de 20 000 points dans les deux sens, en mm.
 4. **Retouches web** (si la recette contient `webRetouch`) : `pipeline/web_retouch.py` calcule, `scripts/models/apply-web-edits.mjs` applique, sur le **modèle simplifié** (après l'étape 2), puis le résultat est recompressé.
    - griffes : l'extrémité de chaque tige qui tient une pierre est abaissée à mi-couronne et rabattue vers la pierre ;
-   - plaques basses des paniers (les « 8 » vus en enfilade) : supprimées ; les bouts de tiges qu'elles masquaient reçoivent un bouchon plat ;
+   - plaques basses des paniers (les « 8 » vus en enfilade) : supprimées du 3/11 au 6/12, **remises le 6/12** (l'atelier : « le dessous pas comme ça », dessous du STL de départ) ; l'option `removeBasketBottoms` de la recette reste disponible, sans entrée pour ring-001 ;
    - rien d'autre n'est créé ; le fichier de fabrication n'est pas touché ; le rapport `asset.json` décrit la retouche (`webRetouch`) ;
    - l'écart de l'étape 3 est mesuré avant la retouche : il décrit la simplification seule, face au fichier de fabrication.
    Pourquoi après la simplification : retoucher le GLB brut double le nombre de triangles (46 084 au lieu de 27 357, mesuré le 14/11/2026), car la simplification verrouille les bords ouverts et les sommets déplacés. Régénéré depuis `Ring.3dm` le 14/11, le modèle est équivalent à celui publié le 3/11 (écart maximal 0,001 mm).

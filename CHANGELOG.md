@@ -1,5 +1,9 @@
 # Historique
 
+
+## 2026-12-06 — Dessous de l'ensemble marquise rendu conforme au STL de départ
+
+- Retour de Yonathan (« le dessous pas comme ça », puis « c'est ça, le STL de départ ») : les plaques basses des paniers de l'alliance (les « 8 »), retirées pour le web le 3/11, sont remises. Seule la retouche des griffes reste. `ring-001.glb` régénéré (27 720 triangles, 197 Ko), 7 affiches et 21 images d'aperçu de ring-001 refaites.
 ## 2026-12-06 — Étude de concurrence : capture de VRAI, cookies refusés
 
 - **VRAI retrouve sa capture dans le PDF de l'étude.** Son refus des cookies (« Only required cookies ») est lié par le site à l'acceptation de ses conditions : il n'avait pas été cliqué le 26/11. Accord du propriétaire le 6/12 (« refuse cookies ») : cookies refusés par « Cookie Settings » puis « Only required cookies », fiche photographiée ce jour-là. Règle : un tel refus ne se clique qu'avec son accord.

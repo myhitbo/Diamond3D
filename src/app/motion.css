@@ -31,6 +31,12 @@ html[data-motion] [data-stagger]:not([data-revealed]) > * {
   transform: translateY(36px);
 }
 
+/* Découvert : la découpe s'ouvre jusqu'à une marge large (une découpe vers « none » ne s'animerait pas), puis disparaît. */
+html[data-motion] [data-reveal][data-revealed]:not([data-settled]),
+html[data-motion] [data-stagger][data-revealed]:not([data-settled]) > * {
+  clip-path: inset(-60px -60px -80px -60px);
+}
+
 /* Image : la fenêtre s'ouvre depuis le centre et l'image se pose (découpe seule : la légende est du texte). */
 html[data-motion] [data-reveal='frame'] {
   transition-duration: 1.6s;
@@ -55,6 +61,11 @@ html[data-motion] [data-reveal='line'] {
 
 html[data-motion] [data-reveal='line']:not([data-revealed]) {
   clip-path: inset(0 50% 0 50%);
+}
+
+html[data-motion] [data-reveal='frame'][data-revealed]:not([data-settled]),
+html[data-motion] [data-reveal='line'][data-revealed]:not([data-settled]) {
+  clip-path: inset(0);
 }
 
 /* ---------- Transition entre les pages ---------- */

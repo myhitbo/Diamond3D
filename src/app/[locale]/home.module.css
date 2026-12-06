@@ -272,10 +272,23 @@
 .eyebrow,
 .title,
 .lede,
-.action,
 .badge,
 .facts li {
   animation: rise-in 1.4s var(--ease-lux) both;
+}
+
+/*
+ * Bouton : il monte sans rideau. Le routeur de Next prépare la page d'un lien quand il le voit à l'écran (IntersectionObserver),
+ * et un lien sous une découpe n'est jamais « vu » : la page du configurateur ne serait plus préparée.
+ */
+.action {
+  animation: lift-in 1.4s var(--ease-lux) both;
+}
+
+@keyframes lift-in {
+  from {
+    transform: translateY(40px);
+  }
 }
 
 .eyebrow {

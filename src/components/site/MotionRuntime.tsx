@@ -39,15 +39,30 @@ export default function MotionRuntime() {
         Array.from(el.children).forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));
       }
       // Au premier passage, ce qui est déjà visible reste visible (aucun masque posé puis retiré).
-      if (initial && inView(el)) el.setAttribute('data-revealed', '');
-      else pending.add(el);
+      if (initial && inView(el)) {
+        el.setAttribute('data-revealed', '');
+        el.setAttribute('data-settled', '');
+      } else pending.add(el);
+    };
+
+    // Une fois découvert, l'élément perd toute découpe (`data-settled`) : une découpe, même plus grande que lui, rognerait une
+    // ombre au survol, et le routeur de Next ne « voit » pas un lien découpé (il ne préparerait pas sa page).
+    const timers = new Set<number>();
+    const reveal = (el: Element) => {
+      el.setAttribute('data-revealed', '');
+      const staggered = el.hasAttribute('data-stagger') ? el.children.length : 1;
+      const t = window.setTimeout(() => {
+        timers.delete(t);
+        el.setAttribute('data-settled', '');
+      }, 2400 + staggered * 110);
+      timers.add(t);
     };
 
     const revealVisible = () => {
       pending.forEach((el) => {
         if (!el.isConnected) pending.delete(el);
         else if (inView(el, 0.08)) {
-          el.setAttribute('data-revealed', '');
+          reveal(el);
           pending.delete(el);
         }
       });
@@ -107,13 +122,17 @@ export default function MotionRuntime() {
     // « Réduire les animations » activé en cours de visite : tout est découvert et figé.
     const onReduce = () => {
       if (!reduce.matches) return;
-      document.querySelectorAll(SELECTOR).forEach((el) => el.setAttribute('data-revealed', ''));
+      document.querySelectorAll(SELECTOR).forEach((el) => {
+        el.setAttribute('data-revealed', '');
+        el.setAttribute('data-settled', '');
+      });
       root.removeAttribute('data-motion');
     };
     reduce.addEventListener('change', onReduce);
 
     return () => {
       mo.disconnect();
+      timers.forEach((t) => clearTimeout(t));
       if (frame) cancelAnimationFrame(frame);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', schedule);

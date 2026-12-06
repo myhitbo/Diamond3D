@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { getAnyModel } from '@/models';
+import { getQuotableModel } from '@/models';
 import { buildQuoteEmail, checkPhotos, fieldsFromForm, parseQuote, PHOTO_LIMITS, type QuoteError } from '@/lib/quote/request';
 import { mailerStatus, sendQuoteMail } from '@/lib/quote/mailer';
 import { clientIp, rateLimited } from '@/lib/quote/rateLimit';
@@ -24,7 +24,7 @@ export async function POST(req: Request) {
     return fail(400, { code: 'invalid', fields: [] });
   }
 
-  const parsed = parseQuote(fieldsFromForm(form), getAnyModel);
+  const parsed = parseQuote(fieldsFromForm(form), getQuotableModel);
   if (!parsed.ok) {
     // Robot (champ piège rempli) : réponse identique à un succès, rien n'est envoyé.
     if (parsed.error.code === 'invalid' && parsed.error.fields.includes('website')) return NextResponse.json({ ok: true });

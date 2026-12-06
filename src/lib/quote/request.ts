@@ -173,6 +173,8 @@ export function configurationLines(model: AnyModel, config: AnyConfig): string[]
       `${t.stones} : ${g.count} × ${t.shapes[g.shape as keyof typeof t.shapes]} ${g.sizesMm.map((x) => x.replaceAll('.', ',')).join(' – ')} mm (≈ ${formatNumber('fr', g.caratEstimate, 3)} ct estimés)`,
     );
   }
+  // Modèle de référence d'un tiers : ni pierres modélisées ni volume de métal mesuré ; l'auteur et la source pour l'atelier.
+  if (model.source === 'reference') return [...lines, `Modèle de référence : ${model.credit!.title}, ${model.credit!.author} (${model.credit!.license}), ${model.credit!.url}`];
   lines.push(`${t.origin} : ${t.origins[state.diamondOrigin]}`);
   lines.push(`${t.weight} : ${t.weightValue(formatNumber('fr', metalWeightEstimateG(model, state), 1))}`);
   return lines;

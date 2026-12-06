@@ -465,3 +465,13 @@ test('raccourci « Demander un devis » dans la scène collée en haut, sur écr
   await sticky.click();
   await expect(page.getByRole('heading', { name: 'Votre configuration' })).toBeInViewport();
 });
+
+test('pierre de couleur : la pierre centrale prend la couleur choisie, puis redevient un diamant', async ({ page }) => {
+  await page.goto('/fr/configurateur/ring-001?debug=1');
+  await page.waitForFunction(() => window.__jr?.ready === true, null, { timeout: 60_000 });
+  await page.getByRole('button', { name: /^Rubis/ }).click();
+  const note = page.getByTestId('color-preview');
+  await expect(note).toBeVisible();
+  await note.getByRole('button', { name: 'Revoir en diamant' }).click();
+  await expect(note).toHaveCount(0);
+});

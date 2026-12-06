@@ -1,0 +1,67 @@
+import { expect, test, type Page } from '@playwright/test';
+
+// Modèles de référence de tiers dans le configurateur (6/12/2026) : bibliothèque par catégorie, crédit, métal, devis.
+const SIGNET = '/fr/configurateur/ref-signet-ring';
+
+async function ready(page: Page) {
+  await page.waitForFunction(() => window.__jr?.ready === true, null, { timeout: 60_000 });
+}
+
+test('modèle de référence : 3D chargée, crédit et licence sous la 3D, ni pierres ni poids', async ({ page }) => {
+  const errors: string[] = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto(`${SIGNET}?debug=1`);
+  await ready(page);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chevalière');
+  expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['metal']);
+  const credit = page.getByTestId('reference-credit');
+  await expect(credit).toContainText('par Mint');
+  await expect(credit.getByRole('link', { name: 'CC0 1.0' })).toHaveAttribute('href', 'https://creativecommons.org/publicdomain/zero/1.0/');
+  await expect(page.getByTestId('family-mention')).toContainText('pas un fichier de fabrication de l’atelier');
+  await expect(page.getByRole('radiogroup', { name: 'Origine du diamant' })).toHaveCount(0);
+  const summary = page.locator('[aria-labelledby="summary-title"]');
+  await expect(summary).toContainText('Sur devis');
+  await expect(summary).not.toContainText('± 5 %');
+  expect(errors).toEqual([]);
+});
+
+test('modèle de référence : le métal change le matériau et l’adresse', async ({ page }) => {
+  await page.goto(`${SIGNET}?debug=1`);
+  await ready(page);
+  const before = await page.evaluate(() => window.__jr!.metalColor());
+  await page.getByRole('radiogroup', { name: 'Métal' }).getByRole('radio', { name: /Or rose/ }).click();
+  await expect.poll(() => page.evaluate(() => window.__jr!.metalColor())).not.toBe(before);
+  await expect(page).toHaveURL(/metal=rose-gold-14k/);
+});
+
+test('bibliothèque : repliée, rangée par catégorie, chaque lien mène à son modèle', async ({ page }) => {
+  await page.goto('/fr/configurateur/ring-001');
+  const library = page.getByTestId('reference-library');
+  await expect(library).not.toHaveAttribute('open');
+  await library.locator('summary').click();
+  await expect(library.getByRole('navigation', { name: 'Bibliothèque de modèles · Bagues' })).toBeVisible();
+  await library.getByRole('link', { name: 'Chevalière', exact: true }).click();
+  await expect(page).toHaveURL(/\/fr\/configurateur\/ref-signet-ring/);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chevalière');
+});
+
+test('modèle de référence en hébreu et en anglais : adresse traduite, crédit traduit', async ({ page }) => {
+  await page.goto('/en/configurator/ref-signet-ring');
+  await expect(page.getByTestId('reference-credit')).toContainText('by Mint');
+  await page.goto('/he/configurator/ref-signet-ring');
+  await expect(page.getByTestId('reference-credit')).toContainText('מאת Mint');
+});
+
+test('pierres de couleur d’un modèle de référence : rubis, émeraudes et perles ont leur propre nœud', async ({ page }) => {
+  await page.goto('/fr/configurateur/ref-ruby-and-emerald-brooch?debug=1');
+  await ready(page);
+  expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['gems_emerald', 'gems_ruby', 'metal']);
+  await page.goto('/fr/configurateur/ref-ruby-and-pearl-ring?debug=1');
+  await ready(page);
+  expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['gems', 'gems_ruby', 'metal', 'pearls']);
+});
+
+test('scans archéologiques usés : absents de la bibliothèque publique', async ({ page }) => {
+  const res = await page.goto('/fr/configurateur/ref-roman-dolphin-brooch');
+  expect(res?.status()).toBe(404);
+});

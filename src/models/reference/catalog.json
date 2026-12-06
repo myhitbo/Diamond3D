@@ -239,7 +239,10 @@
     "license": "CC0-1.0",
     "url": "https://mint.gg"
    },
-   "sha256": "6817290a28f13e07ec7757e5f5e7f4eceb1ec4f8264de23f32206a72cd2d02bb"
+   "sha256": "6817290a28f13e07ec7757e5f5e7f4eceb1ec4f8264de23f32206a72cd2d02bb",
+   "stones": {
+    "*": "pearls"
+   }
   },
   {
    "id": "ref-ring-shapes-set",

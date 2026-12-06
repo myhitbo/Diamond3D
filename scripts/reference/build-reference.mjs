@@ -52,7 +52,7 @@ function collect(doc, stones = {}) {
       const idx = prim.getIndices();
       const count = idx ? idx.getCount() : pos.getCount();
       const name = prim.getMaterial()?.getName() ?? '';
-      const famName = stones[name] ?? (GEM_MATERIAL.test(name) ? 'gems' : 'metal');
+      const famName = stones[name] ?? stones['*'] ?? (GEM_MATERIAL.test(name) ? 'gems' : 'metal');
       const fam = (out[famName] ??= { p: [], n: [] });
       const v = [0, 0, 0];
       for (let i = 0; i < count; i++) {

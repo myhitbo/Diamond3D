@@ -59,6 +59,9 @@ test('pierres de couleur d’un modèle de référence : rubis, émeraudes et pe
   await page.goto('/fr/configurateur/ref-ruby-and-pearl-ring?debug=1');
   await ready(page);
   expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['gems', 'gems_ruby', 'metal', 'pearls']);
+  await page.goto('/fr/configurateur/ref-pearl-necklace?debug=1');
+  await ready(page);
+  expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['pearls']);
 });
 
 test('scans archéologiques usés : absents de la bibliothèque publique', async ({ page }) => {

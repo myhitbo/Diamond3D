@@ -469,10 +469,10 @@
  },
  "ref-pearl-necklace": {
   "glb": "/models/reference/ref-pearl-necklace.glb",
-  "bytes": 88564,
+  "bytes": 98192,
   "sourceBytes": 1644472,
   "nodes": {
-   "metal": {
+   "pearls": {
     "trianglesBefore": 19378,
     "triangles": 19378,
     "boundsMm": [

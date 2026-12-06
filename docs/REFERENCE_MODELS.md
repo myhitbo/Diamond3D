@@ -150,7 +150,8 @@ Hors de ce décompte : les 29 HDRI de studio et les 24 textures de métal (CC0),
   `gems_sapphire` (pierre teintée, couleur et indice de `src/config/colorStones.ts`) ou `pearls` (blanc nacré). Sans `stones`, un
   matériau au nom de pierre reste un diamant (`gems`). Fait pour la broche rubis et émeraudes (le matériau « Sapphire » de la source
   est vert dans le titre : émeraudes) et la bague rubis et perles (quatre petites pierres translucides laissées en diamant [I]).
-  Reste : le collier de perles (`ref-pearl-necklace`, source introuvable seule dans le Drive), dont les perles sont encore en métal.
+  Collier de perles (`ref-pearl-necklace`) : le maillage n'est que des perles, d'un seul tenant ; son nœud est renommé `pearls`
+  dans le GLB publié (source introuvable seule dans le Drive) et `stones: {"*": "pearls"}` le refera au prochain build.
 - `worn: true` marque 37 scans archéologiques usés (fibules, bronzes…) : absents du site, visibles seulement sur un build fait avec
   `NEXT_PUBLIC_REFERENCE_SCANS=1` (variable Vercel limitée à la branche `atelier/modeles-complets`, version pour l'atelier). Jamais
   en production.

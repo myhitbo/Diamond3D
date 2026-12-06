@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import { useProgress } from '@react-three/drei';
-import { getConfiguratorModel, listModels, listReferenceModels, REFERENCE_CATEGORIES } from '@/models';
+import { getConfiguratorModel, listModels, listReferenceModels, REFERENCE_COLLECTIONS, referenceCollection } from '@/models';
 import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
 import { configuratorPath } from '@/lib/routes';
@@ -899,19 +899,25 @@ function ReferenceCredit({ model, locale }: { model: ModelDefinition; locale: Lo
 function ReferenceLibrary({ locale, current }: { locale: Locale; current: string }) {
   const t = DICTIONARIES[locale].reference;
   const all = listReferenceModels();
-  const groups = (Object.keys(REFERENCE_CATEGORIES) as (keyof typeof REFERENCE_CATEGORIES)[])
-    .map((cat) => ({ cat, models: all.filter((m) => m.category === cat).toSorted((a, b) => a.name[locale].localeCompare(b.name[locale], locale, { numeric: true })) }))
+  const groups = (Object.keys(REFERENCE_COLLECTIONS) as (keyof typeof REFERENCE_COLLECTIONS)[])
+    .map((col) => ({
+      col,
+      models: [
+        ...(REFERENCE_COLLECTIONS[col].workshop ?? []).map((id) => getConfiguratorModel(id)).filter((m) => m !== undefined),
+        ...all.filter((m) => referenceCollection(m.id) === col).toSorted((a, b) => a.name[locale].localeCompare(b.name[locale], locale, { numeric: true })),
+      ],
+    }))
     .filter((g) => g.models.length);
   if (!all.length) return null;
   return (
     <details className={styles.referenceLibrary} data-testid="reference-library">
       <summary>
-        {t.library} ({all.length})
+        {t.library} ({groups.reduce((n, g) => n + g.models.length, 0)})
       </summary>
       <p className={styles.note}>{t.libraryNote}</p>
       {groups.map((g) => (
-        <nav key={g.cat} className={styles.models} aria-label={`${t.library} · ${REFERENCE_CATEGORIES[g.cat][locale]}`}>
-          <h2 className={styles.referenceGroup}>{REFERENCE_CATEGORIES[g.cat][locale]}</h2>
+        <nav key={g.col} className={styles.models} aria-label={`${t.library} · ${REFERENCE_COLLECTIONS[g.col].name[locale]}`}>
+          <h2 className={styles.referenceGroup}>{REFERENCE_COLLECTIONS[g.col].name[locale]}</h2>
           {g.models.map((m) => (
             <a key={m.id} href={configuratorPath(locale, m.id)} aria-current={m.id === current ? 'page' : undefined}>
               {m.name[locale]}

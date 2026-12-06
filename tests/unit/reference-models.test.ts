@@ -2,7 +2,7 @@ import { existsSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { ModelDefinition } from '@/lib/configurator/schema';
-import { MODELS, REFERENCE_MODELS, getConfiguratorModel, getQuotableModel, listModels } from '@/models';
+import { MODELS, REFERENCE_COLLECTIONS, REFERENCE_MODELS, getConfiguratorModel, getQuotableModel, listModels } from '@/models';
 import { posterPath, defaultState } from '@/lib/configurator/logic';
 import { configurationLines } from '@/lib/quote/request';
 import catalog from '@/models/reference/catalog.json';
@@ -11,11 +11,13 @@ import catalog from '@/models/reference/catalog.json';
 const all = Object.values(REFERENCE_MODELS);
 
 describe('modèles de référence', () => {
-  it('le registre reprend le catalogue sans les scans archéologiques usés (hors du site public), sans collision', () => {
-    const worn = (catalog.models as { id: string; worn?: boolean }[]).filter((e) => e.worn);
-    expect(worn.length).toBeGreaterThan(30);
-    expect(all).toHaveLength(catalog.models.length - worn.length);
-    for (const e of worn) expect(REFERENCE_MODELS[e.id], e.id).toBeUndefined();
+  it('le registre ne sert que les modèles rangés dans une collection (ni scans usés, ni modèles retirés), sans collision', () => {
+    const entries = catalog.models as { id: string; worn?: boolean; collection?: string }[];
+    const kept = entries.filter((e) => e.collection);
+    expect(kept.every((e) => !e.worn)).toBe(true);
+    expect(all.map((m) => m.id).toSorted()).toEqual(kept.map((e) => e.id).toSorted());
+    for (const e of entries.filter((x) => !x.collection)) expect(REFERENCE_MODELS[e.id], e.id).toBeUndefined();
+    for (const e of kept) expect(Object.keys(REFERENCE_COLLECTIONS)).toContain(e.collection);
     for (const m of all) expect(MODELS[m.id]).toBeUndefined();
     expect(all.every((m) => m.id.startsWith('ref-'))).toBe(true);
   });

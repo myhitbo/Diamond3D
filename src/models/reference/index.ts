@@ -13,7 +13,8 @@ import facts from './facts.json';
  */
 
 type Category = 'ring' | 'brooch' | 'bracelet' | 'necklace' | 'earrings' | 'pendant' | 'cufflinks' | 'set';
-type Entry = (typeof catalog.models)[number] & { worn?: boolean; category: Category; credit: { license: 'CC0-1.0' | 'CC-BY-4.0' } };
+type Collection = 'signature' | 'color' | 'pearls' | 'gold' | 'heritage' | 'bold';
+type Entry = (typeof catalog.models)[number] & { worn?: boolean; collection?: Collection; category: Category; credit: { license: 'CC0-1.0' | 'CC-BY-4.0' } };
 type Facts = { glb: string; bytes: number; nodes: Record<string, { triangles: number; boundsMm: number[][] }> };
 
 export const REFERENCE_CATEGORIES: Record<Category, Localized> = {
@@ -26,6 +27,23 @@ export const REFERENCE_CATEGORIES: Record<Category, Localized> = {
   cufflinks: { fr: 'Boutons de manchette', en: 'Cufflinks', he: 'חפתים' },
   set: { fr: 'Parures', en: 'Sets', he: 'מערכות תכשיטים' },
 };
+
+/**
+ * Collections de la bibliothèque (décision du propriétaire du 6/12, sur l'avis de Yonathan : « une ligne marketing », le diamant
+ * au centre, des formes classiques et quelques modèles qui sortent de l'ordinaire). `workshop` : bagues de l'atelier rangées en tête
+ * de la collection. Un modèle du catalogue sans `collection` n'est pas servi (retiré le 6/12 : doublons, hors de la ligne).
+ */
+export const REFERENCE_COLLECTIONS: Record<Collection, { name: Localized; workshop?: string[] }> = {
+  signature: { name: { fr: 'Signature diamant', en: 'Diamond signature', he: 'חתימת יהלום' }, workshop: ['ring-001', 'ring-002', 'ring-003'] },
+  color: { name: { fr: 'Pierres de couleur', en: 'Coloured stones', he: 'אבני צבע' } },
+  pearls: { name: { fr: 'Perles', en: 'Pearls', he: 'פנינים' } },
+  gold: { name: { fr: 'Or classique', en: 'Classic gold', he: 'זהב קלאסי' } },
+  heritage: { name: { fr: 'Héritage', en: 'Heritage', he: 'מורשת' } },
+  bold: { name: { fr: 'Audace', en: 'Bold', he: 'נועז' } },
+};
+
+/** Collection d'un modèle de référence servi. */
+export const referenceCollection = (id: string): Collection | undefined => (catalog.models as Entry[]).find((e) => e.id === id)?.collection;
 
 const DESCRIPTION: Localized = {
   fr: 'Modèle de référence, réalisé par l’atelier sur devis dans le métal de votre choix. Les dimensions, les détails et les pierres se précisent avec l’atelier.',
@@ -99,11 +117,11 @@ function definition(e: Entry): ModelDefinition {
  */
 export const REFERENCE_SCANS_ENABLED = process.env.NEXT_PUBLIC_REFERENCE_SCANS === '1';
 
-/** Registre, dans l'ordre des catégories puis du catalogue. */
-const ORDER = Object.keys(REFERENCE_CATEGORIES);
+/** Registre, dans l'ordre des collections puis du catalogue. */
+const ORDER = Object.keys(REFERENCE_COLLECTIONS);
 export const REFERENCE_MODELS: Record<string, ModelDefinition> = Object.fromEntries(
   (catalog.models as Entry[])
-    .filter((e) => REFERENCE_SCANS_ENABLED || !e.worn)
-    .toSorted((a, b) => ORDER.indexOf(a.category) - ORDER.indexOf(b.category))
+    .filter((e) => e.collection || (REFERENCE_SCANS_ENABLED && e.worn))
+    .toSorted((a, b) => ORDER.indexOf(a.collection ?? '') - ORDER.indexOf(b.collection ?? ''))
     .map((e) => [e.id, definition(e)]),
 );

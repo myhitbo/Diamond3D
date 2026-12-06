@@ -34,12 +34,18 @@ test('modèle de référence : le métal change le matériau et l’adresse', as
   await expect(page).toHaveURL(/metal=rose-gold-14k/);
 });
 
-test('bibliothèque : repliée, rangée par catégorie, chaque lien mène à son modèle', async ({ page }) => {
+test('bibliothèque : repliée, rangée en six collections, chaque lien mène à son modèle', async ({ page }) => {
   await page.goto('/fr/configurateur/ring-001');
   const library = page.getByTestId('reference-library');
   await expect(library).not.toHaveAttribute('open');
   await library.locator('summary').click();
-  await expect(library.getByRole('navigation', { name: 'Bibliothèque de modèles · Bagues' })).toBeVisible();
+  for (const name of ['Signature diamant', 'Pierres de couleur', 'Perles', 'Or classique', 'Héritage', 'Audace'])
+    await expect(library.getByRole('navigation', { name: `Bibliothèque de modèles · ${name}` })).toBeVisible();
+  const signature = library.getByRole('navigation', { name: 'Bibliothèque de modèles · Signature diamant' });
+  await expect(signature.getByRole('link').first()).toHaveAttribute('href', '/fr/configurateur/ring-001');
+  expect(await page.goto('/fr/configurateur/ref-mossi-ring').then((r) => r?.status())).toBe(404);
+  await page.goto('/fr/configurateur/ring-001');
+  await library.locator('summary').click();
   await library.getByRole('link', { name: 'Chevalière', exact: true }).click();
   await expect(page).toHaveURL(/\/fr\/configurateur\/ref-signet-ring/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Chevalière');

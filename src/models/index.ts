@@ -7,7 +7,7 @@ import { ring003 } from './ring-003/definition';
 import { libSolitaire } from './lib-solitaire/definition';
 import { REFERENCE_MODELS } from './reference';
 
-export { REFERENCE_MODELS, REFERENCE_CATEGORIES } from './reference';
+export { REFERENCE_MODELS, REFERENCE_CATEGORIES, REFERENCE_COLLECTIONS, referenceCollection } from './reference';
 
 /** Registre des bagues d'atelier, dans l'ordre d'affichage. Ajouter un modèle = ajouter son dossier et une ligne ici. */
 export const MODELS: Record<string, ModelDefinition> = {

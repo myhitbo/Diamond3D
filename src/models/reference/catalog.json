@@ -16,7 +16,8 @@
     "license": "CC0-1.0",
     "url": "https://zenodo.org/records/21488384"
    },
-   "sha256": "1d4db499b4e988116feee75c25018817e3088115117d82a8e2e954c3b9838773"
+   "sha256": "1d4db499b4e988116feee75c25018817e3088115117d82a8e2e954c3b9838773",
+   "collection": "heritage"
   },
   {
    "id": "ref-ruby-and-pearl-ring",
@@ -39,7 +40,8 @@
     "defaultMat.001": "gems_ruby",
     "defaultMat.002": "gems",
     "defaultMat.003": "pearls"
-   }
+   },
+   "collection": "color"
   },
   {
    "id": "ref-krakow-mayors-ring",
@@ -57,7 +59,8 @@
     "license": "CC0-1.0",
     "url": "https://zenodo.org/records/21370193"
    },
-   "sha256": "06e1660254e601e7acb14a8822d0764e832d505b437a83a2be0a2a0f9457b780"
+   "sha256": "06e1660254e601e7acb14a8822d0764e832d505b437a83a2be0a2a0f9457b780",
+   "collection": "heritage"
   },
   {
    "id": "ref-chased-antique-ring",
@@ -75,7 +78,8 @@
     "license": "CC0-1.0",
     "url": "https://zenodo.org/records/21375758"
    },
-   "sha256": "b470f93a5e952538053ec432768c584fda0c1a3634bd4860c37986ac3779d304"
+   "sha256": "b470f93a5e952538053ec432768c584fda0c1a3634bd4860c37986ac3779d304",
+   "collection": "heritage"
   },
   {
    "id": "ref-temple-ring",
@@ -149,7 +153,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10264765"
    },
-   "sha256": "0f0973b8c35237c7a8380a63dd32411275f5d742e16835ad3ede80690ef9eb19"
+   "sha256": "0f0973b8c35237c7a8380a63dd32411275f5d742e16835ad3ede80690ef9eb19",
+   "collection": "heritage"
   },
   {
    "id": "ref-engagement-ring",
@@ -167,7 +172,8 @@
     "license": "CC0-1.0",
     "url": "https://mint.gg"
    },
-   "sha256": "188d7952da0913ed7daa4664747ae5d7de1311f003fa83a359f101ba10007f43"
+   "sha256": "188d7952da0913ed7daa4664747ae5d7de1311f003fa83a359f101ba10007f43",
+   "collection": "signature"
   },
   {
    "id": "ref-signet-ring",
@@ -185,7 +191,8 @@
     "license": "CC0-1.0",
     "url": "https://mint.gg"
    },
-   "sha256": "41d2b0ecf5e90ace93f7c78db6d6e139464026e2217e36e433bc0b77b5bc81bd"
+   "sha256": "41d2b0ecf5e90ace93f7c78db6d6e139464026e2217e36e433bc0b77b5bc81bd",
+   "collection": "gold"
   },
   {
    "id": "ref-hoop-earring",
@@ -203,7 +210,8 @@
     "license": "CC0-1.0",
     "url": "https://mint.gg"
    },
-   "sha256": "a17c6837b8d034c2349e06744b31e55ddedb72e99fe5821fc3d1a20f6f2f1a60"
+   "sha256": "a17c6837b8d034c2349e06744b31e55ddedb72e99fe5821fc3d1a20f6f2f1a60",
+   "collection": "gold"
   },
   {
    "id": "ref-bangle",
@@ -221,7 +229,8 @@
     "license": "CC0-1.0",
     "url": "https://mint.gg"
    },
-   "sha256": "1c258bc710777a401bae271bf1d66fbbbe065723a559b31e36a3a8fa8aff3103"
+   "sha256": "1c258bc710777a401bae271bf1d66fbbbe065723a559b31e36a3a8fa8aff3103",
+   "collection": "gold"
   },
   {
    "id": "ref-pearl-necklace",
@@ -242,7 +251,8 @@
    "sha256": "6817290a28f13e07ec7757e5f5e7f4eceb1ec4f8264de23f32206a72cd2d02bb",
    "stones": {
     "*": "pearls"
-   }
+   },
+   "collection": "pearls"
   },
   {
    "id": "ref-ring-shapes-set",
@@ -260,7 +270,8 @@
     "license": "CC0-1.0",
     "url": "https://freegameui.net"
    },
-   "sha256": "17334127c5b0930b32503cbfd8d2ef609e048ba4e98f0070f4a8522ad88c487b"
+   "sha256": "17334127c5b0930b32503cbfd8d2ef609e048ba4e98f0070f4a8522ad88c487b",
+   "collection": "signature"
   },
   {
    "id": "ref-pendant-shapes-set",
@@ -278,7 +289,8 @@
     "license": "CC0-1.0",
     "url": "https://freegameui.net"
    },
-   "sha256": "29d6d4daf64aaa911c8335d52d5f24ec9eae8cf618201111e1fb953daa4588a1"
+   "sha256": "29d6d4daf64aaa911c8335d52d5f24ec9eae8cf618201111e1fb953daa4588a1",
+   "collection": "signature"
   },
   {
    "id": "ref-ear-clips-and-cuffs",
@@ -296,7 +308,8 @@
     "license": "CC0-1.0",
     "url": "https://freegameui.net"
    },
-   "sha256": "96a65136301232f5a19f62395307d8233a09f6926c996a1269704610b602590d"
+   "sha256": "96a65136301232f5a19f62395307d8233a09f6926c996a1269704610b602590d",
+   "collection": "signature"
   },
   {
    "id": "ref-choker-shapes-set",
@@ -314,7 +327,8 @@
     "license": "CC0-1.0",
     "url": "https://freegameui.net"
    },
-   "sha256": "02d1b07d117f10c67bd185ad743d17445967c7237509aa6ec47e2ffd078f17d7"
+   "sha256": "02d1b07d117f10c67bd185ad743d17445967c7237509aa6ec47e2ffd078f17d7",
+   "collection": "gold"
   },
   {
    "id": "ref-bracelet-shapes-set",
@@ -332,7 +346,8 @@
     "license": "CC0-1.0",
     "url": "https://freegameui.net"
    },
-   "sha256": "a85b91b9f681421d49b844fb5641036a556181bf4ee33fe775fca9b907b848d4"
+   "sha256": "a85b91b9f681421d49b844fb5641036a556181bf4ee33fe775fca9b907b848d4",
+   "collection": "gold"
   },
   {
    "id": "ref-armlets",
@@ -898,7 +913,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/21492127"
    },
-   "sha256": "15a6985fbf61e477027e113fa9e0ecf66aeeb3ca29100497299eff9f79cdffe9"
+   "sha256": "15a6985fbf61e477027e113fa9e0ecf66aeeb3ca29100497299eff9f79cdffe9",
+   "collection": "heritage"
   },
   {
    "id": "ref-anglo-saxon-brooch-2",
@@ -939,7 +955,8 @@
    "stones": {
     "Cabochon": "gems_ruby",
     "Sapphire": "gems_emerald"
-   }
+   },
+   "collection": "color"
   },
   {
    "id": "ref-antique-ring",
@@ -1012,7 +1029,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10336781"
    },
-   "sha256": "193eab18346525a10970469d26b6e7d98b5eb61819d6caa80abc7ec56da5170e"
+   "sha256": "193eab18346525a10970469d26b6e7d98b5eb61819d6caa80abc7ec56da5170e",
+   "collection": "bold"
   },
   {
    "id": "ref-diamond-wedding-ring",
@@ -1030,7 +1048,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10262625"
    },
-   "sha256": "6bf8c6de0682753896551aad5397829be343db0e4bff081eef2740c1a426bf4f"
+   "sha256": "6bf8c6de0682753896551aad5397829be343db0e4bff081eef2740c1a426bf4f",
+   "collection": "signature"
   },
   {
    "id": "ref-mossi-ring",
@@ -1066,7 +1085,8 @@
     "license": "CC0-1.0",
     "url": "https://zenodo.org/records/21354736"
    },
-   "sha256": "fba68e928a8cc948b39ec94752a92a2020cbfb8cf53fc3eb11d89a5eb9264a6f"
+   "sha256": "fba68e928a8cc948b39ec94752a92a2020cbfb8cf53fc3eb11d89a5eb9264a6f",
+   "collection": "pearls"
   },
   {
    "id": "ref-anglo-saxon-cruciform-brooch",
@@ -1176,7 +1196,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10229082"
    },
-   "sha256": "ad3d4e9d7e689e7daa994138b91d56885aefbd0761eaf4ef344541d5d766c2b0"
+   "sha256": "ad3d4e9d7e689e7daa994138b91d56885aefbd0761eaf4ef344541d5d766c2b0",
+   "collection": "gold"
   },
   {
    "id": "ref-twisted-bracelet",
@@ -1194,7 +1215,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10217810"
    },
-   "sha256": "2a23016fe56f7b60c705289de9c8daef7f88e984c7485f9f8382d84e1585ee6e"
+   "sha256": "2a23016fe56f7b60c705289de9c8daef7f88e984c7485f9f8382d84e1585ee6e",
+   "collection": "gold"
   },
   {
    "id": "ref-bracelet-no-1",
@@ -1230,7 +1252,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10227575"
    },
-   "sha256": "df84605a004f64fede9d56708fe1549fee5986f22a5acd19648c5c56f2bfb210"
+   "sha256": "df84605a004f64fede9d56708fe1549fee5986f22a5acd19648c5c56f2bfb210",
+   "collection": "gold"
   },
   {
    "id": "ref-oval-bracelet",
@@ -1248,7 +1271,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10387048"
    },
-   "sha256": "c5d78afec196dae7f5a640c77ad802a13d83e46fb7adffb2522261f0f4e8ce2d"
+   "sha256": "c5d78afec196dae7f5a640c77ad802a13d83e46fb7adffb2522261f0f4e8ce2d",
+   "collection": "gold"
   },
   {
    "id": "ref-roman-numeral-bracelet",
@@ -1304,7 +1328,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10318261"
    },
-   "sha256": "ec761051791945c2d8f0d39cea91de7937edc7e0583b5a14fc6a600fb0d806f5"
+   "sha256": "ec761051791945c2d8f0d39cea91de7937edc7e0583b5a14fc6a600fb0d806f5",
+   "collection": "gold"
   },
   {
    "id": "ref-contemporary-necklace-no-4",
@@ -1340,7 +1365,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10356316"
    },
-   "sha256": "a3a7e13e6f72308c4330c23055fe3a0b05b972fdab1e573725dc6b198c9b75f8"
+   "sha256": "a3a7e13e6f72308c4330c23055fe3a0b05b972fdab1e573725dc6b198c9b75f8",
+   "collection": "bold"
   },
   {
    "id": "ref-contemporary-necklace-no-5",
@@ -1394,7 +1420,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10292949"
    },
-   "sha256": "3daf9adf7d4b5ccf222a9dd2745ca949217cae5b51da20eafeeb2aa440284071"
+   "sha256": "3daf9adf7d4b5ccf222a9dd2745ca949217cae5b51da20eafeeb2aa440284071",
+   "collection": "bold"
   },
   {
    "id": "ref-collar-necklace",
@@ -1412,7 +1439,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10243605"
    },
-   "sha256": "2d532b99a81ba15019baa0dc8ff4f84d766f6df37e890c593be286a159decf6d"
+   "sha256": "2d532b99a81ba15019baa0dc8ff4f84d766f6df37e890c593be286a159decf6d",
+   "collection": "gold"
   },
   {
    "id": "ref-scarab-necklace",
@@ -1430,7 +1458,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10352163"
    },
-   "sha256": "c0a5dbe974374aa317a4f44c305b58c7ca1687088b5745839fe7a534a9802c5c"
+   "sha256": "c0a5dbe974374aa317a4f44c305b58c7ca1687088b5745839fe7a534a9802c5c",
+   "collection": "bold"
   },
   {
    "id": "ref-contemporary-necklace-no-6",
@@ -1466,7 +1495,8 @@
     "license": "CC0-1.0",
     "url": "https://zenodo.org/records/21529679"
    },
-   "sha256": "d7faf09697cb6380718f41aa1bf2c04afcde9879672eae9cd4ae689a0f7ddfd9"
+   "sha256": "d7faf09697cb6380718f41aa1bf2c04afcde9879672eae9cd4ae689a0f7ddfd9",
+   "collection": "pearls"
   },
   {
    "id": "ref-contemporary-necklace-no-3",
@@ -1539,7 +1569,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10234953"
    },
-   "sha256": "b07e8c62903f494638e3f7669f72727036ea09146c0961d7eb98cb4544f37d01"
+   "sha256": "b07e8c62903f494638e3f7669f72727036ea09146c0961d7eb98cb4544f37d01",
+   "collection": "bold"
   },
   {
    "id": "ref-ancient-pendant",
@@ -1611,7 +1642,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/21529778"
    },
-   "sha256": "0c4f36813b771f0f20c946a7ed76088e2fc08696481f4308e3676a186c20639e"
+   "sha256": "0c4f36813b771f0f20c946a7ed76088e2fc08696481f4308e3676a186c20639e",
+   "collection": "heritage"
   },
   {
    "id": "ref-archaeological-ring",

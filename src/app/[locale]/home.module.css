@@ -213,7 +213,7 @@
 }
 
 /*
- * Éclat : une bande de lumière traverse la bague. Fusion « color-dodge » : elle n'éclaire que ce qui est déjà clair (métal,
+ * Éclat : une bande de lumière traverse la bague. Fusion « overlay » : elle éclaire surtout ce qui est déjà clair (métal,
  * pierres) et laisse le noir du fond presque intact ; aucune image en plus à télécharger. Une fois à l'arrivée, puis au survol.
  */
 .glint {
@@ -224,14 +224,14 @@
     105deg,
     transparent 38%,
     rgba(255, 244, 214, 0.08) 44%,
-    rgba(255, 248, 230, 0.55) 50%,
+    rgba(255, 250, 238, 0.85) 50%,
     rgba(255, 244, 214, 0.08) 56%,
     transparent 62%
   );
   background-size: 260% 100%;
   background-position: 130% 0;
   background-repeat: no-repeat;
-  mix-blend-mode: color-dodge;
+  mix-blend-mode: overlay;
 }
 
 .ringTilt .glint {

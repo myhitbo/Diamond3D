@@ -227,8 +227,8 @@ test('en-tête : aucun lien sur deux lignes', async ({ page }) => {
       await expect(menu).toHaveAttribute('open', '');
     }
     const links = page.locator('.site-header nav a:visible');
-    // Configurateur, bijou de famille, guides (sauf en hébreu), FAQ, puis les trois langues.
-    expect(await links.count(), locale).toBe(locale === 'he' ? 6 : 7);
+    // Configurateur, bijou de famille, guides (sauf en hébreu), CGV, FAQ, puis les trois langues.
+    expect(await links.count(), locale).toBe(locale === 'he' ? 7 : 8);
     // Une seule ligne par lien : hauteur du texte inférieure à 1,6 fois la taille de la police.
     const lines = await links.evaluateAll((els) =>
       els.map((e) => {

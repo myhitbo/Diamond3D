@@ -143,3 +143,15 @@ Hors de ce décompte : les 29 HDRI de studio et les 24 textures de métal (CC0),
 | Bracelet-z21527985 | CC0-1.0 | posé sur le socle de présentation du musée, scanné avec lui (la 3D montrait un disque d’or) |
 | Necklace-z21566183 | CC0-1.0 | posé sur le socle de présentation du musée, scanné avec lui (la 3D montrait un disque d’or) |
 | Necklace  zgarda-z21528550 | CC0-1.0 | posé sur le socle de présentation du musée, scanné avec lui (la 3D montrait un disque d’or) |
+
+## Pierres de couleur, perles et scans usés (6/12)
+
+- `stones` dans une entrée de `catalog.json` range un matériau de la source dans un nœud à part : `gems_ruby`, `gems_emerald`,
+  `gems_sapphire` (pierre teintée, couleur et indice de `src/config/colorStones.ts`) ou `pearls` (blanc nacré). Sans `stones`, un
+  matériau au nom de pierre reste un diamant (`gems`). Fait pour la broche rubis et émeraudes (le matériau « Sapphire » de la source
+  est vert dans le titre : émeraudes) et la bague rubis et perles (quatre petites pierres translucides laissées en diamant [I]).
+  Reste : le collier de perles (`ref-pearl-necklace`, source introuvable seule dans le Drive), dont les perles sont encore en métal.
+- `worn: true` marque 37 scans archéologiques usés (fibules, bronzes…) : absents du site, visibles seulement sur un build fait avec
+  `NEXT_PUBLIC_REFERENCE_SCANS=1` (variable Vercel limitée à la branche `atelier/modeles-complets`, version pour l'atelier). Jamais
+  en production.
+- Le crédit et la licence (obligatoires en CC-BY) sont sous le titre du modèle, plus sous la 3D.

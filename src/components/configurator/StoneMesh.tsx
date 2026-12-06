@@ -13,10 +13,10 @@ import { COLOR_STONES, STONE_LOOKS, type StoneLook } from '@/config/colorStones'
  * facettes (lancer de rayons dans la pierre, `three-mesh-bvh`) et ressort vers le studio. Chaque sommet porte le numéro de sa
  * pierre (attribut `stone`, `stoneIslands`), et chaque pierre a son aspect (`looks`) :
  * - diamant : le calcul de drei tel quel (image réfractée, blanchie aux angles rasants) : l'aspect des diamants ne change pas ;
- * - pierre de couleur (6/12, « vraiment fake », propriétaire) : couleur absorbée le long du trajet dans la pierre (loi de
- *   Beer-Lambert, en diamètres de pierre, plus une épaisseur minimale), reflet de surface blanc dosé par la loi de Fresnel,
- *   dispersion faible, lumière diffusée dans la masse (`glow`), flou de l'émeraude (`haze`), compression douce des lumières
- *   (une boîte à lumière vue à travers la pierre reste de sa couleur au lieu de virer au blanc).
+ * - pierre de couleur (6/12, « vraiment fake » puis « trop fake », propriétaire ; réglée sur des photos de bagues réelles) :
+ *   studio contrasté vu à travers la pierre (zones sombres, éclats), couleur qui passe de `thin` à `deep` le long du trajet,
+ *   reflet de surface dosé par la loi de Fresnel, dispersion faible, léger flou (`haze`), compression sur la luminance seule
+ *   (la teinte reste saturée au lieu de pâlir). Aucune lumière ajoutée : la pierre n'est pas éclairée de l'intérieur.
  * La pierre choisie (`selected`) est cerclée d'or, pour qu'on voie laquelle on change.
  */
 const MAX_STONES = 128;
@@ -58,10 +58,11 @@ const fragmentShader = /* glsl */ `
   uniform float selected;
   // Aspects : 0 diamant, puis les pierres de couleur dans l'ordre de STONE_LOOKS.
   uniform float lookIor[${STONE_LOOKS.length}];
-  uniform vec3 lookAbsorption[${STONE_LOOKS.length}];
-  uniform vec3 lookGlow[${STONE_LOOKS.length}];
+  uniform vec3 lookThin[${STONE_LOOKS.length}];
+  uniform vec3 lookDeep[${STONE_LOOKS.length}];
+  uniform float lookDensity[${STONE_LOOKS.length}];
   uniform float lookHaze[${STONE_LOOKS.length}];
-  uniform float lookExposure[${STONE_LOOKS.length}];
+  uniform float lookContrast[${STONE_LOOKS.length}];
   uniform float lookDispersion[${STONE_LOOKS.length}];
 
   vec3 trace(vec3 rd, vec3 normal, float n, mat4 modelMatrixInverse, out float pathLen) {
@@ -127,14 +128,16 @@ const fragmentShader = /* glsl */ `
       col = mix(refracted, vec3(1.0), nFresnel);
     } else {
       // Extinction : le studio vu à travers la pierre est contrasté (les zones sombres plus sombres, les lumières gardées).
-      vec3 lit = pow(max(refracted, vec3(0.0)), vec3(1.6)) * 1.5;
-      vec3 transmittance = exp(-lookAbsorption[look] * (pathLen * sizeInv + 0.2));
-      vec3 body = lit * transmittance * lookExposure[look] + lookGlow[look];
+      vec3 lit = pow(max(refracted, vec3(0.0)), vec3(lookContrast[look])) * 1.5 + refracted * 0.2;
+      // Couleur selon le trajet dans la pierre : vive au bord, sombre au cœur.
+      float depth = 1.0 - exp(-lookDensity[look] * (pathLen * sizeInv + 0.2));
+      vec3 body = lit * mix(lookThin[look], lookDeep[look], depth);
       vec3 n = dot(viewDir, normal) > 0.0 ? -normal : normal;
       float cosT = clamp(dot(-viewDir, n), 0.0, 1.0);
       float f0 = pow((ior - 1.0) / (ior + 1.0), 2.0);
       float F = f0 + (1.0 - f0) * pow(1.0 - cosT, 5.0);
-      vec3 surface = 1.0 - exp(-0.8 * sampleEnv(reflect(viewDir, n), camDir, 0.0));
+      // Reflet de surface atténué : le photographe de joaillerie masque la grande boîte à lumière qui blanchirait la table.
+      vec3 surface = 0.6 * (1.0 - exp(-0.8 * sampleEnv(reflect(viewDir, n), camDir, 0.0)));
       col = mix(body, surface, F);
       // Compression sur la luminance seule : la teinte reste saturée au lieu de pâlir vers le pastel.
       float L = dot(col, vec3(0.2126, 0.7152, 0.0722));
@@ -164,16 +167,23 @@ function envDefines(envMap: THREE.Texture) {
 }
 
 /** Diamant : indice 2,42, dispersion 0,005 (réglage du 30/11 : 0,012 dessinait des blocs rouges et bleus). */
-const DIAMOND_LOOK = { ior: 2.42, absorption: [0, 0, 0], glow: [0, 0, 0], haze: 0, exposure: 1, dispersion: 0.005 };
+const DIAMOND_LOOK = { ior: 2.42, thin: '#ffffff', deep: '#ffffff', density: 0, contrast: 1, haze: 0, dispersion: 0.005 };
+
+/** Couleur sRGB d'un réglage, en valeurs linéaires pour le calcul. */
+const linear = (hex: string) => {
+  const c = new THREE.Color(hex);
+  return new THREE.Vector3(c.r, c.g, c.b);
+};
 
 function lookUniforms() {
   const all = [DIAMOND_LOOK, ...STONE_LOOKS.slice(1).map((k) => COLOR_STONES[k as Exclude<StoneLook, 'diamond'>].optics)];
   return {
     lookIor: { value: all.map((o) => o.ior) },
-    lookAbsorption: { value: all.map((o) => new THREE.Vector3(...o.absorption)) },
-    lookGlow: { value: all.map((o) => new THREE.Vector3(...o.glow)) },
+    lookThin: { value: all.map((o) => linear(o.thin)) },
+    lookDeep: { value: all.map((o) => linear(o.deep)) },
+    lookDensity: { value: all.map((o) => o.density) },
+    lookContrast: { value: all.map((o) => o.contrast) },
     lookHaze: { value: all.map((o) => o.haze) },
-    lookExposure: { value: all.map((o) => o.exposure) },
     lookDispersion: { value: all.map((o) => o.dispersion) },
   };
 }

@@ -152,7 +152,10 @@ function useStudio() {
  * - pavé : 2 rebonds, sans différence visible avec 3 même en gros plan. Le miroir à facettes a été écarté : de près, les petites
  *   pierres devenaient des clous d'acier. Les deux ensemble coûtent un peu moins qu'avant (854 ms contre 876 ms par image en
  *   rendu logiciel pour ring-003 ; à confirmer sur téléphone) ;
- * - dispersion : 0,005 au lieu de 0,012, qui dessinait des blocs rouges et bleus sur les grandes facettes.
+ * - dispersion : 0,005 au lieu de 0,012, qui dessinait des blocs rouges et bleus sur les grandes facettes ;
+ * - pierres de couleur (6/12) : le studio photographié du métal, pas le studio dessiné. Vue à travers la table, la grande
+ *   boîte à lumière uniforme du studio dessiné donnait une table grise et plate ; le vrai studio, avec ses recoins sombres et
+ *   ses sources nettes, donne la mosaïque de facettes sombres et colorées des photos de bagues réelles.
  */
 const GEM = {
   bounces: {
@@ -349,7 +352,7 @@ function Model({
                 key={`${m.key}|${m.geometry.uuid}|${bounces}`}
                 name={m.key}
                 geometry={m.geometry}
-                envMap={m.gem === 'center' ? envCenter : env}
+                envMap={colour ? metalStudio : m.gem === 'center' ? envCenter : env}
                 bounces={bounces}
                 looks={looks}
                 selected={selectedStone?.piece === m.key ? selectedStone.stone : -1}

@@ -55,7 +55,8 @@ export type HomeContent = {
   materials: { term: string; text: string }[];
   moreTitle: string;
   /** `guides` : `null` dans une langue sans guides (hébreu). */
-  more: { transformation: HomeCard; guides: HomeCard | null; faq: HomeCard };
+  /** `terms` : conditions générales de vente, placées juste avant la FAQ (remarque d'Alex, 6/12). */
+  more: { transformation: HomeCard; guides: HomeCard | null; terms: HomeCard; faq: HomeCard };
 };
 
 export const HOME: Record<Locale, HomeContent> = {
@@ -108,6 +109,7 @@ export const HOME: Record<Locale, HomeContent> = {
     more: {
       transformation: { title: 'Transformer un bijou de famille', text: 'Refondre l’or d’un bijou hérité et réutiliser ses pierres dans une nouvelle création.' },
       guides: { title: 'Guides', text: 'Synthétique ou naturel, formes de diamant, or 14 ou 18 carats, taille de doigt : des explications courtes et sourcées.' },
+      terms: { title: 'Conditions générales de vente', text: 'Devis, prix, paiement, fabrication, livraison, annulation, mise à taille et garantie : les règles de votre commande.' },
       faq: { title: 'Questions fréquentes', text: 'Délais, certificats, mise à taille, entretien : nos réponses.' },
     },
   },
@@ -160,6 +162,7 @@ export const HOME: Record<Locale, HomeContent> = {
     more: {
       transformation: { title: 'Give a family piece a new life', text: 'Melt down the gold of an inherited piece and reuse its stones in a new design.' },
       guides: { title: 'Guides', text: 'Lab-grown or natural, diamond shapes, 14 or 18 karat gold, ring size: short, sourced explanations.' },
+      terms: { title: 'Terms of sale', text: 'Quote, price, payment, production, delivery, cancellation, resizing and warranty: the rules of your order.' },
       faq: { title: 'Frequently asked questions', text: 'Lead times, certificates, resizing, care: our answers.' },
     },
   },
@@ -205,6 +208,7 @@ export const HOME: Record<Locale, HomeContent> = {
     more: {
       transformation: { title: 'חיים חדשים לתכשיט משפחתי', text: 'להתיך את הזהב של תכשיט שעבר בירושה ולשבץ את האבנים שלו בתכשיט חדש.' },
       guides: null,
+      terms: { title: 'תנאי מכירה', text: 'הצעת מחיר, מחיר, תשלום, ייצור, משלוח, ביטול, התאמת מידה ואחריות: הכללים של ההזמנה שלכם.' },
       faq: { title: 'שאלות נפוצות', text: 'זמני ייצור, תעודות, התאמת מידה, טיפול בתכשיט: התשובות שלנו.' },
     },
   },

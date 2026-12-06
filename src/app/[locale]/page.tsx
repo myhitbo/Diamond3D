@@ -9,7 +9,7 @@ import { isGuideLocale } from '@/content/guides/types';
 import { HOME, type HomeCard } from '@/content/home';
 import { LOCALES, type Locale, type MetalId } from '@/lib/configurator/schema';
 import { notFoundMetadata, pageMetadata } from '@/lib/metadata';
-import { configuratorPath, homePath, languageAlternates, localizedPath } from '@/lib/routes';
+import { configuratorPath, homePath, languageAlternates, localizedPath, termsPath } from '@/lib/routes';
 import styles from './home.module.css';
 
 type Params = Promise<{ locale: string }>;
@@ -81,6 +81,8 @@ export default async function HomePage({ params }: { params: Params }) {
     { href: localizedPath(locale, '/transformation'), card: c.more.transformation },
     // Les guides n'existent qu'en français et en anglais.
     ...(isGuideLocale(locale) && c.more.guides ? [{ href: localizedPath(locale, '/guides'), card: c.more.guides }] : []),
+    // Conditions générales de vente juste avant les questions fréquentes (remarque d'Alex, 6/12).
+    { href: termsPath(locale), card: c.more.terms },
     { href: localizedPath(locale, '/faq'), card: c.more.faq },
   ];
   return (

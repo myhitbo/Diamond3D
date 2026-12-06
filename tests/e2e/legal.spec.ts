@@ -223,3 +223,20 @@ test('FAQ : les conditions générales de vente sont annoncées au-dessus du tit
   await expect(page).toHaveURL(/\/fr\/cgv$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Conditions générales de vente');
 });
+
+test('accueil : la carte des conditions générales de vente précède celle des questions fréquentes (remarque d’Alex, 6/12)', async ({ page }) => {
+  for (const [url, terms, faq, href] of [
+    ['/fr', 'Conditions générales de vente', 'Questions fréquentes', '/fr/cgv'],
+    ['/en', 'Terms of sale', 'Frequently asked questions', '/en/terms'],
+    ['/he', 'תנאי מכירה', 'שאלות נפוצות', '/he/terms'],
+  ]) {
+    await page.goto(url);
+    const links = page.getByRole('main').locator('ul li a');
+    const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    const i = hrefs.indexOf(href);
+    expect(i, url).toBeGreaterThanOrEqual(0);
+    expect(hrefs[i + 1], url).toBe(`${url}/faq`);
+    await expect(links.nth(i)).toContainText(terms);
+    await expect(links.nth(i + 1)).toContainText(faq);
+  }
+});

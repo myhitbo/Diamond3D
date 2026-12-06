@@ -1655,6 +1655,126 @@
    },
    "sha256": "0abe37224bb6d624ca66d97039ad991e01415462f71a67bf3a3e8e73c35d6665",
    "worn": true
+  },
+  {
+   "id": "ref-cao-solitaire-4-griffes",
+   "source": "cao-generee/solitaire-4-griffes.glb",
+   "category": "ring",
+   "sizeMm": 24.5,
+   "name": {
+    "fr": "Solitaire 4 griffes",
+    "en": "Four-claw solitaire",
+    "he": "סוליטר 4 שיניים"
+   },
+   "credit": {
+    "title": "Solitaire 4 griffes, brillant 1 ct, anneau confort 2 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+   },
+   "sha256": "c7ac1959592a1886786dc737022c9565892be2735145413fc1d611de6e7daf0b",
+   "collection": "signature",
+   "generated": true
+  },
+  {
+   "id": "ref-cao-solitaire-6-griffes",
+   "source": "cao-generee/solitaire-6-griffes.glb",
+   "category": "ring",
+   "sizeMm": 24.5,
+   "name": {
+    "fr": "Solitaire 6 griffes",
+    "en": "Six-claw solitaire",
+    "he": "סוליטר 6 שיניים"
+   },
+   "credit": {
+    "title": "Solitaire 6 griffes, brillant 1 ct, anneau confort 2 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+   },
+   "sha256": "8ded5bae24d31189a5b3bfc789214c9a6c277dee0f6dc07d3b438a5892a26afa",
+   "collection": "signature",
+   "generated": true
+  },
+  {
+   "id": "ref-cao-alliance-demi-eternite",
+   "source": "cao-generee/alliance-demi-eternite.glb",
+   "category": "ring",
+   "sizeMm": 22.13,
+   "name": {
+    "fr": "Alliance demi-éternité",
+    "en": "Half-eternity band",
+    "he": "טבעת חצי נצח"
+   },
+   "credit": {
+    "title": "Alliance demi-éternité 2,5 mm, 19 brillants de 1,5 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+   },
+   "sha256": "61c4230c7181092fd52a64666bb7486c8355dc804cb17b22210b0ec39a7d5fbf",
+   "collection": "signature",
+   "generated": true
+  },
+  {
+   "id": "ref-cao-alliance-eternite",
+   "source": "cao-generee/alliance-eternite.glb",
+   "category": "ring",
+   "sizeMm": 22.13,
+   "name": {
+    "fr": "Alliance éternité",
+    "en": "Eternity band",
+    "he": "טבעת נצח"
+   },
+   "credit": {
+    "title": "Alliance éternité 2,5 mm, 37 brillants de 1,5 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+   },
+   "sha256": "828c17b8d2c32f4f0c2ec4391d67eae3e79486ea10a9ec62d56d4216cedc9585",
+   "collection": "signature",
+   "generated": true
+  },
+  {
+   "id": "ref-cao-alliance-confort",
+   "source": "cao-generee/alliance-confort.glb",
+   "category": "ring",
+   "sizeMm": 20.39,
+   "name": {
+    "fr": "Alliance confort 4 mm",
+    "en": "Comfort-fit band, 4 mm",
+    "he": "טבעת נישואין קומפורט 4 מ״מ"
+   },
+   "credit": {
+    "title": "Alliance confort 4 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+   },
+   "sha256": "e4dd2363cadd08de8d02c642e9f81659dff7e1d32bb4c862226379dc0e57e650",
+   "collection": "gold",
+   "generated": true
+  },
+  {
+   "id": "ref-cao-alliance-demi-jonc",
+   "source": "cao-generee/alliance-demi-jonc.glb",
+   "category": "ring",
+   "sizeMm": 20.39,
+   "name": {
+    "fr": "Alliance demi-jonc 3 mm",
+    "en": "Half-round band, 3 mm",
+    "he": "טבעת נישואין חצי עגולה 3 מ״מ"
+   },
+   "credit": {
+    "title": "Alliance demi-jonc 3 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+   },
+   "sha256": "a7b713a608aab8ff2ef6c280f10bdd0ffa6b7be2a47bec9286c7540107470bc5",
+   "collection": "gold",
+   "generated": true
   }
  ]
 }

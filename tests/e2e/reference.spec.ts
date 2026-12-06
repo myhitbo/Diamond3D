@@ -67,6 +67,23 @@ test('perles d’un modèle de référence : leur propre nœud', async ({ page }
   expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['pearls']);
 });
 
+test('CAO générée : six bagues complètes, avec leurs pierres, présentées comme des modèles de base', async ({ page }) => {
+  for (const [id, nodes] of [
+    ['ref-cao-solitaire-4-griffes', ['gems', 'metal']],
+    ['ref-cao-solitaire-6-griffes', ['gems', 'metal']],
+    ['ref-cao-alliance-demi-eternite', ['gems', 'metal']],
+    ['ref-cao-alliance-eternite', ['gems', 'metal']],
+    ['ref-cao-alliance-confort', ['metal']],
+    ['ref-cao-alliance-demi-jonc', ['metal']],
+  ] as const) {
+    await page.goto(`/fr/configurateur/${id}?debug=1`);
+    await ready(page);
+    expect(await page.evaluate(() => window.__jr!.visibleNodes()), id).toEqual(nodes);
+    await expect(page.getByTestId('family-mention')).toContainText('dessiné en CAO');
+    await expect(page.getByTestId('family-mention')).not.toContainText('tiers');
+  }
+});
+
 test('scans archéologiques usés : absents de la bibliothèque publique', async ({ page }) => {
   const res = await page.goto('/fr/configurateur/ref-roman-dolphin-brooch');
   expect(res?.status()).toBe(404);

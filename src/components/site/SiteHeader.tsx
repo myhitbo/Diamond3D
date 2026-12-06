@@ -4,7 +4,7 @@ import Monogram from './Monogram';
 import { isGuideLocale } from '@/content/guides/types';
 import { DICTIONARIES } from '@/i18n/dictionaries';
 import { LOCALES, type Locale } from '@/lib/configurator/schema';
-import { accessibilityPath, configuratorPath, homePath, localizedPath } from '@/lib/routes';
+import { accessibilityPath, configuratorPath, homePath, localizedPath, termsPath } from '@/lib/routes';
 
 const LOCALE_LABELS: Record<Locale, string> = { fr: 'FR', en: 'EN', he: 'עב' };
 
@@ -34,9 +34,11 @@ export default function SiteHeader({
     { href: configuratorPath(locale), label: t.navConfigurator, current: path.startsWith('/configurateur/') },
     { href: localizedPath(locale, '/transformation'), label: t.navTransformation, current: path === '/transformation' },
     ...(isGuideLocale(locale) ? [{ href: localizedPath(locale, '/guides'), label: t.navGuides, current: path === '/guides' }] : []),
+    // Conditions générales de vente dans le menu, avant la FAQ (remarque d'Alexandre, 6/12).
+    { href: termsPath(locale), label: t.navTerms, short: t.navTermsShort, current: path === '/cgv' },
     { href: localizedPath(locale, '/faq'), label: t.navFaq, short: t.navFaqShort, current: path === '/faq' },
   ];
-  // Menu en ligne : libellé court de la FAQ (« FAQ »), pour que le menu tienne dans sa moitié d'en-tête et que le monogramme
+  // Menu en ligne : libellés courts des CGV et de la FAQ (« CGV », « FAQ »), pour que le menu tienne dans sa moitié d'en-tête et que le monogramme
   // reste au centre ; libellé long dans le menu déroulant. Le nom de chaque lien est son texte affiché (WCAG 2.5.3).
   const items = (compact: boolean) =>
     links.map((l) => (

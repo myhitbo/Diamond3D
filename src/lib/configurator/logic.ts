@@ -255,3 +255,28 @@ export function posterPath(m: ModelDefinition, s: ConfigState): string | null {
   if (s.composition !== d.composition || m.stoneSlots.some((slot) => s.stones[slot.id] !== d.stones[slot.id])) return null;
   return `${POSTER_DIR}/${m.id}-${s.metal}.webp`;
 }
+
+/**
+ * Ligne du devis pour les pierres changées une par une sur la bague (6/12) : la pierre centrale, puis les petites pierres
+ * comptées par pierre de couleur. Rien si toutes sont des diamants.
+ */
+export function stoneChoicesMessage(
+  t: {
+    looks: Record<'diamond' | 'emerald' | 'ruby' | 'sapphire', string>;
+    message: (list: string) => string;
+    centerIn: (look: string) => string;
+    sideIn: (count: number, look: string) => string;
+  },
+  center: 'diamond' | 'emerald' | 'ruby' | 'sapphire' | null,
+  side: Record<string, readonly ('diamond' | 'emerald' | 'ruby' | 'sapphire')[]>,
+): string | undefined {
+  const parts: string[] = [];
+  if (center && center !== 'diamond') parts.push(t.centerIn(t.looks[center]));
+  const counts = new Map<'emerald' | 'ruby' | 'sapphire', number>();
+  for (const looks of Object.values(side)) for (const l of looks) if (l && l !== 'diamond') counts.set(l, (counts.get(l) ?? 0) + 1);
+  for (const look of ['emerald', 'ruby', 'sapphire'] as const) {
+    const n = counts.get(look);
+    if (n) parts.push(t.sideIn(n, t.looks[look]));
+  }
+  return parts.length ? t.message(parts.join(', ')) : undefined;
+}

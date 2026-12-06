@@ -324,7 +324,7 @@ export default function LibraryConfigurator({
             pieces={scene}
             centerMm={framing.centerMm}
             metal={metal.render}
-            centerGem={colorStone ? COLOR_STONES[colorStone] : undefined}
+            centerGem={colorStone ?? undefined}
             view={view}
             quality={quality}
             debug={debug}

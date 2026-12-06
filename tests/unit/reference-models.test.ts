@@ -11,8 +11,11 @@ import catalog from '@/models/reference/catalog.json';
 const all = Object.values(REFERENCE_MODELS);
 
 describe('modèles de référence', () => {
-  it('le registre reprend tout le catalogue, sans doublon ni collision avec les bagues d’atelier', () => {
-    expect(all).toHaveLength(catalog.models.length);
+  it('le registre reprend le catalogue sans les scans archéologiques usés (hors du site public), sans collision', () => {
+    const worn = (catalog.models as { id: string; worn?: boolean }[]).filter((e) => e.worn);
+    expect(worn.length).toBeGreaterThan(30);
+    expect(all).toHaveLength(catalog.models.length - worn.length);
+    for (const e of worn) expect(REFERENCE_MODELS[e.id], e.id).toBeUndefined();
     for (const m of all) expect(MODELS[m.id]).toBeUndefined();
     expect(all.every((m) => m.id.startsWith('ref-'))).toBe(true);
   });

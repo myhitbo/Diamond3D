@@ -398,14 +398,10 @@ export default function Configurator({
             </a>
           )}
           {/* Mention de la famille sous la 3D (EF-10, TXT-01), avec les bagues assemblées : interrupteur fermé, rien ne change. */}
-          {reference ? (
-            <ReferenceCredit model={model} locale={locale} />
-          ) : (
-            LIBRARY_ENABLED && (
-              <p className={styles.mention} data-testid="family-mention">
-                {t.library.workshopMention}
-              </p>
-            )
+          {!reference && LIBRARY_ENABLED && (
+            <p className={styles.mention} data-testid="family-mention">
+              {t.library.workshopMention}
+            </p>
           )}
         </div>
       </section>
@@ -426,6 +422,9 @@ export default function Configurator({
         {otherModels && <ReferenceLibrary locale={locale} current={model.id} />}
         <h1 className={styles.title}>{model.name[locale]}</h1>
         <p className={styles.lede}>{model.description[locale]}</p>
+        {/* Modèle de référence : mention et crédit sous le titre, pas dans la scène (retour du 6/12 : sous « Demander un devis », ce
+            texte n'apparaissait que pour ces modèles et chargeait l'écran du téléphone). Le crédit reste exigé par la licence. */}
+        {reference && <ReferenceCredit model={model} locale={locale} />}
         {!model.workshopValidated && <p className={styles.badge}>{t.draftBadge}</p>}
 
         {/* Un modèle sans variante de composition (un solitaire seul) n'a pas ce choix. */}
@@ -876,7 +875,7 @@ function ReferenceCredit({ model, locale }: { model: ModelDefinition; locale: Lo
   const c = model.credit!;
   const licenseUrl = c.license === 'CC0-1.0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : 'https://creativecommons.org/licenses/by/4.0/';
   return (
-    <div className={styles.mention} data-testid="family-mention">
+    <div className={styles.referenceCredit} data-testid="family-mention">
       <p>{t.mention}</p>
       <p data-testid="reference-credit">
         {t.credit(c.title, c.author)} · {t.license}{' '}

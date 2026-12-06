@@ -13,7 +13,7 @@ import facts from './facts.json';
  */
 
 type Category = 'ring' | 'brooch' | 'bracelet' | 'necklace' | 'earrings' | 'pendant' | 'cufflinks' | 'set';
-type Entry = (typeof catalog.models)[number] & { category: Category; credit: { license: 'CC0-1.0' | 'CC-BY-4.0' } };
+type Entry = (typeof catalog.models)[number] & { worn?: boolean; category: Category; credit: { license: 'CC0-1.0' | 'CC-BY-4.0' } };
 type Facts = { glb: string; bytes: number; nodes: Record<string, { triangles: number; boundsMm: number[][] }> };
 
 export const REFERENCE_CATEGORIES: Record<Category, Localized> = {
@@ -48,7 +48,7 @@ function definition(e: Entry): ModelDefinition {
   const parts = Object.entries(f.nodes).map(([node, n]) => ({
     id: node,
     node,
-    kind: node === 'gems' ? ('gem' as const) : ('metal' as const),
+    kind: node === 'metal' ? ('metal' as const) : ('gem' as const),
     role: node,
     sourceObjects: 1,
     triangles: n.triangles,
@@ -92,10 +92,18 @@ function definition(e: Entry): ModelDefinition {
   };
 }
 
+/**
+ * Scans de pièces archéologiques usées (`worn` dans le catalogue : broches romaines, fibules, bagues archéologiques…) : hors du
+ * site public (décision du propriétaire du 6/12 : « laisse-les hors »). Servis seulement par un build fait avec
+ * `NEXT_PUBLIC_REFERENCE_SCANS=1`, la prévisualisation montrée à l'atelier pour avoir son avis.
+ */
+export const REFERENCE_SCANS_ENABLED = process.env.NEXT_PUBLIC_REFERENCE_SCANS === '1';
+
 /** Registre, dans l'ordre des catégories puis du catalogue. */
 const ORDER = Object.keys(REFERENCE_CATEGORIES);
 export const REFERENCE_MODELS: Record<string, ModelDefinition> = Object.fromEntries(
   (catalog.models as Entry[])
+    .filter((e) => REFERENCE_SCANS_ENABLED || !e.worn)
     .toSorted((a, b) => ORDER.indexOf(a.category) - ORDER.indexOf(b.category))
     .map((e) => [e.id, definition(e)]),
 );

@@ -51,3 +51,17 @@ test('modèle de référence en hébreu et en anglais : adresse traduite, crédi
   await page.goto('/he/configurator/ref-signet-ring');
   await expect(page.getByTestId('reference-credit')).toContainText('מאת Mint');
 });
+
+test('pierres de couleur d’un modèle de référence : rubis, émeraudes et perles ont leur propre nœud', async ({ page }) => {
+  await page.goto('/fr/configurateur/ref-ruby-and-emerald-brooch?debug=1');
+  await ready(page);
+  expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['gems_emerald', 'gems_ruby', 'metal']);
+  await page.goto('/fr/configurateur/ref-ruby-and-pearl-ring?debug=1');
+  await ready(page);
+  expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['gems', 'gems_ruby', 'metal', 'pearls']);
+});
+
+test('scans archéologiques usés : absents de la bibliothèque publique', async ({ page }) => {
+  const res = await page.goto('/fr/configurateur/ref-roman-dolphin-brooch');
+  expect(res?.status()).toBe(404);
+});

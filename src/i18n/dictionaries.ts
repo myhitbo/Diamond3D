@@ -194,7 +194,7 @@ const fr = {
   reference: {
     library: 'Bibliothèque de modèles',
     libraryNote: 'Modèles de référence de musées et de créateurs, réalisés par l’atelier sur devis.',
-    mention: 'Modèle de référence d’un tiers, pas un fichier de fabrication de l’atelier : l’atelier le réalise sur devis dans le métal choisi. La 3D ne montre que la forme, en métal ; dimensions, détails et pierres se précisent avec l’atelier.',
+    mention: 'Modèle d’un tiers, pas un fichier de fabrication de l’atelier. Les pierres de la 3D donnent leur couleur, pas leur qualité.',
     credit: (title: string, author: string) => `« ${title} », par ${author}`,
     license: 'Licence',
     source: 'Source',
@@ -421,7 +421,7 @@ const en: Dict = {
   reference: {
     library: 'Model library',
     libraryNote: 'Reference models from museums and designers, made by the workshop on quotation.',
-    mention: 'Third-party reference model, not a workshop production file: the workshop makes it on quotation in the chosen metal. The 3D view shows the shape only, in metal; dimensions, details and stones are settled with the workshop.',
+    mention: 'Third-party model, not a workshop production file. The stones in the 3D view show their colour, not their quality.',
     credit: (title: string, author: string) => `“${title}” by ${author}`,
     license: 'Licence',
     source: 'Source',
@@ -637,7 +637,7 @@ const he: Dict = {
   reference: {
     library: 'ספריית דגמים',
     libraryNote: 'דגמי ייחוס ממוזיאונים ומעצבים, המיוצרים בסדנה לפי הצעת מחיר.',
-    mention: 'דגם ייחוס של צד שלישי, ולא קובץ ייצור של הסדנה: הסדנה מייצרת אותו לפי הצעת מחיר במתכת שנבחרה. התלת־ממד מציג את הצורה בלבד, במתכת; המידות, הפרטים והאבנים נקבעים עם הסדנה.',
+    mention: 'דגם של צד שלישי, ולא קובץ ייצור של הסדנה. האבנים בתלת־ממד מראות את צבען, לא את איכותן.',
     credit: (title: string, author: string) => `„${title}”, מאת ${author}`,
     license: 'רישיון',
     source: 'מקור',

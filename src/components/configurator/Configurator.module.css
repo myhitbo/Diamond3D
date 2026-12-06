@@ -250,6 +250,28 @@
   text-underline-offset: 2px;
 }
 
+/* Mention et crédit d'un modèle de référence, sous le titre du panneau. */
+.referenceCredit {
+  margin: 0 0 20px;
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+.referenceCredit p {
+  margin: 0;
+}
+
+.referenceCredit p + p {
+  margin-top: 4px;
+}
+
+.referenceCredit a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
 /* Bibliothèque des modèles de référence (`ReferenceLibrary`) : repliée sous le choix des modèles de l'atelier. */
 .referenceLibrary {
   margin: 0 0 20px;

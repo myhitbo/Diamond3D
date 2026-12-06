@@ -10,7 +10,7 @@ import type { RequestStone } from '@/lib/configurator/schema';
 export type ColorStone = Exclude<RequestStone, 'colored-diamond'>;
 
 export const COLOR_STONES: Record<ColorStone, { color: string; ior: number }> = {
-  emerald: { color: '#1f9a5a', ior: 1.58 },
+  emerald: { color: '#14804a', ior: 1.58 },
   ruby: { color: '#d0153a', ior: 1.77 },
   sapphire: { color: '#2347c4', ior: 1.77 },
 };

@@ -34,7 +34,12 @@
     "license": "CC0-1.0",
     "url": "https://zenodo.org/records/21530877"
    },
-   "sha256": "b6db133bff30295764ea2b6f15cc814a91e2f5834ffd89b3f20e2af88aafb3cd"
+   "sha256": "b6db133bff30295764ea2b6f15cc814a91e2f5834ffd89b3f20e2af88aafb3cd",
+   "stones": {
+    "defaultMat.001": "gems_ruby",
+    "defaultMat.002": "gems",
+    "defaultMat.003": "pearls"
+   }
   },
   {
    "id": "ref-krakow-mayors-ring",
@@ -88,7 +93,8 @@
     "license": "CC0-1.0",
     "url": "https://zenodo.org/records/10271717"
    },
-   "sha256": "cc8aa296dc3edb7aafd54b99c5d8bb1233d48fc61ea79ed3f77bd28794c7d4f7"
+   "sha256": "cc8aa296dc3edb7aafd54b99c5d8bb1233d48fc61ea79ed3f77bd28794c7d4f7",
+   "worn": true
   },
   {
    "id": "ref-cluster-earring-no-1",
@@ -124,7 +130,8 @@
     "license": "CC0-1.0",
     "url": "https://zenodo.org/records/21645694"
    },
-   "sha256": "f0f76582f05310e8b763bee136646f1dff54cff0bb3f1e532e9c242071f96b3c"
+   "sha256": "f0f76582f05310e8b763bee136646f1dff54cff0bb3f1e532e9c242071f96b3c",
+   "worn": true
   },
   {
    "id": "ref-victorian-jewellery-set-1895",
@@ -394,7 +401,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10291868"
    },
-   "sha256": "54cc38156234a836f181f0d05f90559ce8e905008b6477fccf84f9e026252b9f"
+   "sha256": "54cc38156234a836f181f0d05f90559ce8e905008b6477fccf84f9e026252b9f",
+   "worn": true
   },
   {
    "id": "ref-roman-fibula-from-castile",
@@ -412,7 +420,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/21529117"
    },
-   "sha256": "ee2e360358451d53795659c5ae11beb92f4200d15c226b2d85d27ecd4800c5d1"
+   "sha256": "ee2e360358451d53795659c5ae11beb92f4200d15c226b2d85d27ecd4800c5d1",
+   "worn": true
   },
   {
    "id": "ref-rhynie-brooch",
@@ -430,7 +439,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10227623"
    },
-   "sha256": "967073513b3e6ba523af72344080c23b620ec85a4372b92fe489d3b13d5b46cb"
+   "sha256": "967073513b3e6ba523af72344080c23b620ec85a4372b92fe489d3b13d5b46cb",
+   "worn": true
   },
   {
    "id": "ref-roman-trumpet-brooch",
@@ -448,7 +458,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10262097"
    },
-   "sha256": "37f79b9e52f3328dfcee7c93276220c7127def82297c445744a8bf7b3c27cb13"
+   "sha256": "37f79b9e52f3328dfcee7c93276220c7127def82297c445744a8bf7b3c27cb13",
+   "worn": true
   },
   {
    "id": "ref-roman-trumpet-brooch-2",
@@ -466,7 +477,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10422400"
    },
-   "sha256": "8e84e0e62735ceb60462cbc24dd65235cbbcd9ad3e2f69e14c66c6528df9d27f"
+   "sha256": "8e84e0e62735ceb60462cbc24dd65235cbbcd9ad3e2f69e14c66c6528df9d27f",
+   "worn": true
   },
   {
    "id": "ref-roman-trumpet-brooch-3",
@@ -484,7 +496,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10362979"
    },
-   "sha256": "0a019963396697aeef20fc386c0be54b7f44bb338e8d9d27a4683c63817c812f"
+   "sha256": "0a019963396697aeef20fc386c0be54b7f44bb338e8d9d27a4683c63817c812f",
+   "worn": true
   },
   {
    "id": "ref-roman-polden-hill-brooch",
@@ -502,7 +515,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10222334"
    },
-   "sha256": "ebfeb683315148bac36156afc3b7eccb6c9916f8bfcbfb5789a5671225ed23cd"
+   "sha256": "ebfeb683315148bac36156afc3b7eccb6c9916f8bfcbfb5789a5671225ed23cd",
+   "worn": true
   },
   {
    "id": "ref-roman-polden-hill-brooch-2",
@@ -520,7 +534,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10345640"
    },
-   "sha256": "1edcd8260e65f1d70a8fbcaff9df4f0a88b25c5bd81a982ca8298eb413c515ff"
+   "sha256": "1edcd8260e65f1d70a8fbcaff9df4f0a88b25c5bd81a982ca8298eb413c515ff",
+   "worn": true
   },
   {
    "id": "ref-roman-trumpet-brooch-4",
@@ -538,7 +553,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10282317"
    },
-   "sha256": "b85db2fc62f78c22c0cd9b116c33a717fe2e1b4530310061c435d363096b36b5"
+   "sha256": "b85db2fc62f78c22c0cd9b116c33a717fe2e1b4530310061c435d363096b36b5",
+   "worn": true
   },
   {
    "id": "ref-roman-headstud-brooch",
@@ -556,7 +572,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10295427"
    },
-   "sha256": "6995a3885fd464efb70a9527aee22c8e49e28b76e2bdabdd0510c71f5078b514"
+   "sha256": "6995a3885fd464efb70a9527aee22c8e49e28b76e2bdabdd0510c71f5078b514",
+   "worn": true
   },
   {
    "id": "ref-aland-brooch",
@@ -574,7 +591,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10268977"
    },
-   "sha256": "ba6ecb7893154bb033a74815600a0a8777b534fac37837fca0786224a60a1cc5"
+   "sha256": "ba6ecb7893154bb033a74815600a0a8777b534fac37837fca0786224a60a1cc5",
+   "worn": true
   },
   {
    "id": "ref-roman-polden-hill-brooch-3",
@@ -592,7 +610,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10297478"
    },
-   "sha256": "b64da53dfe15bd4569d5a8ef175778a1fbc1de40e0b7e0e85609e91ac3079953"
+   "sha256": "b64da53dfe15bd4569d5a8ef175778a1fbc1de40e0b7e0e85609e91ac3079953",
+   "worn": true
   },
   {
    "id": "ref-cruciform-brooch-reconstruction",
@@ -610,7 +629,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10298072"
    },
-   "sha256": "638498c82922eba16fce28e105af1b3b44caffefdb7b2f5569624bbca2b352c5"
+   "sha256": "638498c82922eba16fce28e105af1b3b44caffefdb7b2f5569624bbca2b352c5",
+   "worn": true
   },
   {
    "id": "ref-roman-polden-hill-brooch-4",
@@ -628,7 +648,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10347830"
    },
-   "sha256": "8dda20eae7f9ca29a4cc57f715368eab9a72043e88200a54937fff0f5e587130"
+   "sha256": "8dda20eae7f9ca29a4cc57f715368eab9a72043e88200a54937fff0f5e587130",
+   "worn": true
   },
   {
    "id": "ref-roman-trumpet-brooch-5",
@@ -646,7 +667,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10385871"
    },
-   "sha256": "5ddcec8be9ead075db90f0ba77104e2666400d3c68d6df544e0b2ad9773de8a8"
+   "sha256": "5ddcec8be9ead075db90f0ba77104e2666400d3c68d6df544e0b2ad9773de8a8",
+   "worn": true
   },
   {
    "id": "ref-roman-polden-hill-brooch-5",
@@ -664,7 +686,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10242275"
    },
-   "sha256": "2f05fd15acfc2f5532ceae9becc042ac423dd084addeff4a33795c65b3f43213"
+   "sha256": "2f05fd15acfc2f5532ceae9becc042ac423dd084addeff4a33795c65b3f43213",
+   "worn": true
   },
   {
    "id": "ref-roman-polden-hill-brooch-6",
@@ -682,7 +705,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10344056"
    },
-   "sha256": "b04dc8d6f7731052efa29f5f2d0020427056d4aa591a520e0d56a7f0a0b2f04f"
+   "sha256": "b04dc8d6f7731052efa29f5f2d0020427056d4aa591a520e0d56a7f0a0b2f04f",
+   "worn": true
   },
   {
    "id": "ref-ancient-fibula",
@@ -700,7 +724,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10333305"
    },
-   "sha256": "1118627565f3f39aae8274fd89777398816d601b657d8b4d6cd22f08ce11a960"
+   "sha256": "1118627565f3f39aae8274fd89777398816d601b657d8b4d6cd22f08ce11a960",
+   "worn": true
   },
   {
    "id": "ref-bird-brooch",
@@ -718,7 +743,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10364273"
    },
-   "sha256": "189aba4cf7f4090d986a1cb3eb02e14048c867da85f67b9decbd5822a55efa21"
+   "sha256": "189aba4cf7f4090d986a1cb3eb02e14048c867da85f67b9decbd5822a55efa21",
+   "worn": true
   },
   {
    "id": "ref-spectacle-brooch",
@@ -736,7 +762,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/18946766"
    },
-   "sha256": "2d3c1dd0fb3dd5b74781677c16a5115bed4a836e7144703c68a963f67a5a01b2"
+   "sha256": "2d3c1dd0fb3dd5b74781677c16a5115bed4a836e7144703c68a963f67a5a01b2",
+   "worn": true
   },
   {
    "id": "ref-roman-polden-hill-brooch-7",
@@ -754,7 +781,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10300141"
    },
-   "sha256": "6f170072e6340bcd985d4314ef09b3eef0ad3c2b94fb2155e5cdb83fd92f299e"
+   "sha256": "6f170072e6340bcd985d4314ef09b3eef0ad3c2b94fb2155e5cdb83fd92f299e",
+   "worn": true
   },
   {
    "id": "ref-anglo-saxon-brooch",
@@ -772,7 +800,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10336992"
    },
-   "sha256": "e6ad1e1dc580f339f26e68ab91b78447b3bc1fb502db367d995cedabb9a831fe"
+   "sha256": "e6ad1e1dc580f339f26e68ab91b78447b3bc1fb502db367d995cedabb9a831fe",
+   "worn": true
   },
   {
    "id": "ref-roman-polden-hill-brooch-8",
@@ -790,7 +819,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10271109"
    },
-   "sha256": "17c17ad12b06ef4ee6347d1f0f55d7a920b7baf6801d8f4dcc0ce9b188276dad"
+   "sha256": "17c17ad12b06ef4ee6347d1f0f55d7a920b7baf6801d8f4dcc0ce9b188276dad",
+   "worn": true
   },
   {
    "id": "ref-roman-polden-hill-brooch-9",
@@ -808,7 +838,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10221922"
    },
-   "sha256": "72aa6390d2ea5609301d832650900432d5fbd2f4bdd14959e0f8911642517223"
+   "sha256": "72aa6390d2ea5609301d832650900432d5fbd2f4bdd14959e0f8911642517223",
+   "worn": true
   },
   {
    "id": "ref-roman-polden-hill-brooch-10",
@@ -826,7 +857,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10238879"
    },
-   "sha256": "62fbe6309f7962fb5cdfacf9eed62ee2b052a0084bbaadd5230d533cd7e9e837"
+   "sha256": "62fbe6309f7962fb5cdfacf9eed62ee2b052a0084bbaadd5230d533cd7e9e837",
+   "worn": true
   },
   {
    "id": "ref-bronze-fibula",
@@ -844,7 +876,8 @@
     "license": "CC0-1.0",
     "url": "https://zenodo.org/records/21355090"
    },
-   "sha256": "317aaf77cecff58b09baf4473214a9e9ec3f9378dbf7545950f8a3dcb53e452c"
+   "sha256": "317aaf77cecff58b09baf4473214a9e9ec3f9378dbf7545950f8a3dcb53e452c",
+   "worn": true
   },
   {
    "id": "ref-patriotic-brooch",
@@ -880,7 +913,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10323084"
    },
-   "sha256": "e677aebb7e1e4ad9ba9a053b44fc50de8c01b24711dd5c69753c0ae691071e42"
+   "sha256": "e677aebb7e1e4ad9ba9a053b44fc50de8c01b24711dd5c69753c0ae691071e42",
+   "worn": true
   },
   {
    "id": "ref-ruby-and-emerald-brooch",
@@ -898,7 +932,11 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10225266"
    },
-   "sha256": "289a3652b1465a0c564385960db5f00a11a779d12be620e9cc5c9542c615c206"
+   "sha256": "289a3652b1465a0c564385960db5f00a11a779d12be620e9cc5c9542c615c206",
+   "stones": {
+    "Cabochon": "gems_ruby",
+    "Sapphire": "gems_emerald"
+   }
   },
   {
    "id": "ref-antique-ring",
@@ -952,7 +990,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/4559664"
    },
-   "sha256": "02dd0c50231e26a7c3408edf77b0b16e738797a0cfdb3feab783f33f4ebe4618"
+   "sha256": "02dd0c50231e26a7c3408edf77b0b16e738797a0cfdb3feab783f33f4ebe4618",
+   "worn": true
   },
   {
    "id": "ref-four-lips-ring",
@@ -1042,7 +1081,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10289114"
    },
-   "sha256": "7ea41b09fa9e944d64357eb556d41d338f9db4804f8179279df555ba46a380aa"
+   "sha256": "7ea41b09fa9e944d64357eb556d41d338f9db4804f8179279df555ba46a380aa",
+   "worn": true
   },
   {
    "id": "ref-antique-bracelet",
@@ -1096,7 +1136,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/18962184"
    },
-   "sha256": "8928eb8d285808ffed32a27a2f2d6efba2bdec653195be4dc200ced942ec6d96"
+   "sha256": "8928eb8d285808ffed32a27a2f2d6efba2bdec653195be4dc200ced942ec6d96",
+   "worn": true
   },
   {
    "id": "ref-bracelet-no-2",
@@ -1222,7 +1263,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10347976"
    },
-   "sha256": "d834ee2d46f32d9829326914e6f6beed5475c25e17b51d6f26b336606bd5552b"
+   "sha256": "d834ee2d46f32d9829326914e6f6beed5475c25e17b51d6f26b336606bd5552b",
+   "worn": true
   },
   {
    "id": "ref-rannerengas-arm-ring",
@@ -1240,7 +1282,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10363329"
    },
-   "sha256": "412a5362af518ddc053e25189aee49dc9d2fdeb536acbeac90f8eab5a0e6acc9"
+   "sha256": "412a5362af518ddc053e25189aee49dc9d2fdeb536acbeac90f8eab5a0e6acc9",
+   "worn": true
   },
   {
    "id": "ref-engraved-bracelet",
@@ -1456,7 +1499,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/10224620"
    },
-   "sha256": "5d69a88c74e21f06eab3a4bf302244a5641d3618d0d613a296641bc4ae7778a5"
+   "sha256": "5d69a88c74e21f06eab3a4bf302244a5641d3618d0d613a296641bc4ae7778a5",
+   "worn": true
   },
   {
    "id": "ref-effigy-pendant",
@@ -1582,7 +1626,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/18960298"
    },
-   "sha256": "9909abd6057fe92ddd679d7e3c1790b0d93ae09ea9c854508cd361da8527a6ae"
+   "sha256": "9909abd6057fe92ddd679d7e3c1790b0d93ae09ea9c854508cd361da8527a6ae",
+   "worn": true
   },
   {
    "id": "ref-archaeological-ring-2",
@@ -1600,7 +1645,8 @@
     "license": "CC-BY-4.0",
     "url": "https://zenodo.org/records/18966818"
    },
-   "sha256": "0abe37224bb6d624ca66d97039ad991e01415462f71a67bf3a3e8e73c35d6665"
+   "sha256": "0abe37224bb6d624ca66d97039ad991e01415462f71a67bf3a3e8e73c35d6665",
+   "worn": true
   }
  ]
 }

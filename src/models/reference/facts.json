@@ -36,15 +36,15 @@
  },
  "ref-ruby-and-pearl-ring": {
   "glb": "/models/reference/ref-ruby-and-pearl-ring.glb",
-  "bytes": 266892,
+  "bytes": 300644,
   "sourceBytes": 2488220,
   "nodes": {
    "metal": {
-    "trianglesBefore": 73898,
+    "trianglesBefore": 66804,
     "triangles": 60000,
     "boundsMm": [
      [
-      -11.183,
+      -10.464,
       -9.72,
       -11.5
      ],
@@ -52,6 +52,54 @@
       11.183,
       9.72,
       11.5
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 320,
+    "triangles": 320,
+    "boundsMm": [
+     [
+      -9.45,
+      -9.338,
+      -11.264
+     ],
+     [
+      -6.101,
+      9.372,
+      11.18
+     ]
+    ]
+   },
+   "gems_ruby": {
+    "trianglesBefore": 384,
+    "triangles": 384,
+    "boundsMm": [
+     [
+      -11.183,
+      -5.022,
+      -6.52
+     ],
+     [
+      -5.535,
+      5.082,
+      6.334
+     ]
+    ]
+   },
+   "pearls": {
+    "trianglesBefore": 6390,
+    "triangles": 6390,
+    "boundsMm": [
+     [
+      -9.092,
+      -8.931,
+      -9.206
+     ],
+     [
+      -6.852,
+      8.935,
+      9.175
      ]
     ]
    }
@@ -1780,12 +1828,12 @@
  },
  "ref-ruby-and-emerald-brooch": {
   "glb": "/models/reference/ref-ruby-and-emerald-brooch.glb",
-  "bytes": 173368,
+  "bytes": 181868,
   "sourceBytes": 4631232,
   "nodes": {
    "metal": {
-    "trianglesBefore": 32126,
-    "triangles": 32126,
+    "trianglesBefore": 31568,
+    "triangles": 31568,
     "boundsMm": [
      [
       -22.5,
@@ -1795,11 +1843,27 @@
      [
       22.5,
       22.406,
+      2.964
+     ]
+    ]
+   },
+   "gems_ruby": {
+    "trianglesBefore": 558,
+    "triangles": 558,
+    "boundsMm": [
+     [
+      -9.153,
+      -8.999,
+      0.838
+     ],
+     [
+      8.928,
+      8.943,
       3.5
      ]
     ]
    },
-   "gems": {
+   "gems_emerald": {
     "trianglesBefore": 2012,
     "triangles": 2012,
     "boundsMm": [

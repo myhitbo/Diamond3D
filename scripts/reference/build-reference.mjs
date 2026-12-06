@@ -1,7 +1,8 @@
 // Prépare les modèles de référence (bijoux de tiers, licences CC0 et CC-BY) pour le configurateur.
 //
 // Pour chaque entrée de `src/models/reference/catalog.json` : lit le GLB source (Draco accepté), réunit tous ses maillages en
-// deux nœuds (`metal`, et `gems` si un matériau porte un nom de pierre), retire textures et couleurs (le métal est choisi dans
+// nœuds (`metal`, et `gems` si un matériau porte un nom de pierre ; `stones` de l'entrée range un matériau nommé dans une autre
+// famille : `gems_ruby`, `gems_emerald`, `gems_sapphire` pour une pierre de couleur, `pearls` pour des perles), retire textures et couleurs (le métal est choisi dans
 // le configurateur), met le bijou à sa taille réelle approximative (`sizeMm` : plus grande dimension), le centre, simplifie
 // au plus `MAX_TRIANGLES`, puis compresse comme les bagues d'atelier (quantification + meshopt).
 // Écrit `public/models/reference/<id>.glb` et `src/models/reference/facts.json` (bornes, triangles, poids des fichiers).
@@ -36,7 +37,7 @@ const io = new NodeIO()
   .registerDependencies({ 'draco3d.decoder': await draco3d.createDecoderModule(), 'meshopt.encoder': MeshoptEncoder });
 
 /** Triangles d'un document, positions et normales dans le repère de la scène, rangés par famille (métal ou pierre). */
-function collect(doc) {
+function collect(doc, stones = {}) {
   const out = { metal: { p: [], n: [] }, gems: { p: [], n: [] } };
   const scene = doc.getRoot().getDefaultScene() ?? doc.getRoot().listScenes()[0];
   scene.traverse((node) => {
@@ -51,7 +52,8 @@ function collect(doc) {
       const idx = prim.getIndices();
       const count = idx ? idx.getCount() : pos.getCount();
       const name = prim.getMaterial()?.getName() ?? '';
-      const fam = GEM_MATERIAL.test(name) ? out.gems : out.metal;
+      const famName = stones[name] ?? (GEM_MATERIAL.test(name) ? 'gems' : 'metal');
+      const fam = (out[famName] ??= { p: [], n: [] });
       const v = [0, 0, 0];
       for (let i = 0; i < count; i++) {
         const k = idx ? idx.getScalar(i) : i;
@@ -106,11 +108,11 @@ for (const item of catalog.models) {
   } else {
     const doc = await io.read(src);
     doc.setLogger(new Logger(Logger.Verbosity.ERROR));
-    fams = collect(doc);
+    fams = collect(doc, item.stones);
   }
 
   // Bornes de tout le bijou, puis échelle : la plus grande dimension devient `sizeMm`, en mètres (glTF).
-  const all = [...fams.metal.p, ...fams.gems.p];
+  const all = Object.values(fams).flatMap((f) => f.p);
   const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
   for (let i = 0; i < all.length; i += 3) for (let a = 0; a < 3; a++) (lo[a] = Math.min(lo[a], all[i + a])), (hi[a] = Math.max(hi[a], all[i + a]));
   const center = lo.map((l, a) => (l + hi[a]) / 2);
@@ -128,7 +130,7 @@ for (const item of catalog.models) {
     const prim = out.createPrimitive().setAttribute('POSITION', out.createAccessor().setType('VEC3').setArray(p).setBuffer(buffer));
     prim.setIndices(out.createAccessor().setType('SCALAR').setArray(Uint32Array.from({ length: p.length / 3 }, (_, i) => i)).setBuffer(buffer));
     // Métal : normales de la source ignorées (souvent une par face, elles empêchent la soudure et la simplification) ; recalculées lisses.
-    if (fam.n && name === 'gems') prim.setAttribute('NORMAL', out.createAccessor().setType('VEC3').setArray(new Float32Array(fam.n)).setBuffer(buffer));
+    if (fam.n && name !== 'metal') prim.setAttribute('NORMAL', out.createAccessor().setType('VEC3').setArray(new Float32Array(fam.n)).setBuffer(buffer));
     prim.setMaterial(out.createMaterial(name));
     scene.addChild(out.createNode(name).setMesh(out.createMesh(name).addPrimitive(prim)));
   }

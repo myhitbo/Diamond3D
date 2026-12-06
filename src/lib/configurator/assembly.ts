@@ -1,3 +1,4 @@
+import type { ColorStone } from '@/config/colorStones';
 import { STONE_SIZES } from '../../config/stones';
 import type { ConfigState, ModelDefinition } from './schema';
 import type { LibraryConfig, LibraryModelDefinition } from '../library/schema';
@@ -21,8 +22,15 @@ export type ScenePiece = {
   kind: 'metal' | 'gem';
   /** Rendu de pierre (REN-02) : `center` pour la pierre centrale, `side` pour le pavé et le halo. */
   gem?: 'center' | 'side';
+  /** Pierre qui n'est pas un diamant (modèles de référence) : pierre de couleur ou perle, d'après le nom du nœud. */
+  tint?: StoneTint;
   matrix: number[];
 };
+
+export type StoneTint = ColorStone | 'pearl';
+const TINTS: Record<string, StoneTint> = { gems_ruby: 'ruby', gems_emerald: 'emerald', gems_sapphire: 'sapphire', pearls: 'pearl' };
+/** Teinte d'un nœud de pierre : `gems_ruby` → rubis, `pearls` → perle ; un nœud `gems` reste un diamant. */
+export const stoneTint = (node: string): StoneTint | undefined => TINTS[node];
 
 export const IDENTITY = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1];
 /** Échelle (sx, sy, sz) puis translation (tx, ty, tz) : aucune rotation (FIC-06, FIC-08). */
@@ -33,7 +41,16 @@ export function assembleWorkshop(m: ModelDefinition, s: ConfigState): ScenePiece
   const kinds = new Map(Object.values(m.geometry.pieces).flatMap((p) => p.parts.map((x) => [x.node, x.kind] as const)));
   return visibleNodes(m, s).map((node) => {
     const kind = kinds.get(node)!;
-    return { key: node, url: m.asset.glb, node, kind, ...(kind === 'gem' && { gem: node.endsWith('__gem_center') ? 'center' : 'side' }), matrix: IDENTITY };
+    const tint = stoneTint(node);
+    return {
+      key: node,
+      url: m.asset.glb,
+      node,
+      kind,
+      ...(kind === 'gem' && { gem: node.endsWith('__gem_center') ? ('center' as const) : ('side' as const) }),
+      ...(tint && { tint }),
+      matrix: IDENTITY,
+    };
   });
 }
 

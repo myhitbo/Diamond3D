@@ -7,7 +7,8 @@ import { CameraControls, Environment, MeshRefractionMaterial, PerformanceMonitor
 import ContactShadow from './ContactShadow';
 import { createStudioEnvironment } from './studioEnvironment';
 import { METAL_STUDIO_URL } from '@/lib/configurator/studio';
-import type { ScenePiece } from '@/lib/configurator/assembly';
+import type { ScenePiece, StoneTint } from '@/lib/configurator/assembly';
+import { COLOR_STONES } from '@/config/colorStones';
 import { instrumentRenderer, markReady, setProbe } from './debugProbe';
 
 export type ViewName = 'hero' | 'top' | 'side' | 'front';
@@ -132,6 +133,8 @@ function useStudio() {
  * - dispersion : 0,005 au lieu de 0,012, qui dessinait des blocs rouges et bleus sur les grandes facettes.
  */
 const GEM = { centerBounces: 4, paveBounces: 2, aberration: 0.005 } as const;
+/** Diamant : blanc, indice 2,42. */
+const DIAMOND = { color: '#ffffff', ior: 2.42 } as const;
 
 const matrixKey = (m: number[]) => m.map((v) => +v.toFixed(6)).join(',');
 
@@ -169,14 +172,25 @@ function Model({
     [env],
   );
 
-  // Rendu simplifié d'une pierre centrale de couleur : le même miroir à facettes, teinté.
-  const centerFallback = useMemo(() => {
-    if (!centerGem) return gemFallback;
-    const m = gemFallback.clone();
-    m.color.set(centerGem.color);
-    return m;
+  // Rendu simplifié d'une pierre de couleur (pierre centrale choisie, ou pierre d'un modèle de référence) : le même miroir à
+  // facettes, teinté. Perles : un blanc nacré satiné, sans réfraction.
+  const tinted = useMemo(() => {
+    const out = new Map<string, THREE.Material>();
+    const add = (key: string, color: string) => {
+      const m = gemFallback.clone();
+      m.color.set(color);
+      out.set(key, m);
+    };
+    for (const [stone, look] of Object.entries(COLOR_STONES)) add(stone, look.color);
+    if (centerGem) add('center', centerGem.color);
+    out.set('pearl', new THREE.MeshPhysicalMaterial({ color: '#efe7da', roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12, iridescence: 0.25 }));
+    return out;
   }, [centerGem, gemFallback]);
-  useEffect(() => () => void (centerFallback !== gemFallback && centerFallback.dispose()), [centerFallback, gemFallback]);
+  useEffect(() => () => tinted.forEach((m) => m.dispose()), [tinted]);
+  const fallbackOf = (m: { gem?: string; tint?: StoneTint }) =>
+    (m.tint ? tinted.get(m.tint) : m.gem === 'center' && centerGem ? tinted.get('center') : undefined) ?? gemFallback;
+  const lookOf = (m: { gem?: string; tint?: StoneTint }) =>
+    m.tint && m.tint !== 'pearl' ? COLOR_STONES[m.tint] : m.gem === 'center' && centerGem ? centerGem : DIAMOND;
 
   // Couleur du métal posée avant la première image (effet de mise en page). Un effet ordinaire passe après cette image quand le
   // montage de la bague occupe le fil principal : la bague s'ouvrait alors en métal blanc, puis prenait sa couleur (vu le 6/12).
@@ -244,21 +258,21 @@ function Model({
       {meshes.map((m) =>
         m.kind === 'metal' ? (
           <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={metalMat} />
-        ) : quality === 'high' ? (
+        ) : m.tint === 'pearl' || quality !== 'high' ? (
+          <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={fallbackOf(m)} />
+        ) : (
           <GemMesh key={`${m.key}|${m.geometry.uuid}`} name={m.key} geometry={m.geometry} matrix={m.matrix}>
             <MeshRefractionMaterial
               envMap={m.gem === 'center' ? envCenter : env}
               bounces={m.gem === 'center' ? GEM.centerBounces : GEM.paveBounces}
-              ior={m.gem === 'center' && centerGem ? centerGem.ior : 2.42}
-              color={m.gem === 'center' && centerGem ? centerGem.color : '#ffffff'}
+              ior={lookOf(m).ior}
+              color={lookOf(m).color}
               fresnel={0.9}
               aberrationStrength={GEM.aberration}
               fastChroma
               toneMapped={false}
             />
           </GemMesh>
-        ) : (
-          <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={m.gem === 'center' ? centerFallback : gemFallback} />
         ),
       )}
     </group>

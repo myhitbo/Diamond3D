@@ -1,5 +1,10 @@
 # Historique
 
+## 2026-12-06 — Étude de concurrence : capture de VRAI, cookies refusés
+
+- **VRAI retrouve sa capture dans le PDF de l'étude.** Son refus des cookies (« Only required cookies ») est lié par le site à l'acceptation de ses conditions : il n'avait pas été cliqué le 26/11. Accord du propriétaire le 6/12 (« refuse cookies ») : cookies refusés par « Cookie Settings » puis « Only required cookies », fiche photographiée ce jour-là. Règle : un tel refus ne se clique qu'avec son accord.
+- Le PDF reste daté du 26/11 pour tout le reste : ce qu'il dit de notre site (conditions de vente, garantie, délais) précède les CGV et les réponses de l'atelier du 29/11.
+
 ## 2026-12-05 et 06 — Chargement du configurateur : les causes du ralentissement, l'image fixe dès l'ouverture de la page, la première image 3D
 
 - **Demande du propriétaire** (« Oui », 1/12) : chercher ce qui a coûté « deux secondes » de chargement depuis le 15/11, et montrer l'image fixe de la bague dès l'ouverture de la page. Dossier : `docs/perf/2026-12-05_chargement.md` ; résumé dans `docs/PROTOTYPE_REPORT.md` ; fichiers bruts `docs/perf/2026-12-05_*.json`.

@@ -8,8 +8,9 @@ Repères : [V] vérifié par une mesure ou par la lecture du code ; [I] inféré
 
 - **Mesurés ensemble, le code du 15/11 et celui du 4/12 sont à 0,8 s l'un de l'autre sur ordinateur et à 1,4 s sur un téléphone ralenti, et non à 2 s** [V]. Le reste de l'écart annoncé le 1/12 venait de la machine de mesure : le même code du 15/11 donne 7,6 à 7,8 s sur téléphone ralenti les 5 et 6/12, contre 6,5 s le 15/11. Les chiffres de deux jours ne se comparent pas ; ceux d'une même soirée dérivent encore de 10 % en une heure (voir « Méthode » et § 1 bis).
 - **Première cause, une ligne du 20/11** [V] : la texture d'éclairage du métal était passée de 512 à 1024 px de large (commit `9e046de`, « Réalisme de la 3D »). Elle est revenue à 512 px : la première image 3D arrive **0,5 s plus tôt sur ordinateur et 0,35 à 0,55 s plus tôt sur un téléphone ralenti**, et l'image rendue est la même (écart de 22 crans sur 255 au plus, sur 0,2 à 0,45 % des valeurs, invisible à 200 %).
-- **Deuxième cause, la fusion du 4/12, et un défaut visible** [V] : la scène 3D s'ouvrait sur une image fausse, la bague en métal blanc sur un grand carré blanc, puis se redessinait. Corrigé le 6/12 (§ 7) : la première image est la bonne, et la scène est prête après une image lourde au lieu de deux.
-- **Le reste est le poids de la page** [I] : 828 Ko le 15/11, 961 Ko le 4/12 (polices, feuille de style, image fixe, code des styles de boutons et de la bibliothèque) ; sur le téléphone ralenti, l'afficheur 3D se monte 0,4 à 0,6 s plus tard qu'au 15/11. Piste non traitée : 150 Ko de polices préchargées sur chaque page, dans les trois écritures.
+- **Deuxième cause, la fusion du 4/12, et un défaut visible** [V] : la scène 3D s'ouvrait sur une image fausse, la bague en métal blanc sur un grand carré blanc, puis se redessinait. Corrigé le 6/12 (§ 7) : la première image est la bonne, et la scène est prête après une image lourde au lieu de deux ; la première image 3D arrive **0,3 s plus tôt** sur ordinateur et sur un téléphone ralenti (aucun écart en rendu simplifié).
+- **Bilan, le code corrigé du 6/12 mesuré avec celui du 15/11** [V] : sur ordinateur, la première image 3D est revenue au niveau du 15/11 (2,10 s contre 2,05 s), avec un rendu plus riche ; sur un téléphone ralenti, il reste 0,3 s (7,99 s contre 7,67 s), et 0,7 s en rendu simplifié.
+- **Ce reste est le poids de la page** [V pour les chiffres, I pour la cause] : 828 Ko le 15/11, 943 à 963 Ko aujourd'hui (polices, feuille de style, image fixe, code des styles de boutons et de la bibliothèque) ; sur le téléphone ralenti, l'afficheur 3D se monte 0,6 s plus tard qu'au 15/11, puis va aussi vite ou plus vite jusqu'à son image. Piste non traitée : 150 Ko de polices préchargées sur chaque page, dans les trois écritures.
 - **L'image fixe arrive maintenant avec la page** [V] : sur un téléphone ralenti, la bague est visible à **1,3 s en moyenne au lieu de 4,2 s** sur le serveur local, et à **2,4 s au lieu de 4,5 s sur le site en ligne** (mesuré le 6/12 après la mise à jour) ; sur ordinateur, avec la première image de la page. Elle est toujours dans le métal du lien, et elle n'est demandée qu'une fois.
 - Les mesures sont faites sans carte graphique (rendu logiciel) : elles exagèrent le coût du rendu 3D. Sur un vrai téléphone, le gain de la texture se compte en centièmes de seconde [I], et l'image fausse du 4/12 ne restait à l'écran que le temps de calculer l'ombre [I] ; le gain de l'image fixe, lui, tient au réseau et se retrouve tel quel [I]. **À confirmer sur appareil réel** (`docs/DEVICE_TESTS.md`).
 
@@ -68,6 +69,22 @@ La série du § 1 passe les commits l'un après l'autre : la dérive de la machi
 | `06598f2`, 1/12 (rendu revu du 30/11) | 2,70 s (2,49 à 2,74) | 8,93 s (8,73 à 9,36) | 8,35 s (8,02 à 8,79) | 2,40 s ; 5,71 s |
 | `270c8a4`, 4/12 (bibliothèque d'éléments) | 3,02 s (2,81 à 3,11) | 9,06 s (8,73 à 9,51) | 8,55 s (8,30 à 8,63) | 2,73 s ; 5,78 s |
 
+**Série 3** (3 h 55 à 4 h 08), avant et après la correction de la première image 3D (§ 7) :
+
+| Version | Ordinateur | Téléphone ralenti | Rendu simplifié | Montage → image (ordinateur ; téléphone) |
+|---|---|---|---|---|
+| `06598f2`, 1/12 | 2,78 s (2,53 à 2,88) | 9,17 s (8,63 à 9,75) | 8,50 s (8,30 à 9,01) | 2,48 s ; 5,93 s |
+| `270c8a4`, 4/12 | 3,13 s (2,80 à 3,33) | 9,15 s (8,84 à 10,05) | 8,71 s (8,32 à 9,46) | 2,83 s ; 5,82 s |
+| `ee8a3a0`, 6/12 au matin | 2,54 s (2,36 à 2,75) | 8,55 s (8,02 à 8,96) | 8,03 s (7,57 à 8,56) | 2,23 s ; 5,04 s |
+| `77eea6b`, 6/12 au soir (première image corrigée) | 2,26 s (2,11 à 2,59) | 8,24 s (7,98 à 8,43) | 8,04 s (7,51 à 8,24) | 1,94 s ; 4,79 s |
+
+**Série 4** (4 h 10 à 4 h 16), le code du 15/11 et le code corrigé :
+
+| Version | Ordinateur | Téléphone ralenti | Rendu simplifié | Montage (ordinateur ; téléphone) | Montage → image (ordinateur ; téléphone ; simplifié) | Première peinture de la page (téléphone) | Transféré |
+|---|---|---|---|---|---|---|---|
+| `2c52d05`, 15/11 | 2,05 s (1,90 à 2,12) | 7,67 s (7,53 à 7,74) | 7,12 s (6,82 à 7,50) | 0,23 s ; 2,84 s | 1,82 s ; 4,83 s ; 4,29 s | 0,71 s | 828 Ko |
+| `77eea6b`, 6/12 au soir | 2,10 s (2,07 à 2,25) | 7,99 s (7,85 à 8,05) | 7,80 s (7,46 à 7,89) | 0,28 s ; 3,47 s | 1,82 s ; 4,53 s ; 4,24 s | 1,00 s | 963 Ko (943 sur téléphone) |
+
 Lecture :
 
 - **Du 15/11 au 4/12, mesurés ensemble : + 0,8 s sur ordinateur, + 1,4 s sur téléphone ralenti** [V], et non 2 s : le reste de l'écart annoncé le 1/12 était la dérive de la machine d'un jour à l'autre.
@@ -77,6 +94,8 @@ Lecture :
 - **Second palier, la fusion du 4/12** [V] : + 0,3 s sur ordinateur (étendues sans recouvrement : 2,49 à 2,74 s contre 2,81 à 3,11 s), + 0,1 à + 0,2 s sur téléphone, dans le bruit. Ce que cette fusion a changé dans le démarrage de la scène est au § 7 : elle dessinait sa première image deux fois, la première fausse.
 - **Correction du 5/12 (`270c8a4` → `ee8a3a0`)** [V] : − 0,48 s sur ordinateur, − 0,55 s sur téléphone ralenti, − 0,66 s en rendu simplifié ; la campagne en alternance du § 3 donnait − 0,49, − 0,35 et − 0,27 s. Sur une connexion lente, l'afficheur 3D se monte 0,2 s plus tard (3,31 → 3,51 s : l'image fixe passe maintenant avant une partie du JavaScript) et « montage → image » baisse de 0,84 s.
 - **Ce qui reste par rapport au 15/11, avant la correction du § 7** : + 0,35 s sur ordinateur, + 0,8 s sur téléphone ralenti, dont + 0,64 s de montage : le poids de la page (828 → 943 Ko à 1,6 Mbit/s) [V pour les chiffres, I pour l'attribution].
+- **Correction de la première image 3D (`ee8a3a0` → `77eea6b`, série 3)** [V] : − 0,29 s sur ordinateur, − 0,30 s sur téléphone ralenti, entièrement dans « montage → image » (2,23 → 1,94 s ; 5,04 → 4,79 s) ; aucun écart en rendu simplifié (8,03 → 8,04 s), où l'image redessinée coûtait peu [I].
+- **Bilan par rapport au 15/11 (série 4)** [V] : sur ordinateur, + 0,04 s (2,05 → 2,10 s, étendues qui se recouvrent) : la première image 3D est revenue au niveau du 15/11, et « montage → image » est le même (1,82 s) alors que le rendu s'est enrichi (studio, pierre centrale à quatre rebonds, lumière au sol, ombre). Sur téléphone ralenti, + 0,32 s en rendu complet et + 0,68 s en rendu simplifié. L'afficheur s'y monte 0,63 s plus tard (2,84 → 3,47 s), puis il va 0,30 s plus vite qu'au 15/11 jusqu'à son image en rendu complet (4,83 → 4,53 s) et aussi vite en rendu simplifié : **tout ce qui reste est avant le montage**, c'est-à-dire le poids de la page (115 Ko de plus à 1,6 Mbit/s, soit 0,6 s [I]). La première peinture de la page y recule de 0,3 s (0,71 → 1,00 s) pour la même raison [I].
 - Précision : la médiane de six tours se lit à ± 0,15 s sur ordinateur et ± 0,25 s sur téléphone ralenti.
 
 ## 2. La texture d'éclairage du métal
@@ -223,6 +242,10 @@ La règle du projet demande de refaire les images fixes après un changement d'�
 - La scène se déclare prête à l'image d'animation qui suit le premier dessin de la bague, compté depuis le dessin lui-même et non depuis un effet : l'instant ne dépend plus de l'ordre des effets, et aucun second dessin ne le précède.
 - La libération des ressources de l'ombre au démontage (fuite de mémoire corrigée le 3/12) est inchangée : le test « rien ne fuit » de la bague assemblée reste vert.
 
+**Gain mesuré avec le script de la campagne** [V] (série 3 du § 1 bis, six tours entrelacés) : première image 3D à 2,26 s au lieu de 2,54 s sur ordinateur, à 8,24 s au lieu de 8,55 s sur téléphone ralenti ; aucun écart en rendu simplifié. Par rapport au code du 4/12 (3,13 s et 9,15 s dans la même série), les deux corrections des 5 et 6/12 font gagner 0,9 s.
+
+**Site en ligne, après le déploiement de `77eea6b`** [V] : le test décrit plus bas, joué contre https://jr-diamond.vercel.app, passe 6 fois sur 6 (il échouait 6 fois sur 6 avant). Les neuf tâches de l'intégration continue sont vertes sur ce commit.
+
 **Écran, après correction** [V] : l'image fixe cède la place à la bague dans son métal, avec son ombre (à 2,23 s dans l'enregistrement), sans image intermédiaire.
 
 **Test** : « la première image 3D est déjà la bonne » (`tests/e2e/configurator.spec.ts` : or rose 18 carats, solitaire cœur, rendu simplifié ; `tests/e2e/library.spec.ts` : bague assemblée ; outil commun `tests/e2e/first-frame.ts`). Le canevas est relevé à la fin de la première image d'animation qui dessine à l'écran, puis comparé à l'image au repos : moins de 0,2 % des pixels peuvent changer. Sur le code du 4/12, le test échoue 5 fois sur 6 (67 à 76 % des pixels changent) ; sur le code corrigé, il passe sous Chromium (ordinateur, mobile) et WebKit (iPhone, iPad).
@@ -232,7 +255,7 @@ La règle du projet demande de refaire les images fixes après un changement d'�
 ## Fichiers
 
 - `2026-12-05_par-commit.json` : dix commits, trois scénarios, passes et volumes par poste.
-- `2026-12-06_entrelace.json` : mesures entrelacées du 6/12 (§ 1 bis), passes une à une.
+- `2026-12-06_entrelace.json` : les quatre mesures entrelacées du 6/12 (§ 1 bis), passes une à une.
 - `2026-12-05_studio.json` : essai des tailles de texture.
 - `2026-12-05_alternance.json` : campagnes en alternance, passes une à une.
 - `2026-12-05_measure.json` : campagne de référence du 5/12 sur le nouveau code.

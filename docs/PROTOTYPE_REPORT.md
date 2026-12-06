@@ -217,6 +217,18 @@ Seconde série (26/11, 1/12, 4/12) : 2,57 / 2,70 / 3,02 s sur ordinateur ; 8,75 
 
 **Première image 3D fausse du 4/12 au 6/12, corrigée le 6/12** [V] : depuis la fusion du configurateur à éléments, la 3D s'ouvrait pendant une image (une demi-seconde en rendu logiciel) sur la bague en métal blanc posée sur un grand carré blanc opaque, puis se redessinait juste. La couleur du métal et les ressources de l'ombre étaient posées par des effets ordinaires de React, passés après le premier dessin ; elles le sont maintenant par des effets de mise en page, et la scène se dit prête à l'image d'animation qui suit le premier dessin. Mesure image par image (ordinateur, navigateur neuf à chaque passe, médianes) : scène prête à 2,25 s avec la correction, 2,67 s sur `ee8a3a0`. Test « la première image 3D est déjà la bonne » (`tests/e2e/first-frame.ts`). Détail : § 7 du dossier.
 
+Avant et après cette correction, puis face au code du 15/11 (mesures entrelacées du 6/12, six tours chacune ; première image 3D, médiane et étendue) [V] :
+
+| Version | Ordinateur | Mobile ralenti | Mobile, rendu simplifié |
+|---|---|---|---|
+| 4/12 (`270c8a4`) | 3,13 s (2,80 à 3,33) | 9,15 s (8,84 à 10,05) | 8,71 s (8,32 à 9,46) |
+| 6/12 au matin, texture à 512 px (`ee8a3a0`) | 2,54 s (2,36 à 2,75) | 8,55 s (8,02 à 8,96) | 8,03 s (7,57 à 8,56) |
+| 6/12 au soir, première image corrigée (`77eea6b`) | 2,26 s (2,11 à 2,59) | 8,24 s (7,98 à 8,43) | 8,04 s (7,51 à 8,24) |
+| Autre série : 15/11 (`2c52d05`) | 2,05 s (1,90 à 2,12) | 7,67 s (7,53 à 7,74) | 7,12 s (6,82 à 7,50) |
+| Autre série : 6/12 au soir (`77eea6b`) | 2,10 s (2,07 à 2,25) | 7,99 s (7,85 à 8,05) | 7,80 s (7,46 à 7,89) |
+
+Sur ordinateur, la première image 3D est revenue au niveau du 15/11, avec un rendu plus riche. Sur mobile ralenti, il reste 0,3 s (0,7 s en rendu simplifié), entièrement avant le montage de l'afficheur 3D, qui arrive 0,63 s plus tard qu'au 15/11 : la page pèse 115 Ko de plus (828 → 943 Ko) [V pour les chiffres, I pour la cause]. Site en ligne après le déploiement de `77eea6b` : le test de la première image passe 6 fois sur 6 (6 échecs avant) [V].
+
 **Lecture**
 - Les chiffres de deux jours différents ne se comparent pas : le code du 15/11, remesuré le 5/12, donne 2,1 / 7,6 / 6,9 s, contre 2,2 / 6,5 / 6,7 s le 15/11 [V]. Dans une même soirée, la machine dérive encore de 10 % en une heure : seules des mesures entrelacées départagent deux variantes.
 - Près des deux tiers du chargement mesuré sur ordinateur sont le rendu logiciel lui-même (trace : 1,8 s d'attente du processus graphique sur 2,9 s) [V]. Sur un appareil qui a une carte graphique, le gain de la texture sera faible en temps [I] ; le gain de l'image fixe tient au réseau et se retrouve [I]. À mesurer sur appareil réel.

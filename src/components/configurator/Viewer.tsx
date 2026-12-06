@@ -3,13 +3,14 @@
 import { Component, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { CameraControls, Environment, MeshRefractionMaterial, PerformanceMonitor, useEnvironment, useGLTF } from '@react-three/drei';
+import { CameraControls, Environment, PerformanceMonitor, useEnvironment, useGLTF } from '@react-three/drei';
 import ContactShadow from './ContactShadow';
 import { createStudioEnvironment } from './studioEnvironment';
 import { METAL_STUDIO_URL } from '@/lib/configurator/studio';
 import type { ScenePiece, StoneTint } from '@/lib/configurator/assembly';
-import { COLOR_STONES, type GemOptics } from '@/config/colorStones';
-import { ColorGemMesh } from './ColorGem';
+import type { ColorStone, StoneLook } from '@/config/colorStones';
+import { stoneIslands } from '@/lib/configurator/stoneIslands';
+import { StoneMesh } from './StoneMesh';
 import { instrumentRenderer, markReady, setProbe } from './debugProbe';
 
 export type ViewName = 'hero' | 'top' | 'side' | 'front';
@@ -52,7 +53,15 @@ export type ViewerProps = {
   centerMm?: number[];
   metal: { color: string; roughness: number };
   /** Pierre centrale montrée en pierre de couleur (aperçu d'une pierre sur demande) ; absente : un diamant. */
-  centerGem?: { color: string; ior: number; optics: GemOptics };
+  centerGem?: ColorStone;
+  /** Aspect de chaque pierre, par pièce (clé de `ScenePiece`) puis par numéro de pierre ; une pierre absente reste un diamant. */
+  stoneLooks?: Record<string, readonly StoneLook[]>;
+  /** Pierre cerclée d'or (celle que la personne est en train de changer). */
+  selectedStone?: { piece: string; stone: number } | null;
+  /** Une pierre a été touchée ou cliquée sur la bague. */
+  onPickStone?: (piece: string, stone: number) => void;
+  /** Nombre de pierres de chaque pièce de pierres à l'écran, connu une fois les fichiers lus. */
+  onStoneCounts?: (counts: Record<string, number>) => void;
   view: { name: ViewName; nonce: number };
   quality: Quality;
   debug?: boolean;
@@ -95,6 +104,18 @@ function bakeToFloat(src: THREE.BufferGeometry, m: THREE.Matrix4): THREE.BufferG
   return g;
 }
 
+const NO_LOOKS: readonly StoneLook[] = [];
+
+/** Pierres intégrées en flottants, avec le numéro de chaque pierre (`stone`), leur nombre et le diamètre type d'une pierre. */
+function bakeStones(src: THREE.BufferGeometry, m: THREE.Matrix4): THREE.BufferGeometry {
+  const g = bakeToFloat(src, m);
+  const { ids, count, diameter } = stoneIslands(g.getAttribute('position').array, g.index ? g.index.array : null);
+  g.setAttribute('stone', new THREE.BufferAttribute(ids, 1));
+  g.userData.stoneCount = count;
+  g.userData.stoneDiameter = diameter;
+  return g;
+}
+
 /**
  * Reflets du métal : un vrai studio photographié, « brown_photostudio_01 » de Poly Haven (Sergej Majboroda, CC0,
  * https://polyhaven.com/a/brown_photostudio_01), à la place du studio dessiné par le code (6/12/2026, demande du propriétaire :
@@ -131,11 +152,19 @@ function useStudio() {
  * - pavé : 2 rebonds, sans différence visible avec 3 même en gros plan. Le miroir à facettes a été écarté : de près, les petites
  *   pierres devenaient des clous d'acier. Les deux ensemble coûtent un peu moins qu'avant (854 ms contre 876 ms par image en
  *   rendu logiciel pour ring-003 ; à confirmer sur téléphone) ;
- * - dispersion : 0,005 au lieu de 0,012, qui dessinait des blocs rouges et bleus sur les grandes facettes.
+ * - dispersion : 0,005 au lieu de 0,012, qui dessinait des blocs rouges et bleus sur les grandes facettes ;
+ * - pierres de couleur (6/12) : le studio photographié du métal, pas le studio dessiné. Vue à travers la table, la grande
+ *   boîte à lumière uniforme du studio dessiné donnait une table grise et plate ; le vrai studio, avec ses recoins sombres et
+ *   ses sources nettes, donne la mosaïque de facettes sombres et colorées des photos de bagues réelles.
  */
-const GEM = { centerBounces: 4, colorCenterBounces: 6, paveBounces: 2, aberration: 0.005 } as const;
-/** Diamant : blanc, indice 2,42. */
-const DIAMOND = { color: '#ffffff', ior: 2.42 } as const;
+const GEM = {
+  bounces: {
+    high: { center: 4, colorCenter: 6, pave: 2 },
+    // Téléphones lents (6/12) : le même rendu des pierres, avec moins de rebonds, au lieu de l'ancien miroir à facettes, dont
+    // les pierres de couleur paraissaient des aplats (« le rendu est encore très mauvais », capture d'un téléphone Android).
+    low: { center: 2, colorCenter: 3, pave: 1 },
+  },
+} as const;
 
 const matrixKey = (m: number[]) => m.map((v) => +v.toFixed(6)).join(',');
 
@@ -185,53 +214,45 @@ function Model({
   centerMm,
   metal,
   centerGem,
+  stoneLooks,
+  selectedStone,
+  onPickStone,
+  onStoneCounts,
   quality,
   debug,
   onReady,
   env,
   envCenter,
   gemCache,
-}: Pick<ViewerProps, 'pieces' | 'centerMm' | 'metal' | 'centerGem' | 'quality' | 'debug' | 'onReady'> & { env: THREE.Texture; envCenter: THREE.Texture; gemCache: GemCache }) {
+}: Pick<ViewerProps, 'pieces' | 'centerMm' | 'metal' | 'centerGem' | 'stoneLooks' | 'selectedStone' | 'onPickStone' | 'onStoneCounts' | 'quality' | 'debug' | 'onReady'> & {
+  env: THREE.Texture;
+  envCenter: THREE.Texture;
+  gemCache: GemCache;
+}) {
   const urls = useMemo(() => [...new Set(pieces.map((p) => p.url))], [pieces]);
   // Fichiers déjà chargés par `Preload` : aucun chargement ici, donc jamais de bague incomplète (EF-05).
   const gltfs = useGLTF(urls) as unknown as { scene: THREE.Group }[];
   const scenes = useMemo(() => new Map(urls.map((u, i) => [u, gltfs[i].scene])), [urls, gltfs]);
   const invalidate = useThree((s) => s.invalidate);
   const gl = useThree((s) => s.gl);
+  const camera = useThree((s) => s.camera);
 
   const metalMat = useMemo(
     () => new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.13 }),
     [],
   );
-  // Rendu simplifié des pierres (appareils lents) : un miroir à facettes qui reflète le studio.
-  // Un matériau blanc diffus donnait des taches blanches, confondues avec le fond crème
-  // (« les diamants disparaissent »). Ici, les bandes sombres du studio dessinent les facettes.
-  const gemFallback = useMemo(
-    () => new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 1, roughness: 0.02, envMap: env, envMapIntensity: 1.25, flatShading: true }),
-    [env],
-  );
-
-  // Rendu simplifié d'une pierre de couleur (pierre centrale choisie, ou pierre d'un modèle de référence) : le même miroir à
-  // facettes, teinté. Perles : un blanc nacré satiné, sans réfraction.
+  // Perles : nacre éclairée par le studio photographié (pas de réfraction).
   const metalStudio = useMetalStudio();
-  const tinted = useMemo(() => {
-    const out = new Map<string, THREE.Material>();
-    const add = (key: string, color: string) => {
-      const m = gemFallback.clone();
-      m.color.set(color);
-      out.set(key, m);
-    };
-    for (const [stone, look] of Object.entries(COLOR_STONES)) add(stone, look.color);
-    if (centerGem) add('center', centerGem.color);
-    out.set('pearl', createPearlMaterial(metalStudio));
-    return out;
-  }, [centerGem, gemFallback, metalStudio]);
-  useEffect(() => () => tinted.forEach((m) => m.dispose()), [tinted]);
-  const fallbackOf = (m: { gem?: string; tint?: StoneTint }) =>
-    (m.tint ? tinted.get(m.tint) : m.gem === 'center' && centerGem ? tinted.get('center') : undefined) ?? gemFallback;
-  /** Optique d'une pierre de couleur (rendu complet) ; `undefined` pour un diamant. */
-  const opticsOf = (m: { gem?: string; tint?: StoneTint }) =>
-    m.tint && m.tint !== 'pearl' ? COLOR_STONES[m.tint].optics : m.gem === 'center' && centerGem ? centerGem.optics : undefined;
+  const pearl = useMemo(() => createPearlMaterial(metalStudio), [metalStudio]);
+  useEffect(() => () => pearl.dispose(), [pearl]);
+  /** Aspect de chaque pierre d'une pièce : teinte du nœud (modèle de référence), choix pierre par pierre, ou pierre centrale. */
+  const looksOf = (m: { key: string; gem?: string; tint?: StoneTint }, count: number): readonly StoneLook[] => {
+    if (m.tint && m.tint !== 'pearl') return Array<StoneLook>(count).fill(m.tint);
+    const chosen = stoneLooks?.[m.key];
+    if (chosen) return chosen;
+    if (m.gem === 'center' && centerGem) return Array<StoneLook>(count).fill(centerGem);
+    return NO_LOOKS;
+  };
 
   // Couleur du métal posée avant la première image (effet de mise en page). Un effet ordinaire passe après cette image quand le
   // montage de la bague occupe le fil principal : la bague s'ouvrait alors en métal blanc, puis prenait sa couleur (vu le 6/12).
@@ -261,13 +282,20 @@ function Model({
       // dans le repère de l'objet. On convertit et on intègre la transformation (≈ 5 000 triangles).
       const key = `${p.url}|${p.node}|${matrixKey(p.matrix)}`;
       let geometry = gemCache.get(key);
-      if (!geometry) gemCache.set(key, (geometry = bakeToFloat(obj.geometry, full)));
+      if (!geometry) gemCache.set(key, (geometry = bakeStones(obj.geometry, full)));
       return { ...p, geometry, matrix: new THREE.Matrix4() };
     });
   }, [scenes, pieces, gemCache]);
 
   // Avant la première image aussi : demandée après elle, cette image-là serait dessinée une seconde fois pour rien.
   useLayoutEffect(() => invalidate(), [meshes, invalidate]);
+
+  useEffect(() => {
+    if (!onStoneCounts) return;
+    const counts: Record<string, number> = {};
+    for (const m of meshes) if (m.kind === 'gem' && m.tint !== 'pearl') counts[m.key] = (m.geometry.userData.stoneCount as number) ?? 1;
+    onStoneCounts(counts);
+  }, [meshes, onStoneCounts]);
 
   useLayoutEffect(() => {
     if (debug)
@@ -276,8 +304,21 @@ function Model({
         pieces: () => pieces.map((p) => ({ key: p.key, url: p.url, matrix: [...p.matrix] })),
         memory: () => ({ geometries: gl.info.memory.geometries, textures: gl.info.memory.textures, gemCache: gemCache.size }),
         metalColor: () => `#${metalMat.color.getHexString()}`,
+        // Position à l'écran (pixels CSS du canevas) du centre d'une pierre : pour toucher une pierre dans les tests.
+        stonePoint: (key: string, stone: number) => {
+          const m = meshes.find((x) => x.key === key);
+          if (!m) return null;
+          const pos = m.geometry.getAttribute('position');
+          const ids = m.geometry.getAttribute('stone');
+          const c = new THREE.Vector3();
+          let n = 0;
+          for (let i = 0; i < pos.count; i++) if (Math.round(ids.getX(i)) === stone) (c.x += pos.getX(i), c.y += pos.getY(i), c.z += pos.getZ(i), n++);
+          c.divideScalar(Math.max(n, 1)).add(offset).project(camera);
+          const r = gl.domElement.getBoundingClientRect();
+          return { x: ((c.x + 1) / 2) * r.width, y: ((1 - c.y) / 2) * r.height };
+        },
       });
-  }, [debug, pieces, metalMat, gl, gemCache]);
+  }, [debug, pieces, metalMat, gl, gemCache, meshes, offset, camera]);
 
   // Scène prête : à l'image d'animation qui suit la première où la bague est dessinée (compilation des shaders comprise). Le
   // décompte part du dessin lui-même, pas d'un effet : selon la charge, les effets passent avant ou après cette première image,
@@ -299,53 +340,29 @@ function Model({
       {meshes.map((m) =>
         m.kind === 'metal' ? (
           <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={metalMat} />
-        ) : m.tint === 'pearl' || quality !== 'high' ? (
-          <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={fallbackOf(m)} />
-        ) : opticsOf(m) ? (
-          <ColorGemMesh
-            key={`${m.key}|${m.geometry.uuid}`}
-            name={m.key}
-            geometry={m.geometry}
-            matrix={m.matrix}
-            envMap={m.gem === 'center' ? envCenter : env}
-            bounces={m.gem === 'center' ? GEM.colorCenterBounces : GEM.paveBounces}
-            optics={opticsOf(m)!}
-          />
+        ) : m.tint === 'pearl' ? (
+          <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={pearl} />
         ) : (
-          <GemMesh key={`${m.key}|${m.geometry.uuid}`} name={m.key} geometry={m.geometry} matrix={m.matrix}>
-            <MeshRefractionMaterial
-              envMap={m.gem === 'center' ? envCenter : env}
-              bounces={m.gem === 'center' ? GEM.centerBounces : GEM.paveBounces}
-              ior={DIAMOND.ior}
-              color={DIAMOND.color}
-              fresnel={0.9}
-              aberrationStrength={GEM.aberration}
-              fastChroma
-              toneMapped={false}
-            />
-          </GemMesh>
+          (() => {
+            const looks = looksOf(m, (m.geometry.userData.stoneCount as number) ?? 1);
+            const colour = looks.some((l) => l !== 'diamond');
+            const bounces = GEM.bounces[quality][m.gem === 'center' ? (colour ? 'colorCenter' : 'center') : 'pave'];
+            return (
+              <StoneMesh
+                key={`${m.key}|${m.geometry.uuid}|${bounces}`}
+                name={m.key}
+                geometry={m.geometry}
+                envMap={colour ? metalStudio : m.gem === 'center' ? envCenter : env}
+                bounces={bounces}
+                looks={looks}
+                selected={selectedStone?.piece === m.key ? selectedStone.stone : -1}
+                onPick={onPickStone && !m.tint ? (stone) => onPickStone(m.key, stone) : undefined}
+              />
+            );
+          })()
         ),
       )}
     </group>
-  );
-}
-
-/**
- * Pierre en rendu complet. `MeshRefractionMaterial` de drei calcule au montage la structure de lancer de rayons de la pierre
- * (quatre textures de données) et ne la libère pas : chaque nouvelle taille de pierre en laissait quatre dans la mémoire du
- * moteur (mesuré le 3/12 ; ET-10). Elle est libérée ici au démontage.
- */
-function GemMesh({ children, ...props }: { name: string; geometry: THREE.BufferGeometry; matrix: THREE.Matrix4; children: ReactNode }) {
-  const ref = useRef<THREE.Mesh>(null);
-  useEffect(() => {
-    // Matériau pris au montage : au démontage, R3F l'a déjà détaché de la pierre.
-    const material = ref.current?.material as { bvh?: { dispose?: () => void } } | undefined;
-    return () => material?.bvh?.dispose?.();
-  }, []);
-  return (
-    <mesh ref={ref} {...props} matrixAutoUpdate={false}>
-      {children}
-    </mesh>
   );
 }
 
@@ -556,6 +573,10 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
             centerMm={props.centerMm}
             metal={props.metal}
             centerGem={props.centerGem}
+            stoneLooks={props.stoneLooks}
+            selectedStone={props.selectedStone}
+            onPickStone={props.onPickStone}
+            onStoneCounts={props.onStoneCounts}
             quality={props.quality}
             debug={props.debug}
             onReady={props.onReady}

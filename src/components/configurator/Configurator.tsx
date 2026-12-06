@@ -8,7 +8,7 @@ import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
 import { configuratorPath } from '@/lib/routes';
 import { LIBRARY_ENABLED } from '@/config/library';
-import { COLOR_STONES, isColorStone, type ColorStone } from '@/config/colorStones';
+import { isColorStone, type ColorStone, type StoneLook } from '@/config/colorStones';
 import { assembleWorkshop } from '@/lib/configurator/assembly';
 import type { ConfigState, Locale, ModelDefinition } from '@/lib/configurator/schema';
 import {
@@ -25,6 +25,7 @@ import {
   pickMetal,
   posterPath,
   shareUrl,
+  stoneChoicesMessage,
   stoneSummary,
   type StoneRequest,
 } from '@/lib/configurator/logic';
@@ -34,6 +35,8 @@ import { initProbe, setProbe } from './debugProbe';
 import { GemIcon, ShapeIcon } from './ChoiceIcons';
 import DiagnosticPanel from './DiagnosticPanel';
 import QuoteForm from './QuoteForm';
+import StonePicker, { type StoneRef } from './StonePicker';
+import pickerStyles from './StonePicker.module.css';
 import styles from './Configurator.module.css';
 
 // Le moteur 3D n'est chargé qu'à l'affichage du configurateur : il ne pèse pas sur le reste du site.
@@ -166,6 +169,12 @@ export default function Configurator({
   const [request, setRequest] = useState<StoneRequest>({});
   // Pierre de couleur montrée à la place du diamant central (aperçu d'une pierre sur demande) ; rien n'entre dans l'adresse.
   const [colorStone, setColorStone] = useState<ColorStone | null>(null);
+  /** Petites pierres changées une par une (pièce de la scène → aspect de chaque pierre) ; rien n'entre dans l'adresse. */
+  const [sideLooks, setSideLooks] = useState<Record<string, StoneLook[]>>({});
+  /** Pierre touchée sur la bague, en cours de changement. */
+  const [picked, setPicked] = useState<StoneRef | null>(null);
+  /** Nombre de pierres de chaque pièce de pierres à l'écran (connu quand la 3D a lu ses fichiers). */
+  const [stoneCounts, setStoneCounts] = useState<Record<string, number>>({});
   /** Nombre de clics sur un bouton « sur demande » : seul ce geste fait défiler la page jusqu'au formulaire déjà ouvert. */
   const [requestCount, setRequestCount] = useState(0);
   /** Résultat du bouton « partager » : lien copié, ou lien affiché à copier à la main (presse-papiers refusé). */
@@ -262,10 +271,12 @@ export default function Configurator({
     `${t.metal}${t.colon}${metal.name[locale]}.`,
     ...(reference ? [] : [`${t.stones}${t.colon}${stones.map(stoneLine).join(t.semicolon)}.`, `${t.origin}${t.colon}${t.origins[state.diamondOrigin]}.`]),
     colorStone ? t.colorPreview(t.requestStones[colorStone]) : '',
+    stoneChoicesMessage(t.stonePicker, null, sideLooks) ?? '',
   ]
     .filter(Boolean)
     .join(' ');
   const onReady = useCallback(() => setReady(true), []);
+  const onPickStone = useCallback((piece: string, stone: number) => setPicked({ piece, stone }), []);
   const lockQuality = useRef(false);
   const onQualityDrop = useCallback(() => {
     if (!lockQuality.current) setQuality('low');
@@ -294,6 +305,36 @@ export default function Configurator({
     dispatch({ type: 'reset' });
     setView((v) => ({ name: 'hero', nonce: v.nonce + 1 }));
   };
+  // Choix pierre par pierre : la pierre centrale d'abord, puis les petites pierres de chaque pièce visible.
+  const centerPieces = scene.filter((p) => p.kind === 'gem' && p.gem === 'center').map((p) => p.key);
+  const pickable = scene
+    .filter((p) => p.kind === 'gem' && !p.tint && stoneCounts[p.key])
+    .sort((a, b) => Number(b.gem === 'center') - Number(a.gem === 'center'))
+    .flatMap((p) => Array.from({ length: stoneCounts[p.key] }, (_, stone) => ({ piece: p.key, stone, center: p.gem === 'center' })));
+  const visibleSideLooks = Object.fromEntries(Object.entries(sideLooks).filter(([k]) => stoneCounts[k] && !centerPieces.includes(k)));
+  const lookOf = (r: StoneRef): StoneLook => (centerPieces.includes(r.piece) ? (colorStone ?? 'diamond') : (sideLooks[r.piece]?.[r.stone] ?? 'diamond'));
+  const setLook = (r: StoneRef, look: StoneLook) => {
+    if (centerPieces.includes(r.piece)) {
+      setColorStone(look === 'diamond' ? null : look);
+      setRequest((q) => ({ ...q, stone: look === 'diamond' ? undefined : look }));
+      return;
+    }
+    setSideLooks((all) => {
+      const looks = [...(all[r.piece] ?? Array<StoneLook>(stoneCounts[r.piece] ?? 0).fill('diamond'))];
+      looks[r.stone] = look;
+      return { ...all, [r.piece]: looks };
+    });
+  };
+  const setAllSide = (look: StoneLook) =>
+    setSideLooks(Object.fromEntries(pickable.filter((x) => !x.center).map((x) => [x.piece, Array<StoneLook>(stoneCounts[x.piece]).fill(look)])));
+  const resetStones = () => {
+    setSideLooks({});
+    setColorStone(null);
+    setRequest((q) => ({ ...q, stone: undefined }));
+  };
+  const stoneChoices = stoneChoicesMessage(t.stonePicker, null, visibleSideLooks);
+  const requestMessage = [buildRequestMessage(t, model, state, request), stoneChoices].filter(Boolean).join('\n') || undefined;
+
   // Une forme et une pierre se cumulent : chaque bouton remplace seulement son propre choix.
   const ask = (change: StoneRequest) => {
     setRequest((r) => ({ ...r, ...change }));
@@ -338,7 +379,11 @@ export default function Configurator({
           <Viewer
             pieces={scene}
             metal={metal.render}
-            centerGem={colorStone ? COLOR_STONES[colorStone] : undefined}
+            centerGem={colorStone ?? undefined}
+            stoneLooks={sideLooks}
+            selectedStone={picked}
+            onPickStone={onPickStone}
+            onStoneCounts={setStoneCounts}
             view={view}
             quality={quality}
             debug={debug}
@@ -361,6 +406,20 @@ export default function Configurator({
           />
         ) : null}
         </div>
+        {webgl && picked && pickable.length > 0 && (
+          <StonePicker
+            t={t.stonePicker}
+            stones={pickable}
+            picked={picked}
+            lookOf={lookOf}
+            onPick={setPicked}
+            onLook={(look) => setLook(picked, look)}
+            onAllSide={setAllSide}
+            onReset={resetStones}
+            onClose={() => setPicked(null)}
+            radioKeys={radioKeys}
+          />
+        )}
         {webgl && (
           <>
             <p id="viewer-description" className="visually-hidden" aria-live="polite" aria-atomic="true">
@@ -388,6 +447,11 @@ export default function Configurator({
               </button>
             ))}
           </div>
+          )}
+          {webgl && !picked && pickable.length > 0 && (
+            <button type="button" className={pickerStyles.opener} onClick={() => setPicked(pickable[0])} title={t.stonePicker.hint}>
+              {t.stonePicker.open}
+            </button>
           )}
           {webgl !== false && <p className={styles.hint}>{t.hint}</p>}
           {/* Téléphone : la scène reste collée en haut de l'écran ; ce raccourci y reste avec elle et mène au récapitulatif et au devis
@@ -692,7 +756,7 @@ export default function Configurator({
                 locale={locale}
                 state={state}
                 t={t.quote}
-                suggestedMessage={buildRequestMessage(t, model, state, request)}
+                suggestedMessage={requestMessage}
                 emailEnabled={emailQuotes}
                 scrollRequest={requestCount}
                 onClose={() => {

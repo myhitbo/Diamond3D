@@ -149,8 +149,7 @@ test('ce que dit la politique : aucun cookie, aucun stockage, aucune requête ve
   await page.goto('/fr/configurateur/ring-001?debug=1');
   await page.waitForFunction(() => window.__jr?.ready === true, null, { timeout: 60_000 });
   // Autres modèles : leur fichier 3D est servi par le site, comme le premier.
-  // Modèle de référence : son fichier aussi ; les liens vers la licence et la source ne chargent rien.
-  for (const id of ['ring-002', 'ring-003', 'ref-signet-ring']) {
+  for (const id of ['ring-002', 'ring-003']) {
     await page.goto(`/fr/configurateur/${id}?debug=1`);
     await page.waitForFunction(() => window.__jr?.ready === true, null, { timeout: 60_000 });
   }

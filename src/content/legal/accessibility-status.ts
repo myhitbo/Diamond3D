@@ -72,9 +72,9 @@ export const ACCESSIBILITY_STATUS: AccessibilityStatus = {
       he: 'לפני התיקונים, axe-core מצא שלוש בעיות: טקסט זהוב בהיר מדי כמעט בכל הדפים (ניגודיות של 3.4 ל־1 במקום 4.5 ל־1 לפחות), קישור „FAQ” בגרסה הצרפתית ששמו כפי שהוא מוקרא בקורא מסך היה שונה מהטקסט המוצג בטלפון, וקישורים למקורות קטנים וצפופים מדי. שלושתן תוקנו.',
     },
     {
-      fr: 'Après corrections : aucun défaut relevé par axe-core sur les 86 vues contrôlées (53 pages et 33 états de formulaire ou du configurateur, dans les trois langues), sur ordinateur, téléphone et tablette, avec les trois moteurs.',
-      en: 'After fixes: no problem found by axe-core on the 86 views checked (53 pages and 33 states of the forms or the configurator, in the three languages), on computer, phone and tablet, with all three engines.',
-      he: 'לאחר התיקונים: axe-core לא מצא אף בעיה ב־86 התצוגות שנבדקו (53 דפים ו־33 מצבים של הטפסים או של עיצוב התכשיט, בשלוש השפות), במחשב, בטלפון ובטאבלט, בשלושת המנועים.',
+      fr: 'Après corrections : aucun défaut relevé par axe-core sur les 80 vues contrôlées (50 pages et 30 états de formulaire ou du configurateur, dans les trois langues), sur ordinateur, téléphone et tablette, avec les trois moteurs.',
+      en: 'After fixes: no problem found by axe-core on the 80 views checked (50 pages and 30 states of the forms or the configurator, in the three languages), on computer, phone and tablet, with all three engines.',
+      he: 'לאחר התיקונים: axe-core לא מצא אף בעיה ב־80 התצוגות שנבדקו (50 דפים ו־30 מצבים של הטפסים או של עיצוב התכשיט, בשלוש השפות), במחשב, בטלפון ובטאבלט, בשלושת המנועים.',
     },
     {
       fr: 'Les contrôles complémentaires et la relecture du code ont révélé, et nous avons corrigé : sur téléphone, des boutons qui recevaient le focus restaient cachés derrière la vue 3D ; quelques boutons et liens de moins de 24 px ; des erreurs de formulaire qui ne s’affichaient que dans une bulle passagère du navigateur ; une vue 3D qu’on ne pouvait pas faire tourner au clavier ; un groupe de boutons dont le nom restait en français dans les autres langues.',

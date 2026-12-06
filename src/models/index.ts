@@ -5,9 +5,6 @@ import { ring001 } from './ring-001/definition';
 import { ring002 } from './ring-002/definition';
 import { ring003 } from './ring-003/definition';
 import { libSolitaire } from './lib-solitaire/definition';
-import { REFERENCE_MODELS } from './reference';
-
-export { REFERENCE_MODELS, REFERENCE_CATEGORIES } from './reference';
 
 /** Registre des bagues d'atelier, dans l'ordre d'affichage. Ajouter un modèle = ajouter son dossier et une ligne ici. */
 export const MODELS: Record<string, ModelDefinition> = {
@@ -28,12 +25,7 @@ export const LIBRARY_MODELS: Record<string, LibraryModelDefinition> = LIBRARY_EN
 export type AnyModel = ModelDefinition | LibraryModelDefinition;
 
 export const getModel = (id: string): ModelDefinition | undefined => MODELS[id];
-/** Modèle du configurateur « à composition » : bague d'atelier ou modèle de référence d'un tiers (`src/models/reference`). */
-export const getConfiguratorModel = (id: string): ModelDefinition | undefined => MODELS[id] ?? REFERENCE_MODELS[id];
-export const listReferenceModels = (): ModelDefinition[] => Object.values(REFERENCE_MODELS);
 export const getLibraryModel = (id: string): LibraryModelDefinition | undefined => LIBRARY_MODELS[id];
 /** Tout modèle affiché par le site : bagues d'atelier, puis bagues assemblées si l'interrupteur est ouvert. */
 export const getAnyModel = (id: string): AnyModel | undefined => MODELS[id] ?? LIBRARY_MODELS[id];
-/** Modèles qui acceptent un devis : ceux du site, plus les modèles de référence (pas de fiche d'aperçu pour eux). */
-export const getQuotableModel = (id: string): AnyModel | undefined => getAnyModel(id) ?? REFERENCE_MODELS[id];
 export const listModels = (): AnyModel[] => [...Object.values(MODELS), ...Object.values(LIBRARY_MODELS)];

@@ -591,6 +591,232 @@
      ]
     }
    ]
+  },
+  "après la mise en ligne": {
+   "mesuréLe": "2026-12-06T02:07:09.499Z",
+   "site": "https://jr-diamond.vercel.app",
+   "profils": [
+    {
+     "profil": "ordinateur",
+     "adresse": "/fr/configurateur/ring-001?debug=1",
+     "image": [
+      "/images/affiches/ring-001-yellow-gold-14k.webp"
+     ],
+     "en-tête Link reçu": [
+      "</images/affiches/ring-001-yellow-gold-14k.webp>; rel=preload; as=image; fetchpriority=high"
+     ],
+     "protocoles": {
+      "page": {
+       "protocole": "h2",
+       "réponse": 339
+      },
+      "css": {
+       "protocole": "h2",
+       "début": 370,
+       "fin": 427,
+       "initiateur": "link"
+      },
+      "image": {
+       "protocole": "h2",
+       "début": 367,
+       "fin": 426,
+       "initiateur": "link"
+      }
+     },
+     "passes : première peinture (ms)": [
+      536,
+      684,
+      600,
+      484,
+      572,
+      588
+     ],
+     "passes : image fixe peinte (ms)": [
+      536,
+      684,
+      600,
+      492,
+      572,
+      588
+     ],
+     "passes : 3D prête (ms)": [
+      2698,
+      3070,
+      2932,
+      2794,
+      2878,
+      3000
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "ordinateur",
+     "adresse": "/fr/configurateur/ring-001?metal=rose-gold-18k&debug=1",
+     "image": [
+      "/images/affiches/ring-001-rose-gold-18k.webp"
+     ],
+     "en-tête Link reçu": [
+      "</images/affiches/ring-001-rose-gold-18k.webp>; rel=preload; as=image; fetchpriority=high"
+     ],
+     "protocoles": {
+      "page": {
+       "protocole": "h2",
+       "réponse": 313
+      },
+      "css": {
+       "protocole": "h2",
+       "début": 349,
+       "fin": 407,
+       "initiateur": "link"
+      },
+      "image": {
+       "protocole": "h2",
+       "début": 347,
+       "fin": 386,
+       "initiateur": "link"
+      }
+     },
+     "passes : première peinture (ms)": [
+      508,
+      668,
+      556,
+      560,
+      464,
+      480
+     ],
+     "passes : image fixe peinte (ms)": [
+      508,
+      668,
+      556,
+      560,
+      464,
+      480
+     ],
+     "passes : 3D prête (ms)": [
+      2904,
+      3043,
+      2927,
+      2955,
+      2808,
+      2842
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "mobile (processeur ÷4, 4G lente)",
+     "adresse": "/fr/configurateur/ring-001?debug=1",
+     "image": [
+      "/images/affiches/ring-001-yellow-gold-14k.webp"
+     ],
+     "en-tête Link reçu": [
+      "</images/affiches/ring-001-yellow-gold-14k.webp>; rel=preload; as=image; fetchpriority=high"
+     ],
+     "protocoles": {
+      "page": {
+       "protocole": "h2",
+       "réponse": 445
+      },
+      "css": {
+       "protocole": "h2",
+       "début": 496,
+       "fin": 1145,
+       "initiateur": "link"
+      },
+      "image": {
+       "protocole": "h2",
+       "début": 477,
+       "fin": 2432,
+       "initiateur": "link"
+      }
+     },
+     "passes : première peinture (ms)": [
+      1856,
+      1892,
+      1800,
+      1880,
+      1848,
+      1888
+     ],
+     "passes : image fixe peinte (ms)": [
+      2456,
+      2508,
+      2384,
+      2464,
+      2364,
+      2408
+     ],
+     "passes : 3D prête (ms)": [
+      8539,
+      8902,
+      8518,
+      8635,
+      8699,
+      8843
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "mobile (processeur ÷4, 4G lente)",
+     "adresse": "/fr/configurateur/ring-001?metal=rose-gold-18k&debug=1",
+     "image": [
+      "/images/affiches/ring-001-rose-gold-18k.webp"
+     ],
+     "en-tête Link reçu": [
+      "</images/affiches/ring-001-rose-gold-18k.webp>; rel=preload; as=image; fetchpriority=high"
+     ],
+     "protocoles": {
+      "page": {
+       "protocole": "h2",
+       "réponse": 436
+      },
+      "css": {
+       "protocole": "h2",
+       "début": 498,
+       "fin": 1146,
+       "initiateur": "link"
+      },
+      "image": {
+       "protocole": "h2",
+       "début": 475,
+       "fin": 2368,
+       "initiateur": "link"
+      }
+     },
+     "passes : première peinture (ms)": [
+      1868,
+      1864,
+      1816,
+      1892,
+      1840,
+      1840
+     ],
+     "passes : image fixe peinte (ms)": [
+      2404,
+      2376,
+      2336,
+      2408,
+      2320,
+      2336
+     ],
+     "passes : 3D prête (ms)": [
+      8728,
+      8627,
+      8704,
+      8945,
+      8815,
+      9225
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    }
+   ]
   }
  }
 }

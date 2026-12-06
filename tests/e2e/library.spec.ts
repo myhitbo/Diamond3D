@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { firstFrameAgainstRest } from './first-frame';
 
 /**
  * Bagues assemblées (cahier du configurateur, REC-04) : page de `lib-solitaire`, chaque groupe change les pièces lues dans la sonde,
@@ -45,6 +46,13 @@ test('page de la bague assemblée : titre, mention TXT-02 sous la 3D, pièces pa
   await expect(page.getByText(/± 5 %/)).toHaveCount(0);
   await expect(page.getByTestId('band-width')).toHaveText('Largeur de l’anneau : 1,8 mm');
   expect(errors).toEqual([]);
+});
+
+test('la première image 3D est déjà la bonne : métal dans sa couleur, ombre calculée', async ({ page }) => {
+  // Même contrôle que pour les bagues d'atelier (`configurator.spec.ts`) : ni métal blanc, ni carré blanc sous la bague.
+  const frame = await firstFrameAgainstRest(page, `${PAGE}?debug=1`);
+  expect(frame.drawn).toBeGreaterThan(0.03);
+  expect(frame.changed, `part des pixels qui changent après la première image (écart le plus grand : ${frame.largest})`).toBeLessThan(0.002);
 });
 
 test('ordre des groupes (EF-02) et présence dans le choix du modèle (EF-01)', async ({ page }) => {

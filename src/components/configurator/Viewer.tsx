@@ -2,7 +2,7 @@
 
 import { Component, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
 import * as THREE from 'three';
-import { Canvas, useThree } from '@react-three/fiber';
+import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { CameraControls, Environment, MeshRefractionMaterial, PerformanceMonitor, useGLTF } from '@react-three/drei';
 import ContactShadow from './ContactShadow';
 import { createStudioEnvironment } from './studioEnvironment';
@@ -152,7 +152,9 @@ function Model({
     [env],
   );
 
-  useEffect(() => {
+  // Couleur du métal posée avant la première image (effet de mise en page). Un effet ordinaire passe après cette image quand le
+  // montage de la bague occupe le fil principal : la bague s'ouvrait alors en métal blanc, puis prenait sa couleur (vu le 6/12).
+  useLayoutEffect(() => {
     metalMat.setValues({ color: new THREE.Color(metal.color), roughness: metal.roughness });
     invalidate();
   }, [metal.color, metal.roughness, metalMat, invalidate]);
@@ -183,7 +185,8 @@ function Model({
     });
   }, [scenes, pieces, gemCache]);
 
-  useEffect(() => invalidate(), [meshes, invalidate]);
+  // Avant la première image aussi : demandée après elle, cette image-là serait dessinée une seconde fois pour rien.
+  useLayoutEffect(() => invalidate(), [meshes, invalidate]);
 
   useLayoutEffect(() => {
     if (debug)
@@ -195,17 +198,20 @@ function Model({
       });
   }, [debug, pieces, metalMat, gl, gemCache]);
 
-  useEffect(() => {
-    // Premier rendu effectif : deux images après le montage, pour inclure la compilation des shaders.
-    let raf = requestAnimationFrame(() => {
-      raf = requestAnimationFrame(() => {
-        if (debug) markReady();
-        onReady?.();
-      });
+  // Scène prête : à l'image d'animation qui suit la première où la bague est dessinée (compilation des shaders comprise). Le
+  // décompte part du dessin lui-même, pas d'un effet : selon la charge, les effets passent avant ou après cette première image,
+  // et la scène se disait prête une image plus tard, après un second dessin inutile.
+  const announced = useRef(false);
+  const readyFrame = useRef(0);
+  useFrame(() => {
+    if (announced.current) return;
+    announced.current = true;
+    readyFrame.current = requestAnimationFrame(() => {
+      if (debug) markReady();
+      onReady?.();
     });
-    invalidate();
-    return () => cancelAnimationFrame(raf);
-  }, [gl, onReady, debug, invalidate]);
+  });
+  useEffect(() => () => cancelAnimationFrame(readyFrame.current), []);
 
   return (
     <group position={offset}>

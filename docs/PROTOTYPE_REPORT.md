@@ -170,11 +170,11 @@ Rendu logiciel (SwiftShader, sans GPU) ; trois passes, médianes. Fichiers : `do
 
 La fiche est rendue à chaque demande depuis le 4/12 (voir `docs/PREVIEWS.md`). Les 258 Ko d'écart sur ordinateur sont le préchargement par Next des pages liées dans le menu et le pied de page (FAQ, accessibilité, confidentialité, configurateur), après l'affichage : le menu est replié sur téléphone, d'où l'écart. Choix de mesure [I] : le seuil de 500 Ko porte sur ce que la page charge pour s'afficher ; si le cahier vise aussi le préchargement, il faut passer `prefetch={false}` aux liens de l'en-tête sur la fiche. `scripts/perf/fiche.mjs` relève les deux valeurs et la répartition par type.
 
-### Recherche du 5 décembre 2026 : ce qui a ralenti le chargement, et ce qui a été repris
+### Recherche des 5 et 6 décembre 2026 : ce qui a ralenti le chargement, et ce qui a été repris
 
-Dossier complet : `docs/perf/2026-12-05_chargement.md` (méthode, dix commits mesurés, essai des tailles de texture, trace du navigateur, comparaison des images, limites). Fichiers bruts : `docs/perf/2026-12-05_*.json`.
+Dossier complet : `docs/perf/2026-12-05_chargement.md` (méthode, dix commits mesurés, mesure entrelacée du 6/12, essai des tailles de texture, trace du navigateur, comparaison des images, première image 3D, limites). Fichiers bruts : `docs/perf/2026-12-05_*.json`, `docs/perf/2026-12-06_entrelace.json`.
 
-**Cause principale** [V] : le 20/11 (commit `9e046de`), la texture d'éclairage du métal était passée de 512 à 1024 px de large ; three.js en calcule une pyramide floutée au chargement, quatre fois plus lourde. C'est le seul palier net de la série (+ 0,8 à 0,9 s dans les trois scénarios, entièrement entre le montage du composant 3D et sa première image). Revenue à 512 px le 5/12 : l'image rendue ne change pas (56 à 60 dB, 22 crans sur 255 au plus), parce que le métal, avec sa rugosité de 0,08, ne lisait pas le niveau ajouté.
+**Cause principale** [V] : le 20/11 (commit `9e046de`), la texture d'éclairage du métal était passée de 512 à 1024 px de large ; three.js en calcule une pyramide floutée au chargement, quatre fois plus lourde. C'est le palier le plus net de la série du 5/12 (+ 0,8 à 0,9 s dans les trois scénarios, entièrement entre le montage du composant 3D et sa première image ; la mesure entrelacée du 6/12, plus bas, le ramène à + 0,4 s sur ordinateur et + 0,7 s sur mobile ralenti, et montre un second palier le 4/12). Revenue à 512 px le 5/12 : l'image rendue ne change pas (56 à 60 dB, 22 crans sur 255 au plus), parce que le métal, avec sa rugosité de 0,08, ne lisait pas le niveau ajouté.
 
 Campagnes en alternance du 5/12 (ancien code `270c8a4`, nouveau code, deux fois ; 6 passes par scénario) :
 
@@ -193,10 +193,35 @@ Campagnes en alternance du 5/12 (ancien code `270c8a4`, nouveau code, deux fois 
 | Mobile ralenti | 4,07 à 4,31 s (moyenne 4,17 s) | 1,03 à 1,60 s (moyenne 1,30 s) |
 | Mobile ralenti, première image de la page | 1,06 s en moyenne | 1,24 s en moyenne |
 
+Site en ligne (https://jr-diamond.vercel.app, HTTP/2, même machine de mesure, 6 passes par adresse, médianes ; avant le 5/12, après la mise à jour le 6/12) :
+
+| Site en ligne [V] | Avant | Après |
+|---|---|---|
+| Ordinateur : bague peinte | 0,72 à 0,75 s | 0,51 à 0,57 s, avec la première image de la page |
+| Mobile ralenti : bague peinte | 4,49 à 4,58 s | 2,34 à 2,41 s |
+| Mobile ralenti : première image de la page | 1,86 à 1,88 s | 1,84 à 1,86 s |
+| 3D prête (ordinateur / mobile ralenti) | 3,3 s / 9,0 à 9,2 s | 2,9 s / 8,6 à 8,7 s |
+
+**Mesure entrelacée du 6/12** [V] (les versions passent à tour de rôle, six tours, un navigateur neuf à chaque passe ; première image 3D, médianes) :
+
+| Version | Ordinateur | Mobile ralenti | Mobile, rendu simplifié |
+|---|---|---|---|
+| 15/11 (`2c52d05`) | 2,13 s | 7,77 s | 7,28 s |
+| 17/11, refonte visuelle (`754ffab`) | 2,13 s | 7,79 s | 7,32 s |
+| 20/11, texture du métal à 1024 px (`9e046de`) | 2,52 s | 8,46 s | 8,05 s |
+| 26/11 (`b8f5db6`) | 2,59 s | 8,57 s | 8,08 s |
+| 4/12, configurateur à éléments (`270c8a4`) | 2,96 s | 9,14 s | 8,60 s |
+| 6/12 au matin, texture à 512 px (`ee8a3a0`) | 2,48 s | 8,59 s | 7,94 s |
+
+Seconde série (26/11, 1/12, 4/12) : 2,57 / 2,70 / 3,02 s sur ordinateur ; 8,75 / 8,93 / 9,06 s sur mobile ralenti. Du 15/11 au 4/12, le recul mesuré ensemble est donc de 0,8 s sur ordinateur et de 1,4 s sur mobile ralenti, et non de 2 s : le reste était la dérive de la machine d'un jour à l'autre.
+
+**Première image 3D fausse du 4/12 au 6/12, corrigée le 6/12** [V] : depuis la fusion du configurateur à éléments, la 3D s'ouvrait pendant une image (une demi-seconde en rendu logiciel) sur la bague en métal blanc posée sur un grand carré blanc opaque, puis se redessinait juste. La couleur du métal et les ressources de l'ombre étaient posées par des effets ordinaires de React, passés après le premier dessin ; elles le sont maintenant par des effets de mise en page, et la scène se dit prête à l'image d'animation qui suit le premier dessin. Mesure image par image (ordinateur, navigateur neuf à chaque passe, médianes) : scène prête à 2,25 s avec la correction, 2,67 s sur `ee8a3a0`. Test « la première image 3D est déjà la bonne » (`tests/e2e/first-frame.ts`). Détail : § 7 du dossier.
+
 **Lecture**
 - Les chiffres de deux jours différents ne se comparent pas : le code du 15/11, remesuré le 5/12, donne 2,1 / 7,6 / 6,9 s, contre 2,2 / 6,5 / 6,7 s le 15/11 [V]. Dans une même soirée, la machine dérive encore de 10 % en une heure : seules des mesures entrelacées départagent deux variantes.
 - Près des deux tiers du chargement mesuré sur ordinateur sont le rendu logiciel lui-même (trace : 1,8 s d'attente du processus graphique sur 2,9 s) [V]. Sur un appareil qui a une carte graphique, le gain de la texture sera faible en temps [I] ; le gain de l'image fixe tient au réseau et se retrouve [I]. À mesurer sur appareil réel.
-- Avec l'en-tête, la première image de la page recule de 0,2 s en moyenne sur le mobile ralenti (l'image concurrence la feuille de style sur le serveur local en HTTP/1.1) et la bague avance de 2,9 s [V].
+- Avec l'en-tête, sur le serveur local (HTTP/1.1), la première image de la page recule de 0,2 s en moyenne sur le mobile ralenti (l'image y concurrence la feuille de style) et la bague avance de 2,9 s [V]. Sur le site en ligne (HTTP/2), la première image ne recule pas et la bague avance de 2,1 à 2,2 s [V] ; l'image, demandée dès 0,48 s, n'est complète qu'à 2,4 s parce qu'elle partage la ligne avec les polices préchargées et le JavaScript [I].
+- Règles d'en-tête contrôlées sur le site en ligne (122 adresses) : aucune image annoncée n'est absente [V]. Le premier déploiement en annonçait une pour un métal tapé en capitales (Vercel compare sans distinguer la casse) : corrigé le 6/12, voir le dossier.
 - Non traité : 150 Ko de polices préchargées sur chaque page dans les trois écritures ; textures de 1024 px des versions A et B de l'accueil.
 
 ## D. Résultats des tests (exécutés)

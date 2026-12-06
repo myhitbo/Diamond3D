@@ -1,4 +1,4 @@
-# Chargement du configurateur : ce qui l'a ralenti, ce qui a été repris (5 décembre 2026)
+# Chargement du configurateur : ce qui l'a ralenti, ce qui a été repris (5 et 6 décembre 2026)
 
 Deux demandes du propriétaire (1/12, « Oui ») : chercher ce qui a coûté « deux secondes » de chargement entre le 15/11 et le 26/11, et faire apparaître l'image fixe de la bague dès l'ouverture de la page.
 
@@ -6,11 +6,12 @@ Repères : [V] vérifié par une mesure ou par la lecture du code ; [I] inféré
 
 ## En bref
 
-- **Le ralentissement vient surtout d'une ligne du 20/11** [V] : la texture d'éclairage du métal était passée de 512 à 1024 px de large (commit `9e046de`, « Réalisme de la 3D »). Elle est revenue à 512 px : la première image 3D arrive **0,5 s plus tôt sur ordinateur et 0,35 s plus tôt sur un téléphone ralenti**, et l'image rendue est la même (écart de 22 crans sur 255 au plus, sur 0,2 à 0,45 % des valeurs, invisible à 200 %).
-- **Une partie des « deux secondes » venait de la machine de mesure** [V] : le même code du 15/11, remesuré le 5/12, donne 7,6 s sur téléphone ralenti, contre 6,5 s le 15/11. Les chiffres de deux jours différents ne se comparent pas ; ceux d'une même soirée dérivent encore de 10 % en une heure (voir « Méthode »).
-- **Le reste est le poids de la page** [I] : 828 Ko le 15/11, 960 Ko le 4/12 (polices, feuille de style, image fixe, code des styles de boutons et de la bibliothèque). Piste non traitée : 150 Ko de polices préchargées sur chaque page, dans les trois écritures.
-- **L'image fixe arrive maintenant avec la page** [V] : sur un téléphone ralenti, la bague est visible à **1,3 s en moyenne au lieu de 4,2 s** (serveur local) ; sur ordinateur, avec la première image de la page (0,16 s au lieu de 0,34 s). Elle est toujours dans le métal du lien, et elle n'est demandée qu'une fois.
-- Les mesures sont faites sans carte graphique (rendu logiciel) : elles exagèrent le coût du rendu 3D. Sur un vrai téléphone, le gain de la texture se compte en centièmes de seconde [I] ; le gain de l'image fixe, lui, tient au réseau et se retrouve tel quel [I]. **À confirmer sur appareil réel** (`docs/DEVICE_TESTS.md`).
+- **Mesurés ensemble, le code du 15/11 et celui du 4/12 sont à 0,8 s l'un de l'autre sur ordinateur et à 1,4 s sur un téléphone ralenti, et non à 2 s** [V]. Le reste de l'écart annoncé le 1/12 venait de la machine de mesure : le même code du 15/11 donne 7,6 à 7,8 s sur téléphone ralenti les 5 et 6/12, contre 6,5 s le 15/11. Les chiffres de deux jours ne se comparent pas ; ceux d'une même soirée dérivent encore de 10 % en une heure (voir « Méthode » et § 1 bis).
+- **Première cause, une ligne du 20/11** [V] : la texture d'éclairage du métal était passée de 512 à 1024 px de large (commit `9e046de`, « Réalisme de la 3D »). Elle est revenue à 512 px : la première image 3D arrive **0,5 s plus tôt sur ordinateur et 0,35 à 0,55 s plus tôt sur un téléphone ralenti**, et l'image rendue est la même (écart de 22 crans sur 255 au plus, sur 0,2 à 0,45 % des valeurs, invisible à 200 %).
+- **Deuxième cause, la fusion du 4/12, et un défaut visible** [V] : la scène 3D s'ouvrait sur une image fausse, la bague en métal blanc sur un grand carré blanc, puis se redessinait. Corrigé le 6/12 (§ 7) : la première image est la bonne, et la scène est prête après une image lourde au lieu de deux.
+- **Le reste est le poids de la page** [I] : 828 Ko le 15/11, 961 Ko le 4/12 (polices, feuille de style, image fixe, code des styles de boutons et de la bibliothèque) ; sur le téléphone ralenti, l'afficheur 3D se monte 0,4 à 0,6 s plus tard qu'au 15/11. Piste non traitée : 150 Ko de polices préchargées sur chaque page, dans les trois écritures.
+- **L'image fixe arrive maintenant avec la page** [V] : sur un téléphone ralenti, la bague est visible à **1,3 s en moyenne au lieu de 4,2 s** sur le serveur local, et à **2,4 s au lieu de 4,5 s sur le site en ligne** (mesuré le 6/12 après la mise à jour) ; sur ordinateur, avec la première image de la page. Elle est toujours dans le métal du lien, et elle n'est demandée qu'une fois.
+- Les mesures sont faites sans carte graphique (rendu logiciel) : elles exagèrent le coût du rendu 3D. Sur un vrai téléphone, le gain de la texture se compte en centièmes de seconde [I], et l'image fausse du 4/12 ne restait à l'écran que le temps de calculer l'ombre [I] ; le gain de l'image fixe, lui, tient au réseau et se retrouve tel quel [I]. **À confirmer sur appareil réel** (`docs/DEVICE_TESTS.md`).
 
 ## Méthode
 
@@ -39,10 +40,44 @@ Série du 5/12 de 22 h 30 à 22 h 44, les commits l'un après l'autre (médiane 
 
 Lecture :
 
-- **Un seul palier net, le 20/11 au matin** [V] : + 0,84 s sur ordinateur, + 0,89 s sur téléphone ralenti, + 0,78 s en rendu simplifié, entre deux mesures faites à 90 secondes d'écart. Le montage ne bouge pas (3,04 → 2,94 s) : tout le palier est dans « montage → image », donc dans la scène 3D et non dans le poids de la page. Trois commits séparent ces deux mesures ; un seul touche la scène, `9e046de`. Il ne change qu'une ligne de `Viewer.tsx` : `createStudioEnvironment(512, 'metal')` devient `createStudioEnvironment(1024, 'metal')` ; il réécrit aussi le dessin du studio (`studioEnvironment.ts`) et polit les métaux (`metals.ts`).
-- **Avant et après ce palier, les écarts sont de l'ordre de la dérive** [V] : 0,1 à 0,3 s d'un commit au suivant, dans les deux sens. La dernière ligne (4/12) a été mesurée au moment le plus lent de la soirée : la même mesure refaite à 23 h 35 donne 2,83 / 8,76 / 8,32 s. Cette série ne permet donc pas de chiffrer ce que le rendu revu du 30/11 et la bibliothèque du 4/12 ont ajouté ; la mesure du 1/12 (trois builds à la suite) donnait + 0,15 à + 0,55 s pour le rendu revu.
-- **Le 15/11 d'alors et le 15/11 d'aujourd'hui** [V] : ce même commit avait donné 2,24 / 6,46 / 6,70 s le 15/11. L'écart de 2,0 s annoncé le 1/12 sur téléphone ralenti (6,5 s le 15/11, 8,5 s pour le code du 26/11 mesuré le 1/12) comparait deux jours de mesure : mesurés ensemble le 5/12, les deux codes sont à 1,5 s l'un de l'autre.
+- **Un palier net, le 20/11 au matin** [V] (la mesure entrelacée du § 1 bis en montre un second, plus petit, le 4/12) : + 0,84 s sur ordinateur, + 0,89 s sur téléphone ralenti, + 0,78 s en rendu simplifié, entre deux mesures faites à 90 secondes d'écart. Le montage ne bouge pas (3,04 → 2,94 s) : tout le palier est dans « montage → image », donc dans la scène 3D et non dans le poids de la page. Trois commits séparent ces deux mesures ; un seul touche la scène, `9e046de`. Il ne change qu'une ligne de `Viewer.tsx` : `createStudioEnvironment(512, 'metal')` devient `createStudioEnvironment(1024, 'metal')` ; il réécrit aussi le dessin du studio (`studioEnvironment.ts`) et polit les métaux (`metals.ts`).
+- **Avant et après ce palier, les écarts sont de l'ordre de la dérive** [V] : 0,1 à 0,3 s d'un commit au suivant, dans les deux sens. La dernière ligne (4/12) a été mesurée au moment le plus lent de la soirée : la même mesure refaite à 23 h 35 donne 2,83 / 8,76 / 8,32 s. Cette série ne permet donc pas de chiffrer ce que le rendu revu du 30/11 et la bibliothèque du 4/12 ont ajouté : c'est l'objet du § 1 bis.
+- **Le 15/11 d'alors et le 15/11 d'aujourd'hui** [V] : ce même commit avait donné 2,24 / 6,46 / 6,70 s le 15/11. L'écart de 2,0 s annoncé le 1/12 sur téléphone ralenti (6,5 s le 15/11, 8,5 s pour le code du 26/11 mesuré le 1/12) comparait deux jours de mesure : mesurés ensemble le 5/12, les deux codes sont à 1,5 s l'un de l'autre (0,8 s en mesure entrelacée le 6/12, § 1 bis).
 - **Poids** [V] : + 132 Ko du 15/11 au 4/12 sur ordinateur. Par poste : JavaScript 520 → 550 Ko, feuilles de style 8 → 23 Ko, polices 128 → 150 Ko (Bodoni Moda, commit `945f41c` du 20/11), autres 28 → 93 Ko (image fixe, logo, préchargements) ; le modèle 3D n'a pas changé (136 Ko). À 1,6 Mbit/s, 100 Ko coûtent une demi-seconde.
+
+## 1 bis. Les mêmes versions mesurées ensemble (6/12)
+
+La série du § 1 passe les commits l'un après l'autre : la dérive de la machine s'y mêle aux écarts. Elle a été refaite le 6/12 en **mesure entrelacée** : une passe des trois scénarios par version, puis la version suivante, l'ordre inversé un tour sur deux, six tours ; un navigateur neuf à chaque passe. Données : `2026-12-06_entrelace.json`.
+
+**Série 1** (2 h 11 à 2 h 30 ; médiane et étendue des six tours) :
+
+| Version | Ordinateur | Téléphone ralenti | Rendu simplifié | Montage (téléphone) | Montage → image (ordinateur ; téléphone) | Transféré |
+|---|---|---|---|---|---|---|
+| `2c52d05`, 15/11 | 2,13 s (2,06 à 2,29) | 7,77 s (7,63 à 8,18) | 7,28 s (6,96 à 7,47) | 2,87 s | 1,86 s ; 4,93 s | 828 Ko |
+| `754ffab`, 17/11 | 2,13 s (1,98 à 2,33) | 7,79 s (7,61 à 8,23) | 7,32 s (7,02 à 7,33) | 2,91 s | 1,87 s ; 4,86 s | 832 Ko |
+| `9e046de`, 20/11 | 2,52 s (2,40 à 2,77) | 8,46 s (8,09 à 9,16) | 8,05 s (7,85 à 8,52) | 2,97 s | 2,28 s ; 5,53 s | 874 Ko (847 sur téléphone) |
+| `b8f5db6`, 26/11 | 2,59 s (2,43 à 2,73) | 8,57 s (8,48 à 8,84) | 8,08 s (7,90 à 8,36) | 3,20 s | 2,34 s ; 5,39 s | 909 Ko (886) |
+| `270c8a4`, 4/12 | 2,96 s (2,89 à 3,17) | 9,14 s (8,88 à 9,67) | 8,60 s (8,39 à 9,30) | 3,31 s | 2,67 s ; 5,87 s | 961 Ko (941) |
+| `ee8a3a0`, 6/12 (texture à 512 px, image fixe avec la page) | 2,48 s (2,37 à 2,74) | 8,59 s (8,39 à 9,02) | 7,94 s (7,69 à 8,25) | 3,51 s | 2,21 s ; 5,03 s | 963 Ko (943) |
+
+**Série 2** (2 h 32 à 2 h 42), pour séparer le rendu revu du 30/11 de la bibliothèque d'éléments du 4/12 :
+
+| Version | Ordinateur | Téléphone ralenti | Rendu simplifié | Montage → image (ordinateur ; téléphone) |
+|---|---|---|---|---|
+| `b8f5db6`, 26/11 | 2,57 s (2,40 à 2,77) | 8,75 s (8,26 à 8,88) | 8,23 s (7,97 à 8,34) | 2,30 s ; 5,51 s |
+| `06598f2`, 1/12 (rendu revu du 30/11) | 2,70 s (2,49 à 2,74) | 8,93 s (8,73 à 9,36) | 8,35 s (8,02 à 8,79) | 2,40 s ; 5,71 s |
+| `270c8a4`, 4/12 (bibliothèque d'éléments) | 3,02 s (2,81 à 3,11) | 9,06 s (8,73 à 9,51) | 8,55 s (8,30 à 8,63) | 2,73 s ; 5,78 s |
+
+Lecture :
+
+- **Du 15/11 au 4/12, mesurés ensemble : + 0,8 s sur ordinateur, + 1,4 s sur téléphone ralenti** [V], et non 2 s : le reste de l'écart annoncé le 1/12 était la dérive de la machine d'un jour à l'autre.
+- **Premier palier, le 20/11** [V] : + 0,4 s sur ordinateur, + 0,7 s sur téléphone ralenti, entièrement dans « montage → image » : la texture du métal à 1024 px (§ 2). La série du § 1 le donnait plus haut (+ 0,84 s), dérive comprise.
+- **Du 20 au 26/11** : + 0,1 s, avec 35 Ko de plus à télécharger ; dans le bruit [V].
+- **Rendu revu du 30/11** : + 0,1 à + 0,2 s [V], comme mesuré le 1/12.
+- **Second palier, la fusion du 4/12** [V] : + 0,3 s sur ordinateur (étendues sans recouvrement : 2,49 à 2,74 s contre 2,81 à 3,11 s), + 0,1 à + 0,2 s sur téléphone, dans le bruit. Ce que cette fusion a changé dans le démarrage de la scène est au § 7 : elle dessinait sa première image deux fois, la première fausse.
+- **Correction du 5/12 (`270c8a4` → `ee8a3a0`)** [V] : − 0,48 s sur ordinateur, − 0,55 s sur téléphone ralenti, − 0,66 s en rendu simplifié ; la campagne en alternance du § 3 donnait − 0,49, − 0,35 et − 0,27 s. Sur une connexion lente, l'afficheur 3D se monte 0,2 s plus tard (3,31 → 3,51 s : l'image fixe passe maintenant avant une partie du JavaScript) et « montage → image » baisse de 0,84 s.
+- **Ce qui reste par rapport au 15/11, avant la correction du § 7** : + 0,35 s sur ordinateur, + 0,8 s sur téléphone ralenti, dont + 0,64 s de montage : le poids de la page (828 → 943 Ko à 1,6 Mbit/s) [V pour les chiffres, I pour l'attribution].
+- Précision : la médiane de six tours se lit à ± 0,15 s sur ordinateur et ± 0,25 s sur téléphone ralenti.
 
 ## 2. La texture d'éclairage du métal
 
@@ -116,7 +151,7 @@ Aucune image pour une autre composition ou une autre pierre que celles par défa
 - **Jamais un autre métal que celui du lien** [V] : le choix du script est comparé à celui du configurateur sur toutes les combinaisons de paramètres des trois bagues, valeurs inconnues, vides et répétées comprises (`tests/unit/early-poster.test.ts`, 31 tests) ; les règles d'en-tête sont jugées par le routeur de Next lui-même (`matchHas`), sur les mêmes combinaisons et dans les trois langues : pour toute adresse, elles annoncent l'image du configurateur, ou rien quand il n'y en a pas.
 - **Écarts connus** [V], pour des adresses que le site n'écrit jamais ; le métal affiché reste toujours celui du site, l'image de l'en-tête est seulement téléchargée pour rien : (1) un paramètre répété (`?metal=a&metal=b`) : le routeur lit le dernier, le site le premier ; (2) sur Vercel seulement, un métal écrit dans une autre casse (`?metal=ROSE-GOLD-14K`) : le routeur de Vercel le reconnaît, le site non (il montre le métal par défaut).
 
-**Site en ligne, avant la mise à jour** (https://jr-diamond.vercel.app, HTTP/2, depuis la machine de mesure, 6 passes par adresse, le 5/12) : bague peinte à 0,72 à 0,75 s sur ordinateur (première image de la page à 0,58 s, 3D prête à 3,3 s) ; sur le téléphone ralenti, **bague peinte à 4,5 à 4,6 s**, première image de la page à 1,9 s, 3D prête à 9,0 à 9,2 s. La mesure après la mise à jour est ajoutée plus bas.
+**Site en ligne, avant la mise à jour** (https://jr-diamond.vercel.app, HTTP/2, depuis la machine de mesure, 6 passes par adresse, le 5/12) : bague peinte à 0,72 à 0,75 s sur ordinateur (première image de la page à 0,58 s, 3D prête à 3,3 s) ; sur le téléphone ralenti, **bague peinte à 4,5 à 4,6 s**, première image de la page à 1,9 s, 3D prête à 9,0 à 9,2 s. La mesure refaite après la mise à jour est plus bas (« Site en ligne, après la mise à jour »).
 
 **Site en ligne, contrôle des règles d'en-tête** (6/12, premier déploiement, commit `3ec8d0d`) [V]. 114 adresses demandées au site, pour les trois bagues et les trois langues, et comparées à ce que le routeur de Next décide pour les mêmes règles :
 
@@ -126,6 +161,25 @@ Aucune image pour une autre composition ou une autre pierre que celles par défa
 - Vu au passage : Vercel compare aussi le chemin sans distinguer la casse ; `/FR/Configurateur/ring-001` répond 404 et porte pourtant l'en-tête. Sans conséquence utile (adresse tapée à la main, image téléchargée pour rien) ; `next.config.ts` ne permet pas de l'empêcher.
 
 **Correction** (le 6/12, avant tout autre travail) : les règles sont réécrites. Chacune porte l'adresse de son image en toutes lettres ; rien n'est recopié depuis l'adresse de la page, donc aucune règle ne peut annoncer un fichier absent (test unitaire : chaque image annoncée existe dans `public/`). Au passage, les règles font maintenant les mêmes comparaisons que le script : un métal inconnu ou vide reçoit l'image du métal par défaut. Leçon : le routeur de Vercel n'est pas celui de Next ; ces règles se contrôlent sur le site en ligne, pas seulement en local.
+
+**Site en ligne, après la mise à jour** (6/12, commit `ee8a3a0` : règles corrigées ; mêmes adresses, même machine de mesure, 6 passes par adresse, médianes ; données : `2026-12-05_image-fixe.json`) [V] :
+
+| Site en ligne | Avant (5/12) | Après (6/12) |
+|---|---|---|
+| Ordinateur : première image de la page | 0,58 s | 0,51 à 0,57 s |
+| Ordinateur : bague peinte | 0,72 à 0,75 s | 0,51 à 0,57 s, avec la première image de la page |
+| Téléphone ralenti : première image de la page | 1,86 à 1,88 s | 1,84 à 1,86 s |
+| Téléphone ralenti : bague peinte | **4,49 à 4,58 s** | **2,34 à 2,41 s** |
+| Image de la bague : demandée à (téléphone ralenti) | 3,7 à 3,8 s, par le JavaScript | 0,48 s, par l'en-tête |
+| Image demandée | 1 fois | 1 fois |
+| 3D prête : ordinateur | 3,34 à 3,35 s | 2,88 à 2,90 s |
+| 3D prête : téléphone ralenti | 9,04 à 9,17 s | 8,64 à 8,73 s |
+
+- **La bague est visible 2,1 à 2,2 s plus tôt sur le téléphone ralenti**, et la première image de la page ne recule pas : en HTTP/2 la feuille de style arrive au même instant qu'avant (1,15 s). Le compromis mesuré sur le serveur local (première image retardée de 0,2 s) ne se retrouve pas en ligne.
+- L'image est demandée dès 0,48 s mais n'est complète qu'à 2,4 s : à 1,6 Mbit/s, elle partage la ligne avec la feuille de style, les polices préchargées (150 Ko) et le JavaScript [I]. Alléger les polices avancerait encore la bague (§ 6).
+- 3D prête : 0,45 s plus tôt sur ordinateur, 0,4 s sur le téléphone ralenti. Les deux séries sont à 2 h 20 d'écart sur une machine qui dérive : ordre de grandeur seulement, cohérent avec la mesure en alternance du § 3.
+- **Règles d'en-tête** (122 adresses) : 114 conformes à ce que décide le routeur de Next ; 4 écarts du paramètre répété, connus ; 4 écarts de casse propres à Vercel (`?metal=ROSE-GOLD-14K` annonce l'image de l'or rose, qui existe, alors que le site montre le métal par défaut : un téléchargement pour rien ; `?composition=SOLITAIRE` ne reçoit pas d'en-tête, l'image vient alors du script). **Aucune image annoncée n'est absente.**
+- **Dans un navigateur** (ordinateur et téléphone, sept adresses, sans puis avec le JavaScript du site : 28 contrôles, aucun échec) : image du bon métal avant le JavaScript du site ; une seule requête d'image ; aucune image pour une autre composition ; aucune erreur ; aucune requête vers un autre domaine ; aucun cookie.
 
 **Tests** : `tests/e2e/early-poster.spec.ts` (Chromium ordinateur et mobile, WebKit iPhone et iPad, Firefox) : en-tête servi ou non selon l'adresse ; image demandée sans attendre la feuille de style, puis utilisée par la page sans seconde requête ; image du bon métal avant le JavaScript du site (scripts du site bloqués) ; avec le JavaScript, une seule écriture de l'adresse de l'image, une seule requête, aucune erreur ; autre composition : aucune image ; arrivée par un lien interne. Les pages de la bague assemblée (`LibraryConfigurator.tsx`) gardent leur image demandée par le JavaScript : elles peuvent reprendre `earlyPosterScript` quand l'interrupteur sera ouvert.
 
@@ -142,10 +196,44 @@ La règle du projet demande de refaire les images fixes après un changement d'�
 - **Dessin du studio en JavaScript** : 0,09 s sur ordinateur, 0,36 s sur téléphone ralenti, avant que la scène ne démarre. Il pourrait être calculé une fois et servi en image [I] ; gain modeste, non chiffré sur appareil réel.
 - **Écrire l'image dans la page servie** (sans script) demanderait une page par métal ou un rendu à la demande : écarté, les pages resteraient moins bien mises en cache pour un gain de 0,3 s au plus sur le script et l'en-tête [I].
 
+## 7. La première image 3D : fausse depuis le 4/12, corrigée le 6/12
+
+**Constat** [V]. En cherchant le second palier du § 1 bis, le démarrage de la scène a été relevé image par image (dessins vers l'écran et vers les textures, programmes compilés), puis l'écran a été enregistré (`Page.startScreencast` : les images réellement présentées).
+
+- **Depuis la fusion du 4/12 (`270c8a4`), et sur le site en ligne jusqu'au 6/12**, la 3D s'ouvrait sur une image fausse : **la bague en métal blanc, quel que soit le métal choisi, posée sur un grand carré blanc opaque** ; l'image juste (métal dans sa couleur, ombre au sol) venait à l'image suivante. En rendu logiciel, l'image fausse restait une demi-seconde à l'écran (de 2,11 à 2,63 s après l'ouverture de la page).
+- **Sur le site en ligne** (`ee8a3a0`, avant la correction) : le test décrit plus bas échoue 6 fois sur 6 (trois cas, ordinateur et téléphone) ; 67 à 76 % des pixels du canevas changent après la première image.
+- **Cause** (lecture du code, confirmée par le relevé) : la couleur du métal (`Viewer.tsx`) et les ressources de l'ombre de contact (`ContactShadow.tsx`, écrit le 3/12 à la place du composant de drei, qui laissait fuir la mémoire) étaient posées par des effets ordinaires de React, qui passent après le dessin quand le fil principal est occupé. Depuis le 4/12, la bague est montée par un changement d'état (la liste des pièces chargées) : la première image était dessinée avant ces effets. Le plan de l'ombre portait alors le matériau par défaut de three.js, blanc et opaque (un programme de dessin compilé pour cette seule image), et le métal n'avait pas sa couleur ; l'ombre n'était calculée qu'à l'image suivante.
+- **Avant le 4/12** (code du 1/12) : la couleur du métal dépendait déjà d'un effet ordinaire, mais il passait avant la première image dans les passes ordinaires (test : 6 sur 6) ; la bague en métal blanc n'a été vue qu'une fois, pendant un enregistrement d'écran, et sans carré blanc (l'ombre de drei était prête dès la première image).
+
+**Ce que cela coûtait** [V] (ordinateur, navigateur neuf à chaque passe, médianes ; les deux séries sont à quelques minutes d'écart) :
+
+| Démarrage de la scène | Code du 1/12 | Code du 4/12 | `ee8a3a0` (en ligne le 6/12) | Corrigé |
+|---|---|---|---|---|
+| Première image lourde | 1,63 s : image juste, ombre comprise (12 programmes) | 1,52 s : image fausse (9 programmes) | 1,04 s : image fausse (9 programmes) | 1,17 s : image juste, ombre comprise (12 programmes) |
+| Deuxième image, avant que la scène se dise prête | 0,23 s : la même image, redessinée | 0,44 s : ombre calculée (4 programmes), image juste | 0,43 s : de même | aucune |
+| Scène prête (série du 1/12, du 4/12 et de `ee8a3a0`, 6 passes) | 2,96 s | 3,06 s | 2,67 s | |
+| Scène prête (série du 1/12, du 4/12 et du code corrigé, 4 passes) | 3,06 s | 2,88 s | | **2,25 s** |
+
+- Dans ces relevés, le code du 4/12 n'est pas plus lent que celui du 1/12 de plus de 0,1 s : l'image fausse est plus courte à dessiner, la seconde plus longue. Le second palier du § 1 bis (+ 0,3 s avec le script de mesure, qui n'observe pas la scène image par image) n'est donc pas expliqué en entier par ce défaut [I].
+- La scène se disait prête deux images d'animation après ses effets : dans le code du 1/12, après un second dessin de la même image (0,23 s en rendu logiciel) ; depuis le 4/12, après l'image juste.
+
+**Correction** (6/12) [V] :
+
+- `Viewer.tsx` et `ContactShadow.tsx` : la couleur du métal, les ressources de l'ombre et la demande de recalcul de l'ombre sont posées par des effets de mise en page, qui passent toujours avant le dessin. La première image dessinée est la bonne ; le programme de dessin du matériau par défaut n'est plus compilé (12 programmes au lieu de 13).
+- La scène se déclare prête à l'image d'animation qui suit le premier dessin de la bague, compté depuis le dessin lui-même et non depuis un effet : l'instant ne dépend plus de l'ordre des effets, et aucun second dessin ne le précède.
+- La libération des ressources de l'ombre au démontage (fuite de mémoire corrigée le 3/12) est inchangée : le test « rien ne fuit » de la bague assemblée reste vert.
+
+**Écran, après correction** [V] : l'image fixe cède la place à la bague dans son métal, avec son ombre (à 2,23 s dans l'enregistrement), sans image intermédiaire.
+
+**Test** : « la première image 3D est déjà la bonne » (`tests/e2e/configurator.spec.ts` : or rose 18 carats, solitaire cœur, rendu simplifié ; `tests/e2e/library.spec.ts` : bague assemblée ; outil commun `tests/e2e/first-frame.ts`). Le canevas est relevé à la fin de la première image d'animation qui dessine à l'écran, puis comparé à l'image au repos : moins de 0,2 % des pixels peuvent changer. Sur le code du 4/12, le test échoue 5 fois sur 6 (67 à 76 % des pixels changent) ; sur le code corrigé, il passe sous Chromium (ordinateur, mobile) et WebKit (iPhone, iPad).
+
+**Règle** : dans la scène 3D, tout ce que la première image doit montrer (couleur, matériau, ombre) se pose dans le rendu ou dans un effet de mise en page, jamais dans un effet ordinaire.
+
 ## Fichiers
 
 - `2026-12-05_par-commit.json` : dix commits, trois scénarios, passes et volumes par poste.
+- `2026-12-06_entrelace.json` : mesures entrelacées du 6/12 (§ 1 bis), passes une à une.
 - `2026-12-05_studio.json` : essai des tailles de texture.
 - `2026-12-05_alternance.json` : campagnes en alternance, passes une à une.
 - `2026-12-05_measure.json` : campagne de référence du 5/12 sur le nouveau code.
-- `2026-12-05_image-fixe.json` : instant où l'image fixe est peinte, trois variantes en local, site en ligne.
+- `2026-12-05_image-fixe.json` : instant où l'image fixe est peinte, trois variantes en local, site en ligne avant (5/12) et après la mise à jour (6/12).

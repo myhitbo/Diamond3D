@@ -1,7 +1,7 @@
 'use client';
 
 import { useFrame, useThree } from '@react-three/fiber';
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
 import * as THREE from 'three';
 import { HorizontalBlurShader, VerticalBlurShader } from 'three-stdlib';
 
@@ -11,6 +11,7 @@ import { HorizontalBlurShader, VerticalBlurShader } from 'three-stdlib';
  * - `version` relance le calcul sans remonter le composant (drei se remontait à chaque bague par une `key`) ;
  * - les cibles de rendu, la géométrie et les matériaux sont libérés au démontage. Drei ne les libérait pas : chaque changement
  *   d'option laissait 1 géométrie et 2 textures dans la mémoire du moteur (mesuré le 3/12 ; cahier du configurateur, ET-10).
+ * L'ombre est prête dès la première image où la bague est dessinée (test « la première image 3D est déjà la bonne »).
  */
 export default function ContactShadow({
   version,
@@ -42,7 +43,10 @@ export default function ContactShadow({
   const plane = useMemo(() => new THREE.PlaneGeometry(scale, scale).rotateX(Math.PI / 2), [scale]);
   useEffect(() => () => plane.dispose(), [plane]);
 
-  useEffect(() => {
+  // Effets de mise en page : ils passent avant la première image. Avec des effets ordinaires, cette image était dessinée avant
+  // eux quand le montage de la bague occupait le fil principal : le plan de l'ombre, encore sans son matériau, s'affichait en
+  // blanc opaque (un grand carré blanc sous la bague, vu le 6/12), et l'ombre n'était calculée qu'à l'image suivante.
+  useLayoutEffect(() => {
     const r = createResources(resolution, scale, color);
     res.current = r;
     if (mesh.current) mesh.current.material = r.shown;
@@ -54,7 +58,7 @@ export default function ContactShadow({
     };
   }, [resolution, scale, color, invalidate]);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     pending.current = true;
     invalidate();
   }, [version, invalidate]);

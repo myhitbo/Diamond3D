@@ -1,4 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
+import { firstFrameAgainstRest } from './first-frame';
 
 const URL = '/fr/configurateur/ring-001?debug=1';
 
@@ -43,6 +44,24 @@ test('image fixe pendant le chargement de la 3D, retirée dès que la scène est
   await page.getByRole('radio', { name: /^Or jaune/ }).first().click();
   await expect(poster).toHaveCount(0);
 });
+
+// Jusqu'au 6/12, la couleur du métal et l'ombre étaient posées par des effets ordinaires, passés après la première image : la
+// bague s'ouvrait en métal blanc, et depuis le 4/12 sur un grand carré blanc opaque (le plan de l'ombre, sans son matériau).
+// Les effets sont maintenant des effets de mise en page (`Viewer.tsx`, `ContactShadow.tsx`).
+for (const [name, url] of [
+  ['or rose 18 carats', '/fr/configurateur/ring-001?debug=1&metal=rose-gold-18k'],
+  ['solitaire cœur', '/fr/configurateur/ring-003?debug=1'],
+  ['rendu simplifié', '/fr/configurateur/ring-001?debug=1&quality=low&metal=yellow-gold-18k'],
+] as const) {
+  test(`la première image 3D est déjà la bonne : métal dans sa couleur, ombre calculée (${name})`, async ({ page }) => {
+    const frame = await firstFrameAgainstRest(page, url);
+    // La bague est bien dans cette première image (elle couvre une part visible du canevas)…
+    expect(frame.drawn).toBeGreaterThan(0.03);
+    // … et c'est déjà l'image définitive : avec le métal blanc, près d'un pixel sur dix changeait ; avec le carré blanc, sept sur dix.
+    expect(frame.changed, `part des pixels qui changent après la première image (écart le plus grand : ${frame.largest})`).toBeLessThan(0.002);
+    if (url.includes('rose-gold-18k')) expect(await page.evaluate(() => window.__jr!.metalColor())).toBe('#eebba0'); // le métal de l'adresse
+  });
+}
 
 test("pas d'image fixe pour une autre composition que celle par défaut", async ({ page }) => {
   await page.route('**/*.glb', (route) => route.abort());

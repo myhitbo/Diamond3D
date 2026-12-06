@@ -190,6 +190,15 @@ const fr = {
   faqContact: 'Une autre question ? Écrivez-nous : l’atelier vous répond directement.',
   faqBack: 'Configurer un bijou',
   /** Configurateur à éléments (cahier du configurateur, section 16 : textes TXT-01 à TXT-08 imposés ; ne pas les réécrire sans accord d'Avraham). */
+  /** Modèles de référence de tiers (`src/models/reference`). */
+  reference: {
+    library: 'Bibliothèque de modèles',
+    libraryNote: 'Modèles de référence de musées et de créateurs, réalisés par l’atelier sur devis.',
+    mention: 'Modèle de référence d’un tiers, pas un fichier de fabrication de l’atelier : l’atelier le réalise sur devis dans le métal choisi. La 3D ne montre que la forme, en métal ; dimensions, détails et pierres se précisent avec l’atelier.',
+    credit: (title: string, author: string) => `« ${title} », par ${author}`,
+    license: 'Licence',
+    source: 'Source',
+  },
   library: {
     /** TXT-08 : titres des nouveaux groupes. Le groupe des têtes s'appelle « Serti ». */
     stoneShape: 'Forme de la pierre',
@@ -409,6 +418,14 @@ const en: Dict = {
   faqSources: 'Sources',
   faqContact: 'Another question? Write to us: the workshop answers you directly.',
   faqBack: 'Configure a piece',
+  reference: {
+    library: 'Model library',
+    libraryNote: 'Reference models from museums and designers, made by the workshop on quotation.',
+    mention: 'Third-party reference model, not a workshop production file: the workshop makes it on quotation in the chosen metal. The 3D view shows the shape only, in metal; dimensions, details and stones are settled with the workshop.',
+    credit: (title: string, author: string) => `“${title}” by ${author}`,
+    license: 'Licence',
+    source: 'Source',
+  },
   library: {
     stoneShape: 'Stone shape',
     stoneSize: 'Stone size',
@@ -617,6 +634,14 @@ const he: Dict = {
   faqContact: 'שאלה אחרת? כתבו לנו: הסדנה עונה לכם ישירות.',
   faqBack: 'עיצוב תכשיט',
   /** טיוטה ראשונה בעברית, לבדיקת אברהם (LNG-03). */
+  reference: {
+    library: 'ספריית דגמים',
+    libraryNote: 'דגמי ייחוס ממוזיאונים ומעצבים, המיוצרים בסדנה לפי הצעת מחיר.',
+    mention: 'דגם ייחוס של צד שלישי, ולא קובץ ייצור של הסדנה: הסדנה מייצרת אותו לפי הצעת מחיר במתכת שנבחרה. התלת־ממד מציג את הצורה בלבד, במתכת; המידות, הפרטים והאבנים נקבעים עם הסדנה.',
+    credit: (title: string, author: string) => `„${title}”, מאת ${author}`,
+    license: 'רישיון',
+    source: 'מקור',
+  },
   library: {
     stoneShape: 'צורת האבן',
     stoneSize: 'גודל האבן',

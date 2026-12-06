@@ -235,6 +235,43 @@
 }
 
 /* Choix du modèle : liens vers les autres bagues du catalogue, sous le surtitre. */
+.mention p {
+  margin: 0;
+}
+
+.mention p + p {
+  margin-top: 4px;
+}
+
+/* Liens du crédit d'un modèle de référence, sur le bandeau sombre de la scène : même couleur que le texte, soulignés. */
+.mention a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Bibliothèque des modèles de référence (`ReferenceLibrary`) : repliée sous le choix des modèles de l'atelier. */
+.referenceLibrary {
+  margin: 0 0 20px;
+}
+
+.referenceLibrary > summary {
+  min-height: 32px;
+  padding: 4px 0;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.referenceGroup {
+  flex-basis: 100%;
+  margin: 8px 0 0;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
 .models {
   display: flex;
   flex-wrap: wrap;

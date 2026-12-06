@@ -1,6 +1,6 @@
 'use client';
 
-import type { KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, type KeyboardEvent } from 'react';
 import { STONE_LOOKS, type StoneLook } from '@/config/colorStones';
 import type { Dict } from '@/i18n/dictionaries';
 import { GemIcon, ShapeIcon } from './ChoiceIcons';
@@ -46,8 +46,24 @@ export default function StonePicker({
   const look = lookOf(picked);
   const go = (step: number) => onPick(stones[(i + step + stones.length) % stones.length]);
 
+  // Hauteur du bandeau, donnée à la scène (`--picker-h`) : le cadre de la 3D s'arrête au-dessus, la bague entière reste visible.
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = box.current;
+    const stage = el?.parentElement;
+    if (!el || !stage) return;
+    const set = () => stage.style.setProperty('--picker-h', `${el.offsetHeight}px`);
+    set();
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(set);
+    ro?.observe(el);
+    return () => {
+      ro?.disconnect();
+      stage.style.removeProperty('--picker-h');
+    };
+  }, []);
+
   return (
-    <div className={`${styles.picker} on-noir`} role="region" aria-label={t.open} data-testid="stone-picker">
+    <div ref={box} className={`${styles.picker} on-noir`} role="region" aria-label={t.open} data-testid="stone-picker">
       <div className={styles.head}>
         <button type="button" className={styles.step} onClick={() => go(-1)} aria-label={t.previous}>
           ‹

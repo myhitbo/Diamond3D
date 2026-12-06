@@ -38,6 +38,8 @@ const KEY_DOLLY = 0.15;
 
 /** Touche du clavier sur la vue 3D ; renvoie vrai si elle a été traitée (le défilement de la page est alors empêché). */
 type KeyHandler = (key: string) => boolean;
+/** Tourne la caméra vers un point de la bague (en mm, repère de la scène), pour montrer la pierre choisie. */
+type FocusHandler = (point: THREE.Vector3, center: boolean) => void;
 
 export type ViewerProps = {
   /**
@@ -224,9 +226,11 @@ function Model({
   env,
   envCenter,
   gemCache,
+  focusRef,
 }: Pick<ViewerProps, 'pieces' | 'centerMm' | 'metal' | 'centerGem' | 'stoneLooks' | 'selectedStone' | 'onPickStone' | 'onStoneCounts' | 'quality' | 'debug' | 'onReady'> & {
   env: THREE.Texture;
   envCenter: THREE.Texture;
+  focusRef?: MutableRefObject<FocusHandler | null>;
   gemCache: GemCache;
 }) {
   const urls = useMemo(() => [...new Set(pieces.map((p) => p.url))], [pieces]);
@@ -317,8 +321,37 @@ function Model({
           const r = gl.domElement.getBoundingClientRect();
           return { x: ((c.x + 1) / 2) * r.width, y: ((1 - c.y) / 2) * r.height };
         },
+        // Cosinus de l'angle entre la pierre (vue du centre de la bague) et la caméra : 1 quand la pierre fait face à l'objectif.
+        stoneFacing: (key: string, stone: number) => {
+          const m = meshes.find((x) => x.key === key);
+          if (!m) return NaN;
+          const pos = m.geometry.getAttribute('position');
+          const ids = m.geometry.getAttribute('stone');
+          const c = new THREE.Vector3();
+          let n = 0;
+          for (let i = 0; i < pos.count; i++) if (Math.round(ids.getX(i)) === stone) (c.x += pos.getX(i), c.y += pos.getY(i), c.z += pos.getZ(i), n++);
+          return c.divideScalar(Math.max(n, 1)).add(offset).normalize().dot(camera.position.clone().normalize());
+        },
       });
   }, [debug, pieces, metalMat, gl, gemCache, meshes, offset, camera]);
+
+  // Pierre choisie (touchée, ou atteinte par les flèches du choix) : la bague tourne pour la présenter à la caméra, sinon une
+  // petite pierre de l'anneau change souvent de l'autre côté, hors de la vue (propriétaire, 6/12 : « il faut que ça tourne vers
+  // le côté touché »). Seulement quand la pierre change : pas à chaque rendu, ni en changeant son aspect.
+  const focusKey = selectedStone ? `${selectedStone.piece}|${selectedStone.stone}` : '';
+  useEffect(() => {
+    if (!selectedStone || !focusRef?.current) return;
+    const m = meshes.find((x) => x.key === selectedStone.piece);
+    const ids = m?.geometry.getAttribute('stone');
+    if (!m || !ids) return;
+    const pos = m.geometry.getAttribute('position');
+    const c = new THREE.Vector3();
+    let n = 0;
+    for (let i = 0; i < pos.count; i++) if (Math.round(ids.getX(i)) === selectedStone.stone) (c.x += pos.getX(i), c.y += pos.getY(i), c.z += pos.getZ(i), n++);
+    if (!n) return;
+    focusRef.current(c.divideScalar(n).add(offset), m.gem === 'center');
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- seulement quand la pierre choisie change (focusKey)
+  }, [focusKey, meshes, offset, focusRef]);
 
   // Scène prête : à l'image d'animation qui suit la première où la bague est dessinée (compilation des shaders comprise). Le
   // décompte part du dessin lui-même, pas d'un effet : selon la charge, les effets passent avant ou après cette première image,
@@ -376,7 +409,19 @@ function Preload({ pieces, onLoaded }: { pieces: ScenePiece[]; onLoaded: (pieces
   return null;
 }
 
-function Rig({ view, debug, radius, keysRef }: { view: ViewerProps['view']; debug?: boolean; radius: number; keysRef: MutableRefObject<KeyHandler | null> }) {
+function Rig({
+  view,
+  debug,
+  radius,
+  keysRef,
+  focusRef,
+}: {
+  view: ViewerProps['view'];
+  debug?: boolean;
+  radius: number;
+  keysRef: MutableRefObject<KeyHandler | null>;
+  focusRef: MutableRefObject<FocusHandler | null>;
+}) {
   const ref = useRef<CameraControls>(null);
   const distance = radius / Math.sin(((FOV / 2) * Math.PI) / 180);
   // Réduction des animations demandée par le système : changements de vue instantanés, sans inertie après un glisser.
@@ -415,6 +460,31 @@ function Rig({ view, debug, radius, keysRef }: { view: ViewerProps['view']; debu
       keysRef.current = null;
     };
   }, [keysRef, distance, reduced, invalidate]);
+
+  // Vers la pierre choisie : la caméra passe du côté de la pierre, un peu au-dessus, à la même distance. La pierre centrale garde
+  // la vue 3/4, qui la montre déjà de face.
+  useEffect(() => {
+    focusRef.current = (point, center) => {
+      const c = ref.current;
+      if (!c) return;
+      // Entre la direction de la pierre (vue du centre de la bague) et la vue 3/4 : face à la pierre, la bague se présentait de
+      // profil, réduite à un trait ; à mi-chemin, la pierre est en vue et la bague garde son volume.
+      const hero = new THREE.Vector3(...VIEWS.hero).normalize();
+      const dir = center ? hero : point.clone().setLength(1).add(hero.multiplyScalar(0.7)).normalize();
+      // Petite pierre : la caméra la vise et s'approche (moitié de la distance de départ), sinon une pierre de 1 mm reste
+      // minuscule, surtout au-dessus du bandeau sur téléphone. En fermant le bandeau, la vue 3/4 revient (`Configurator`).
+      const target = center ? new THREE.Vector3() : point.clone();
+      const eye = target.clone().add(dir.multiplyScalar(center ? distance : distance * 0.5));
+      const now = new THREE.Vector3();
+      c.getPosition(now);
+      if (now.distanceTo(eye) < distance * 0.05) return;
+      void c.setLookAt(eye.x, eye.y, eye.z, target.x, target.y, target.z, !reduced);
+      invalidate();
+    };
+    return () => {
+      focusRef.current = null;
+    };
+  }, [focusRef, reduced, invalidate, distance]);
 
   useEffect(() => {
     if (!debug) return;
@@ -502,6 +572,7 @@ class LoadBoundary extends Component<{ onError: (error: unknown) => void; childr
 export default function Viewer(props: ViewerProps & { errorFallback: (retry: () => void) => ReactNode; radiusMm: number; shadowYMm: number }) {
   const env = useStudio();
   const keysRef = useRef<KeyHandler | null>(null);
+  const focusRef = useRef<FocusHandler | null>(null);
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (keysRef.current?.(e.key)) e.preventDefault();
@@ -583,6 +654,7 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
             env={env.gem}
             envCenter={env.center}
             gemCache={gemCache}
+            focusRef={focusRef}
           />
           {props.floor !== false && <FloorGlow y={props.shadowYMm} radius={props.radiusMm} />}
           {props.floor !== false && (
@@ -593,7 +665,7 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
           )}
         </Suspense>
       )}
-      <Rig view={props.view} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} />
+      <Rig view={props.view} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} focusRef={focusRef} />
       <DebugInfo debug={props.debug} />
     </Canvas>
   );

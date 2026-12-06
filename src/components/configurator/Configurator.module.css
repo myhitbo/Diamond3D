@@ -26,6 +26,13 @@
   inset: 0;
 }
 
+/* Choix pierre par pierre ouvert : le cadre de la 3D s'arrête au-dessus du bandeau (`--picker-h`, mesuré par `StonePicker`),
+   la caméra garde son cadrage et la bague entière reste visible, bas de l'anneau compris (remarque du 6/12). */
+.stage:has([data-testid='stone-picker']) .frame {
+  bottom: calc(var(--picker-h, 0px) + 18px);
+  mask-image: none;
+}
+
 /* Image fixe de la scène (même cadrage que la vue 3/4) : un carré de la hauteur de la scène, centré, comme le champ vertical de
    la caméra ; la scène rogne les côtés quand elle est plus étroite que haute, comme la 3D. */
 .poster {

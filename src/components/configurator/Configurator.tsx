@@ -346,6 +346,12 @@ export default function Configurator({
     <div className={compare ? `${styles.shell} ${styles.withStyleBar}` : styles.shell} data-buttons={buttons} data-gem={gemAttribute(buttons)}>
       <section className={styles.stage} aria-label={model.name[locale]}>
         {/* Cadre de la 3D et de l'image fixe : sur téléphone, il s'arrête au-dessus des boutons de vue, qui ne cachent plus la bague. */}
+        {/* En haut de la scène, avant la 3D dans l'ordre de tabulation, pas dans la barre du bas : là, il remontait les boutons de vue sur le bas de la bague (téléphone). */}
+        {webgl && !picked && pickable.length > 0 && (
+          <button type="button" className={pickerStyles.opener} onClick={() => setPicked(pickable[0])} title={t.stonePicker.hint}>
+            {t.stonePicker.open}
+          </button>
+        )}
         <div className={styles.frame}>
         {/* Placée avant la scène 3D, donc dessous : la première image 3D la recouvre exactement (même cadrage, même éclairage),
             puis elle est retirée. Son adresse dépend du métal de l'adresse de la page, que le serveur ne voit pas : la balise
@@ -416,7 +422,11 @@ export default function Configurator({
             onLook={(look) => setLook(picked, look)}
             onAllSide={setAllSide}
             onReset={resetStones}
-            onClose={() => setPicked(null)}
+            onClose={() => {
+              setPicked(null);
+              // Retour à la vue 3/4 : la bague entière, bas de l'anneau compris, après un gros plan sur une petite pierre.
+              setView((x) => ({ name: 'hero', nonce: x.nonce + 1 }));
+            }}
             radioKeys={radioKeys}
           />
         )}
@@ -447,11 +457,6 @@ export default function Configurator({
               </button>
             ))}
           </div>
-          )}
-          {webgl && !picked && pickable.length > 0 && (
-            <button type="button" className={pickerStyles.opener} onClick={() => setPicked(pickable[0])} title={t.stonePicker.hint}>
-              {t.stonePicker.open}
-            </button>
           )}
           {webgl !== false && <p className={styles.hint}>{t.hint}</p>}
           {/* Téléphone : la scène reste collée en haut de l'écran ; ce raccourci y reste avec elle et mène au récapitulatif et au devis

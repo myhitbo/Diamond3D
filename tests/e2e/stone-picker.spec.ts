@@ -47,3 +47,20 @@ test('au clavier : « Changer une pierre » commence par la pierre centrale ; le
   await picker.getByRole('button', { name: 'Tout en diamant' }).click();
   await expect(page.getByTestId('color-preview')).toHaveCount(0);
 });
+
+test('la bague tourne pour présenter la pierre choisie à la caméra', async ({ page }) => {
+  await page.goto('/fr/configurateur/ring-003?debug=1');
+  await ready(page);
+  // Caméra passée de l'autre côté de la bague, puis la petite pierre la plus cachée.
+  await page.evaluate(() => window.__jr!.orbit(180));
+  const facings = await page.evaluate(() => Array.from({ length: 38 }, (_, i) => window.__jr!.stoneFacing('A__gem_side', i)));
+  const hidden = facings.indexOf(Math.min(...facings));
+  expect(facings[hidden]).toBeLessThan(0.3);
+  await page.getByRole('button', { name: 'Changer une pierre' }).click();
+  const picker = page.getByTestId('stone-picker');
+  for (let i = 0; i <= hidden; i++) await picker.getByRole('button', { name: 'Pierre suivante' }).click();
+  await expect(picker).toContainText(`Petite pierre ${hidden + 1} sur 38`);
+  await expect
+    .poll(() => page.evaluate((n) => window.__jr!.stoneFacing('A__gem_side', n), hidden), { timeout: 30_000 })
+    .toBeGreaterThan(0.75);
+});

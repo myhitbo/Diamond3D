@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import { useProgress } from '@react-three/drei';
-import { getConfiguratorModel, listModels, listReferenceModels, REFERENCE_CATEGORIES } from '@/models';
+import { getModel, listModels } from '@/models';
 import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
 import { configuratorPath } from '@/lib/routes';
@@ -132,9 +132,7 @@ export default function Configurator({
   emailQuotes?: boolean;
   diagnostic?: boolean;
 }) {
-  const model = getConfiguratorModel(modelId)!;
-  /** Modèle de référence d'un tiers : ni pierres modélisées, ni poids, ni image fixe ; crédit et mention sous la 3D. */
-  const reference = model.source === 'reference';
+  const model = getModel(modelId)!;
   const t = DICTIONARIES[locale];
   // La préversion autonome n'a que cette page : pas de liens vers les guides du site.
   const guideLinks = quoteEnabled ? t.guideLinks : null;
@@ -242,7 +240,7 @@ export default function Configurator({
   const poster = !posterFailed && (webgl === false || (webgl && !ready)) ? posterPath(model, state) : null;
   // La balise de l'image est dans la page dès le HTML servi (`webgl === null` : adresse pas encore lue par React). Le script
   // écrit à sa suite lui a déjà donné l'image du métal de l'adresse (`earlyPoster.ts`) : on n'y touche pas avant de savoir.
-  const posterTag = !reference && !posterFailed && (webgl === null || poster !== null);
+  const posterTag = !posterFailed && (webgl === null || poster !== null);
   const composition = model.compositions.find((c) => c.id === state.composition)!;
   const pieces = composition.pieces;
   const centerSlot = model.stoneSlots.find((s) => pieces.includes(s.piece));
@@ -257,7 +255,8 @@ export default function Configurator({
     `${model.name[locale]}.`,
     `${t.composition}${t.colon}${composition.name[locale]}. ${composition.description[locale]}`,
     `${t.metal}${t.colon}${metal.name[locale]}.`,
-    ...(reference ? [] : [`${t.stones}${t.colon}${stones.map(stoneLine).join(t.semicolon)}.`, `${t.origin}${t.colon}${t.origins[state.diamondOrigin]}.`]),
+    `${t.stones}${t.colon}${stones.map(stoneLine).join(t.semicolon)}.`,
+    `${t.origin}${t.colon}${t.origins[state.diamondOrigin]}.`,
   ].join(' ');
   const onReady = useCallback(() => setReady(true), []);
   const lockQuality = useRef(false);
@@ -321,7 +320,7 @@ export default function Configurator({
             onError={() => setPosterFailed(true)}
           />
         )}
-        {serverMarkup && !reference && <script dangerouslySetInnerHTML={{ __html: earlyPosterScript(model) }} />}
+        {serverMarkup && <script dangerouslySetInnerHTML={{ __html: earlyPosterScript(model) }} />}
         {webgl === false ? (
           <p className={styles.notice} data-over-poster={!!poster}>
             {t.noWebgl}
@@ -388,14 +387,10 @@ export default function Configurator({
             </a>
           )}
           {/* Mention de la famille sous la 3D (EF-10, TXT-01), avec les bagues assemblées : interrupteur fermé, rien ne change. */}
-          {reference ? (
-            <ReferenceCredit model={model} locale={locale} />
-          ) : (
-            LIBRARY_ENABLED && (
-              <p className={styles.mention} data-testid="family-mention">
-                {t.library.workshopMention}
-              </p>
-            )
+          {LIBRARY_ENABLED && (
+            <p className={styles.mention} data-testid="family-mention">
+              {t.library.workshopMention}
+            </p>
           )}
         </div>
       </section>
@@ -413,7 +408,6 @@ export default function Configurator({
             ))}
           </nav>
         )}
-        {otherModels && <ReferenceLibrary locale={locale} current={model.id} />}
         <h1 className={styles.title}>{model.name[locale]}</h1>
         <p className={styles.lede}>{model.description[locale]}</p>
         {!model.workshopValidated && <p className={styles.badge}>{t.draftBadge}</p>}
@@ -538,7 +532,6 @@ export default function Configurator({
           </Field>
         )}
 
-        {!reference && (
         <Field title={t.origin}>
           <Choices
             label={t.origin}
@@ -551,7 +544,6 @@ export default function Configurator({
           />
           <p className={styles.note}>{t.originNote}</p>
         </Field>
-        )}
 
         {model.geometry.fingerSize && (
           <Field title={t.size}>
@@ -582,28 +574,24 @@ export default function Configurator({
               <dt>{t.metal}</dt>
               <dd>{metal.name[locale]}</dd>
             </div>
-            {!reference && (
-              <>
-                <div>
-                  <dt>{t.stones}</dt>
-                  <dd>
-                    {stones.map((g) => (
-                      <span key={g.shape} className={styles.stoneLine}>
-                        {stoneLine(g)}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-                <div>
-                  <dt>{t.origin}</dt>
-                  <dd>{t.origins[state.diamondOrigin]}</dd>
-                </div>
-                <div>
-                  <dt>{t.weight}</dt>
-                  <dd>{t.weightValue(formatNumber(locale, weight, 1))}</dd>
-                </div>
-              </>
-            )}
+            <div>
+              <dt>{t.stones}</dt>
+              <dd>
+                {stones.map((g) => (
+                  <span key={g.shape} className={styles.stoneLine}>
+                    {stoneLine(g)}
+                  </span>
+                ))}
+              </dd>
+            </div>
+            <div>
+              <dt>{t.origin}</dt>
+              <dd>{t.origins[state.diamondOrigin]}</dd>
+            </div>
+            <div>
+              <dt>{t.weight}</dt>
+              <dd>{t.weightValue(formatNumber(locale, weight, 1))}</dd>
+            </div>
             <div>
               <dt>{t.delay}</dt>
               <dd>{t.delayValue}</dd>
@@ -613,7 +601,7 @@ export default function Configurator({
               <dd>{t.priceOnQuote}</dd>
             </div>
           </dl>
-          {!reference && <p className={styles.note}>{t.weightNote}</p>}
+          <p className={styles.note}>{t.weightNote}</p>
           <p className={styles.note}>{t.priceNote}</p>
           {quoteEnabled ? (
             <button
@@ -701,7 +689,6 @@ export default function Configurator({
                 {model.geometry.source.file} · {model.geometry.source.application}
               </dd>
             </div>
-            {!reference && (
             <div>
               <dt>{t.webModel}</dt>
               <dd>
@@ -712,7 +699,6 @@ export default function Configurator({
                 )}
               </dd>
             </div>
-            )}
           </dl>
           <p className={styles.note}>{t.caratNote}</p>
         </details>
@@ -846,59 +832,5 @@ export function Loader({ label, overPoster }: { label: string; overPoster: boole
         <span className={styles.loaderBar} style={{ transform: `scaleX(${Math.max(progress, 4) / 100})` }} />
       </span>
     </div>
-  );
-}
-
-/** Mention et crédit d'un modèle de référence (attribution exigée par CC-BY 4.0 : titre, auteur, licence, source, modifications). */
-function ReferenceCredit({ model, locale }: { model: ModelDefinition; locale: Locale }) {
-  const t = DICTIONARIES[locale].reference;
-  const c = model.credit!;
-  const licenseUrl = c.license === 'CC0-1.0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : 'https://creativecommons.org/licenses/by/4.0/';
-  return (
-    <div className={styles.mention} data-testid="family-mention">
-      <p>{t.mention}</p>
-      <p data-testid="reference-credit">
-        {t.credit(c.title, c.author)} · {t.license}{' '}
-        <a href={licenseUrl} rel="license noopener" target="_blank" dir="ltr">
-          {c.license === 'CC0-1.0' ? 'CC0 1.0' : 'CC BY 4.0'}
-        </a>{' '}
-        ·{' '}
-        <a href={c.url} rel="noopener" target="_blank" dir="ltr">
-          {t.source}
-        </a>
-        . {c.changes[locale]}
-      </p>
-    </div>
-  );
-}
-
-/**
- * Bibliothèque des modèles de référence, rangée par catégorie puis par nom : liens simples, comme le choix des modèles de
- * l'atelier. Toujours repliée à l'arrivée : ouverte, ses 89 liens repoussaient le titre et les choix sous l'écran.
- */
-function ReferenceLibrary({ locale, current }: { locale: Locale; current: string }) {
-  const t = DICTIONARIES[locale].reference;
-  const all = listReferenceModels();
-  const groups = (Object.keys(REFERENCE_CATEGORIES) as (keyof typeof REFERENCE_CATEGORIES)[])
-    .map((cat) => ({ cat, models: all.filter((m) => m.category === cat).toSorted((a, b) => a.name[locale].localeCompare(b.name[locale], locale, { numeric: true })) }))
-    .filter((g) => g.models.length);
-  if (!all.length) return null;
-  return (
-    <details className={styles.referenceLibrary} data-testid="reference-library">
-      <summary>
-        {t.library} ({all.length})
-      </summary>
-      <p className={styles.note}>{t.libraryNote}</p>
-      {groups.map((g) => (
-        <nav key={g.cat} className={styles.models} aria-label={`${t.library} · ${REFERENCE_CATEGORIES[g.cat][locale]}`}>
-          <h2 className={styles.referenceGroup}>{REFERENCE_CATEGORIES[g.cat][locale]}</h2>
-          {g.models.map((m) => (
-            <a key={m.id} href={configuratorPath(locale, m.id)} aria-current={m.id === current ? 'page' : undefined}>
-              {m.name[locale]}
-            </a>
-          ))}
-        </nav>
-      ))}
-    </details>
   );
 }

@@ -106,6 +106,9 @@ const UI = {
   he: { quote: 'בקשת הצעת מחיר', send: 'שליחת הבקשה', canvas: 'תצוגה תלת־ממדית של התכשיט', composition: 'הרכב', metal: 'מתכת' },
 } as const;
 
+const PICKER: Record<Locale, string> = { fr: 'Changer une pierre', en: 'Change a stone', he: 'החלפת אבן' };
+const NEXT: Record<Locale, string> = { fr: 'Pierre suivante', en: 'Next stone', he: 'האבן הבאה' };
+
 const ALL_PAGES = PAGES.flatMap((p) => (Object.entries(p.urls) as [Locale, string][]).map(([locale, url]) => ({ ...p, locale, url })));
 
 /**
@@ -157,6 +160,15 @@ test.describe('axe-core, WCAG 2.0 à 2.2, niveaux A et AA', () => {
       await page.getByRole('button', { name: UI[locale].send }).click();
       await expect(page.locator('form [role=alert]')).toBeVisible();
       await expectNoViolations(page, `${locale} configurateur, devis avec erreurs`);
+    });
+
+    test(`configurateur : choix pierre par pierre ouvert (${locale})`, async ({ page, browserName }) => {
+      needsWebGL(browserName);
+      await openConfigurator(page, locale, 'ring-003');
+      await page.getByRole('button', { name: PICKER[locale] }).click();
+      await expect(page.getByTestId('stone-picker')).toBeVisible();
+      await page.getByRole('button', { name: NEXT[locale] }).click();
+      await expectNoViolations(page, `${locale} configurateur, choix pierre par pierre`);
     });
 
     // Autres modèles : des solitaires, sans choix de composition, avec le choix du modèle en tête du panneau. Bague assemblée

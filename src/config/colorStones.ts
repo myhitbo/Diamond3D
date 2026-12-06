@@ -46,3 +46,7 @@ export const COLOR_STONES: Record<ColorStone, { color: string; ior: number; opti
 };
 
 export const isColorStone = (stone: RequestStone): stone is ColorStone => stone in COLOR_STONES;
+
+/** Aspect d'une pierre dans la 3D : diamant, ou pierre de couleur. L'ordre est celui du rendu (`StoneMesh`) : diamant en tête. */
+export type StoneLook = 'diamond' | ColorStone;
+export const STONE_LOOKS: readonly StoneLook[] = ['diamond', 'emerald', 'ruby', 'sapphire'];

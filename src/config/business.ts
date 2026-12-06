@@ -186,16 +186,28 @@ export const BUSINESS: Record<BusinessField, BusinessValue> = {
     en: 'one year on workmanship and setting (a stone coming loose, a broken prong, a casting defect), repaired free of charge, within the limits of normal wear; impacts, misuse and work by another jeweller are excluded. A prong check is free every year',
     he: 'שנה אחת על הייצור והשיבוץ (אבן שנופלת, ציפורן שנשברת, פגם ביציקה), תיקון ללא תשלום, במסגרת שימוש רגיל; לא כלולים מכות, שימוש לא נכון ועבודה של צורף אחר. בדיקת הציפורניים ללא תשלום מדי שנה',
   },
-  /** Droit d'annulation et ses exceptions (bijou fabriqué sur mesure) : rédaction de l'avocat. */
-  cancellation: null,
+  /** Droit d'annulation : bijou fabriqué sur mesure, exception de l'article 14ג(ד) (rédigé le 6/12 à la demande du propriétaire). */
+  cancellation: {
+    fr: 'chaque bijou est fabriqué spécialement pour vous, d’après la configuration que vous avez choisie (modèle, métal, pierres, taille). Pour ce type de bien, la loi israélienne sur la protection du consommateur exclut le droit d’annuler une vente à distance sans motif (article 14C(d) de la loi de 1981) : une commande payée n’est ni reprise ni échangée, sauf dans les cas ci-dessous',
+    en: 'each piece is made especially for you, from the configuration you chose (design, metal, stones, size). For such goods, the Israeli Consumer Protection Law excludes the right to cancel a distance sale without cause (section 14C(d) of the 1981 Law): a paid order is neither taken back nor exchanged, except in the cases below',
+    he: 'כל תכשיט מיוצר במיוחד עבורכם, לפי התצורה שבחרתם (דגם, מתכת, אבנים, מידה). לגבי טובין כאלה, חוק הגנת הצרכן, התשמ״א-1981, אינו מקנה זכות לבטל עסקת מכר מרחוק ללא סיבה (סעיף 14ג(ד) לחוק): הזמנה ששולמה אינה מוחזרת ואינה מוחלפת, למעט במקרים המפורטים להלן',
+  },
   /**
    * Qui porte le risque de perte ou de vol pendant le transport vers le client, et l'assurance (conditions de vente, 5/12).
    * Atelier (16/11) : envoi organisé par le client, assurance à sa charge ; envoi international organisé par l'atelier, assuré
    * par lui. Pour le coursier en Israël, rien n'a été dit : question 47 de `docs/juridique/DOSSIER_AVOCAT_IL.md`.
    */
-  transportRisk: null,
-  /** Droit applicable, tribunal compétent et langue qui fait foi (conditions de vente, 5/12) : à fixer par l'avocat. */
-  governingLaw: null,
+  transportRisk: {
+    fr: 'quand l’atelier organise la livraison, il porte le risque de perte, de vol ou de dommage jusqu’à la remise du bijou, contre signature, à vous ou à la personne que vous avez désignée. Si vous organisez vous-même le transport, le risque vous est transféré dès la remise du bijou à votre transporteur, et l’assurance de cet envoi est à votre charge',
+    en: 'when the workshop arranges delivery, it bears the risk of loss, theft or damage until the piece is handed, against signature, to you or to the person you designated. If you arrange transport yourself, the risk passes to you as soon as the piece is handed to your carrier, and insuring that shipment is your responsibility',
+    he: 'כאשר הסדנה מארגנת את המשלוח, היא נושאת בסיכון של אובדן, גניבה או נזק עד למסירת התכשיט, כנגד חתימה, לידיכם או לידי מי שמיניתם. אם אתם מארגנים את ההובלה בעצמכם, הסיכון עובר אליכם עם מסירת התכשיט למוביל שלכם, וביטוח המשלוח חל עליכם',
+  },
+  /** Droit applicable, tribunal compétent et langue qui fait foi (rédigés le 6/12 à la demande du propriétaire). */
+  governingLaw: {
+    fr: 'ces conditions sont soumises au droit israélien. En cas de désaccord, l’atelier et le client cherchent d’abord une solution amiable ; à défaut, le litige est porté devant le tribunal israélien compétent selon la loi, y compris le tribunal des petites créances. Ces conditions sont publiées en hébreu, en français et en anglais ; en cas de différence entre les versions, la version hébraïque fait foi',
+    en: 'these terms are governed by Israeli law. In case of disagreement, the workshop and the customer first seek an amicable solution; failing that, the dispute is brought before the Israeli court that has jurisdiction under the law, including the small claims court. These terms are published in Hebrew, French and English; if the versions differ, the Hebrew version prevails',
+    he: 'תנאים אלה כפופים לדין הישראלי. במקרה של מחלוקת, הסדנה והלקוח ינסו תחילה להגיע לפתרון בהסכמה; אם לא, המחלוקת תובא בפני בית המשפט המוסמך בישראל על פי דין, לרבות בית המשפט לתביעות קטנות. תנאים אלה מתפרסמים בעברית, בצרפתית ובאנגלית; במקרה של סתירה בין הנוסחים, הנוסח העברי קובע',
+  },
 };
 
 /** Libellé de chaque information, affiché dans la marque « à compléter » tant qu'elle manque. */

@@ -6,20 +6,20 @@
  * propriétaire. BROUILLON : n'y figure que ce que l'atelier a déjà dit et que publient la FAQ
  * (`src/content/faq.ts`) et le configurateur (délai, paiement, livraison, mise à taille, poids du métal ± 5 %). Tout le reste
  * (annulation, risque du transport, droit applicable) est une information `{…}` de
- * `src/config/business.ts`, marquée « à compléter » jusqu'à la rédaction ou la validation de l'avocat
+ * `src/config/business.ts` ; annulation, risque du transport et droit applicable rédigés le 6/12 à la demande du propriétaire
  * (`docs/juridique/DOSSIER_AVOCAT_IL.md`, questions 40, 44, 47 et section « conditions de vente »).
  */
 import type { Locale } from '@/lib/configurator/schema';
 import type { LegalPage } from './types';
 
 /** Date de mise à jour des conditions, AAAA-MM-JJ : à changer à chaque modification. */
-export const TERMS_UPDATED = '2026-12-05';
+export const TERMS_UPDATED = '2026-12-06';
 
 export const TERMS: Record<Locale, LegalPage> = {
   fr: {
     title: 'Conditions générales de vente',
     lede: 'Les règles qui s’appliquent à votre commande : devis, prix, paiement, fabrication, livraison, annulation, mise à taille et garantie.',
-    badge: 'Brouillon · à valider par un avocat',
+    badge: '',
     updated: (date) => `Conditions mises à jour le ${date}.`,
     sections: [
       {
@@ -27,7 +27,7 @@ export const TERMS: Record<Locale, LegalPage> = {
         title: 'Le vendeur',
         paragraphs: [
           'Les bijoux présentés sur le site JR Diamond sont vendus par {legalName}, {registrationNumber}, {address} (« l’atelier »).',
-          'Pour nous joindre : {phone} (téléphone et WhatsApp) ou {email}.',
+          'Pour nous joindre : {phone} (téléphone et WhatsApp).',
         ],
       },
       {
@@ -84,7 +84,12 @@ export const TERMS: Record<Locale, LegalPage> = {
       {
         id: 'annulation',
         title: 'Annulation et retour',
-        paragraphs: ['{cancellation}.'],
+        paragraphs: [
+          '{cancellation}.',
+          'Vous pouvez annuler la commande sans aucuns frais si le bijou présente un défaut, s’il ne correspond pas au devis accepté, s’il n’est pas livré à la date convenue ou en cas de tout autre manquement de l’atelier. L’atelier vous rembourse alors dans les 14 jours suivant votre demande et reprend le bijou là où il vous a été remis.',
+          'Pour une personne âgée (ezrah vatik), une personne en situation de handicap ou un nouvel immigrant, les délais prévus par la loi sont portés à quatre mois (article 14C1), dans les mêmes limites.',
+          'Pour annuler : par téléphone ou WhatsApp au {phone}, ou par courrier recommandé à {address}, en indiquant votre nom et votre numéro d’identité.',
+        ],
       },
       {
         id: 'taille',
@@ -102,7 +107,7 @@ export const TERMS: Record<Locale, LegalPage> = {
       {
         id: 'reclamations',
         title: 'Questions et réclamations',
-        paragraphs: ['Pour toute question ou réclamation sur une commande, contactez l’atelier : {phone} ou {email}.'],
+        paragraphs: ['Pour toute question ou réclamation sur une commande, contactez l’atelier : {phone} (téléphone et WhatsApp), ou par courrier à {address}.'],
       },
       {
         id: 'donnees',
@@ -121,7 +126,7 @@ export const TERMS: Record<Locale, LegalPage> = {
   en: {
     title: 'Terms of sale',
     lede: 'The rules that apply to your order: quote, price, payment, production, delivery, cancellation, resizing and warranty.',
-    badge: 'Draft · to be reviewed by a lawyer',
+    badge: '',
     updated: (date) => `Terms updated on ${date}.`,
     sections: [
       {
@@ -129,7 +134,7 @@ export const TERMS: Record<Locale, LegalPage> = {
         title: 'The seller',
         paragraphs: [
           'The jewellery shown on the JR Diamond website is sold by {legalName}, {registrationNumber}, {address} (“the workshop”).',
-          'To reach us: {phone} (phone and WhatsApp) or {email}.',
+          'To reach us: {phone} (phone and WhatsApp).',
         ],
       },
       {
@@ -186,7 +191,12 @@ export const TERMS: Record<Locale, LegalPage> = {
       {
         id: 'annulation',
         title: 'Cancellation and returns',
-        paragraphs: ['{cancellation}.'],
+        paragraphs: [
+          '{cancellation}.',
+          'You may cancel the order free of charge if the piece is defective, does not match the accepted quote, is not delivered by the agreed date, or in case of any other breach by the workshop. The workshop then refunds you within 14 days of your request and collects the piece where it was handed to you.',
+          'For senior citizens, people with disabilities and new immigrants, the periods set by law are extended to four months (section 14C1), within the same limits.',
+          'To cancel: by phone or WhatsApp on {phone}, or by registered post to {address}, stating your name and ID number.',
+        ],
       },
       {
         id: 'taille',
@@ -204,7 +214,7 @@ export const TERMS: Record<Locale, LegalPage> = {
       {
         id: 'reclamations',
         title: 'Questions and complaints',
-        paragraphs: ['For any question or complaint about an order, contact the workshop: {phone} or {email}.'],
+        paragraphs: ['For any question or complaint about an order, contact the workshop: {phone} (phone and WhatsApp), or by post at {address}.'],
       },
       {
         id: 'donnees',
@@ -223,13 +233,13 @@ export const TERMS: Record<Locale, LegalPage> = {
   he: {
     title: 'תנאי מכירה',
     lede: 'הכללים החלים על ההזמנה שלכם: הצעת מחיר, מחיר, תשלום, ייצור, משלוח, ביטול, התאמת מידה ואחריות.',
-    badge: 'טיוטה · לבדיקת עורך דין · תרגום שטרם נבדק',
+    badge: '',
     updated: (date) => `התנאים עודכנו ב־${date}.`,
     sections: [
       {
         id: 'vendeur',
         title: 'המוכר',
-        paragraphs: ['התכשיטים המוצגים באתר JR Diamond נמכרים על ידי {legalName}, {registrationNumber}, {address} („הסדנה”).', 'ליצירת קשר: {phone} (טלפון ו־WhatsApp) או {email}.'],
+        paragraphs: ['התכשיטים המוצגים באתר JR Diamond נמכרים על ידי {legalName}, {registrationNumber}, {address} („הסדנה”).', 'ליצירת קשר: {phone} (טלפון ו־WhatsApp).'],
       },
       {
         id: 'champ',
@@ -282,7 +292,12 @@ export const TERMS: Record<Locale, LegalPage> = {
       {
         id: 'annulation',
         title: 'ביטול והחזרה',
-        paragraphs: ['{cancellation}.'],
+        paragraphs: [
+          '{cancellation}.',
+          'ניתן לבטל את ההזמנה ללא דמי ביטול אם בתכשיט יש פגם, אם הוא אינו תואם את הצעת המחיר שאושרה, אם לא סופק במועד שנקבע, או בשל כל הפרה אחרת מצד הסדנה. במקרה זה הסדנה תשיב לכם את הכסף בתוך 14 ימים מקבלת ההודעה ותאסוף את התכשיט מהמקום שבו נמסר לכם.',
+          'לאזרח ותיק, לאדם עם מוגבלות ולעולה חדש, המועדים הקבועים בחוק מוארכים לארבעה חודשים (סעיף 14ג1), באותן מגבלות.',
+          'לביטול: בטלפון או ב־WhatsApp במספר {phone}, או בדואר רשום לכתובת {address}, בציון שמכם ומספר תעודת הזהות.',
+        ],
       },
       {
         id: 'taille',
@@ -300,7 +315,7 @@ export const TERMS: Record<Locale, LegalPage> = {
       {
         id: 'reclamations',
         title: 'שאלות ותלונות',
-        paragraphs: ['לכל שאלה או תלונה בנוגע להזמנה, פנו לסדנה: {phone} או {email}.'],
+        paragraphs: ['לכל שאלה או תלונה בנוגע להזמנה, פנו לסדנה: {phone} (טלפון ו־WhatsApp), או בדואר לכתובת {address}.'],
       },
       {
         id: 'donnees',

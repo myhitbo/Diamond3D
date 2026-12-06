@@ -13,7 +13,7 @@ import facts from './facts.json';
  */
 
 type Category = 'ring' | 'brooch' | 'bracelet' | 'necklace' | 'earrings' | 'pendant' | 'cufflinks' | 'set';
-type Collection = 'signature' | 'color' | 'pearls' | 'gold' | 'heritage' | 'bold';
+type Collection = 'signature' | 'pearls' | 'gold';
 type Entry = (typeof catalog.models)[number] & { worn?: boolean; collection?: Collection; category: Category; credit: { license: 'CC0-1.0' | 'CC-BY-4.0' } };
 type Facts = { glb: string; bytes: number; nodes: Record<string, { triangles: number; boundsMm: number[][] }> };
 
@@ -31,15 +31,12 @@ export const REFERENCE_CATEGORIES: Record<Category, Localized> = {
 /**
  * Collections de la bibliothèque (décision du propriétaire du 6/12, sur l'avis de Yonathan : « une ligne marketing », le diamant
  * au centre, des formes classiques et quelques modèles qui sortent de l'ordinaire). `workshop` : bagues de l'atelier rangées en tête
- * de la collection. Un modèle du catalogue sans `collection` n'est pas servi (retiré le 6/12 : doublons, hors de la ligne).
+ * de la collection. Un modèle du catalogue sans `collection` n'est pas servi (retirés le 6/12 : doublons, hors de la ligne ; collections « Audace », puis « Héritage » et « Pierres de couleur » et tout modèle d'allure ancienne ou de musée retirés le même soir, à la demande du propriétaire).
  */
 export const REFERENCE_COLLECTIONS: Record<Collection, { name: Localized; workshop?: string[] }> = {
   signature: { name: { fr: 'Signature diamant', en: 'Diamond signature', he: 'חתימת יהלום' }, workshop: ['ring-001', 'ring-002', 'ring-003'] },
-  color: { name: { fr: 'Pierres de couleur', en: 'Coloured stones', he: 'אבני צבע' } },
   pearls: { name: { fr: 'Perles', en: 'Pearls', he: 'פנינים' } },
   gold: { name: { fr: 'Or classique', en: 'Classic gold', he: 'זהב קלאסי' } },
-  heritage: { name: { fr: 'Héritage', en: 'Heritage', he: 'מורשת' } },
-  bold: { name: { fr: 'Audace', en: 'Bold', he: 'נועז' } },
 };
 
 /** Collection d'un modèle de référence servi. */

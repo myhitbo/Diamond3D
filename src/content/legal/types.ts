@@ -28,6 +28,7 @@ export type LegalPage = {
   title: string;
   /** Résumé (chapeau de page, balise description). */
   lede: string;
+  /** Vide : pas de badge (conditions de vente, à la demande du propriétaire, 6/12). */
   badge: string;
   /** « Mise à jour le … » */
   updated: (date: string) => string;

@@ -17,11 +17,11 @@ test('accueil : « / » mène à /fr, appel vers le configurateur, retour par le
   await expect(page.getByText('Brouillon · page en attente de relecture par l’atelier')).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/fr$/);
   await expect(page.locator('link[rel="alternate"][hreflang="he"]')).toHaveAttribute('href', /\/he$/);
-  // Le rendu 3D réel, présenté comme tel.
+  // Le rendu 3D réel ; plus de légende « rendu 3D photoréaliste » sous les images (retirée le 6/12, propriétaire).
   const render = page.getByRole('img', { name: /Ensemble marquise en or jaune/ });
   await expect(render).toBeVisible();
   expect(await render.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-  await expect(page.getByText(/une image 3D photoréaliste, pas une photo/)).toBeVisible();
+  await expect(page.getByText(/photoréaliste/)).toHaveCount(0);
   // Liens du corps de page : transformation, guides, FAQ.
   const main = page.getByRole('main');
   await expect(main.getByRole('link', { name: /Transformer un bijou de famille/ })).toHaveAttribute('href', '/fr/transformation');

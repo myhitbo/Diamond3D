@@ -9,7 +9,7 @@ import { isGuideLocale } from '@/content/guides/types';
 import { HOME, type HomeCard } from '@/content/home';
 import { LOCALES, type Locale, type MetalId } from '@/lib/configurator/schema';
 import { notFoundMetadata, pageMetadata } from '@/lib/metadata';
-import { configuratorPath, homePath, languageAlternates, localizedPath } from '@/lib/routes';
+import { configuratorPath, homePath, languageAlternates, localizedPath, termsPath } from '@/lib/routes';
 import styles from './home.module.css';
 
 type Params = Promise<{ locale: string }>;
@@ -81,6 +81,8 @@ export default async function HomePage({ params }: { params: Params }) {
     { href: localizedPath(locale, '/transformation'), card: c.more.transformation },
     // Les guides n'existent qu'en français et en anglais.
     ...(isGuideLocale(locale) && c.more.guides ? [{ href: localizedPath(locale, '/guides'), card: c.more.guides }] : []),
+    // Conditions générales de vente juste avant les questions fréquentes (remarque d'Alex, 6/12).
+    { href: termsPath(locale), card: c.more.terms },
     { href: localizedPath(locale, '/faq'), card: c.more.faq },
   ];
   return (
@@ -121,7 +123,6 @@ export default async function HomePage({ params }: { params: Params }) {
                 <span className={styles.glint} aria-hidden="true" />
               </span>
             </span>
-            <figcaption>{c.image.caption}</figcaption>
           </figure>
           <ul className={styles.facts}>
             {c.heroFacts.map((f) => (
@@ -134,7 +135,6 @@ export default async function HomePage({ params }: { params: Params }) {
         <section className={styles.method} aria-labelledby="home-points">
           <figure className={`${styles.detail} on-noir`} data-reveal="frame">
             <Image src={DETAIL.src} width={DETAIL.width} height={DETAIL.height} alt={c.detail.alt} sizes="(max-width: 1000px) 100vw, 50vw" />
-            <figcaption>{c.detail.caption}</figcaption>
           </figure>
           <div className={styles.methodText}>
             <SectionTitle id="home-points" align="start">
@@ -197,7 +197,6 @@ export default async function HomePage({ params }: { params: Params }) {
           </div>
           <figure className={`${styles.solitaire} on-noir`} data-reveal="frame">
             <Image src={SOLITAIRE.src} width={SOLITAIRE.width} height={SOLITAIRE.height} alt={c.solitaire.alt} sizes="(max-width: 1000px) 100vw, 50vw" />
-            <figcaption>{c.solitaire.caption}</figcaption>
           </figure>
         </section>
 

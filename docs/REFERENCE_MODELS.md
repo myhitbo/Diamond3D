@@ -171,3 +171,15 @@ Signature diamant (bague de fiançailles, après les trois bagues de l'atelier),
 (collier de perles). Des modèles modernes, portables et fabricables sont cherchés à part. La version archéologique pour l'atelier est abandonnée (propriétaire, 6/12) : lien révoqué,
 `NEXT_PUBLIC_REFERENCE_SCANS` mis à 0 sur la branche `atelier/modeles-complets` (la suppression de la branche est refusée par le
 proxy de la session : à supprimer depuis GitHub).
+
+## CAO générée (6/12 au soir)
+
+Sur la demande du propriétaire (« mets-les sur le site ») : six bagues complètes tirées de la bibliothèque « cao-generee »
+(764 fichiers STEP, CC0, dessinés par CadQuery ; code dans `scripts/cao-generee/`), drapeau `generated` du catalogue. Signature
+diamant : solitaires 4 et 6 griffes (brillant 1 ct, anneau confort 2 mm), alliances demi-éternité (19 brillants) et éternité
+(37 brillants), 2,5 mm, brillants de 1,5 mm posés dans leurs sièges (aucune interpénétration mesurée). Or classique : alliances
+lisses confort 4 mm et demi-jonc 3 mm. Toutes en taille 54. Écartés : les têtes et sertis seuls, les pierres seules, les 490
+anneaux (seuls deux profils gardés), les autres poids et tailles des mêmes solitaires et alliances (variantes du même dessin).
+Maillage tiré des surfaces exactes, face par face, avec des normales lissées à l'intérieur de chaque face : les arêtes vives
+restent vives (un lissage global les noircissait en dents de scie, vu à l'écran). Mention sous la 3D : « Modèle de base dessiné
+en CAO pour le site, pas encore un fichier de fabrication de l'atelier » (`mentionGenerated`). Géométrie non validée pour la fonte.

@@ -14,7 +14,7 @@ import facts from './facts.json';
 
 type Category = 'ring' | 'brooch' | 'bracelet' | 'necklace' | 'earrings' | 'pendant' | 'cufflinks' | 'set';
 type Collection = 'signature' | 'pearls' | 'gold';
-type Entry = (typeof catalog.models)[number] & { worn?: boolean; collection?: Collection; category: Category; credit: { license: 'CC0-1.0' | 'CC-BY-4.0' } };
+type Entry = (typeof catalog.models)[number] & { worn?: boolean; generated?: boolean; collection?: Collection; category: Category; credit: { license: 'CC0-1.0' | 'CC-BY-4.0' } };
 type Facts = { glb: string; bytes: number; nodes: Record<string, { triangles: number; boundsMm: number[][] }> };
 
 export const REFERENCE_CATEGORIES: Record<Category, Localized> = {
@@ -39,6 +39,12 @@ export const REFERENCE_COLLECTIONS: Record<Collection, { name: Localized; worksh
   gold: { name: { fr: 'Or classique', en: 'Classic gold', he: 'זהב קלאסי' } },
 };
 
+/**
+ * Modèle de la « CAO générée » (6/12) : dessiné en CAO par le code du dépôt (`scripts/cao-generee/`, CadQuery), pas un fichier
+ * de tiers ni un fichier de fabrication de l'atelier.
+ */
+export const isGeneratedReference = (id: string): boolean => (catalog.models as Entry[]).some((e) => e.id === id && e.generated);
+
 /** Collection d'un modèle de référence servi. */
 export const referenceCollection = (id: string): Collection | undefined => (catalog.models as Entry[]).find((e) => e.id === id)?.collection;
 
@@ -46,6 +52,13 @@ const DESCRIPTION: Localized = {
   fr: 'Modèle de référence, réalisé par l’atelier sur devis dans le métal de votre choix. Les dimensions, les détails et les pierres se précisent avec l’atelier.',
   en: 'Reference model, made by the workshop on quotation in the metal of your choice. Dimensions, details and stones are settled with the workshop.',
   he: 'דגם ייחוס, מיוצר בסדנה לפי הצעת מחיר במתכת לבחירתכם. המידות, הפרטים והאבנים נקבעים יחד עם הסדנה.',
+};
+
+/** Modèles de la CAO générée : seul le passage des solides CAO au maillage de l'écran les change. */
+const GENERATED_CHANGES: Localized = {
+  fr: 'Maillage tiré des solides CAO pour l’affichage.',
+  en: 'Mesh derived from the CAD solids for display.',
+  he: 'רשת שהופקה ממוצקי ה־CAD לצורך התצוגה.',
 };
 
 /** Ce qui a changé par rapport à la source (exigé par la licence CC-BY 4.0, section 3(a)(1)(B)). */
@@ -73,7 +86,7 @@ function definition(e: Entry): ModelDefinition {
   return {
     id: e.id,
     source: 'reference',
-    credit: { ...e.credit, changes: CHANGES },
+    credit: { ...e.credit, changes: e.generated ? GENERATED_CHANGES : CHANGES },
     status: 'review',
     workshopValidated: false,
     category: e.category,

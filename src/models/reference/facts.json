@@ -3273,5 +3273,279 @@
     10.102
    ]
   ]
+ },
+ "ref-cao-solitaire-4-griffes": {
+  "glb": "/models/reference/ref-cao-solitaire-4-griffes.glb",
+  "bytes": 112440,
+  "sourceBytes": 1744060,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 23751,
+    "triangles": 23751,
+    "boundsMm": [
+     [
+      -10.194,
+      -12.25,
+      -3.558
+     ],
+     [
+      10.194,
+      12.117,
+      3.558
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -3.214,
+      8.339,
+      -3.214
+     ],
+     [
+      3.214,
+      12.25,
+      3.214
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.194,
+    -12.25,
+    -3.558
+   ],
+   [
+    10.194,
+    12.25,
+    3.558
+   ]
+  ]
+ },
+ "ref-cao-solitaire-6-griffes": {
+  "glb": "/models/reference/ref-cao-solitaire-6-griffes.glb",
+  "bytes": 143260,
+  "sourceBytes": 2221060,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 30376,
+    "triangles": 30376,
+    "boundsMm": [
+     [
+      -10.194,
+      -12.25,
+      -3.558
+     ],
+     [
+      10.194,
+      12.117,
+      3.558
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -3.214,
+      8.339,
+      -3.214
+     ],
+     [
+      3.214,
+      12.25,
+      3.214
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.194,
+    -12.25,
+    -3.558
+   ],
+   [
+    10.194,
+    12.25,
+    3.558
+   ]
+  ]
+ },
+ "ref-cao-alliance-demi-eternite": {
+  "glb": "/models/reference/ref-cao-alliance-demi-eternite.glb",
+  "bytes": 234656,
+  "sourceBytes": 2661680,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 28324,
+    "triangles": 28324,
+    "boundsMm": [
+     [
+      -11.065,
+      -10.748,
+      -1.25
+     ],
+     [
+      11.065,
+      10.748,
+      1.25
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 8626,
+    "triangles": 8626,
+    "boundsMm": [
+     [
+      -10.645,
+      -0.597,
+      -0.75
+     ],
+     [
+      10.645,
+      10.349,
+      0.75
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -11.065,
+    -10.748,
+    -1.25
+   ],
+   [
+    11.065,
+    10.748,
+    1.25
+   ]
+  ]
+ },
+ "ref-cao-alliance-eternite": {
+  "glb": "/models/reference/ref-cao-alliance-eternite.glb",
+  "bytes": 377052,
+  "sourceBytes": 4067124,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 39672,
+    "triangles": 39672,
+    "boundsMm": [
+     [
+      -11.065,
+      -11.055,
+      -1.25
+     ],
+     [
+      11.065,
+      11.055,
+      1.25
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 16798,
+    "triangles": 16798,
+    "boundsMm": [
+     [
+      -10.645,
+      -10.614,
+      -0.75
+     ],
+     [
+      10.645,
+      10.656,
+      0.75
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -11.065,
+    -11.055,
+    -1.25
+   ],
+   [
+    11.065,
+    11.055,
+    1.25
+   ]
+  ]
+ },
+ "ref-cao-alliance-confort": {
+  "glb": "/models/reference/ref-cao-alliance-confort.glb",
+  "bytes": 25140,
+  "sourceBytes": 387792,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 5376,
+    "triangles": 5376,
+    "boundsMm": [
+     [
+      -10.195,
+      -10.195,
+      -2
+     ],
+     [
+      10.195,
+      10.195,
+      2
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.195,
+    -10.195,
+    -2
+   ],
+   [
+    10.195,
+    10.195,
+    2
+   ]
+  ]
+ },
+ "ref-cao-alliance-demi-jonc": {
+  "glb": "/models/reference/ref-cao-alliance-demi-jonc.glb",
+  "bytes": 57936,
+  "sourceBytes": 1004696,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 13944,
+    "triangles": 13944,
+    "boundsMm": [
+     [
+      -10.195,
+      -10.195,
+      -1.5
+     ],
+     [
+      10.195,
+      10.195,
+      1.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.195,
+    -10.195,
+    -1.5
+   ],
+   [
+    10.195,
+    10.195,
+    1.5
+   ]
+  ]
  }
 }

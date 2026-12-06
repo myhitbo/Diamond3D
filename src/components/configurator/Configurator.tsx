@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import { useProgress } from '@react-three/drei';
-import { getConfiguratorModel, listModels, listReferenceModels, REFERENCE_COLLECTIONS, referenceCollection } from '@/models';
+import { getConfiguratorModel, isGeneratedReference, listModels, listReferenceModels, REFERENCE_COLLECTIONS, referenceCollection } from '@/models';
 import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
 import { configuratorPath } from '@/lib/routes';
@@ -940,7 +940,7 @@ function ReferenceCredit({ model, locale }: { model: ModelDefinition; locale: Lo
   const licenseUrl = c.license === 'CC0-1.0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : 'https://creativecommons.org/licenses/by/4.0/';
   return (
     <div className={styles.referenceCredit} data-testid="family-mention">
-      <p>{t.mention}</p>
+      <p>{isGeneratedReference(model.id) ? t.mentionGenerated : t.mention}</p>
       <p data-testid="reference-credit">
         {t.credit(c.title, c.author)} · {t.license}{' '}
         <a href={licenseUrl} rel="license noopener" target="_blank" dir="ltr">

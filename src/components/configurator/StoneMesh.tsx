@@ -126,14 +126,19 @@ const fragmentShader = /* glsl */ `
       float nFresnel = pow(1.0 + dot(viewDir, normal), 10.0) * 0.9;
       col = mix(refracted, vec3(1.0), nFresnel);
     } else {
-      vec3 transmittance = exp(-lookAbsorption[look] * (pathLen * sizeInv + 0.35));
-      vec3 body = 1.0 - exp(-(refracted * transmittance * lookExposure[look] + lookGlow[look]));
+      // Extinction : le studio vu à travers la pierre est contrasté (les zones sombres plus sombres, les lumières gardées).
+      vec3 lit = pow(max(refracted, vec3(0.0)), vec3(1.6)) * 1.5;
+      vec3 transmittance = exp(-lookAbsorption[look] * (pathLen * sizeInv + 0.2));
+      vec3 body = lit * transmittance * lookExposure[look] + lookGlow[look];
       vec3 n = dot(viewDir, normal) > 0.0 ? -normal : normal;
       float cosT = clamp(dot(-viewDir, n), 0.0, 1.0);
       float f0 = pow((ior - 1.0) / (ior + 1.0), 2.0);
       float F = f0 + (1.0 - f0) * pow(1.0 - cosT, 5.0);
-      vec3 surface = 1.0 - exp(-sampleEnv(reflect(viewDir, n), camDir, 0.0));
+      vec3 surface = 1.0 - exp(-0.8 * sampleEnv(reflect(viewDir, n), camDir, 0.0));
       col = mix(body, surface, F);
+      // Compression sur la luminance seule : la teinte reste saturée au lieu de pâlir vers le pastel.
+      float L = dot(col, vec3(0.2126, 0.7152, 0.0722));
+      col *= (1.0 - exp(-L)) / max(L, 1e-4);
     }
     if (abs(vStone - selected) < 0.5) {
       // Pierre choisie : cerclée d'or, sur ses bords seulement (dorée en entier, une émeraude passait pour un péridot).

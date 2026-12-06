@@ -31,17 +31,17 @@ export const COLOR_STONES: Record<ColorStone, { color: string; ior: number; opti
   emerald: {
     color: '#14804a',
     ior: 1.58,
-    optics: { ior: 1.58, absorption: [12, 1.5, 4.6], dispersion: 0.003, glow: [0.0, 0.06, 0.025], haze: 0.35, exposure: 1.0 },
+    optics: { ior: 1.58, absorption: [6, 0.95, 2.0], dispersion: 0.003, glow: [0, 0, 0], haze: 0.2, exposure: 1.0 },
   },
   ruby: {
     color: '#d0153a',
     ior: 1.77,
-    optics: { ior: 1.77, absorption: [0.15, 9, 4.6], dispersion: 0.004, glow: [0.06, 0.0, 0.006], haze: 0, exposure: 1.4 },
+    optics: { ior: 1.77, absorption: [0.3, 5, 3.6], dispersion: 0.004, glow: [0, 0, 0], haze: 0, exposure: 1.0 },
   },
   sapphire: {
     color: '#2347c4',
     ior: 1.77,
-    optics: { ior: 1.77, absorption: [8, 4, 0.4], dispersion: 0.004, glow: [0.0, 0.006, 0.05], haze: 0, exposure: 1.4 },
+    optics: { ior: 1.77, absorption: [4, 2.8, 0.35], dispersion: 0.004, glow: [0, 0, 0], haze: 0, exposure: 1.0 },
   },
 };
 

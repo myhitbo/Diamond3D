@@ -130,7 +130,9 @@ for (const item of catalog.models) {
     const prim = out.createPrimitive().setAttribute('POSITION', out.createAccessor().setType('VEC3').setArray(p).setBuffer(buffer));
     prim.setIndices(out.createAccessor().setType('SCALAR').setArray(Uint32Array.from({ length: p.length / 3 }, (_, i) => i)).setBuffer(buffer));
     // Métal : normales de la source ignorées (souvent une par face, elles empêchent la soudure et la simplification) ; recalculées lisses.
-    if (fam.n && name !== 'metal') prim.setAttribute('NORMAL', out.createAccessor().setType('VEC3').setArray(new Float32Array(fam.n)).setBuffer(buffer));
+    // Sauf pour la CAO générée (`generated`) : ses normales viennent des surfaces exactes, lissées à l'intérieur de chaque face, et
+    // gardent les arêtes vives (un lissage global les noircissait en dents de scie). Elle reste sous le plafond de triangles.
+    if (fam.n && (name !== 'metal' || item.generated)) prim.setAttribute('NORMAL', out.createAccessor().setType('VEC3').setArray(new Float32Array(fam.n)).setBuffer(buffer));
     prim.setMaterial(out.createMaterial(name));
     scene.addChild(out.createNode(name).setMesh(out.createMesh(name).addPrimitive(prim)));
   }

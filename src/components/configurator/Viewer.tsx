@@ -8,7 +8,8 @@ import ContactShadow from './ContactShadow';
 import { createStudioEnvironment } from './studioEnvironment';
 import { METAL_STUDIO_URL } from '@/lib/configurator/studio';
 import type { ScenePiece, StoneTint } from '@/lib/configurator/assembly';
-import { COLOR_STONES } from '@/config/colorStones';
+import { COLOR_STONES, type GemOptics } from '@/config/colorStones';
+import { ColorGemMesh } from './ColorGem';
 import { instrumentRenderer, markReady, setProbe } from './debugProbe';
 
 export type ViewName = 'hero' | 'top' | 'side' | 'front';
@@ -51,7 +52,7 @@ export type ViewerProps = {
   centerMm?: number[];
   metal: { color: string; roughness: number };
   /** Pierre centrale montrée en pierre de couleur (aperçu d'une pierre sur demande) ; absente : un diamant. */
-  centerGem?: { color: string; ior: number };
+  centerGem?: { color: string; ior: number; optics: GemOptics };
   view: { name: ViewName; nonce: number };
   quality: Quality;
   debug?: boolean;
@@ -132,11 +133,49 @@ function useStudio() {
  *   rendu logiciel pour ring-003 ; à confirmer sur téléphone) ;
  * - dispersion : 0,005 au lieu de 0,012, qui dessinait des blocs rouges et bleus sur les grandes facettes.
  */
-const GEM = { centerBounces: 4, paveBounces: 2, aberration: 0.005 } as const;
+const GEM = { centerBounces: 4, colorCenterBounces: 6, paveBounces: 2, aberration: 0.005 } as const;
 /** Diamant : blanc, indice 2,42. */
 const DIAMOND = { color: '#ffffff', ior: 2.42 } as const;
 
 const matrixKey = (m: number[]) => m.map((v) => +v.toFixed(6)).join(',');
+
+/**
+ * Perle (rendu du 6/12 : l'ancien blanc satiné paraissait en plastique). Ce qui fait une perle : un « lustre », reflet net et
+ * profond du studio sur une surface très lisse (vernis : `clearcoat`) au-dessus d'une nacre plus douce ; un « orient », irisation
+ * rosée et verte des couches de nacre (`iridescence`, épaisseur de film de 250 à 650 nm) ; une couleur de corps crème, avec un
+ * reflet rosé sur les bords (`sheen`). Éclairée par le studio photographié, comme le métal.
+ */
+function createPearlMaterial(studio: THREE.Texture) {
+  const m = new THREE.MeshPhysicalMaterial({
+    // Studio photographié posé sur le matériau : son intensité se règle alors ici (celle de la scène vaut pour le métal).
+    envMap: studio,
+    envMapIntensity: 1.1,
+    envMapRotation: new THREE.Euler(...METAL_STUDIO_ROTATION),
+    color: '#c8baa6',
+    roughness: 0.16,
+    metalness: 0,
+    clearcoat: 1,
+    clearcoatRoughness: 0.03,
+    iridescence: 1,
+    iridescenceIOR: 1.5,
+    iridescenceThicknessRange: [320, 820],
+    sheen: 1,
+    sheenColor: new THREE.Color('#f0c4cc'),
+    sheenRoughness: 0.35,
+  });
+  // Profondeur de la nacre : le centre, vu de face, garde une lueur chaude et rosée ; les bords tournent au gris argenté, plus
+  // sombre (une sphère uniformément claire se lit comme de la porcelaine).
+  m.onBeforeCompile = (shader) => {
+    shader.fragmentShader = shader.fragmentShader.replace(
+      '#include <opaque_fragment>',
+      `float pearlFacing = pow(saturate(dot(geometryNormal, geometryViewDir)), 0.7);
+      outgoingLight *= mix(vec3(0.5, 0.54, 0.57), vec3(1.06, 0.99, 0.97), pearlFacing);
+      #include <opaque_fragment>`,
+    );
+  };
+  m.customProgramCacheKey = () => 'pearl-nacre';
+  return m;
+}
 
 /** Géométries des pierres, intégrées une fois par fichier, pièce et placement : un second tour des options n'en crée aucune (ET-10). */
 type GemCache = Map<string, THREE.BufferGeometry>;
@@ -174,6 +213,7 @@ function Model({
 
   // Rendu simplifié d'une pierre de couleur (pierre centrale choisie, ou pierre d'un modèle de référence) : le même miroir à
   // facettes, teinté. Perles : un blanc nacré satiné, sans réfraction.
+  const metalStudio = useMetalStudio();
   const tinted = useMemo(() => {
     const out = new Map<string, THREE.Material>();
     const add = (key: string, color: string) => {
@@ -183,14 +223,15 @@ function Model({
     };
     for (const [stone, look] of Object.entries(COLOR_STONES)) add(stone, look.color);
     if (centerGem) add('center', centerGem.color);
-    out.set('pearl', new THREE.MeshPhysicalMaterial({ color: '#efe7da', roughness: 0.32, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.12, iridescence: 0.25 }));
+    out.set('pearl', createPearlMaterial(metalStudio));
     return out;
-  }, [centerGem, gemFallback]);
+  }, [centerGem, gemFallback, metalStudio]);
   useEffect(() => () => tinted.forEach((m) => m.dispose()), [tinted]);
   const fallbackOf = (m: { gem?: string; tint?: StoneTint }) =>
     (m.tint ? tinted.get(m.tint) : m.gem === 'center' && centerGem ? tinted.get('center') : undefined) ?? gemFallback;
-  const lookOf = (m: { gem?: string; tint?: StoneTint }) =>
-    m.tint && m.tint !== 'pearl' ? COLOR_STONES[m.tint] : m.gem === 'center' && centerGem ? centerGem : DIAMOND;
+  /** Optique d'une pierre de couleur (rendu complet) ; `undefined` pour un diamant. */
+  const opticsOf = (m: { gem?: string; tint?: StoneTint }) =>
+    m.tint && m.tint !== 'pearl' ? COLOR_STONES[m.tint].optics : m.gem === 'center' && centerGem ? centerGem.optics : undefined;
 
   // Couleur du métal posée avant la première image (effet de mise en page). Un effet ordinaire passe après cette image quand le
   // montage de la bague occupe le fil principal : la bague s'ouvrait alors en métal blanc, puis prenait sa couleur (vu le 6/12).
@@ -260,13 +301,23 @@ function Model({
           <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={metalMat} />
         ) : m.tint === 'pearl' || quality !== 'high' ? (
           <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={fallbackOf(m)} />
+        ) : opticsOf(m) ? (
+          <ColorGemMesh
+            key={`${m.key}|${m.geometry.uuid}`}
+            name={m.key}
+            geometry={m.geometry}
+            matrix={m.matrix}
+            envMap={m.gem === 'center' ? envCenter : env}
+            bounces={m.gem === 'center' ? GEM.colorCenterBounces : GEM.paveBounces}
+            optics={opticsOf(m)!}
+          />
         ) : (
           <GemMesh key={`${m.key}|${m.geometry.uuid}`} name={m.key} geometry={m.geometry} matrix={m.matrix}>
             <MeshRefractionMaterial
               envMap={m.gem === 'center' ? envCenter : env}
               bounces={m.gem === 'center' ? GEM.centerBounces : GEM.paveBounces}
-              ior={lookOf(m).ior}
-              color={lookOf(m).color}
+              ior={DIAMOND.ior}
+              color={DIAMOND.color}
               fresnel={0.9}
               aberrationStrength={GEM.aberration}
               fastChroma

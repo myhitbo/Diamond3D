@@ -3,9 +3,10 @@
 import { Component, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
-import { CameraControls, Environment, MeshRefractionMaterial, PerformanceMonitor, useGLTF } from '@react-three/drei';
+import { CameraControls, Environment, MeshRefractionMaterial, PerformanceMonitor, useEnvironment, useGLTF } from '@react-three/drei';
 import ContactShadow from './ContactShadow';
 import { createStudioEnvironment } from './studioEnvironment';
+import { METAL_STUDIO_URL } from '@/lib/configurator/studio';
 import type { ScenePiece } from '@/lib/configurator/assembly';
 import { instrumentRenderer, markReady, setProbe } from './debugProbe';
 
@@ -90,16 +91,29 @@ function bakeToFloat(src: THREE.BufferGeometry, m: THREE.Matrix4): THREE.BufferG
   return g;
 }
 
+/**
+ * Reflets du métal : un vrai studio photographié, « brown_photostudio_01 » de Poly Haven (Sergej Majboroda, CC0,
+ * https://polyhaven.com/a/brown_photostudio_01), à la place du studio dessiné par le code (6/12/2026, demande du propriétaire :
+ * des métaux plus réalistes). Le studio dessiné, fait de grands dégradés lisses, donnait un poli « de synthèse » ; une photo
+ * apporte les boîtes à lumière, leurs bords et les recoins sombres d'un vrai studio, que l'or et le platine reflètent.
+ * Fichier (`METAL_STUDIO_URL`) ramené à 256 × 128 px et rendu neutre (les murs bruns du studio teintaient l'or blanc et le platine) par
+ * `scripts/render/studio-hdri.mjs` : 107 Ko. À 512 px, l'image ne change pas à la taille du configurateur (planche du 6/12).
+ * Le fond visible reste celui de la page : le canevas est transparent.
+ */
+/** Orientation du studio : ses boîtes à lumière principales font face à la vue 3/4. */
+const METAL_STUDIO_ROTATION: [number, number, number] = [0, Math.PI / 2, 0];
+// Téléchargé dès le chargement de ce module, en même temps que le modèle : la première image 3D attend les deux (`Preload`).
+if (typeof window !== 'undefined') useEnvironment.preload({ files: METAL_STUDIO_URL });
+
+const useMetalStudio = () => useEnvironment({ files: METAL_STUDIO_URL });
+
+function MetalStudio() {
+  return <Environment map={useMetalStudio()} environmentIntensity={1} environmentRotation={METAL_STUDIO_ROTATION} />;
+}
+
 function useStudio() {
   return useMemo(
     () => ({
-      // Reflets du métal : studio mi-clair. Le fond visible reste celui de la page : le canevas est transparent.
-      // 512 px de large, et non 1024 (du 20/11 au 5/12/2026). three.js prépare cette image avant la première image 3D (flous
-      // par niveau de rugosité, sur des faces de largeur ÷ 4), et ce travail est quatre fois plus lourd à 1024 px : 0,5 s de
-      // plus sur ordinateur et 0,4 s sur mobile ralenti, mesurés en rendu logiciel (docs/perf/2026-12-05_chargement.md).
-      // À l'image, rien ne change : le métal poli (rugosité 0,08) lit des niveaux de 64 et 128 px de face, que les deux tailles
-      // fournissent ; écart mesuré sur cinq captures des trois bagues : 56 à 60 dB, 22 crans sur 255 au plus, au bord des reflets.
-      metal: createStudioEnvironment(512, 'metal', 'mid'),
       gem: createStudioEnvironment(512, 'gem'),
       center: createStudioEnvironment(1024, 'gem-center'),
     }),
@@ -141,7 +155,7 @@ function Model({
   const gl = useThree((s) => s.gl);
 
   const metalMat = useMemo(
-    () => new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.13, envMapIntensity: 1.15 }),
+    () => new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.13 }),
     [],
   );
   // Rendu simplifié des pierres (appareils lents) : un miroir à facettes qui reflète le studio.
@@ -261,6 +275,8 @@ function GemMesh({ children, ...props }: { name: string; geometry: THREE.BufferG
 function Preload({ pieces, onLoaded }: { pieces: ScenePiece[]; onLoaded: (pieces: ScenePiece[]) => void }) {
   const urls = useMemo(() => [...new Set(pieces.map((p) => p.url))], [pieces]);
   useGLTF(urls);
+  // Le studio du métal aussi : sans lui, la première image montrerait un métal noir (aucun reflet).
+  useMetalStudio();
   useEffect(() => onLoaded(pieces), [pieces, onLoaded]);
   return null;
 }
@@ -418,6 +434,7 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
     const urls = [...new Set(wanted.map((p) => p.url))];
     useGLTF.clear(urls);
     for (const url of urls) useGLTF.clear(url);
+    useEnvironment.clear({ files: METAL_STUDIO_URL });
     setInitialError(false);
     setAttempt((n) => n + 1);
   }, [wanted]);
@@ -446,7 +463,6 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
     >
       {/* Ne bascule en rendu simplifié que si l'appareil reste nettement sous 24 images/s. */}
       <PerformanceMonitor bounds={() => [24, 50]} iterations={8} threshold={0.8} onDecline={props.onQualityDrop} />
-      <Environment map={env.metal} environmentIntensity={1} />
       {/* Remonté à chaque essai et à chaque nouvelle liste de fichiers : après un échec, revenir à la bague précédente (EF-06)
           relance son chargement, déjà en cache. */}
       <LoadBoundary key={`${attempt}|${wantedUrls}`} onError={onError}>
@@ -456,6 +472,7 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
       </LoadBoundary>
       {shown && (
         <Suspense fallback={null}>
+          <MetalStudio />
           <Model
             pieces={shown}
             centerMm={props.centerMm}

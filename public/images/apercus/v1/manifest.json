@@ -2,648 +2,648 @@
   "version": "v1",
   "images": {
     "lib-solitaire/band-classic-18_head-oval-4_700x500_platinum-950.jpg": {
-      "hash": "cdb1ea8b2de0a65367e77983790d2334",
-      "bytes": 45827
+      "hash": "f31c1598f3184e6640db94f8ad7e35d1",
+      "bytes": 49326
     },
     "lib-solitaire/band-classic-18_head-oval-4_700x500_rose-gold-14k.jpg": {
-      "hash": "94382a613f578610911bd9e9b859e200",
-      "bytes": 55027
+      "hash": "16cebb15b14442012aae18c9acfe02aa",
+      "bytes": 61659
     },
     "lib-solitaire/band-classic-18_head-oval-4_700x500_rose-gold-18k.jpg": {
-      "hash": "d76e8946f38deb3cd2e51104b49ba5b6",
-      "bytes": 54835
+      "hash": "33d7f19dce90e21ba8c939b389eb82bc",
+      "bytes": 61468
     },
     "lib-solitaire/band-classic-18_head-oval-4_700x500_white-gold-14k.jpg": {
-      "hash": "f0bd9a47cb151eb4bacd064a7438f7d3",
-      "bytes": 45000
+      "hash": "2a8bbbf25ba8dfe82eccfbb471f2490e",
+      "bytes": 49376
     },
     "lib-solitaire/band-classic-18_head-oval-4_700x500_white-gold-18k.jpg": {
-      "hash": "f0bd9a47cb151eb4bacd064a7438f7d3",
-      "bytes": 45000
+      "hash": "2a8bbbf25ba8dfe82eccfbb471f2490e",
+      "bytes": 49376
     },
     "lib-solitaire/band-classic-18_head-oval-4_700x500_yellow-gold-14k.jpg": {
-      "hash": "ac0bfef0b73235468281fe861e70f06a",
-      "bytes": 56243
+      "hash": "c786394aeda5b398941a5ccb3793d296",
+      "bytes": 63048
     },
     "lib-solitaire/band-classic-18_head-oval-4_700x500_yellow-gold-18k.jpg": {
-      "hash": "d3bc21586bc8f8bc40b9b8bf016bc618",
-      "bytes": 57629
+      "hash": "56006585715161291fe68650fb411d75",
+      "bytes": 64959
     },
     "lib-solitaire/band-classic-18_head-oval-4_800x600_platinum-950.jpg": {
-      "hash": "41ed0ece03c6302e6ff85caefc96fc2a",
-      "bytes": 50483
+      "hash": "3a507aa45bec32b22861db1ef75c930f",
+      "bytes": 53851
     },
     "lib-solitaire/band-classic-18_head-oval-4_800x600_rose-gold-14k.jpg": {
-      "hash": "6396ec02ea05237da250394b35652509",
-      "bytes": 60108
+      "hash": "dd4b7bd35246607ab19a1009c927ebf8",
+      "bytes": 66847
     },
     "lib-solitaire/band-classic-18_head-oval-4_800x600_rose-gold-18k.jpg": {
-      "hash": "fcd9dd507d45dbea051d379998759a77",
-      "bytes": 59888
+      "hash": "09ad86064999a8c0a07991d98c676c8f",
+      "bytes": 66612
     },
     "lib-solitaire/band-classic-18_head-oval-4_800x600_white-gold-14k.jpg": {
-      "hash": "67a2d018248b3e857118146ceb6d9f56",
-      "bytes": 49675
+      "hash": "2382f39f48951a91a527a0391e2fb475",
+      "bytes": 53991
     },
     "lib-solitaire/band-classic-18_head-oval-4_800x600_white-gold-18k.jpg": {
-      "hash": "67a2d018248b3e857118146ceb6d9f56",
-      "bytes": 49675
+      "hash": "2382f39f48951a91a527a0391e2fb475",
+      "bytes": 53991
     },
     "lib-solitaire/band-classic-18_head-oval-4_800x600_yellow-gold-14k.jpg": {
-      "hash": "e57de4bd2d5a02cc9a4205b1f19c108f",
-      "bytes": 61405
+      "hash": "366115988c2fd5751e95be63f3b3eb4a",
+      "bytes": 68262
     },
     "lib-solitaire/band-classic-18_head-oval-4_800x600_yellow-gold-18k.jpg": {
-      "hash": "e9ebea2aa3acfa0b1f5677a30bbb4d38",
-      "bytes": 62857
+      "hash": "c7c44047156170cc6a888f89047fd8a7",
+      "bytes": 70263
     },
     "lib-solitaire/band-classic-18_head-oval-4_900x700_platinum-950.jpg": {
-      "hash": "93db9a5b9c4e95eb39033925f832987f",
-      "bytes": 53817
+      "hash": "c376d579969a35cc746bdba21d74d161",
+      "bytes": 57280
     },
     "lib-solitaire/band-classic-18_head-oval-4_900x700_rose-gold-14k.jpg": {
-      "hash": "4955371d7bb5f5ee83d12eeac88005d9",
-      "bytes": 63989
+      "hash": "b0e395b35a2b9a7a7fd51bf513ce9954",
+      "bytes": 70909
     },
     "lib-solitaire/band-classic-18_head-oval-4_900x700_rose-gold-18k.jpg": {
-      "hash": "a9ec33b9e7fd7649c1d1595528b7ce6d",
-      "bytes": 63751
+      "hash": "75f5da546bf940d3b855b46793ef4033",
+      "bytes": 70666
     },
     "lib-solitaire/band-classic-18_head-oval-4_900x700_white-gold-14k.jpg": {
-      "hash": "391c14527353d88427cdfcfb75e44f3b",
-      "bytes": 52866
+      "hash": "65468f3edbce6e8d82605753c9c93600",
+      "bytes": 57140
     },
     "lib-solitaire/band-classic-18_head-oval-4_900x700_white-gold-18k.jpg": {
-      "hash": "391c14527353d88427cdfcfb75e44f3b",
-      "bytes": 52866
+      "hash": "65468f3edbce6e8d82605753c9c93600",
+      "bytes": 57140
     },
     "lib-solitaire/band-classic-18_head-oval-4_900x700_yellow-gold-14k.jpg": {
-      "hash": "04b2ce3cac3eb278fffe173c9501106f",
-      "bytes": 65327
+      "hash": "e6da7cb3fe96f20564b935bc9856d57e",
+      "bytes": 72434
     },
     "lib-solitaire/band-classic-18_head-oval-4_900x700_yellow-gold-18k.jpg": {
-      "hash": "2c285396af1fe23f6f4d7577b6e725c0",
-      "bytes": 66927
+      "hash": "238062e7c59be1b0e9f1532a0df0d1e6",
+      "bytes": 74525
     },
     "lib-solitaire/band-classic-18_head-round-4_520_platinum-950.jpg": {
-      "hash": "72b202dc86c3fc536f0ce7305451987e",
-      "bytes": 45219
+      "hash": "609ff8458f5e0574b7a2219be9a0c516",
+      "bytes": 48646
     },
     "lib-solitaire/band-classic-18_head-round-4_520_rose-gold-14k.jpg": {
-      "hash": "f45dabbffb6d1cfe3087ede9eed498be",
-      "bytes": 54238
+      "hash": "49fbde01cf4681375c436de67a03690e",
+      "bytes": 60744
     },
     "lib-solitaire/band-classic-18_head-round-4_520_rose-gold-18k.jpg": {
-      "hash": "61d564e30ebc6f805bf4bec91e2a1282",
-      "bytes": 54009
+      "hash": "a26e41e224971185ef709d20922852df",
+      "bytes": 60589
     },
     "lib-solitaire/band-classic-18_head-round-4_520_white-gold-14k.jpg": {
-      "hash": "21369ed0c78726c167fa0e94d3377df7",
-      "bytes": 44397
+      "hash": "b191aa72c6f1250ebd48a4d1d3d6de84",
+      "bytes": 48633
     },
     "lib-solitaire/band-classic-18_head-round-4_520_white-gold-18k.jpg": {
-      "hash": "21369ed0c78726c167fa0e94d3377df7",
-      "bytes": 44397
+      "hash": "b191aa72c6f1250ebd48a4d1d3d6de84",
+      "bytes": 48633
     },
     "lib-solitaire/band-classic-18_head-round-4_520_yellow-gold-14k.jpg": {
-      "hash": "446eef0cd5bee8ce8a7af27d938aedd8",
-      "bytes": 55481
+      "hash": "02b2ae8eecbbf64bd9780271bca0cce9",
+      "bytes": 62161
     },
     "lib-solitaire/band-classic-18_head-round-4_520_yellow-gold-18k.jpg": {
-      "hash": "0a4c87a18eca8426fd4386eeeded6dfc",
-      "bytes": 56887
+      "hash": "8d89482c1c70a212ebca025192f29bdb",
+      "bytes": 64031
     },
     "lib-solitaire/band-classic-18_head-round-4_580_platinum-950.jpg": {
-      "hash": "128dec1465c50153693ccda5ae1db508",
-      "bytes": 47204
+      "hash": "63bdcd0fbaa3c3dd730687824cf7b153",
+      "bytes": 50655
     },
     "lib-solitaire/band-classic-18_head-round-4_580_rose-gold-14k.jpg": {
-      "hash": "1d4c3ceb25a3255b422e4eaf0d1d8475",
-      "bytes": 56523
+      "hash": "8589edca5dcd9228f9007972686751f1",
+      "bytes": 63114
     },
     "lib-solitaire/band-classic-18_head-round-4_580_rose-gold-18k.jpg": {
-      "hash": "630107fe99f809faba5b6559de2b4d66",
-      "bytes": 56327
+      "hash": "6e3abf0e581045b9a8a2295bfdc5f998",
+      "bytes": 62932
     },
     "lib-solitaire/band-classic-18_head-round-4_580_white-gold-14k.jpg": {
-      "hash": "b03bdedaa38b5402feeef8a619f8ab9c",
-      "bytes": 46374
+      "hash": "f5b38a22070d5937f1a0df30faa7acb5",
+      "bytes": 50594
     },
     "lib-solitaire/band-classic-18_head-round-4_580_white-gold-18k.jpg": {
-      "hash": "b03bdedaa38b5402feeef8a619f8ab9c",
-      "bytes": 46374
+      "hash": "f5b38a22070d5937f1a0df30faa7acb5",
+      "bytes": 50594
     },
     "lib-solitaire/band-classic-18_head-round-4_580_yellow-gold-14k.jpg": {
-      "hash": "e2d3a15feeaf1653636387143d624c88",
-      "bytes": 57797
+      "hash": "127b19fa7d3eeb3ee2b0c53cbb098644",
+      "bytes": 64556
     },
     "lib-solitaire/band-classic-18_head-round-4_580_yellow-gold-18k.jpg": {
-      "hash": "43fe47c9fa5f07533cf9e6096a111722",
-      "bytes": 59232
+      "hash": "c2178811c1f9d732d4596be63e4a7f6b",
+      "bytes": 66450
     },
     "lib-solitaire/band-classic-18_head-round-4_650_platinum-950.jpg": {
-      "hash": "88a88456c8f23a43a592ba9bd1fb2434",
-      "bytes": 49795
+      "hash": "adf28198644b161d9b62e705e9db5eda",
+      "bytes": 53275
     },
     "lib-solitaire/band-classic-18_head-round-4_650_rose-gold-14k.jpg": {
-      "hash": "5c42e4bc4232d8e042c6658349408673",
-      "bytes": 59450
+      "hash": "c8a1a4a6a8846f2e96ce8b9a55c40c69",
+      "bytes": 66081
     },
     "lib-solitaire/band-classic-18_head-round-4_650_rose-gold-18k.jpg": {
-      "hash": "f37f3ea2ed214b5bee13d01e5aeba18b",
-      "bytes": 59208
+      "hash": "58f90407b477bab1011962496c465c70",
+      "bytes": 65884
     },
     "lib-solitaire/band-classic-18_head-round-4_650_white-gold-14k.jpg": {
-      "hash": "62ac1ebeb71301cba46829729d51448f",
-      "bytes": 48898
+      "hash": "0598b5cc3ebe99ec889c41a7534b8f02",
+      "bytes": 53117
     },
     "lib-solitaire/band-classic-18_head-round-4_650_white-gold-18k.jpg": {
-      "hash": "62ac1ebeb71301cba46829729d51448f",
-      "bytes": 48898
+      "hash": "0598b5cc3ebe99ec889c41a7534b8f02",
+      "bytes": 53117
     },
     "lib-solitaire/band-classic-18_head-round-4_650_yellow-gold-14k.jpg": {
-      "hash": "e5a8a229135d6df84703926c5c72b8e6",
-      "bytes": 60710
+      "hash": "3ff2899e20438b96b0a729bedb077c63",
+      "bytes": 67548
     },
     "lib-solitaire/band-classic-18_head-round-4_650_yellow-gold-18k.jpg": {
-      "hash": "881060cb511096db06d029e9604c2954",
-      "bytes": 62253
+      "hash": "dce017c871c0227b455a5f0715a454d4",
+      "bytes": 69546
     },
     "lib-solitaire/band-classic-18_head-round-6_520_platinum-950.jpg": {
-      "hash": "2e0d6a86b880262b42a10caff89cc944",
-      "bytes": 45043
+      "hash": "bb14ab4dc804405a39f3cdecec0c2714",
+      "bytes": 48776
     },
     "lib-solitaire/band-classic-18_head-round-6_520_rose-gold-14k.jpg": {
-      "hash": "ac585d1bd72487f2dd9ecf54e6a90ea2",
-      "bytes": 54354
+      "hash": "f37cd86e6e0f22aa0355f14a86440615",
+      "bytes": 61278
     },
     "lib-solitaire/band-classic-18_head-round-6_520_rose-gold-18k.jpg": {
-      "hash": "e517f1e8d0028e096313abea4f2c8095",
-      "bytes": 54156
+      "hash": "fc11e2c30398f74134ee6a2c1741b5f2",
+      "bytes": 61072
     },
     "lib-solitaire/band-classic-18_head-round-6_520_white-gold-14k.jpg": {
-      "hash": "28561e0b01c0b75a4acffe760f6e686b",
-      "bytes": 44218
+      "hash": "efb9990323107f7b5e162b0540bdb70f",
+      "bytes": 48768
     },
     "lib-solitaire/band-classic-18_head-round-6_520_white-gold-18k.jpg": {
-      "hash": "28561e0b01c0b75a4acffe760f6e686b",
-      "bytes": 44218
+      "hash": "efb9990323107f7b5e162b0540bdb70f",
+      "bytes": 48768
     },
     "lib-solitaire/band-classic-18_head-round-6_520_yellow-gold-14k.jpg": {
-      "hash": "986518898babf8b582b9c4ba234622d6",
-      "bytes": 55605
+      "hash": "f94f49b53c34114dd323396fbecd6371",
+      "bytes": 62654
     },
     "lib-solitaire/band-classic-18_head-round-6_520_yellow-gold-18k.jpg": {
-      "hash": "be1d74cf193c063af49b4c1c71cb497f",
-      "bytes": 57061
+      "hash": "a2e1406d758efa1b140a1905145ee515",
+      "bytes": 64586
     },
     "lib-solitaire/band-classic-18_head-round-6_580_platinum-950.jpg": {
-      "hash": "2072bf2b0ead04f2cc84c42b0160d096",
-      "bytes": 47240
+      "hash": "642ffa4e4ad7fd14a61fbc32346ce3e2",
+      "bytes": 51029
     },
     "lib-solitaire/band-classic-18_head-round-6_580_rose-gold-14k.jpg": {
-      "hash": "568f8c57ad2b14671322489077393645",
-      "bytes": 56839
+      "hash": "471944f6664be7db68a0a85440f9f60e",
+      "bytes": 63864
     },
     "lib-solitaire/band-classic-18_head-round-6_580_rose-gold-18k.jpg": {
-      "hash": "75fe0b84128dceb8e9f10afaf0403e64",
-      "bytes": 56671
+      "hash": "f26313fd2c8924f47fe7cd11a3341cad",
+      "bytes": 63670
     },
     "lib-solitaire/band-classic-18_head-round-6_580_white-gold-14k.jpg": {
-      "hash": "5c7625c0009a46440f13e47ee476bb2e",
-      "bytes": 46375
+      "hash": "494cd2554ab098b776277f28484f6050",
+      "bytes": 51004
     },
     "lib-solitaire/band-classic-18_head-round-6_580_white-gold-18k.jpg": {
-      "hash": "5c7625c0009a46440f13e47ee476bb2e",
-      "bytes": 46375
+      "hash": "494cd2554ab098b776277f28484f6050",
+      "bytes": 51004
     },
     "lib-solitaire/band-classic-18_head-round-6_580_yellow-gold-14k.jpg": {
-      "hash": "2f2d25e7bd965b91f18d36b819e040b6",
-      "bytes": 58109
+      "hash": "299e006ce545057760a4b08a1a60ef5f",
+      "bytes": 65290
     },
     "lib-solitaire/band-classic-18_head-round-6_580_yellow-gold-18k.jpg": {
-      "hash": "5ffcab42dd92a81dd832cb849058bab4",
-      "bytes": 59643
+      "hash": "680629c2c3629c49770ac1022acac5d3",
+      "bytes": 67183
     },
     "lib-solitaire/band-classic-18_head-round-6_650_platinum-950.jpg": {
-      "hash": "5b1a123b90b3b833e7a46e799160289f",
-      "bytes": 49755
+      "hash": "0bf5a2232a055b4423bf7be3ca0c4420",
+      "bytes": 53600
     },
     "lib-solitaire/band-classic-18_head-round-6_650_rose-gold-14k.jpg": {
-      "hash": "3c1474090fe16daf5348aefb15ff5952",
-      "bytes": 59734
+      "hash": "427428ca0e05b57e56b87dfa7eca7f2b",
+      "bytes": 66810
     },
     "lib-solitaire/band-classic-18_head-round-6_650_rose-gold-18k.jpg": {
-      "hash": "db45e326fc635cc224b51468be9353c7",
-      "bytes": 59528
+      "hash": "e4e698dd144b0329d477fde7df8e23f9",
+      "bytes": 66586
     },
     "lib-solitaire/band-classic-18_head-round-6_650_white-gold-14k.jpg": {
-      "hash": "97d84a1151bcfc4ab96d40d7974e3cf9",
-      "bytes": 48897
+      "hash": "cc8037875f9707bbe79371de8c5c4f3a",
+      "bytes": 53494
     },
     "lib-solitaire/band-classic-18_head-round-6_650_white-gold-18k.jpg": {
-      "hash": "97d84a1151bcfc4ab96d40d7974e3cf9",
-      "bytes": 48897
+      "hash": "cc8037875f9707bbe79371de8c5c4f3a",
+      "bytes": 53494
     },
     "lib-solitaire/band-classic-18_head-round-6_650_yellow-gold-14k.jpg": {
-      "hash": "64e72b96237be19b66d2b4cd64378a3b",
-      "bytes": 61037
+      "hash": "564c58dfd48ed62e749f5dd63c5a7275",
+      "bytes": 68340
     },
     "lib-solitaire/band-classic-18_head-round-6_650_yellow-gold-18k.jpg": {
-      "hash": "8d23b362152ff293e0cbda4d0ab37644",
-      "bytes": 62618
+      "hash": "f679c8edbe1d234f86d6603374675c2a",
+      "bytes": 70327
     },
     "lib-solitaire/band-pave-18_head-oval-4_700x500_platinum-950.jpg": {
-      "hash": "81166a7f958f098c68028ed76801fcf4",
-      "bytes": 55016
+      "hash": "16d55d0a187a17fd5ee45a99ce0974d6",
+      "bytes": 55910
     },
     "lib-solitaire/band-pave-18_head-oval-4_700x500_rose-gold-14k.jpg": {
-      "hash": "12bcb94c915033cfad656905a0603048",
-      "bytes": 65871
+      "hash": "a22e32b7563e0ca5fa38c080b9b754cf",
+      "bytes": 69297
     },
     "lib-solitaire/band-pave-18_head-oval-4_700x500_rose-gold-18k.jpg": {
-      "hash": "1bfa31130909d498ed49a40f012a997f",
-      "bytes": 65654
+      "hash": "fc00ff9f16e0430736c2b0822e3128e4",
+      "bytes": 69106
     },
     "lib-solitaire/band-pave-18_head-oval-4_700x500_white-gold-14k.jpg": {
-      "hash": "0f5fc2bd28e0751e9ee18843a5b957e7",
-      "bytes": 53964
+      "hash": "737a51b2100735e9a2a4782687954065",
+      "bytes": 55951
     },
     "lib-solitaire/band-pave-18_head-oval-4_700x500_white-gold-18k.jpg": {
-      "hash": "0f5fc2bd28e0751e9ee18843a5b957e7",
-      "bytes": 53964
+      "hash": "737a51b2100735e9a2a4782687954065",
+      "bytes": 55951
     },
     "lib-solitaire/band-pave-18_head-oval-4_700x500_yellow-gold-14k.jpg": {
-      "hash": "4957db4ee8ffc0ab31b5d78b34696f9c",
-      "bytes": 67239
+      "hash": "37f52c678fc561b1daa493293228c87e",
+      "bytes": 70765
     },
     "lib-solitaire/band-pave-18_head-oval-4_700x500_yellow-gold-18k.jpg": {
-      "hash": "84eba4fee5efaa37577a8ff1ef9cf100",
-      "bytes": 68932
+      "hash": "996b05c0a9f7e7d47b22525724fcccf6",
+      "bytes": 72778
     },
     "lib-solitaire/band-pave-18_head-oval-4_800x600_platinum-950.jpg": {
-      "hash": "40387c7f7d30550cb1a86b5b9b31a156",
-      "bytes": 59671
+      "hash": "5a9286a9355656b9e56fcc57ad5ee981",
+      "bytes": 60625
     },
     "lib-solitaire/band-pave-18_head-oval-4_800x600_rose-gold-14k.jpg": {
-      "hash": "8b3df587c81478dd37da220d5bcf659f",
-      "bytes": 70970
+      "hash": "c5712d4f617f7cdde93ab795e6368282",
+      "bytes": 74540
     },
     "lib-solitaire/band-pave-18_head-oval-4_800x600_rose-gold-18k.jpg": {
-      "hash": "5011beff6f3d8729f8ba5223ec86961e",
-      "bytes": 70620
+      "hash": "2f5d0e65a29f1d7a21a231beafc6da15",
+      "bytes": 74316
     },
     "lib-solitaire/band-pave-18_head-oval-4_800x600_white-gold-14k.jpg": {
-      "hash": "871a9fb065403d75e905571dfc33ae49",
-      "bytes": 58511
+      "hash": "45d9bc06a03eb84f3c23f50a8145ed2a",
+      "bytes": 60585
     },
     "lib-solitaire/band-pave-18_head-oval-4_800x600_white-gold-18k.jpg": {
-      "hash": "871a9fb065403d75e905571dfc33ae49",
-      "bytes": 58511
+      "hash": "45d9bc06a03eb84f3c23f50a8145ed2a",
+      "bytes": 60585
     },
     "lib-solitaire/band-pave-18_head-oval-4_800x600_yellow-gold-14k.jpg": {
-      "hash": "42c432e05910e4ef50fc22af14697667",
-      "bytes": 72381
+      "hash": "d454eca0603edb82ad8c5303a1234f5d",
+      "bytes": 76090
     },
     "lib-solitaire/band-pave-18_head-oval-4_800x600_yellow-gold-18k.jpg": {
-      "hash": "db4f0c4368b0b8c68969af3036c392e4",
-      "bytes": 74104
+      "hash": "03f4ce12aff19454d319d2d72deb2e10",
+      "bytes": 78186
     },
     "lib-solitaire/band-pave-18_head-oval-4_900x700_platinum-950.jpg": {
-      "hash": "def13eb9d18a6bdf6340312c22125a0b",
-      "bytes": 62907
+      "hash": "62e8967d68ad484db9f0a36982ffc936",
+      "bytes": 63961
     },
     "lib-solitaire/band-pave-18_head-oval-4_900x700_rose-gold-14k.jpg": {
-      "hash": "10a3de1762996aae015c76704b0edcf2",
-      "bytes": 74781
+      "hash": "f20120cf61b4b24fa14e7c6e7a99fbf5",
+      "bytes": 78598
     },
     "lib-solitaire/band-pave-18_head-oval-4_900x700_rose-gold-18k.jpg": {
-      "hash": "0b322e92416dcc1b141d986285dc259a",
-      "bytes": 74506
+      "hash": "535e58aac63bc4b69a69d6f1e1af50f3",
+      "bytes": 78343
     },
     "lib-solitaire/band-pave-18_head-oval-4_900x700_white-gold-14k.jpg": {
-      "hash": "2de3182565f30f5afbf8586972d9b370",
-      "bytes": 61574
+      "hash": "06ec76b427ef14fb985dcb99a2e2a3af",
+      "bytes": 63709
     },
     "lib-solitaire/band-pave-18_head-oval-4_900x700_white-gold-18k.jpg": {
-      "hash": "2de3182565f30f5afbf8586972d9b370",
-      "bytes": 61574
+      "hash": "06ec76b427ef14fb985dcb99a2e2a3af",
+      "bytes": 63709
     },
     "lib-solitaire/band-pave-18_head-oval-4_900x700_yellow-gold-14k.jpg": {
-      "hash": "a2db3d557d7f12e26928956b47a511fb",
-      "bytes": 76301
+      "hash": "921208b1fbb7555fec06d6817a50e34b",
+      "bytes": 80214
     },
     "lib-solitaire/band-pave-18_head-oval-4_900x700_yellow-gold-18k.jpg": {
-      "hash": "24c5b156b093bbdc2678023e32896b80",
-      "bytes": 78084
+      "hash": "66ab58c3c407040cb05b3d790eca729f",
+      "bytes": 82398
     },
     "lib-solitaire/band-pave-18_head-round-4_520_platinum-950.jpg": {
-      "hash": "e7804cf8555341ff71c401ad9672d00d",
-      "bytes": 54474
+      "hash": "d0ec3f1617622002d6fb5e9bfddb5eaf",
+      "bytes": 55323
     },
     "lib-solitaire/band-pave-18_head-round-4_520_rose-gold-14k.jpg": {
-      "hash": "ed3db07270ce5f60593a562c4ea79598",
-      "bytes": 65097
+      "hash": "a74331a35cb39378f3bb3e425174e0a7",
+      "bytes": 68497
     },
     "lib-solitaire/band-pave-18_head-round-4_520_rose-gold-18k.jpg": {
-      "hash": "7ac5e0f334ef7c1e629c5d8302e561d2",
-      "bytes": 64918
+      "hash": "d07aece08ec58bfd2977d0fac73c04a1",
+      "bytes": 68274
     },
     "lib-solitaire/band-pave-18_head-round-4_520_white-gold-14k.jpg": {
-      "hash": "e96413a58ffc8718db6904ae2fc10dab",
-      "bytes": 53418
+      "hash": "85cf5116ebc916b615f7bfbf63475685",
+      "bytes": 55312
     },
     "lib-solitaire/band-pave-18_head-round-4_520_white-gold-18k.jpg": {
-      "hash": "e96413a58ffc8718db6904ae2fc10dab",
-      "bytes": 53418
+      "hash": "85cf5116ebc916b615f7bfbf63475685",
+      "bytes": 55312
     },
     "lib-solitaire/band-pave-18_head-round-4_520_yellow-gold-14k.jpg": {
-      "hash": "0ef736b9458349c1bc1df1c5d54cd70d",
-      "bytes": 66484
+      "hash": "e0c2155e82d92d07305b5c1abdc384e8",
+      "bytes": 69961
     },
     "lib-solitaire/band-pave-18_head-round-4_520_yellow-gold-18k.jpg": {
-      "hash": "7f4a75814e457c3404a9d861ec7d5de6",
-      "bytes": 68151
+      "hash": "2d5eb06d6d5c177c27fb5519f358a34a",
+      "bytes": 71936
     },
     "lib-solitaire/band-pave-18_head-round-4_580_platinum-950.jpg": {
-      "hash": "722b37731486c145cdb24befeeae9963",
-      "bytes": 56399
+      "hash": "409d57e0c3a7224908b7d9d552bf7f4f",
+      "bytes": 57280
     },
     "lib-solitaire/band-pave-18_head-round-4_580_rose-gold-14k.jpg": {
-      "hash": "32002d51463df911f0602bc501fb0741",
-      "bytes": 67426
+      "hash": "91a723f41c2ea2054893caf363ec2cc2",
+      "bytes": 70813
     },
     "lib-solitaire/band-pave-18_head-round-4_580_rose-gold-18k.jpg": {
-      "hash": "fee2563d3f2fb8f4a15ddcc905ad4920",
-      "bytes": 67128
+      "hash": "433af4b60b639319d2be4bf6604a7c5e",
+      "bytes": 70628
     },
     "lib-solitaire/band-pave-18_head-round-4_580_white-gold-14k.jpg": {
-      "hash": "637779624192edfd74cbaefb1cd05708",
-      "bytes": 55326
+      "hash": "5c5d20bac817b1f06126f75e8b54de04",
+      "bytes": 57190
     },
     "lib-solitaire/band-pave-18_head-round-4_580_white-gold-18k.jpg": {
-      "hash": "637779624192edfd74cbaefb1cd05708",
-      "bytes": 55326
+      "hash": "5c5d20bac817b1f06126f75e8b54de04",
+      "bytes": 57190
     },
     "lib-solitaire/band-pave-18_head-round-4_580_yellow-gold-14k.jpg": {
-      "hash": "01a0c9b59cd0a7add7f9dd97e84fa5df",
-      "bytes": 68798
+      "hash": "e8a47d19003be7dd8f27309409e00f01",
+      "bytes": 72362
     },
     "lib-solitaire/band-pave-18_head-round-4_580_yellow-gold-18k.jpg": {
-      "hash": "f1c5bcd262027e2adb51d9c62e4cd2ae",
-      "bytes": 70524
+      "hash": "533334436fe43bd6d3d89e465db97084",
+      "bytes": 74362
     },
     "lib-solitaire/band-pave-18_head-round-4_650_platinum-950.jpg": {
-      "hash": "1e2537353be7ae0cffb082d7b73da26a",
-      "bytes": 58992
+      "hash": "6d42975d88007bce34bcc99933047525",
+      "bytes": 59896
     },
     "lib-solitaire/band-pave-18_head-round-4_650_rose-gold-14k.jpg": {
-      "hash": "501f9ca00c937c93e8a01065244ad59d",
-      "bytes": 70256
+      "hash": "6089c610c276433012794fd9196da978",
+      "bytes": 73776
     },
     "lib-solitaire/band-pave-18_head-round-4_650_rose-gold-18k.jpg": {
-      "hash": "cf8ed131c3c90223a03387323ed1bfdb",
-      "bytes": 70045
+      "hash": "6140b29aa2297f3714da3fd3872beb83",
+      "bytes": 73529
     },
     "lib-solitaire/band-pave-18_head-round-4_650_white-gold-14k.jpg": {
-      "hash": "d75fac09a7ba346d9486a669a9660572",
-      "bytes": 57844
+      "hash": "774b2e803807e277e5a96580f12951a9",
+      "bytes": 59761
     },
     "lib-solitaire/band-pave-18_head-round-4_650_white-gold-18k.jpg": {
-      "hash": "d75fac09a7ba346d9486a669a9660572",
-      "bytes": 57844
+      "hash": "774b2e803807e277e5a96580f12951a9",
+      "bytes": 59761
     },
     "lib-solitaire/band-pave-18_head-round-4_650_yellow-gold-14k.jpg": {
-      "hash": "56f713121aa634b197aa64fdc6c381a3",
-      "bytes": 71756
+      "hash": "94a263d913559b192ecec188333041a1",
+      "bytes": 75359
     },
     "lib-solitaire/band-pave-18_head-round-4_650_yellow-gold-18k.jpg": {
-      "hash": "9dadfd899117344a22475ca1caa6e80c",
-      "bytes": 73471
+      "hash": "8b2e355c690ba29516c5a9a4f5bc6ece",
+      "bytes": 77426
     },
     "lib-solitaire/band-pave-18_head-round-6_520_platinum-950.jpg": {
-      "hash": "50ede7f08d4a06f6baf6f7367d7b4eec",
-      "bytes": 54294
+      "hash": "017c960919e725d8c4a1d09fa1ea3a10",
+      "bytes": 55408
     },
     "lib-solitaire/band-pave-18_head-round-6_520_rose-gold-14k.jpg": {
-      "hash": "ecfe27094b0e278350820d717b309b33",
-      "bytes": 65288
+      "hash": "1b95de449f1298f33761dd2b2fedc281",
+      "bytes": 68925
     },
     "lib-solitaire/band-pave-18_head-round-6_520_rose-gold-18k.jpg": {
-      "hash": "43b11c5ec2ddeeaccd0c19e2da4c9d1f",
-      "bytes": 65056
+      "hash": "0d0e03f89d8f5d3d7352a50e6cc52c4c",
+      "bytes": 68696
     },
     "lib-solitaire/band-pave-18_head-round-6_520_white-gold-14k.jpg": {
-      "hash": "12be63aa315bbdbd117c430c28c78fb5",
-      "bytes": 53213
+      "hash": "4238fac56a204cd900c3c8c42a91eced",
+      "bytes": 55420
     },
     "lib-solitaire/band-pave-18_head-round-6_520_white-gold-18k.jpg": {
-      "hash": "12be63aa315bbdbd117c430c28c78fb5",
-      "bytes": 53213
+      "hash": "4238fac56a204cd900c3c8c42a91eced",
+      "bytes": 55420
     },
     "lib-solitaire/band-pave-18_head-round-6_520_yellow-gold-14k.jpg": {
-      "hash": "662fa09bead9d5ce874eeb076c927274",
-      "bytes": 66678
+      "hash": "3ba5857dedbaeb2dbaeff54236cbbb3c",
+      "bytes": 70408
     },
     "lib-solitaire/band-pave-18_head-round-6_520_yellow-gold-18k.jpg": {
-      "hash": "4808e64a328465ad11a52a680520c240",
-      "bytes": 68436
+      "hash": "640d78f671a08aae5a7ecb05b487d3a4",
+      "bytes": 72442
     },
     "lib-solitaire/band-pave-18_head-round-6_580_platinum-950.jpg": {
-      "hash": "54aa2ccfd9d834e4ae06b0b7970d673c",
-      "bytes": 56399
+      "hash": "942270bc7b2ab07298c53faa81f88540",
+      "bytes": 57620
     },
     "lib-solitaire/band-pave-18_head-round-6_580_rose-gold-14k.jpg": {
-      "hash": "521c74bfb5827b883757ce6602c4dc74",
-      "bytes": 67721
+      "hash": "f1b9508c84898ba9d341f86036aad51f",
+      "bytes": 71506
     },
     "lib-solitaire/band-pave-18_head-round-6_580_rose-gold-18k.jpg": {
-      "hash": "aae34e297218518a76b08d1666df2a29",
-      "bytes": 67469
+      "hash": "907eb90d2e043e504ef9a42f764883b2",
+      "bytes": 71320
     },
     "lib-solitaire/band-pave-18_head-round-6_580_white-gold-14k.jpg": {
-      "hash": "51b7611db6999e98c70b51b15f028d28",
-      "bytes": 55297
+      "hash": "69766942023f23315c4992cb1c0b3fd7",
+      "bytes": 57597
     },
     "lib-solitaire/band-pave-18_head-round-6_580_white-gold-18k.jpg": {
-      "hash": "51b7611db6999e98c70b51b15f028d28",
-      "bytes": 55297
+      "hash": "69766942023f23315c4992cb1c0b3fd7",
+      "bytes": 57597
     },
     "lib-solitaire/band-pave-18_head-round-6_580_yellow-gold-14k.jpg": {
-      "hash": "35d208a97b6dfde09e8fcb3a89162a14",
-      "bytes": 69075
+      "hash": "33febbffef01fd6c20996c8cbeb65283",
+      "bytes": 73048
     },
     "lib-solitaire/band-pave-18_head-round-6_580_yellow-gold-18k.jpg": {
-      "hash": "e12e182c06f834ede93f65284b7366a0",
-      "bytes": 70928
+      "hash": "73c0d111ac39a3676461eabaa8986028",
+      "bytes": 75101
     },
     "lib-solitaire/band-pave-18_head-round-6_650_platinum-950.jpg": {
-      "hash": "2ae4af270cd5c6c00af73132bcebfd7e",
-      "bytes": 58862
+      "hash": "d657df587198a2cb42d371cd11a54f1c",
+      "bytes": 60157
     },
     "lib-solitaire/band-pave-18_head-round-6_650_rose-gold-14k.jpg": {
-      "hash": "3567c851a8832e794ff628ea0829b889",
-      "bytes": 70466
+      "hash": "2334638866bfdaabc28dcce410158d7b",
+      "bytes": 74488
     },
     "lib-solitaire/band-pave-18_head-round-6_650_rose-gold-18k.jpg": {
-      "hash": "100ab31e301953a9ba5aeb4626c8398e",
-      "bytes": 70306
+      "hash": "62ca81127b46fd099e95fc9e6ab1e2ad",
+      "bytes": 74236
     },
     "lib-solitaire/band-pave-18_head-round-6_650_white-gold-14k.jpg": {
-      "hash": "215517f5f4750cd211f657e574f0768c",
-      "bytes": 57776
+      "hash": "49222304d21708dee44940d82c7a0e4e",
+      "bytes": 60128
     },
     "lib-solitaire/band-pave-18_head-round-6_650_white-gold-18k.jpg": {
-      "hash": "215517f5f4750cd211f657e574f0768c",
-      "bytes": 57776
+      "hash": "49222304d21708dee44940d82c7a0e4e",
+      "bytes": 60128
     },
     "lib-solitaire/band-pave-18_head-round-6_650_yellow-gold-14k.jpg": {
-      "hash": "9cb82b322389210d8482be5c3d32d4af",
-      "bytes": 72002
+      "hash": "2f03993e24d91105125f91ed0e000b69",
+      "bytes": 76087
     },
     "lib-solitaire/band-pave-18_head-round-6_650_yellow-gold-18k.jpg": {
-      "hash": "2d4f2dd7a9e3324cc74991c395ef9a8d",
-      "bytes": 73865
+      "hash": "dc08f91b973f4f54181bef2b61670b37",
+      "bytes": 78227
     },
     "ring-001/band_platinum-950_marquise-6x3.jpg": {
-      "hash": "b7d6b2bed9200b79fca2bdfc7bf1a64b",
-      "bytes": 53046
+      "hash": "ef9742259d5163304228f864c2670101",
+      "bytes": 56128
     },
     "ring-001/band_rose-gold-14k_marquise-6x3.jpg": {
-      "hash": "dba179ebe76fe2633f858e92be1c41e7",
-      "bytes": 64549
+      "hash": "02583c4e3f1962575e9b69fdb00f19fd",
+      "bytes": 70282
     },
     "ring-001/band_rose-gold-18k_marquise-6x3.jpg": {
-      "hash": "b6298200af6a52e145679d5845035e1f",
-      "bytes": 64302
+      "hash": "5ed3facf91452b187b06df17a20b52d2",
+      "bytes": 69963
     },
     "ring-001/band_white-gold-14k_marquise-6x3.jpg": {
-      "hash": "941428c4e7ff48a5a08cdd95a3c52b15",
-      "bytes": 52063
+      "hash": "523bbb2b79f3cb4863a8dc1bc91b04ee",
+      "bytes": 55773
     },
     "ring-001/band_white-gold-18k_marquise-6x3.jpg": {
-      "hash": "941428c4e7ff48a5a08cdd95a3c52b15",
-      "bytes": 52063
+      "hash": "523bbb2b79f3cb4863a8dc1bc91b04ee",
+      "bytes": 55773
     },
     "ring-001/band_yellow-gold-14k_marquise-6x3.jpg": {
-      "hash": "9232e9bb09fd070534a2807d1fe4c827",
-      "bytes": 66108
+      "hash": "ded7ff850f3e55c13c90cb5bf34eeefa",
+      "bytes": 71928
     },
     "ring-001/band_yellow-gold-18k_marquise-6x3.jpg": {
-      "hash": "ede3c1a2a164be76c1bb86a65e5ffdb5",
-      "bytes": 67959
+      "hash": "fcb2d7a8cd9a57bd387232f10f11064b",
+      "bytes": 73804
     },
     "ring-001/set_platinum-950_marquise-6x3.jpg": {
-      "hash": "97b1cad2a058b727698d4af57aa5c2f7",
-      "bytes": 79876
+      "hash": "3bf2ee7632ca3d5362f35b2acf75a498",
+      "bytes": 85786
     },
     "ring-001/set_rose-gold-14k_marquise-6x3.jpg": {
-      "hash": "7d380e9d7d1013ae82edc185ccce89f0",
-      "bytes": 97978
+      "hash": "1512e203340365cb3f9707b5724cee40",
+      "bytes": 108602
     },
     "ring-001/set_rose-gold-18k_marquise-6x3.jpg": {
-      "hash": "f0a3c47dd35add3135102ea0c0b6e921",
-      "bytes": 97421
+      "hash": "9337e74271ffe1f403406314c3ee277e",
+      "bytes": 107993
     },
     "ring-001/set_white-gold-14k_marquise-6x3.jpg": {
-      "hash": "934fa0fdb8b3759904501c074e082a92",
-      "bytes": 78419
+      "hash": "0dacedcf4bed50bcdbf5fab4cd91ee93",
+      "bytes": 84609
     },
     "ring-001/set_white-gold-18k_marquise-6x3.jpg": {
-      "hash": "934fa0fdb8b3759904501c074e082a92",
-      "bytes": 78419
+      "hash": "0dacedcf4bed50bcdbf5fab4cd91ee93",
+      "bytes": 84609
     },
     "ring-001/set_yellow-gold-14k_marquise-6x3.jpg": {
-      "hash": "9af7f9d24e2de8bd86869b788c0bf7c9",
-      "bytes": 100350
+      "hash": "a97881a5b43a8bad72df794eac658186",
+      "bytes": 111294
     },
     "ring-001/set_yellow-gold-18k_marquise-6x3.jpg": {
-      "hash": "c7b866da5ca69b23ceba0f9c0fd81f9c",
-      "bytes": 103346
+      "hash": "913871ac79a5aa389913cfb0c73567da",
+      "bytes": 114514
     },
     "ring-001/solitaire_platinum-950_marquise-6x3.jpg": {
-      "hash": "201e062830995b705c599aa30ae92310",
-      "bytes": 45327
+      "hash": "7328b4a2c58635781e5190fe79a37034",
+      "bytes": 49061
     },
     "ring-001/solitaire_rose-gold-14k_marquise-6x3.jpg": {
-      "hash": "90f7673bac63fe6a65a14e8a0fa9ea27",
-      "bytes": 54771
+      "hash": "483d2bd48c163e279c36054f75d2840d",
+      "bytes": 61234
     },
     "ring-001/solitaire_rose-gold-18k_marquise-6x3.jpg": {
-      "hash": "ba7e3e743e335c42393c6693f393abe7",
-      "bytes": 54659
+      "hash": "ad6d97c9ccb836955a40dbb7ccb41124",
+      "bytes": 60946
     },
     "ring-001/solitaire_white-gold-14k_marquise-6x3.jpg": {
-      "hash": "de80ecfcbe9aa4f12a5284367bb43b77",
-      "bytes": 44596
+      "hash": "a783f0a6a4d6b804a542af2325556fa0",
+      "bytes": 48709
     },
     "ring-001/solitaire_white-gold-18k_marquise-6x3.jpg": {
-      "hash": "de80ecfcbe9aa4f12a5284367bb43b77",
-      "bytes": 44596
+      "hash": "a783f0a6a4d6b804a542af2325556fa0",
+      "bytes": 48709
     },
     "ring-001/solitaire_yellow-gold-14k_marquise-6x3.jpg": {
-      "hash": "1f992ed02d2bef0e8f392ec77eb5e002",
-      "bytes": 56053
+      "hash": "f7a1a7a0f48bd05b75a19b386293325f",
+      "bytes": 62541
     },
     "ring-001/solitaire_yellow-gold-18k_marquise-6x3.jpg": {
-      "hash": "b9b1ef1898a3c92ff0450fe292e407d9",
-      "bytes": 57575
+      "hash": "ce5ac6b7377b021086a04331c638d5c0",
+      "bytes": 64287
     },
     "ring-002/solitaire_platinum-950_marquise-16.5x8.5.jpg": {
-      "hash": "25e497e7d914994c66eb554fdaf8c3e9",
-      "bytes": 78107
+      "hash": "24482ce24bed75cb561e4f7d0a6a3202",
+      "bytes": 80279
     },
     "ring-002/solitaire_rose-gold-14k_marquise-16.5x8.5.jpg": {
-      "hash": "f6d04593e62a4cf4d399b8eca961144e",
-      "bytes": 92102
+      "hash": "6eb52a26c68248b8ac4dce0d664c4ae9",
+      "bytes": 97599
     },
     "ring-002/solitaire_rose-gold-18k_marquise-16.5x8.5.jpg": {
-      "hash": "4b06dbbc8f42f4acd93567e81d9c8ee6",
-      "bytes": 91714
+      "hash": "ae3c4f2c4efecd47668799ca7ab6df78",
+      "bytes": 97135
     },
     "ring-002/solitaire_white-gold-14k_marquise-16.5x8.5.jpg": {
-      "hash": "b51c5f67c180b3afca468c9dfc8bcf50",
-      "bytes": 76777
+      "hash": "4c91f91b7f1eb8d9afda6b4cae058c81",
+      "bytes": 78914
     },
     "ring-002/solitaire_white-gold-18k_marquise-16.5x8.5.jpg": {
-      "hash": "b51c5f67c180b3afca468c9dfc8bcf50",
-      "bytes": 76777
+      "hash": "4c91f91b7f1eb8d9afda6b4cae058c81",
+      "bytes": 78914
     },
     "ring-002/solitaire_yellow-gold-14k_marquise-16.5x8.5.jpg": {
-      "hash": "4fc8a4aee8187d18421fa57adf28940e",
-      "bytes": 93968
+      "hash": "59da758c81e46e05b972f09d582336f9",
+      "bytes": 99385
     },
     "ring-002/solitaire_yellow-gold-18k_marquise-16.5x8.5.jpg": {
-      "hash": "8660641a026949c9ab8b6d576983f2ef",
-      "bytes": 96140
+      "hash": "67c595fbd885e978a4b9d637c623c4e7",
+      "bytes": 101950
     },
     "ring-003/solitaire_platinum-950_heart-7.3x7.3.jpg": {
-      "hash": "aa0ad8afa7597ec266e27e109a771390",
-      "bytes": 77502
+      "hash": "88bf0d01d3de4dad94f3a35fca65c830",
+      "bytes": 79873
     },
     "ring-003/solitaire_rose-gold-14k_heart-7.3x7.3.jpg": {
-      "hash": "cf2442c56c8b7c740358d0fd74fdfcae",
-      "bytes": 92977
+      "hash": "dad715f87376175d57b0afeff4cc7c4d",
+      "bytes": 98708
     },
     "ring-003/solitaire_rose-gold-18k_heart-7.3x7.3.jpg": {
-      "hash": "ef6dd6b3eb0d97cba4dd812690a7c62f",
-      "bytes": 92540
+      "hash": "1677b428976f1db0b307579e78f74415",
+      "bytes": 98292
     },
     "ring-003/solitaire_white-gold-14k_heart-7.3x7.3.jpg": {
-      "hash": "3e5f0a80ec412a3770dd1f4d65ffd62c",
-      "bytes": 75663
+      "hash": "f29c40a710ace093749c64bedb3b04a4",
+      "bytes": 78525
     },
     "ring-003/solitaire_white-gold-18k_heart-7.3x7.3.jpg": {
-      "hash": "3e5f0a80ec412a3770dd1f4d65ffd62c",
-      "bytes": 75663
+      "hash": "f29c40a710ace093749c64bedb3b04a4",
+      "bytes": 78525
     },
     "ring-003/solitaire_yellow-gold-14k_heart-7.3x7.3.jpg": {
-      "hash": "1c5f672786bcba22a28372c49495d204",
-      "bytes": 94982
+      "hash": "2dc2e9b3fb6b99a26d0630601d3e2c90",
+      "bytes": 100850
     },
     "ring-003/solitaire_yellow-gold-18k_heart-7.3x7.3.jpg": {
-      "hash": "4f0b67a65ef7df240042271b3f3dd1b8",
-      "bytes": 97320
+      "hash": "b45f9fd275f5f0ac5fbc2960da091ddc",
+      "bytes": 103791
     }
   }
 }

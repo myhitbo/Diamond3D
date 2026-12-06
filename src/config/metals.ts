@@ -68,7 +68,7 @@ export const METALS: Record<MetalId, Metal> = {
     family: 'platinum',
     titre: 'platinum',
     name: { fr: 'Platine 950', en: 'Platinum 950', he: 'פלטינה 950' },
-    render: { color: '#d9d4cc', roughness: 0.08 },
+    render: { color: '#d0cbc3', roughness: 0.08 },
     density: { nominalGcm3: 20.15, source: DENSITY_SOURCE, corroborated: false },
   },
 };

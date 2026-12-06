@@ -49,6 +49,8 @@ export type ViewerProps = {
    */
   centerMm?: number[];
   metal: { color: string; roughness: number };
+  /** Pierre centrale montrée en pierre de couleur (aperçu d'une pierre sur demande) ; absente : un diamant. */
+  centerGem?: { color: string; ior: number };
   view: { name: ViewName; nonce: number };
   quality: Quality;
   debug?: boolean;
@@ -140,13 +142,14 @@ function Model({
   pieces,
   centerMm,
   metal,
+  centerGem,
   quality,
   debug,
   onReady,
   env,
   envCenter,
   gemCache,
-}: Pick<ViewerProps, 'pieces' | 'centerMm' | 'metal' | 'quality' | 'debug' | 'onReady'> & { env: THREE.Texture; envCenter: THREE.Texture; gemCache: GemCache }) {
+}: Pick<ViewerProps, 'pieces' | 'centerMm' | 'metal' | 'centerGem' | 'quality' | 'debug' | 'onReady'> & { env: THREE.Texture; envCenter: THREE.Texture; gemCache: GemCache }) {
   const urls = useMemo(() => [...new Set(pieces.map((p) => p.url))], [pieces]);
   // Fichiers déjà chargés par `Preload` : aucun chargement ici, donc jamais de bague incomplète (EF-05).
   const gltfs = useGLTF(urls) as unknown as { scene: THREE.Group }[];
@@ -165,6 +168,15 @@ function Model({
     () => new THREE.MeshStandardMaterial({ color: '#ffffff', metalness: 1, roughness: 0.02, envMap: env, envMapIntensity: 1.25, flatShading: true }),
     [env],
   );
+
+  // Rendu simplifié d'une pierre centrale de couleur : le même miroir à facettes, teinté.
+  const centerFallback = useMemo(() => {
+    if (!centerGem) return gemFallback;
+    const m = gemFallback.clone();
+    m.color.set(centerGem.color);
+    return m;
+  }, [centerGem, gemFallback]);
+  useEffect(() => () => void (centerFallback !== gemFallback && centerFallback.dispose()), [centerFallback, gemFallback]);
 
   // Couleur du métal posée avant la première image (effet de mise en page). Un effet ordinaire passe après cette image quand le
   // montage de la bague occupe le fil principal : la bague s'ouvrait alors en métal blanc, puis prenait sa couleur (vu le 6/12).
@@ -237,7 +249,8 @@ function Model({
             <MeshRefractionMaterial
               envMap={m.gem === 'center' ? envCenter : env}
               bounces={m.gem === 'center' ? GEM.centerBounces : GEM.paveBounces}
-              ior={2.42}
+              ior={m.gem === 'center' && centerGem ? centerGem.ior : 2.42}
+              color={m.gem === 'center' && centerGem ? centerGem.color : '#ffffff'}
               fresnel={0.9}
               aberrationStrength={GEM.aberration}
               fastChroma
@@ -245,7 +258,7 @@ function Model({
             />
           </GemMesh>
         ) : (
-          <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={gemFallback} />
+          <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={m.gem === 'center' ? centerFallback : gemFallback} />
         ),
       )}
     </group>
@@ -477,6 +490,7 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
             pieces={shown}
             centerMm={props.centerMm}
             metal={props.metal}
+            centerGem={props.centerGem}
             quality={props.quality}
             debug={props.debug}
             onReady={props.onReady}

@@ -8,6 +8,7 @@ import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
 import { configuratorPath } from '@/lib/routes';
 import { LIBRARY_ENABLED } from '@/config/library';
+import { COLOR_STONES, isColorStone, type ColorStone } from '@/config/colorStones';
 import { assembleWorkshop } from '@/lib/configurator/assembly';
 import type { ConfigState, Locale, ModelDefinition } from '@/lib/configurator/schema';
 import {
@@ -161,6 +162,8 @@ export default function Configurator({
   const [quoteOpen, setQuoteOpen] = useState(false);
   /** Forme ou pierre non modélisées demandées par un bouton « sur demande » : pré-remplissent le message du devis. */
   const [request, setRequest] = useState<StoneRequest>({});
+  // Pierre de couleur montrée à la place du diamant central (aperçu d'une pierre sur demande) ; rien n'entre dans l'adresse.
+  const [colorStone, setColorStone] = useState<ColorStone | null>(null);
   /** Nombre de clics sur un bouton « sur demande » : seul ce geste fait défiler la page jusqu'au formulaire déjà ouvert. */
   const [requestCount, setRequestCount] = useState(0);
   /** Résultat du bouton « partager » : lien copié, ou lien affiché à copier à la main (presse-papiers refusé). */
@@ -257,7 +260,10 @@ export default function Configurator({
     `${t.metal}${t.colon}${metal.name[locale]}.`,
     `${t.stones}${t.colon}${stones.map(stoneLine).join(t.semicolon)}.`,
     `${t.origin}${t.colon}${t.origins[state.diamondOrigin]}.`,
-  ].join(' ');
+    colorStone ? t.colorPreview(t.requestStones[colorStone]) : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
   const onReady = useCallback(() => setReady(true), []);
   const lockQuality = useRef(false);
   const onQualityDrop = useCallback(() => {
@@ -331,6 +337,7 @@ export default function Configurator({
           <Viewer
             pieces={scene}
             metal={metal.render}
+            centerGem={colorStone ? COLOR_STONES[colorStone] : undefined}
             view={view}
             quality={quality}
             debug={debug}
@@ -529,8 +536,19 @@ export default function Configurator({
                 tag={t.onRequest}
                 enabled={quoteEnabled}
                 options={centerSlot.stonesOnRequest.map((stone) => ({ id: stone, label: t.requestStones[stone], icon: <GemIcon stone={stone} className={styles.requestIcon} /> }))}
-                onPick={(stone) => ask({ stone })}
+                onPick={(stone) => {
+                  setColorStone(isColorStone(stone) ? stone : null);
+                  ask({ stone });
+                }}
               />
+            )}
+            {colorStone && (
+              <p className={styles.note} data-testid="color-preview">
+                {t.colorPreview(t.requestStones[colorStone])}{' '}
+                <button type="button" className={styles.textButton} onClick={() => setColorStone(null)}>
+                  {t.colorPreviewReset}
+                </button>
+              </p>
             )}
           </Field>
         )}

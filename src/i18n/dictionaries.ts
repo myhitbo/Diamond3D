@@ -22,7 +22,9 @@ const fr = {
   navFaqShort: 'FAQ',
   otherShapesNote: 'Une autre forme demande une tête de sertissage dédiée, pas encore modélisée : l’aperçu 3D reste celui de la marquise. Choisissez une forme pour la demander à l’atelier dans votre devis.',
   otherStones: 'Autres pierres',
-  otherStonesNote: 'Ces pierres ne sont pas encore modélisées : l’aperçu 3D montre toujours un diamant. L’émeraude, le saphir et le rubis proposés ici sont naturels. Choisissez une pierre pour la demander à l’atelier dans votre devis.',
+  otherStonesNote: 'L’émeraude, le saphir et le rubis proposés ici sont naturels. Choisissez une pierre : la 3D la montre à la place de la pierre centrale, et elle est demandée à l’atelier dans votre devis.',
+  colorPreview: (stone: string) => `Aperçu 3D de la pierre centrale en ${stone.toLowerCase()} : couleur indicative, la pierre réelle se choisit avec l’atelier.`,
+  colorPreviewReset: 'Revoir en diamant',
   requestStones: { 'colored-diamond': 'Diamant de couleur', emerald: 'Émeraude', sapphire: 'Saphir', ruby: 'Rubis' },
   /** Message pré-rempli du devis (assemblé par `buildRequestMessage`). */
   requestMessage: {
@@ -247,7 +249,9 @@ const en: Dict = {
   navFaqShort: 'FAQ',
   otherShapesNote: 'Another shape needs a dedicated setting head, not yet modelled: the 3D preview keeps showing the marquise. Pick a shape to request it from the workshop in your quote.',
   otherStones: 'Other stones',
-  otherStonesNote: 'These stones are not modelled yet: the 3D preview always shows a diamond. The emerald, sapphire and ruby offered here are natural. Pick a stone to request it from the workshop in your quote.',
+  otherStonesNote: 'The emerald, sapphire and ruby offered here are natural. Pick a stone: the 3D shows it in place of the centre stone, and it is requested from the workshop in your quote.',
+  colorPreview: (stone: string) => `3D preview of the centre stone as ${stone.toLowerCase()}: colour is indicative; the actual stone is chosen with the workshop.`,
+  colorPreviewReset: 'Show as diamond again',
   requestStones: { 'colored-diamond': 'Coloured diamond', emerald: 'Emerald', sapphire: 'Sapphire', ruby: 'Ruby' },
   requestMessage: {
     shape: (shape: string) => `I would like this piece with a centre stone in this shape: ${shape}.`,
@@ -452,7 +456,9 @@ const he: Dict = {
   otherShapesNote: 'צורה אחרת דורשת ראש שיבוץ ייעודי שעדיין לא עוצב: התצוגה התלת־ממדית ממשיכה להציג את המרקיזה. בחרו צורה כדי לבקש אותה מהסדנה בהצעת המחיר.',
   // Traduction IA, à faire relire par un locuteur natif (comme le reste de la version hébraïque).
   otherStones: 'אבנים אחרות',
-  otherStonesNote: 'אבנים אלה עדיין לא עוצבו: התצוגה התלת־ממדית מציגה תמיד יהלום. האזמרגד, הספיר והאודם המוצעים כאן טבעיים. בחרו אבן כדי לבקש אותה מהסדנה בהצעת המחיר.',
+  otherStonesNote: 'האזמרגד, הספיר והאודם המוצעים כאן טבעיים. בחרו אבן: התצוגה התלת־ממדית מציגה אותה במקום האבן המרכזית, והיא תתבקש מהסדנה בהצעת המחיר.',
+  colorPreview: (stone: string) => `תצוגה תלת־ממדית של האבן המרכזית כ${stone}: הצבע להמחשה בלבד, האבן עצמה נבחרת עם הסדנה.`,
+  colorPreviewReset: 'חזרה ליהלום',
   requestStones: { 'colored-diamond': 'יהלום צבעוני', emerald: 'אזמרגד', sapphire: 'ספיר', ruby: 'אודם' },
   requestMessage: {
     shape: (shape: string) => `אני מעוניין/ת בתכשיט זה עם אבן מרכזית בצורה: ${shape}.`,

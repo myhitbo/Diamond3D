@@ -1,6 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
+import { COLOR_STONES, isColorStone, type ColorStone } from '@/config/colorStones';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react';
 import { listModels, getLibraryModel } from '@/models';
 import { METALS } from '@/config/metals';
@@ -117,6 +118,7 @@ export default function LibraryConfigurator({
   const [debug, setDebug] = useState(false);
   const [quoteOpen, setQuoteOpen] = useState(false);
   const [request, setRequest] = useState<{ shape?: string; stone?: string }>({});
+  const [colorStone, setColorStone] = useState<ColorStone | null>(null);
   const [requestCount, setRequestCount] = useState(0);
   const [shared, setShared] = useState<{ status: 'idle' | 'copied' | 'fallback'; link: string }>({ status: 'idle', link: '' });
   const [buttons, setButtons] = useState<ButtonStyle>(DEFAULT_BUTTON_STYLE);
@@ -322,6 +324,7 @@ export default function LibraryConfigurator({
             pieces={scene}
             centerMm={framing.centerMm}
             metal={metal.render}
+            centerGem={colorStone ? COLOR_STONES[colorStone] : undefined}
             view={view}
             quality={quality}
             debug={debug}
@@ -466,8 +469,19 @@ export default function LibraryConfigurator({
                 tag={t.onRequest}
                 enabled={quoteEnabled}
                 options={model.stonesOnRequest.map((stone) => ({ id: stone, label: t.requestStones[stone], icon: <GemIcon stone={stone} className={styles.requestIcon} /> }))}
-                onPick={(stone) => ask({ stone })}
+                onPick={(stone) => {
+                  setColorStone(isColorStone(stone) ? stone : null);
+                  ask({ stone });
+                }}
               />
+            )}
+            {colorStone && (
+              <p className={styles.note} data-testid="color-preview">
+                {t.colorPreview(t.requestStones[colorStone])}{' '}
+                <button type="button" className={styles.textButton} onClick={() => setColorStone(null)}>
+                  {t.colorPreviewReset}
+                </button>
+              </p>
             )}
           </div>
         )}

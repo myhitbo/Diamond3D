@@ -184,7 +184,9 @@
   display: block;
   width: 112%;
   margin-inline: -6%;
-  transform: translate3d(0, var(--parallax, 0px), 0);
+  /* En quittant le premier écran, la bague s'approche un peu (on va vers le gros plan de la section suivante). */
+  transform: translate3d(0, var(--parallax, 0px), 0) scale(calc(1 + var(--progress, 0) * 0.14));
+  transform-origin: 55% 30%;
   will-change: transform;
 }
 
@@ -193,8 +195,11 @@
   display: block;
   transform: perspective(1400px) rotateY(calc(var(--tilt-x, 0) * 7deg)) rotateX(calc(var(--tilt-y, 0) * -5deg));
   transition: transform 1.4s var(--ease-lux);
-  /* Apparition seule (2 s) : aucun mouvement sans fin, que la déclaration d'accessibilité exclut (WCAG 2.2.2). */
-  animation: appear 2s var(--ease-lux) 0.1s both;
+  /*
+   * Moment fort de la page : la vitrine s'allume. La bague sort du noir (luminosité), la lumière la traverse (.glint), puis les
+   * diamants s'allument un à un (.sparks). Une fois, à l'arrivée ; rien ne tourne sans fin (WCAG 2.2.2).
+   */
+  animation: ignite 2.6s var(--ease-soft) 0.15s both;
 }
 
 .heroFigure img {
@@ -205,10 +210,120 @@
   filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.6));
 }
 
-@keyframes appear {
-  from {
+@keyframes ignite {
+  0% {
     opacity: 0;
-    transform: perspective(1400px) translateY(40px) rotateX(14deg) scale(0.92);
+    transform: perspective(1400px) translateY(18px) scale(0.965);
+  }
+  25% {
+    opacity: 1;
+  }
+}
+
+/* La lumière est posée sur l'image seule : un filtre sur le calque entier isolerait l'éclat (.glint) de son fond. */
+.ringTilt img {
+  animation: ignite-soft 2.6s var(--ease-soft) 0.15s both;
+}
+
+/* Version douce (« réduire les animations ») : la lumière seule, sans déplacement. */
+@keyframes ignite-soft {
+  0% {
+    filter: brightness(0.05) saturate(0.25);
+  }
+  30% {
+    filter: brightness(0.2) saturate(0.4);
+  }
+  100% {
+    filter: none;
+  }
+}
+
+/*
+ * Éclats des diamants : une étoile fine à quatre branches s'allume sur chaque pierre, de la marquise vers le bas de l'anneau.
+ * Positions relevées sur le rendu (HERO_SPARKS). Fusion « screen » : de la lumière ajoutée, jamais une forme opaque.
+ */
+.sparks {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.sparks span {
+  position: absolute;
+  width: clamp(34px, 6vw, 92px);
+  aspect-ratio: 1;
+  /* Centré sur la pierre : le décalage fait partie de chaque transformation (la propriété `translate` seule était perdue). */
+  mix-blend-mode: screen;
+  background:
+    radial-gradient(circle, #fff 0 4%, rgba(255, 248, 228, 0.75) 9%, rgba(255, 236, 196, 0.22) 22%, transparent 42%),
+    linear-gradient(90deg, transparent 0 2%, rgba(255, 250, 238, 0.95) 50%, transparent 98% 100%) center / 100% 3px no-repeat,
+    linear-gradient(0deg, transparent 0 2%, rgba(255, 250, 238, 0.95) 50%, transparent 98% 100%) center / 3px 100% no-repeat;
+  filter: drop-shadow(0 0 6px rgba(255, 240, 205, 0.7));
+  opacity: 0;
+  transform: translate(-50%, -50%) scale(0) rotate(-30deg);
+  animation: spark 1.2s var(--ease-soft) calc(1.9s + var(--k, 0) * 0.17s) both;
+}
+
+/*
+ * Sur téléphone, la bague est sous le texte : la vitrine attend d'être à l'écran pour s'allumer (le script pose `data-revealed`).
+ * Sans script, tout se joue au chargement.
+ */
+:global(html[data-motion]) .heroFigure:not([data-revealed]) :is(.ringTilt, .ringTilt img, .halo, .glint, .sparks span) {
+  animation-play-state: paused;
+}
+
+/* Les grandes pierres un peu plus fortes que les petites : la marquise d'abord. */
+.sparks span:nth-child(-n + 3) {
+  width: clamp(48px, 8.5vw, 128px);
+}
+
+@keyframes spark {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(-30deg);
+  }
+  35% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.4) rotate(25deg);
+  }
+}
+
+@keyframes spark-soft {
+  0%,
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%);
+  }
+  40% {
+    opacity: 0.9;
+    transform: translate(-50%, -50%);
+  }
+}
+
+/* Au survol de la bague, les diamants scintillent de nouveau, plus vite. */
+/* Survol seulement avec une souris : sur un écran tactile, un toucher ne doit pas relancer l'effet. */
+@media (hover: hover) {
+  .heroFigure:hover .sparks span {
+    animation: spark-again 0.9s var(--ease-soft) calc(var(--k, 0) * 0.09s) both;
+  }
+}
+
+@keyframes spark-again {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0) rotate(-30deg);
+  }
+  40% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(0.9) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.3) rotate(25deg);
   }
 }
 
@@ -234,13 +349,19 @@
   mix-blend-mode: overlay;
 }
 
-.ringTilt .glint {
-  animation: glint 2.4s var(--ease-soft) 1.4s both;
+.heroFigure > .glint {
+  /* La bande s'éteint vers les bords : on voit passer de la lumière sur la bague, pas le cadre de l'image. */
+  -webkit-mask-image: radial-gradient(ellipse 46% 52% at 56% 42%, #000 35%, transparent 80%);
+  mask-image: radial-gradient(ellipse 46% 52% at 56% 42%, #000 35%, transparent 80%);
+  animation: glint 2.2s var(--ease-soft) 1.1s both;
 }
 
-.heroFigure:hover .glint,
-.gallery figure:hover .glint {
-  animation: glint 1.6s var(--ease-soft) both;
+/* Survol seulement avec une souris : sur un écran tactile, un toucher ne doit pas relancer l'effet. */
+@media (hover: hover) {
+  .heroFigure:hover .glint,
+  .gallery figure:hover .glint {
+    animation: glint 1.6s var(--ease-soft) both;
+  }
 }
 
 @keyframes glint {
@@ -256,15 +377,16 @@
   transform: scaleX(-1);
 }
 
-/* Halo : respire une fois avec l'arrivée de la bague. */
+/* Halo : le projecteur de la vitrine s'allume avec la bague, puis s'éteint un peu quand on quitte le premier écran. */
 .halo {
-  animation: halo-in 2.6s var(--ease-soft) both;
+  opacity: calc(1 - var(--progress, 0) * 0.7);
+  animation: halo-in 2.8s var(--ease-soft) 0.2s both;
 }
 
 @keyframes halo-in {
   from {
     opacity: 0;
-    transform: scale(0.7);
+    transform: scale(0.55);
   }
 }
 
@@ -658,8 +780,19 @@
 
 .gallery figure:hover {
   border-color: rgba(217, 192, 143, 0.6);
-  transform: translateY(-6px);
   box-shadow: 0 30px 60px -30px rgba(201, 169, 110, 0.35);
+}
+
+/* Quand la rangée arrive à l'écran, la lumière glisse d'une bague à l'autre, comme le projecteur d'une vitrine. */
+:global(html[data-motion]) .gallery[data-revealed] .glint {
+  animation: glint 1.5s var(--ease-soft) calc(0.5s + var(--i, 0) * 0.32s) both;
+}
+
+/* Survol seulement avec une souris : sur un écran tactile, un toucher ne doit pas relancer l'effet. */
+@media (hover: hover) {
+  :global(html[data-motion]) .gallery[data-revealed] figure:hover .glint {
+    animation: glint 1.4s var(--ease-soft) both;
+  }
 }
 
 .galleryRing {
@@ -745,6 +878,23 @@
   margin: 0;
   background: radial-gradient(ellipse 65% 55% at 50% 48%, #2a2216 0%, var(--noir) 75%);
   overflow: hidden;
+}
+
+.solitaire .glint {
+  inset: 6%;
+}
+
+/* Le solitaire s'allume à son arrivée à l'écran (luminosité, puis un passage de lumière). */
+:global(html[data-motion]) .solitaire img {
+  transition: filter 2.2s var(--ease-soft) 0.1s;
+}
+
+:global(html[data-motion]) .solitaire:not([data-revealed]) img {
+  filter: brightness(0.06) saturate(0.3);
+}
+
+:global(html[data-motion]) .solitaire[data-revealed] .glint {
+  animation: glint 2s var(--ease-soft) 1s both;
 }
 
 .solitaire img {
@@ -965,9 +1115,6 @@
     transform 0.9s var(--ease-lux);
 }
 
-.cards li:hover .cardNum {
-  transform: translateY(-6px);
-}
 
 .card {
   transition:
@@ -979,7 +1126,6 @@
 }
 
 .card:hover {
-  transform: translateY(-6px);
   box-shadow: 0 34px 60px -34px rgba(11, 10, 8, 0.55);
 }
 
@@ -1061,12 +1207,20 @@
   }
   .ringTilt {
     transform: none;
-    animation: fade-in 1.4s var(--ease-soft) both !important;
+  }
+  .ringTilt img {
+    animation: ignite-soft 2s var(--ease-soft) both !important;
+  }
+  .sparks span {
+    animation: spark-soft 1.2s var(--ease-soft) calc(1.6s + var(--k, 0) * 0.15s) both !important;
+  }
+  :global(html[data-motion]) .solitaire img {
+    transition: filter 1.6s var(--ease-soft) !important;
   }
   .halo {
     animation: fade-in 1.8s var(--ease-soft) both !important;
   }
-  .ringTilt .glint {
+  .heroFigure > .glint {
     animation: glint 2.4s var(--ease-soft) 1s both !important;
   }
   .ringDepth {

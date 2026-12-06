@@ -8,7 +8,8 @@ import { useEffect } from 'react';
  * - Apparition au défilement : un élément `data-reveal` (ou les enfants d'un `data-stagger`) est masqué tant qu'il n'est pas
  *   entré dans l'écran, puis découvert une fois (`data-revealed`). Jamais par l'opacité d'un texte : par découpe (`clip-path`) et
  *   léger glissement, pour que les contrôles de contraste lisent toujours la vraie couleur.
- * - Profondeur : un élément `data-parallax="0.12"` glisse plus lentement que la page (`--parallax`, en px) ; un élément
+ * - Profondeur : un élément `data-parallax="0.12"` glisse plus lentement que la page (`--parallax`, en px) et son parent reçoit
+ *   l'avancement de sa sortie de l'écran (`--progress`, de 0 à 1) ; un élément
  *   `data-tilt` s'incline de quelques degrés vers le pointeur (souris seulement, `--tilt-x`, `--tilt-y`).
  *
  * Tout part de `html[data-motion]`, posé ici après l'hydratation : sans JavaScript, la page reste entière et immobile ; avec « réduire les animations », version douce (`data-motion="soft"`). Ce qui est déjà à l'écran à ce moment est marqué découvert avant que le
@@ -31,7 +32,9 @@ export default function MotionRuntime() {
 
     const inView = (el: Element, margin = 0) => {
       const r = el.getBoundingClientRect();
-      return r.top < window.innerHeight * (1 - margin) && r.bottom > 0;
+      // Une image qui « s'allume » (`data-reveal="light"`) attend d'être assez à l'écran pour qu'on voie la lumière arriver.
+      const need = el.getAttribute('data-reveal') === 'light' ? Math.min(r.height, window.innerHeight) * 0.4 : 0;
+      return r.top < window.innerHeight * (1 - margin) - need && r.bottom > 0;
     };
 
     const prepare = (el: Element, initial: boolean) => {
@@ -99,6 +102,10 @@ export default function MotionRuntime() {
         // Décalage nul quand le centre de l'élément est au centre de l'écran.
         const offset = (r.top + r.height / 2 - vh / 2) * speed;
         el.style.setProperty('--parallax', `${offset.toFixed(1)}px`);
+        // Avancement de la sortie (0 tant que l'élément n'a pas passé le milieu de l'écran, 1 quand il le quitte), posé sur le
+        // parent pour que les éléments voisins (halo) le lisent aussi.
+        const progress = Math.min(1, Math.max(0, (vh / 2 - (r.top + r.height / 2)) / (vh * 0.6)));
+        el.parentElement?.style.setProperty('--progress', progress.toFixed(3));
       });
     };
     const schedule = () => {

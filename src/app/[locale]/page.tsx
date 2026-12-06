@@ -22,6 +22,21 @@ type Params = Promise<{ locale: string }>;
 const HERO = { src: '/images/rendus/ring-001-hero-cycles.webp', width: 1600, height: 1280 };
 const DETAIL = { src: '/images/rendus/ring-001-marquise-detail-cycles.webp', width: 1440, height: 1040 };
 const SOLITAIRE = { src: '/images/rendus/ring-001-solitaire-cycles.webp', width: 1200, height: 1200 };
+/**
+ * Éclats des diamants du premier écran : centre des pierres de `HERO`, en % de l'image (points les plus clairs et sans couleur
+ * de chaque pierre, relevés sur le rendu). À relever de nouveau si le rendu change.
+ */
+const HERO_SPARKS = [
+  { x: 57.1, y: 7.0 },
+  { x: 48.4, y: 7.5 },
+  { x: 58.1, y: 12.3 },
+  { x: 51.0, y: 21.7 },
+  { x: 55.2, y: 26.2 },
+  { x: 61.0, y: 34.1 },
+  { x: 62.3, y: 41.0 },
+  { x: 65.2, y: 50.4 },
+];
+
 const METAL_RENDERS: { metal: MetalId; src: string }[] = [
   { metal: 'yellow-gold-18k', src: '/images/rendus/ring-001-or-jaune-cycles.webp' },
   { metal: 'white-gold-18k', src: '/images/rendus/ring-001-or-blanc-cycles.webp' },
@@ -113,16 +128,22 @@ export default async function HomePage({ params }: { params: Params }) {
             </div>
             <p className={styles.badge}>{c.draft}</p>
           </div>
-          <figure className={styles.heroFigure}>
+          <figure className={styles.heroFigure} data-reveal="light">
             <span className={styles.halo} aria-hidden="true" />
             {/* Profondeur : la bague glisse moins vite que la page et s'incline vers la souris ; un éclat de lumière la traverse une
                 fois à l'arrivée, puis à chaque survol. */}
             <span className={styles.ringDepth} data-parallax="-0.08">
               <span className={styles.ringTilt} data-tilt>
                 <Image src={HERO.src} width={HERO.width} height={HERO.height} alt={c.image.alt} sizes="(max-width: 900px) 100vw, 55vw" priority />
-                <span className={styles.glint} aria-hidden="true" />
+                <span className={styles.sparks} aria-hidden="true">
+                  {HERO_SPARKS.map((p, i) => (
+                    <span key={i} style={{ left: `${p.x}%`, top: `${p.y}%`, '--k': i } as React.CSSProperties} />
+                  ))}
+                </span>
               </span>
             </span>
+            {/* L'éclat est hors des calques transformés : sa fusion doit voir le fond du premier écran, pas un calque transparent. */}
+            <span className={styles.glint} aria-hidden="true" />
           </figure>
           <ul className={styles.facts}>
             {c.heroFacts.map((f) => (
@@ -159,7 +180,7 @@ export default async function HomePage({ params }: { params: Params }) {
         {/* ---------- Un modèle, quatre métaux ---------- */}
         <section className={`${styles.metals} on-noir`} aria-labelledby="home-metals">
           <SectionTitle id="home-metals">{c.metalsTitle}</SectionTitle>
-          <p className={styles.metalsText} data-reveal="up">
+          <p className={styles.metalsText}>
             {c.metalsText}
           </p>
           <ul className={styles.gallery} data-stagger>
@@ -186,7 +207,7 @@ export default async function HomePage({ params }: { params: Params }) {
             <SectionTitle id="home-materials" align="start">
               {c.materialsTitle}
             </SectionTitle>
-            <dl className={styles.materials} data-stagger>
+            <dl className={styles.materials}>
               {c.materials.map((m) => (
                 <div key={m.term}>
                   <dt>{m.term}</dt>
@@ -195,8 +216,10 @@ export default async function HomePage({ params }: { params: Params }) {
               ))}
             </dl>
           </div>
-          <figure className={`${styles.solitaire} on-noir`} data-reveal="frame">
+          {/* Le solitaire s'allume quand il arrive à l'écran, comme la bague du premier écran. */}
+          <figure className={`${styles.solitaire} on-noir`} data-reveal="light">
             <Image src={SOLITAIRE.src} width={SOLITAIRE.width} height={SOLITAIRE.height} alt={c.solitaire.alt} sizes="(max-width: 1000px) 100vw, 50vw" />
+            <span className={styles.glint} aria-hidden="true" />
           </figure>
         </section>
 
@@ -211,7 +234,7 @@ export default async function HomePage({ params }: { params: Params }) {
         {/* ---------- Aussi sur le site ---------- */}
         <section className={styles.section} aria-labelledby="home-more">
           <SectionTitle id="home-more">{c.moreTitle}</SectionTitle>
-          <ul className={styles.cards} data-stagger>
+          <ul className={styles.cards}>
             {cards.map((x, i) => (
               <Card key={x.href} href={x.href} card={x.card} index={i + 1} />
             ))}

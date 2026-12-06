@@ -333,9 +333,32 @@ test.describe('lien partagé : la configuration dans l’adresse', () => {
       }
     });
     const serverCalls: string[] = [];
+    let pendingCalls = 0;
     page.on('request', (r) => {
-      if (r.url().includes('_rsc=')) serverCalls.push(r.url());
+      if (!r.url().includes('_rsc=')) return;
+      serverCalls.push(r.url());
+      pendingCalls += 1;
     });
+    const callDone = (r: { url(): string }) => {
+      if (r.url().includes('_rsc=')) pendingCalls -= 1;
+    };
+    page.on('requestfinished', callDone);
+    page.on('requestfailed', callDone);
+    /**
+     * Le routeur a fini : aucune demande en cours, et aucune nouvelle depuis une seconde. Après une mise à jour, il attend la
+     * réponse du serveur puis relance, en deux vagues, le préchargement des liens visibles (dont celui du configurateur) : avec
+     * un serveur lent, ces demandes partaient après le délai fixe de 1,5 s et le test les attribuait au choix du visiteur
+     * (échec « mobile » en intégration continue le 6/12/2026 ; reproduit en retardant la réponse de 1,4 s, même sans aucun clic).
+     * Au bout de 20 s, le test continue : c'est alors la vérification suivante qui tranche.
+     */
+    const routerQuiet = async () => {
+      const giveUp = Date.now() + 20_000;
+      for (let calm = 0, seen = serverCalls.length; calm < 10 && Date.now() < giveUp; ) {
+        await page.waitForTimeout(100);
+        if (pendingCalls <= 0 && serverCalls.length === seen) calm += 1;
+        else [calm, seen] = [0, serverCalls.length];
+      }
+    };
     const config = () => {
       const q = new globalThis.URL(page.url()).searchParams;
       return [q.get('metal'), q.get('composition'), q.get('origin'), q.get('stone-center')].join(' ');
@@ -346,6 +369,7 @@ test.describe('lien partagé : la configuration dans l’adresse', () => {
       test.skip(!exposed, 'Next n’expose pas son routeur dans cette version : la mise à jour ne peut pas être provoquée.');
       await page.evaluate(() => (window as unknown as { next: { router: { refresh: () => void } } }).next.router.refresh());
       await page.waitForTimeout(1500);
+      await routerQuiet();
     };
 
     // 1. Arrivée par un lien interne (navigation sans rechargement), avec le seul métal dans l'adresse.

@@ -185,7 +185,7 @@ Campagnes en alternance du 5/12 (ancien code `270c8a4`, nouveau code, deux fois 
 | Mobile, rendu simplifié | 8,32 s (8,28 à 8,52) | 8,05 s (7,69 à 8,13) | − 0,27 s |
 | Volume transféré (ordinateur / mobile) | 961 / 941 Ko | 962 / 942 Ko | + 1 Ko |
 
-**Image fixe dès l'ouverture de la page** [V] : la page servie porte la balise de l'image et un court script qui lit le métal dans l'adresse ; pour les adresses courantes, un en-tête `Link` fait précharger l'image dès la réponse du serveur (`src/lib/configurator/earlyPoster.ts`). Serveur local, 5 passes par adresse :
+**Image fixe dès l'ouverture de la page** [V] : la page servie porte la balise de l'image et un court script qui lit le métal dans l'adresse ; un en-tête `Link` fait précharger l'image dès la réponse du serveur (`src/lib/configurator/earlyPoster.ts`). Serveur local, 5 passes par adresse :
 
 | Instant où la bague est peinte [V] | Avant | Après |
 |---|---|---|

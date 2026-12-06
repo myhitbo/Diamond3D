@@ -54,10 +54,16 @@ test('styles « en diamant » : la racine le signale, chaque choix garde son nom
   await expect(bar).toContainText('Diamant brillant');
   await expect(page.getByRole('radio', { name: '14 carats 585 ‰' })).toBeVisible();
   // La pierre choisie a son cadre serti (calque `::after` visible) ; une pierre au repos ne l'a pas.
+  // Le clic tombe pendant la mise en place de la 3D : en rendu logiciel, elle occupe le navigateur par tâches de 0,3 à 1,2 s
+  // qui se suivent (2 s en tout sur la machine de développement, avec ou sans clic ; mesuré le 6/12/2026), et aucun relevé ne
+  // revient avant leur fin. Sur la machine de l'intégration continue, plus lente, le délai ordinaire de 5 s y passait : deux
+  // échecs « mobile » les 4 et 5/12/2026, avec pour dernière valeur reçue celle du deuxième relevé (0,85 puis 0,80, à mi-fondu).
   const opacity = (name: string | RegExp) => page.getByRole('radio', { name }).evaluate((el) => getComputedStyle(el, '::after').opacity);
+  const afterSetup = { timeout: 30_000 };
   await page.getByRole('radio', { name: '18 carats 750 ‰' }).click();
-  await expect.poll(() => opacity('18 carats 750 ‰')).toBe('1');
-  await expect.poll(() => opacity('14 carats 585 ‰')).toBe('0');
+  await expect(page.getByRole('radio', { name: '18 carats 750 ‰' })).toHaveAttribute('aria-checked', 'true', afterSetup);
+  await expect.poll(() => opacity('18 carats 750 ‰'), afterSetup).toBe('1');
+  await expect.poll(() => opacity('14 carats 585 ‰'), afterSetup).toBe('0');
   // Dix boutons sur un seul rang, sans défilement horizontal, chacun d'au moins 24 px de côté (WCAG 2.5.8).
   const boxes = await bar.getByRole('button').evaluateAll((els) => els.map((el) => el.getBoundingClientRect()).map((r) => ({ y: Math.round(r.y), w: r.width, h: r.height })));
   expect(new Set(boxes.map((b) => b.y)).size).toBe(1);

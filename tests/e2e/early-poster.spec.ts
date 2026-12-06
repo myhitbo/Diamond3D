@@ -5,8 +5,8 @@ import { expect, test, type Page } from '@playwright/test';
  *
  * La page du configurateur est écrite à la construction du site : le serveur ne voit pas le métal de l'adresse. La balise
  * de l'image est donc servie sans adresse, et quelques lignes de script écrites à sa suite la lui donnent pendant la lecture
- * du HTML, avant le JavaScript du site. Pour les adresses courantes, la réponse du serveur porte en plus un en-tête de
- * préchargement : le navigateur demande l'image sans attendre la feuille de style. Ces tests vérifient que l'image est là sans
+ * du HTML, avant le JavaScript du site. La réponse du serveur porte en plus un en-tête de préchargement : le navigateur
+ * demande l'image sans attendre la feuille de style. Ces tests vérifient que l'image est là sans
  * le JavaScript du site, toujours dans le métal du lien, qu'elle n'est demandée qu'une fois, et que React la garde telle
  * quelle en prenant la main.
  *
@@ -71,7 +71,9 @@ test.describe('dès la réponse du serveur', () => {
     ['adresse anglaise, solitaire marquise', '/en/configurator/ring-002?metal=white-gold-14k', '/images/affiches/ring-002-white-gold-14k.webp'],
     ['adresse en hébreu, solitaire cœur', '/he/configurator/ring-003', '/images/affiches/ring-003-yellow-gold-14k.webp'],
     ['autre composition : aucun en-tête', '/fr/configurateur/ring-001?composition=solitaire&metal=rose-gold-18k', null],
-    ['métal inconnu : aucun en-tête, le script de la page choisira', '/fr/configurateur/ring-001?metal=argent', null],
+    ['métal inconnu : ignoré comme par le site, image du métal par défaut', '/fr/configurateur/ring-001?metal=argent', '/images/affiches/ring-001-yellow-gold-14k.webp'],
+    ['métal en capitales : ignoré comme par le site', '/fr/configurateur/ring-001?metal=ROSE-GOLD-18K', '/images/affiches/ring-001-yellow-gold-14k.webp'],
+    ['composition inconnue : ignorée comme par le site', '/fr/configurateur/ring-001?composition=inconnue&metal=rose-gold-18k', '/images/affiches/ring-001-rose-gold-18k.webp'],
     ['autre page du site : aucun en-tête', '/fr/faq', null],
   ] as const) {
     test(`en-tête de préchargement, ${title}`, async ({ request }) => {

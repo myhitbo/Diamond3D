@@ -1,3 +1,5 @@
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 // Le routeur de Next lui-même : les règles d'en-tête sont jugées par le code qui les appliquera (version de Next épinglée).
 import { compileNonPath, matchHas } from 'next/dist/shared/lib/router/utils/prepare-destination';
@@ -125,22 +127,21 @@ describe('image fixe préchargée dès la réponse du serveur : jamais une autre
         ...m.stoneSlots.map((slot): [string, (string | null)[]] => [`${SLOT_PARAM}${slot.id}`, candidates(known[`${SLOT_PARAM}${slot.id}`])]),
       ];
       let withHeader = 0;
+      let withoutHeader = 0;
       for (const q of queries(axes)) {
         const params = new URLSearchParams(q);
+        // L'en-tête annonce l'image du configurateur, valeurs inconnues et vides comprises ; sans image, pas d'en-tête.
         const expected = posterPath(m, configFromParams(m, params));
-        // Valeur inconnue du métal ou d'un paramètre qui peut retirer l'image : aucune règle ne la prévoit, pas d'en-tête
-        // (le script de la page choisit alors l'image). Dans tous les autres cas, l'en-tête annonce l'image du configurateur.
-        const unknown = ['metal', ...table.k.map(([name]) => name)].some((name) => {
-          const v = params.get(name);
-          return v !== null && v !== '' && !known[name].includes(v);
-        });
         for (const source of sources) {
           const got = preloaded(rules, source, params);
-          if (got !== (unknown ? null : expected)) expect(got, `${source}?${params}`).toBe(unknown ? null : expected);
-          if (got !== null) withHeader += 1;
+          if (got !== expected) expect(got, `${source}?${params}`).toBe(expected);
+          if (got === null) withoutHeader += 1;
+          else withHeader += 1;
         }
       }
       expect(withHeader).toBeGreaterThan(20);
+      // Des adresses sans en-tête n'existent que pour un modèle qui a une autre composition ou une autre pierre à proposer.
+      expect(withoutHeader > 0).toBe(table.k.length > 0);
     });
 
     it(`${m.id} : adresse nue, chaque métal seul et lien de partage complet ont leur en-tête`, () => {
@@ -153,6 +154,15 @@ describe('image fixe préchargée dès la réponse du serveur : jamais une autre
           // Paramètres sans rapport avec la configuration : ils ne changent rien.
           expect(preloaded(rules, source, new URLSearchParams({ debug: '1', metal, boutons: '7', devis: '1' }))).toBe(image);
         }
+      }
+    });
+
+    it(`${m.id} : métal inconnu, vide ou écrit en capitales : image du métal par défaut, comme le site`, () => {
+      const standard = `/images/affiches/${m.id}-${m.metals.default}.webp`;
+      for (const metal of ['argent', '', m.metals.options.at(-1)!.toUpperCase(), `x${m.metals.options[0]}x`]) {
+        const params = new URLSearchParams({ metal });
+        expect(posterPath(m, configFromParams(m, params)), metal).toBe(standard);
+        for (const source of sources) expect(preloaded(rules, source, params), metal).toBe(standard);
       }
     });
 
@@ -170,11 +180,37 @@ describe('image fixe préchargée dès la réponse du serveur : jamais une autre
       const params = new URLSearchParams(`metal=${first}&metal=${last}`);
       expect(posterPath(m, configFromParams(m, params))).toBe(`/images/affiches/${m.id}-${first}.webp`);
       expect(preloaded(rules, sources[0], params)).toBe(`/images/affiches/${m.id}-${last}.webp`);
+      // Même écart pour un paramètre qui retire l'image : le site lit la première valeur (autre composition, pas d'image),
+      // le routeur la dernière (composition par défaut, image annoncée et téléchargée pour rien).
+      for (const [name, others] of table.k) {
+        const standard = name === 'composition' ? m.defaultComposition : m.stoneSlots.find((slot) => `${SLOT_PARAM}${slot.id}` === name)!.defaultVariant;
+        const repeated = new URLSearchParams(`${name}=${others[0]}&${name}=${standard}`);
+        expect(posterPath(m, configFromParams(m, repeated))).toBeNull();
+        expect(preloaded(rules, sources[0], repeated)).toBe(`/images/affiches/${m.id}-${m.metals.default}.webp`);
+      }
     });
 
     it(`${m.id} : les règles portent sur les adresses publiques du configurateur, et sur elles seules`, () => {
       expect([...new Set(rules.map((r) => r.source))].sort()).toEqual([...sources].sort());
       for (const r of rules) expect(r.headers).toHaveLength(1);
+      // Une règle par métal et une pour le métal par défaut, par adresse.
+      expect(rules).toHaveLength(sources.length * (m.metals.options.length + 1));
+    });
+
+    it(`${m.id} : aucune règle ne peut annoncer une image qui n'existe pas`, () => {
+      // L'adresse de l'image est écrite en toutes lettres dans chaque règle : rien n'y est recopié depuis l'adresse de la page
+      // (ni « :nom » ni « $nom »). Un routeur qui lit les valeurs autrement que Next (Vercel ne distingue pas majuscules et
+      // minuscules, vu en ligne le 6/12/2026) peut se tromper de métal, jamais annoncer un fichier absent.
+      const images = new Set(m.metals.options.map((id) => `/images/affiches/${m.id}-${id}.webp`));
+      for (const r of rules) {
+        const value = r.headers[0].value;
+        const link = /^<([^>:$()]+)>; rel=preload; as=image; fetchpriority=high$/.exec(value);
+        expect(link, value).not.toBeNull();
+        expect(images.has(link![1]), value).toBe(true);
+        expect(existsSync(join(process.cwd(), 'public', link![1])), link![1]).toBe(true);
+      }
+      // Chaque image du modèle est annoncée par une règle au moins.
+      expect(new Set(rules.map((r) => /^<([^>]+)>/.exec(r.headers[0].value)![1]))).toEqual(images);
     });
   }
 });

@@ -14,10 +14,10 @@ import type { ModelDefinition } from './schema';
  *    lignes de script qui lisent les paramètres et lui donnent l'adresse de l'image du métal demandé. Ce script s'exécute
  *    pendant la lecture du HTML, avant le téléchargement du JavaScript du site ; le navigateur le fait attendre la feuille de
  *    style.
- * 2. L'en-tête de préchargement (`earlyPosterHeaderRules`, branché dans `next.config.ts`). Pour les adresses les plus
- *    courantes, la réponse du serveur porte un en-tête `Link: <image>; rel=preload` : le navigateur demande l'image en même
- *    temps que la feuille de style, sans attendre le script. Le routeur choisit l'en-tête d'après les paramètres, sans exécuter
- *    de code ; une adresse qu'aucune règle ne prévoit n'a pas d'en-tête, et le script suffit.
+ * 2. L'en-tête de préchargement (`earlyPosterHeaderRules`, branché dans `next.config.ts`). La réponse du serveur porte un
+ *    en-tête `Link: <image>; rel=preload` : le navigateur demande l'image en même temps que la feuille de style, sans
+ *    attendre le script. Le routeur choisit l'en-tête d'après les paramètres, sans exécuter de code, par les mêmes
+ *    comparaisons que le script ; sans en-tête (autre composition), il n'y a pas d'image.
  *
  * Aucune image pour une autre composition ou une autre pierre (il n'en existe pas). Le script ne lit que l'adresse de la
  * page, n'écrit rien (ni cookie ni stockage) et n'appelle aucun autre domaine.
@@ -95,37 +95,42 @@ function plainId(id: string): string {
   return id;
 }
 
+/** « L'une de ces valeurs », pour le routeur : il encadre l'expression de « ^ » et « $ », d'où le groupe. */
+const oneOf = (ids: string[]) => `(?:${ids.map(plainId).join('|')})`;
+
 /**
  * Règles d'en-tête qui font précharger l'image fixe dès la réponse du serveur, pour les adresses `sources` d'un modèle.
  *
- * Une règle ne s'applique que si la configuration de l'adresse a bien une image : chaque paramètre qui peut la retirer
- * (composition, pierre) est absent ou porte sa valeur par défaut. Le métal est absent (image du métal par défaut) ou l'un des
- * métaux du modèle (son image, par le groupe nommé `metal`). Les règles s'excluent : une adresse en déclenche une au plus.
- * Toute autre adresse (valeur inconnue, autre composition) n'a pas d'en-tête : rien n'est préchargé à tort.
+ * Elles font les mêmes comparaisons que le script de la page. Aucune règle ne s'applique quand un paramètre qui peut retirer
+ * l'image (composition, pierre) porte une de ses autres valeurs connues : il n'y a pas d'image. Sinon, une règle par métal du
+ * modèle annonce l'image de ce métal, et une dernière celle du métal par défaut quand le métal est absent, vide ou non
+ * proposé. Les règles s'excluent : une adresse en déclenche une au plus.
+ *
+ * L'adresse de l'image est écrite en toutes lettres dans chaque règle : rien n'est recopié depuis l'adresse de la page, donc
+ * aucune règle ne peut annoncer une image qui n'existe pas. (Première version, du 5/12/2026 : une seule règle recopiait le
+ * métal lu dans l'adresse. Vercel compare ces valeurs sans distinguer majuscules et minuscules : `?metal=ROSE-GOLD-18K`
+ * faisait demander `…-ROSE-GOLD-18K.webp`, qui n'existe pas. Vu sur le site en ligne le 6/12/2026.)
  *
  * L'en-tête n'accompagne que la page elle-même. Le routeur de Next redemande ces adresses en arrière-plan (en-tête de requête
  * `RSC`), entre autres pour préparer les liens visibles de toutes les pages du site : ces réponses n'ont pas l'en-tête, pour
  * qu'aucun navigateur ne précharge l'image d'une page que le visiteur n'a pas ouverte.
  *
- * Seul écart connu avec le site : un paramètre répété (`?metal=a&metal=b`, que le site n'écrit jamais). Le routeur lit le
- * dernier, le site le premier : l'image préchargée ne sert pas, celle du site est demandée ensuite par le script.
+ * Écarts connus avec le site, pour des adresses qu'il n'écrit jamais ; l'image affichée reste toujours celle du site, celle
+ * de l'en-tête est seulement téléchargée pour rien :
+ * - un paramètre répété (`?metal=a&metal=b`) : le routeur lit le dernier, le site le premier ;
+ * - sur Vercel, un métal écrit dans une autre casse (`?metal=ROSE-GOLD-18K`) : le routeur de Vercel le reconnaît, le site non
+ *   (il montre le métal par défaut).
  */
 export function earlyPosterHeaderRules(model: ModelDefinition, sources: string[]): EarlyPosterHeaderRule[] {
   const { b, m, d } = earlyPosterTable(model);
-  const params = posterParams(model);
-  const link = (metal: string) => ({ key: 'Link' as const, value: `<${b}${metal}.webp>; rel=preload; as=image; fetchpriority=high` });
-  const anyMetal: RouteCondition = { type: 'query', key: 'metal', value: `(?<metal>${m.map(plainId).join('|')})` };
-  const noMetal: RouteCondition = { type: 'query', key: 'metal' };
+  const link = (metal: string) => ({ key: 'Link' as const, value: `<${b}${plainId(metal)}.webp>; rel=preload; as=image; fetchpriority=high` });
+  // Une autre composition, une autre pierre : pas d'image. Une valeur inconnue est ignorée, comme par le site.
+  const noPoster = posterParams(model).map((p): RouteCondition => ({ type: 'query', key: p.name, value: oneOf(p.others) }));
   const background: RouteCondition = { type: 'header', key: 'rsc' };
   const rules: EarlyPosterHeaderRule[] = [];
   for (const source of sources) {
-    // Chaque paramètre qui peut retirer l'image : absent, ou présent avec sa valeur par défaut (toutes les combinaisons).
-    for (let mask = 0; mask < 1 << params.length; mask++) {
-      const present = params.filter((_, i) => mask & (1 << i)).map((p): RouteCondition => ({ type: 'query', key: p.name, value: plainId(p.standard) }));
-      const absent = params.filter((_, i) => !(mask & (1 << i))).map((p): RouteCondition => ({ type: 'query', key: p.name }));
-      rules.push({ source, ...(present.length ? { has: present } : {}), missing: [...absent, noMetal, background], headers: [link(plainId(d))] });
-      rules.push({ source, has: [...present, anyMetal], missing: [...absent, background], headers: [link(':metal')] });
-    }
+    for (const metal of m) rules.push({ source, has: [{ type: 'query', key: 'metal', value: plainId(metal) }], missing: [...noPoster, background], headers: [link(metal)] });
+    rules.push({ source, missing: [{ type: 'query', key: 'metal', value: oneOf(m) }, ...noPoster, background], headers: [link(d)] });
   }
   return rules;
 }

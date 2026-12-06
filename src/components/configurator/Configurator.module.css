@@ -20,6 +20,12 @@
   touch-action: none;
 }
 
+/* Cadre de la 3D et de l'image fixe : toute la scène sur ordinateur. */
+.frame {
+  position: absolute;
+  inset: 0;
+}
+
 /* Image fixe de la scène (même cadrage que la vue 3/4) : un carré de la hauteur de la scène, centré, comme le champ vertical de
    la caméra ; la scène rogne les côtés quand elle est plus étroite que haute, comme la 3D. */
 .poster {
@@ -155,7 +161,7 @@
 /* Sur l'image fixe : l'indicateur passe en haut de la scène, au-dessus de la bague. Second sélecteur : dès le HTML servi,
    quand le script de la page a donné son adresse à l'image, avant que React ne le sache. */
 .loader[data-over-poster='true'],
-.poster[src] ~ .loader {
+.frame:has(> .poster[src]) ~ .loader {
   justify-content: flex-start;
   padding-top: 28px;
 }
@@ -1916,6 +1922,14 @@
   .stageBar {
     padding-bottom: 12px;
     gap: 6px;
+  }
+
+  /* La bague est cadrée au-dessus des boutons de vue (3/4, Dessus, Profil, Face) : sur iPhone, ils cachaient le bas de
+     l'anneau (retour du 6/12). L'image fixe suit le cadre, la 3D la recouvre toujours exactement. */
+  .frame {
+    bottom: 72px;
+    /* Le bas du cadre (lumière au sol) se fond dans l'écrin au lieu de s'arrêter net. */
+    mask-image: linear-gradient(to bottom, #000 80%, transparent);
   }
 
   .hint {

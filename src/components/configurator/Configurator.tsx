@@ -297,6 +297,8 @@ export default function Configurator({
   return (
     <div className={compare ? `${styles.shell} ${styles.withStyleBar}` : styles.shell} data-buttons={buttons} data-gem={gemAttribute(buttons)}>
       <section className={styles.stage} aria-label={model.name[locale]}>
+        {/* Cadre de la 3D et de l'image fixe : sur téléphone, il s'arrête au-dessus des boutons de vue, qui ne cachent plus la bague. */}
+        <div className={styles.frame}>
         {/* Placée avant la scène 3D, donc dessous : la première image 3D la recouvre exactement (même cadrage, même éclairage),
             puis elle est retirée. Son adresse dépend du métal de l'adresse de la page, que le serveur ne voit pas : la balise
             est servie sans adresse, et le script qui la suit la lui donne pendant la lecture du HTML, avant le JavaScript du
@@ -350,6 +352,7 @@ export default function Configurator({
             )}
           />
         ) : null}
+        </div>
         {webgl && (
           <>
             <p id="viewer-description" className="visually-hidden" aria-live="polite" aria-atomic="true">

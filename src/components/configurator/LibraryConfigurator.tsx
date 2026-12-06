@@ -298,6 +298,8 @@ export default function LibraryConfigurator({
   return (
     <div className={styles.shell} data-buttons={buttons} data-gem={gemAttribute(buttons)} data-family="library">
       <section className={styles.stage} aria-label={model.name[locale]}>
+        {/* Cadre de la 3D et de l'image fixe : sur téléphone, il s'arrête au-dessus des boutons de vue, qui ne cachent plus la bague. */}
+        <div className={styles.frame}>
         {poster && (
           // eslint-disable-next-line @next/next/no-img-element -- image déjà optimisée, servie telle quelle
           <img
@@ -344,6 +346,7 @@ export default function LibraryConfigurator({
             )}
           />
         ) : null}
+        </div>
         {webgl && (
           <>
             <p id="viewer-description" className="visually-hidden" aria-live="polite" aria-atomic="true">

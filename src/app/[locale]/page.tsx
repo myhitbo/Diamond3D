@@ -64,8 +64,8 @@ function Card({ href, card, index }: { href: string; card: HomeCard; index: numb
 function SectionTitle({ id, children, align = 'center' }: { id: string; children: React.ReactNode; align?: 'center' | 'start' }) {
   return (
     <div className={align === 'start' ? `${styles.sectionHead} ${styles.sectionHeadStart}` : styles.sectionHead}>
-      <span className={styles.ornament} aria-hidden="true" />
-      <h2 id={id} className={styles.h2}>
+      <span className={styles.ornament} aria-hidden="true" data-reveal="line" />
+      <h2 id={id} className={styles.h2} data-reveal="up">
         {children}
       </h2>
     </div>
@@ -113,7 +113,14 @@ export default async function HomePage({ params }: { params: Params }) {
           </div>
           <figure className={styles.heroFigure}>
             <span className={styles.halo} aria-hidden="true" />
-            <Image src={HERO.src} width={HERO.width} height={HERO.height} alt={c.image.alt} sizes="(max-width: 900px) 100vw, 55vw" priority />
+            {/* Profondeur : la bague glisse moins vite que la page et s'incline vers la souris ; un éclat de lumière la traverse une
+                fois à l'arrivée, puis à chaque survol. */}
+            <span className={styles.ringDepth} data-parallax="-0.08">
+              <span className={styles.ringTilt} data-tilt>
+                <Image src={HERO.src} width={HERO.width} height={HERO.height} alt={c.image.alt} sizes="(max-width: 900px) 100vw, 55vw" priority />
+                <span className={styles.glint} aria-hidden="true" />
+              </span>
+            </span>
             <figcaption>{c.image.caption}</figcaption>
           </figure>
           <ul className={styles.facts}>
@@ -125,7 +132,7 @@ export default async function HomePage({ params }: { params: Params }) {
 
         {/* ---------- Comment nous travaillons : gros plan à gauche, étapes à droite ---------- */}
         <section className={styles.method} aria-labelledby="home-points">
-          <figure className={`${styles.detail} on-noir`}>
+          <figure className={`${styles.detail} on-noir`} data-reveal="frame">
             <Image src={DETAIL.src} width={DETAIL.width} height={DETAIL.height} alt={c.detail.alt} sizes="(max-width: 1000px) 100vw, 50vw" />
             <figcaption>{c.detail.caption}</figcaption>
           </figure>
@@ -133,7 +140,7 @@ export default async function HomePage({ params }: { params: Params }) {
             <SectionTitle id="home-points" align="start">
               {c.pointsTitle}
             </SectionTitle>
-            <ol className={styles.points}>
+            <ol className={styles.points} data-stagger>
               {c.points.map((p, i) => (
                 <li key={p.title}>
                   <span className={styles.num} aria-hidden="true">
@@ -152,14 +159,19 @@ export default async function HomePage({ params }: { params: Params }) {
         {/* ---------- Un modèle, quatre métaux ---------- */}
         <section className={`${styles.metals} on-noir`} aria-labelledby="home-metals">
           <SectionTitle id="home-metals">{c.metalsTitle}</SectionTitle>
-          <p className={styles.metalsText}>{c.metalsText}</p>
-          <ul className={styles.gallery}>
+          <p className={styles.metalsText} data-reveal="up">
+            {c.metalsText}
+          </p>
+          <ul className={styles.gallery} data-stagger>
             {METAL_RENDERS.map(({ metal, src }) => {
               const name = METALS[metal].name[locale];
               return (
                 <li key={metal}>
                   <figure>
-                    <Image src={src} width={900} height={1125} alt={`${c.setName}, ${name}`} sizes="(max-width: 820px) 50vw, 25vw" />
+                    <span className={styles.galleryRing}>
+                      <Image src={src} width={900} height={1125} alt={`${c.setName}, ${name}`} sizes="(max-width: 820px) 50vw, 25vw" />
+                      <span className={styles.glint} aria-hidden="true" />
+                    </span>
                     <figcaption>{name}</figcaption>
                   </figure>
                 </li>
@@ -174,7 +186,7 @@ export default async function HomePage({ params }: { params: Params }) {
             <SectionTitle id="home-materials" align="start">
               {c.materialsTitle}
             </SectionTitle>
-            <dl className={styles.materials}>
+            <dl className={styles.materials} data-stagger>
               {c.materials.map((m) => (
                 <div key={m.term}>
                   <dt>{m.term}</dt>
@@ -183,7 +195,7 @@ export default async function HomePage({ params }: { params: Params }) {
               ))}
             </dl>
           </div>
-          <figure className={`${styles.solitaire} on-noir`}>
+          <figure className={`${styles.solitaire} on-noir`} data-reveal="frame">
             <Image src={SOLITAIRE.src} width={SOLITAIRE.width} height={SOLITAIRE.height} alt={c.solitaire.alt} sizes="(max-width: 1000px) 100vw, 50vw" />
             <figcaption>{c.solitaire.caption}</figcaption>
           </figure>
@@ -191,14 +203,16 @@ export default async function HomePage({ params }: { params: Params }) {
 
         {/* ---------- Fabrication en images : une intention, pas un engagement ---------- */}
         <div className={`${styles.quote} on-noir`}>
-          <span className={styles.ornament} aria-hidden="true" />
-          <p className="foil">{c.making}</p>
+          <span className={styles.ornament} aria-hidden="true" data-reveal="line" />
+          <p className="foil" data-reveal="up">
+            {c.making}
+          </p>
         </div>
 
         {/* ---------- Aussi sur le site ---------- */}
         <section className={styles.section} aria-labelledby="home-more">
           <SectionTitle id="home-more">{c.moreTitle}</SectionTitle>
-          <ul className={styles.cards}>
+          <ul className={styles.cards} data-stagger>
             {cards.map((x, i) => (
               <Card key={x.href} href={x.href} card={x.card} index={i + 1} />
             ))}
@@ -207,7 +221,7 @@ export default async function HomePage({ params }: { params: Params }) {
 
         {/* ---------- Appel final ---------- */}
         <section className={`${styles.final} on-noir`} aria-labelledby="home-final">
-          <h2 id="home-final" className={`${styles.finalTitle} foil`}>
+          <h2 id="home-final" className={`${styles.finalTitle} foil`} data-reveal="up">
             {c.finalTitle}
           </h2>
           <Link href={configuratorPath(locale)} className={styles.cta}>

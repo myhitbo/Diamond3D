@@ -1,12 +1,14 @@
 import type { Metadata, Viewport } from 'next';
 import { SpeedInsights } from '@vercel/speed-insights/next';
 import { Assistant, Bodoni_Moda, Frank_Ruhl_Libre, Jost } from 'next/font/google';
+import MotionRuntime from '@/components/site/MotionRuntime';
 import SiteFooter from '@/components/site/SiteFooter';
 import { DIRECTION } from '@/i18n/dictionaries';
 import { LOCALES } from '@/lib/configurator/schema';
 import { siteMetadata } from '@/lib/metadata';
 import { localeOrDefault } from '@/lib/routes';
 import '../globals.css';
+import '../motion.css';
 
 // Titres : Didone à fort contraste (axe de taille optique : déliés plus fins dans les grands titres).
 const display = Bodoni_Moda({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-bodoni', display: 'swap' });
@@ -49,6 +51,7 @@ export default async function LocaleLayout({ children, params }: { children: Rea
       <body>
         {children}
         <SiteFooter locale={locale} />
+        <MotionRuntime />
         {/* Web Vitals réels (LCP, INP, CLS) remontés à Vercel. Seulement sur Vercel (VERCEL=1 au build) :
             ailleurs, son script n'existe pas (404). */}
         {process.env.VERCEL && <SpeedInsights />}

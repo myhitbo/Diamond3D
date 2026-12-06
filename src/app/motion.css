@@ -1,0 +1,155 @@
+/*
+ * Mouvement du site (moteur : `src/components/site/MotionRuntime.tsx`, transition de page : `src/app/[locale]/template.tsx`).
+ *
+ * Règles :
+ * - un mouvement accompagne une action (arrivée sur la page, défilement, survol) et s'arrête de lui-même : rien ne tourne sans
+ *   fin (WCAG 2.2.2) ;
+ * - un texte est découvert par découpe et glissement, jamais par son opacité (les contrôles de contraste la liraient à mi-course) ;
+ * - les masques n'existent que sous `html[data-motion]`, posé par le script : sans lui, la page est entière ;
+ * - « réduire les animations » : globals.css coupe animations et transitions, et le script ne pose pas `data-motion`.
+ */
+:root {
+  /* Courbes « joaillerie » : départ franc, arrivée très lente. */
+  --ease-lux: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-soft: cubic-bezier(0.22, 0.61, 0.36, 1);
+}
+
+/* ---------- Apparition au défilement ---------- */
+html[data-motion] [data-reveal],
+html[data-motion] [data-stagger] > * {
+  transition:
+    clip-path 1.3s var(--ease-lux),
+    transform 1.3s var(--ease-lux);
+  transition-delay: calc(var(--i, 0) * 110ms);
+}
+
+/* Texte, bloc : rideau qui s'ouvre vers le bas pendant que le bloc remonte. */
+html[data-motion] [data-reveal='']:not([data-revealed]),
+html[data-motion] [data-reveal='up']:not([data-revealed]),
+html[data-motion] [data-stagger]:not([data-revealed]) > * {
+  clip-path: inset(0 0 100% 0);
+  transform: translateY(36px);
+}
+
+/* Image : la fenêtre s'ouvre depuis le centre et l'image se pose (découpe seule : la légende est du texte). */
+html[data-motion] [data-reveal='frame'] {
+  transition-duration: 1.6s;
+}
+
+html[data-motion] [data-reveal='frame']:not([data-revealed]) {
+  clip-path: inset(46% 50% 46% 50%);
+}
+
+html[data-motion] [data-reveal='frame'] img {
+  transition: transform 2.2s var(--ease-lux);
+}
+
+html[data-motion] [data-reveal='frame']:not([data-revealed]) img {
+  transform: scale(1.14);
+}
+
+/* Filet : se dessine depuis son centre (ou son début). */
+html[data-motion] [data-reveal='line'] {
+  transition-duration: 1.6s;
+}
+
+html[data-motion] [data-reveal='line']:not([data-revealed]) {
+  clip-path: inset(0 50% 0 50%);
+}
+
+/* ---------- Transition entre les pages ---------- */
+.page-veil {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  pointer-events: none;
+  background: var(--noir);
+  animation: veil-lift 0.75s var(--ease-soft) forwards;
+}
+
+/* Filet d'or qui traverse le voile. */
+.page-veil::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  inset-inline: 0;
+  height: 1px;
+  background: var(--foil-line);
+  transform-origin: center;
+  animation: veil-line 0.75s var(--ease-lux) forwards;
+}
+
+@keyframes veil-lift {
+  0% {
+    opacity: 1;
+  }
+  35% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes veil-line {
+  0% {
+    transform: scaleX(0);
+  }
+  60% {
+    transform: scaleX(1);
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-veil {
+    display: none;
+  }
+}
+
+/* ---------- Micro-interactions communes ---------- */
+/* Menu de l'en-tête : un filet d'or naît sous le lien survolé, depuis son centre. */
+.site-nav a,
+.menu-panel a {
+  background: linear-gradient(var(--champagne), var(--champagne)) no-repeat 50% 100% / 0 1px;
+  transition:
+    color 0.3s ease,
+    border-color 0.3s ease,
+    background-size 0.45s var(--ease-lux);
+}
+
+.site-nav a:hover,
+.menu-panel a:hover {
+  background-size: 100% 1px;
+}
+
+.site-nav a[aria-current='page'],
+.menu-panel a[aria-current='page'] {
+  background-size: 0 1px;
+}
+
+/* Pied de page : même filet. */
+.site-footer nav a {
+  background: linear-gradient(var(--champagne), var(--champagne)) no-repeat 50% 100% / 0 1px;
+  transition:
+    color 0.3s ease,
+    background-size 0.45s var(--ease-lux);
+}
+
+.site-footer nav a:hover {
+  background-size: 100% 1px;
+}
+
+/* Monogramme : un quart de tour de lumière au survol du nom. */
+.wordmark .monogram {
+  transition: transform 0.9s var(--ease-lux), filter 0.9s var(--ease-lux);
+}
+
+.wordmark:hover .monogram {
+  transform: rotate(-8deg) scale(1.06);
+  filter: brightness(1.18);
+}

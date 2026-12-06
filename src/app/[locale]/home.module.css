@@ -179,21 +179,184 @@
   z-index: -1;
 }
 
-.heroFigure img {
+/* Bague du premier écran : trois calques. Profondeur (défilement), inclinaison (souris), image et éclat. */
+.ringDepth {
   display: block;
   width: 112%;
+  margin-inline: -6%;
+  transform: translate3d(0, var(--parallax, 0px), 0);
+  will-change: transform;
+}
+
+.ringTilt {
+  position: relative;
+  display: block;
+  transform: perspective(1400px) rotateY(calc(var(--tilt-x, 0) * 7deg)) rotateX(calc(var(--tilt-y, 0) * -5deg));
+  transition: transform 1.4s var(--ease-lux);
+  /* Apparition seule (2 s) : aucun mouvement sans fin, que la déclaration d'accessibilité exclut (WCAG 2.2.2). */
+  animation: appear 2s var(--ease-lux) 0.1s both;
+}
+
+.heroFigure img {
+  display: block;
+  width: 100%;
   max-width: none;
   height: auto;
-  margin-inline: -6%;
   filter: drop-shadow(0 40px 60px rgba(0, 0, 0, 0.6));
-  /* Apparition seule (1,6 s) : aucun mouvement sans fin, que la déclaration d'accessibilité exclut (WCAG 2.2.2). */
-  animation: appear 1.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @keyframes appear {
   from {
     opacity: 0;
-    transform: translateY(24px) scale(0.96);
+    transform: perspective(1400px) translateY(40px) rotateX(14deg) scale(0.92);
+  }
+}
+
+/*
+ * Éclat : une bande de lumière traverse la bague. Fusion « color-dodge » : elle n'éclaire que ce qui est déjà clair (métal,
+ * pierres) et laisse le noir du fond presque intact ; aucune image en plus à télécharger. Une fois à l'arrivée, puis au survol.
+ */
+.glint {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(
+    105deg,
+    transparent 38%,
+    rgba(255, 244, 214, 0.08) 44%,
+    rgba(255, 248, 230, 0.55) 50%,
+    rgba(255, 244, 214, 0.08) 56%,
+    transparent 62%
+  );
+  background-size: 260% 100%;
+  background-position: 130% 0;
+  background-repeat: no-repeat;
+  mix-blend-mode: color-dodge;
+}
+
+.ringTilt .glint {
+  animation: glint 2.4s var(--ease-soft) 1.4s both;
+}
+
+.heroFigure:hover .glint,
+.gallery figure:hover .glint {
+  animation: glint 1.6s var(--ease-soft) both;
+}
+
+@keyframes glint {
+  from {
+    background-position: 130% 0;
+  }
+  to {
+    background-position: -30% 0;
+  }
+}
+
+:global(html[dir='rtl']) .glint {
+  transform: scaleX(-1);
+}
+
+/* Halo : respire une fois avec l'arrivée de la bague. */
+.halo {
+  animation: halo-in 2.6s var(--ease-soft) both;
+}
+
+@keyframes halo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+/* Texte du premier écran : chaque ligne sort de sous un rideau, l'une après l'autre (découpe, jamais l'opacité d'un texte). */
+.eyebrow,
+.title,
+.lede,
+.action,
+.badge,
+.facts li {
+  animation: rise-in 1.4s var(--ease-lux) both;
+}
+
+.eyebrow {
+  animation-delay: 0.05s;
+}
+.title {
+  animation-delay: 0.2s;
+}
+.lede {
+  animation-delay: 0.45s;
+}
+.action {
+  animation-delay: 0.6s;
+}
+.badge {
+  animation-delay: 0.75s;
+}
+.facts li {
+  animation-delay: 0.9s;
+}
+.facts li:nth-child(2) {
+  animation-delay: 1.02s;
+}
+.facts li:nth-child(3) {
+  animation-delay: 1.14s;
+}
+
+@keyframes rise-in {
+  from {
+    clip-path: inset(0 0 100% 0);
+    transform: translateY(40px);
+  }
+  to {
+    /* Marge large : rien n'est rogné à l'arrivée (ombre du bouton, jambages de l'italique). */
+    clip-path: inset(-40px -40px -60px -40px);
+    transform: none;
+  }
+}
+
+/* Le filet avant le surtitre se dessine. */
+.eyebrow::before {
+  transform-origin: left center;
+  animation: draw 1.2s var(--ease-lux) 0.3s both;
+}
+
+:global(html[dir='rtl']) .eyebrow::before {
+  transform-origin: right center;
+}
+
+@keyframes draw {
+  from {
+    transform: scaleX(0);
+  }
+}
+
+/* Filet au-dessus des repères : se dessine depuis le centre. */
+.facts {
+  border-top-color: transparent;
+}
+
+.facts::before {
+  content: '';
+  position: absolute;
+  inset: -1px 0 auto;
+  height: 1px;
+  background: var(--foil-line);
+  opacity: 0.6;
+  animation: draw 1.8s var(--ease-lux) 0.8s both;
+}
+
+/* Cadre de l'écrin : se trace à l'arrivée. */
+.hero::after {
+  animation: frame-in 2.2s var(--ease-lux) 0.2s both;
+}
+
+@keyframes frame-in {
+  from {
+    clip-path: inset(50% 50% 50% 50%);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 
@@ -243,7 +406,7 @@
     min-height: 0;
     padding-top: 56px;
   }
-  .heroFigure img {
+  .ringDepth {
     width: 100%;
     margin-inline: 0;
   }
@@ -491,19 +654,33 @@
   transition: border-color 0.4s ease;
 }
 
+.gallery figure {
+  transition:
+    border-color 0.5s ease,
+    transform 0.9s var(--ease-lux),
+    box-shadow 0.9s var(--ease-lux);
+}
+
 .gallery figure:hover {
   border-color: rgba(217, 192, 143, 0.6);
+  transform: translateY(-6px);
+  box-shadow: 0 30px 60px -30px rgba(201, 169, 110, 0.35);
+}
+
+.galleryRing {
+  position: relative;
+  display: block;
 }
 
 .gallery img {
   display: block;
   width: 100%;
   height: auto;
-  transition: transform 0.8s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition: transform 1.2s var(--ease-lux);
 }
 
 .gallery figure:hover img {
-  transform: scale(1.05);
+  transform: scale(1.06);
 }
 
 .gallery figcaption {
@@ -776,21 +953,49 @@
   padding-inline: 0.06em;
 }
 
-/* ---------- Apparition des images au défilement (navigateurs qui le permettent, sans JavaScript) ---------- */
-@supports (animation-timeline: view()) {
-  .detail img,
-  .gallery img {
-    animation: rise linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 35%;
+/* ---------- Or « feuille » : un reflet glisse une fois sur la citation et l'appel final quand ils entrent à l'écran ---------- */
+.quote p,
+.final .finalTitle {
+  background-size: 220% 100%;
+}
+
+:global(html[data-motion]) .quote p[data-revealed],
+:global(html[data-motion]) .finalTitle[data-revealed] {
+  animation: foil-sweep 3.2s var(--ease-soft) 0.5s both;
+}
+
+@keyframes foil-sweep {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
   }
 }
 
-@keyframes rise {
-  from {
-    opacity: 0;
-    transform: translateY(48px) scale(0.96);
-  }
+/* Cartes : la carte se soulève au survol, son numéro avec elle. */
+.cardNum {
+  transition:
+    color 0.5s ease,
+    transform 0.9s var(--ease-lux);
+}
+
+.cards li:hover .cardNum {
+  transform: translateY(-6px);
+}
+
+.card {
+  transition:
+    background-color 0.5s ease,
+    border-color 0.5s ease,
+    color 0.5s ease,
+    transform 0.9s var(--ease-lux),
+    box-shadow 0.9s var(--ease-lux);
+}
+
+.card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 34px 60px -34px rgba(11, 10, 8, 0.55);
 }
 
 /* Hébreu : pas d'italique (les polices hébraïques n'en ont pas, le navigateur pencherait les lettres). */
@@ -804,4 +1009,45 @@
 
 :global(html[lang='he']) .title em {
   padding-inline-end: 0;
+}
+
+/* Étapes et matières : un filet d'or court sous la ligne survolée, le numéro avance d'un pas. */
+.points li,
+.materials > div {
+  position: relative;
+}
+
+.points li::after,
+.materials > div::after {
+  content: '';
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 1px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-soft));
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.9s var(--ease-lux);
+}
+
+:global(html[dir='rtl']) .points li::after,
+:global(html[dir='rtl']) .materials > div::after {
+  transform-origin: right center;
+}
+
+.points li:hover::after,
+.materials > div:hover::after {
+  transform: scaleX(1);
+}
+
+.num {
+  display: inline-block;
+  transition: transform 0.9s var(--ease-lux);
+}
+
+.points li:hover .num {
+  transform: translateX(6px);
+}
+
+:global(html[dir='rtl']) .points li:hover .num {
+  transform: translateX(-6px);
 }

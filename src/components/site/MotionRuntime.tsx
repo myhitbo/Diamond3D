@@ -1,0 +1,126 @@
+'use client';
+
+import { useEffect } from 'react';
+
+/**
+ * Animations du site, sans bibliothèque (styles : `src/app/motion.css`).
+ *
+ * - Apparition au défilement : un élément `data-reveal` (ou les enfants d'un `data-stagger`) est masqué tant qu'il n'est pas
+ *   entré dans l'écran, puis découvert une fois (`data-revealed`). Jamais par l'opacité d'un texte : par découpe (`clip-path`) et
+ *   léger glissement, pour que les contrôles de contraste lisent toujours la vraie couleur.
+ * - Profondeur : un élément `data-parallax="0.12"` glisse plus lentement que la page (`--parallax`, en px) ; un élément
+ *   `data-tilt` s'incline de quelques degrés vers le pointeur (souris seulement, `--tilt-x`, `--tilt-y`).
+ *
+ * Tout part de `html[data-motion]`, posé ici après l'hydratation : sans JavaScript ou avec « réduire les animations », la page reste entière et immobile. Ce qui est déjà à l'écran à ce moment est marqué découvert avant que le
+ * masque n'existe : rien ne clignote au chargement. Attributs, pas classes : React ne les connaît pas et ne les efface pas.
+ * Les éléments ajoutés par une navigation interne sont pris en charge par un MutationObserver (ils entrent alors en scène).
+ */
+export default function MotionRuntime() {
+  useEffect(() => {
+    const root = document.documentElement;
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (reduce.matches) return;
+
+    const SELECTOR = '[data-reveal], [data-stagger]';
+    const seen = new WeakSet<Element>();
+    // Éléments encore masqués. Pas d'IntersectionObserver : il tient compte du `clip-path` de l'élément observé, et un élément
+    // entièrement découpé ne « croise » jamais l'écran. La position est lue à chaque défilement (une fois par image au plus).
+    const pending = new Set<Element>();
+
+    const inView = (el: Element, margin = 0) => {
+      const r = el.getBoundingClientRect();
+      return r.top < window.innerHeight * (1 - margin) && r.bottom > 0;
+    };
+
+    const prepare = (el: Element, initial: boolean) => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      if (el.hasAttribute('data-stagger')) {
+        Array.from(el.children).forEach((child, i) => (child as HTMLElement).style.setProperty('--i', String(i)));
+      }
+      // Au premier passage, ce qui est déjà visible reste visible (aucun masque posé puis retiré).
+      if (initial && inView(el)) el.setAttribute('data-revealed', '');
+      else pending.add(el);
+    };
+
+    const revealVisible = () => {
+      pending.forEach((el) => {
+        if (!el.isConnected) pending.delete(el);
+        else if (inView(el, 0.08)) {
+          el.setAttribute('data-revealed', '');
+          pending.delete(el);
+        }
+      });
+    };
+
+    const scan = (node: ParentNode, initial: boolean) => {
+      if (node instanceof Element && node.matches(SELECTOR)) prepare(node, initial);
+      node.querySelectorAll(SELECTOR).forEach((el) => prepare(el, initial));
+    };
+
+    scan(document, true);
+    root.setAttribute('data-motion', '');
+
+    const mo = new MutationObserver((records) => {
+      for (const r of records) r.addedNodes.forEach((n) => n instanceof Element && scan(n, false));
+      // Laisse le navigateur peindre l'état masqué, puis découvre ce qui est à l'écran : la nouvelle page entre en scène.
+      requestAnimationFrame(() => requestAnimationFrame(revealVisible));
+    });
+    mo.observe(document.body, { childList: true, subtree: true });
+
+    // ---------- Profondeur : défilement et pointeur, une écriture par image au plus ----------
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      revealVisible();
+      const vh = window.innerHeight;
+      document.querySelectorAll<HTMLElement>('[data-parallax]').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < -200 || r.top > vh + 200) return;
+        const speed = Number(el.dataset.parallax) || 0.1;
+        // Décalage nul quand le centre de l'élément est au centre de l'écran.
+        const offset = (r.top + r.height / 2 - vh / 2) * speed;
+        el.style.setProperty('--parallax', `${offset.toFixed(1)}px`);
+      });
+    };
+    const schedule = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', schedule);
+    schedule();
+
+    const fine = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const onPointer = (ev: PointerEvent) => {
+      if (!fine.matches || ev.pointerType !== 'mouse') return;
+      document.querySelectorAll<HTMLElement>('[data-tilt]').forEach((el) => {
+        const r = el.getBoundingClientRect();
+        if (r.bottom < 0 || r.top > window.innerHeight) return;
+        const x = Math.max(-1, Math.min(1, (ev.clientX - (r.left + r.width / 2)) / (r.width / 2 + 200)));
+        const y = Math.max(-1, Math.min(1, (ev.clientY - (r.top + r.height / 2)) / (r.height / 2 + 200)));
+        el.style.setProperty('--tilt-x', x.toFixed(3));
+        el.style.setProperty('--tilt-y', y.toFixed(3));
+      });
+    };
+    window.addEventListener('pointermove', onPointer, { passive: true });
+
+    // « Réduire les animations » activé en cours de visite : tout est découvert et figé.
+    const onReduce = () => {
+      if (!reduce.matches) return;
+      document.querySelectorAll(SELECTOR).forEach((el) => el.setAttribute('data-revealed', ''));
+      root.removeAttribute('data-motion');
+    };
+    reduce.addEventListener('change', onReduce);
+
+    return () => {
+      mo.disconnect();
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', schedule);
+      window.removeEventListener('pointermove', onPointer);
+      reduce.removeEventListener('change', onReduce);
+      root.removeAttribute('data-motion');
+    };
+  }, []);
+  return null;
+}

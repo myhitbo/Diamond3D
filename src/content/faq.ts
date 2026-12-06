@@ -101,13 +101,13 @@ export const FAQ: FaqCategory[] = [
         },
         a: {
           fr: [
-            'Notre propre atelier, installé à la Bourse du diamant de Ramat Gan. Elle abrite la plus grande salle de négoce de diamants au monde. C’est notre atelier qui fabrique le bijou que vous configurez, et c’est lui qui vous répond : vous traitez avec lui directement, sans intermédiaire.',
+            'Notre propre atelier, installé rue HaRakon, dans le quartier de la Bourse du diamant de Ramat Gan. La Bourse abrite la plus grande salle de négoce de diamants au monde. C’est notre atelier qui fabrique le bijou que vous configurez, et c’est lui qui vous répond : vous traitez avec lui directement, sans intermédiaire.',
           ],
           en: [
-            'Our own workshop, at the Diamond Exchange in Ramat Gan. The exchange houses the world’s largest diamond trading floor. Our workshop makes the piece you configure and answers you itself: you deal with it directly, with no middleman.',
+            'Our own workshop, on HaRakon Street, in the Diamond Exchange district of Ramat Gan. The Exchange houses the world’s largest diamond trading floor. Our workshop makes the piece you configure and answers you itself: you deal with it directly, with no middleman.',
           ],
           he: [
-            'הסדנה שלנו, בבורסת היהלומים ברמת גן, שבה נמצא אולם המסחר ביהלומים הגדול בעולם. הסדנה שלנו מייצרת את התכשיט שאתם מעצבים והיא שעונה לכם: אתם עובדים איתה ישירות, בלי מתווכים.',
+            'הסדנה שלנו, ברחוב הרקון, במתחם הבורסה ברמת גן. בבורסת היהלומים נמצא אולם המסחר ביהלומים הגדול בעולם. הסדנה שלנו מייצרת את התכשיט שאתם מעצבים והיא שעונה לכם: אתם עובדים איתה ישירות, בלי מתווכים.',
           ],
         },
         status: 'source',
@@ -190,13 +190,13 @@ export const FAQ: FaqCategory[] = [
         },
         a: {
           fr: [
-            '14 jours ouvrés à partir de la commande, pour une pièce de notre catalogue. Une création entièrement sur mesure demande un délai propre, indiqué dans le devis.',
+            '14 jours ouvrés, du paiement à la bague prête à l’atelier, pour une pièce de notre catalogue ; la livraison s’y ajoute. Les jours ouvrés vont du dimanche au jeudi, hors fêtes juives. Si le délai doit glisser, l’atelier vous prévient le jour même, avec la nouvelle date. Une création entièrement sur mesure demande un délai propre, indiqué dans le devis.',
           ],
-          en: ['14 business days from the order for a piece from our catalogue. A fully bespoke design has its own timeline, given in the quote.'],
-          he: ['14 ימי עבודה מיום ההזמנה, לתכשיט מהקטלוג שלנו. לעיצוב אישי לגמרי יש לוח זמנים משלו, שמצוין בהצעת המחיר.'],
+          en: ['14 business days, from payment to the ring being ready at the workshop, for a piece from our catalogue; delivery comes on top. Business days run from Sunday to Thursday, excluding Jewish holidays. If the lead time has to slip, the workshop tells you the same day, with the new date. A fully bespoke design has its own timeline, given in the quote.'],
+          he: ['14 ימי עבודה, מהתשלום ועד שהטבעת מוכנה בסדנה, לתכשיט מהקטלוג שלנו; המשלוח מתווסף לכך. ימי העבודה הם ראשון עד חמישי, לא כולל חגים. אם זמן האספקה צריך להתארך, הסדנה תודיע לכם באותו יום, עם המועד החדש. לעיצוב אישי לגמרי יש לוח זמנים משלו, שמצוין בהצעת המחיר.'],
         },
         status: 'atelier',
-        basis: 'atelier, 3/11 (14 jours ouvrés, sans express) ; sur mesure : déduit',
+        basis: 'atelier, 3/11 (14 jours ouvrés, sans express) ; point de départ, jours ouvrés et prévenance : atelier 29/11 (questions 92, 93, 95) ; sur mesure : déduit',
       },
     ],
   },
@@ -615,16 +615,16 @@ export const FAQ: FaqCategory[] = [
         a: {
           fr: [
             'Nous livrons en Israël, par coursier. Les frais dépendent de la ville, en général 150 à 200 ₪, et figurent dans le devis.',
-            'Vous pouvez aussi retirer votre bijou à l’atelier, à la Bourse du diamant de Ramat Gan.',
+            'Vous pouvez aussi retirer votre bijou à l’atelier, sur rendez-vous, dans le quartier de la Bourse du diamant de Ramat Gan.',
           ],
           en: [
             'We deliver in Israel, by courier. The fee depends on the city, usually ₪150 to ₪200, and is shown in the quote.',
-            'You can also collect your piece from the workshop at the Diamond Exchange in Ramat Gan.',
+            'You can also collect your piece from the workshop, by appointment, in the Diamond Exchange district of Ramat Gan.',
           ],
-          he: ['אנחנו שולחים בישראל, באמצעות שליח. העלות תלויה בעיר, בדרך כלל 150 עד 200 ₪, ומופיעה בהצעת המחיר.', 'אפשר גם לאסוף את התכשיט מהסדנה, בבורסת היהלומים ברמת גן.'],
+          he: ['אנחנו שולחים בישראל, באמצעות שליח. העלות תלויה בעיר, בדרך כלל 150 עד 200 ₪, ומופיעה בהצעת המחיר.', 'אפשר גם לאסוף את התכשיט מהסדנה, בתיאום מראש, במתחם הבורסה ברמת גן.'],
         },
         status: 'atelier',
-        basis: 'atelier 16/11 (coursier, frais selon la ville, retrait à la Bourse) ; livraison à l’étranger retirée : non confirmée par l’atelier (question 12 du 14/11)',
+        basis: 'atelier 16/11 (coursier, frais selon la ville, retrait à la Bourse) ; 29/11 : l’atelier n’est pas dans les immeubles de la Bourse, retrait sur rendez-vous (questions 40 et 41), corrigé le 5/12 ; livraison à l’étranger retirée : non confirmée par l’atelier (question 12 du 14/11)',
       },
     ],
   },

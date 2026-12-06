@@ -167,9 +167,9 @@ export const BUSINESS: Record<BusinessField, BusinessValue> = {
   },
   /** Livraison (atelier, 16/11) : Israël seulement ; rien sur l'étranger tant que l'atelier ne l'a pas confirmé. */
   delivery: {
-    fr: 'en Israël, par coursier (frais selon la ville, en général 150 à 200 ₪, fixés dans le devis), ou retrait à l’atelier, à la Bourse du diamant de Ramat Gan',
-    en: 'in Israel, by courier (fee depending on the city, usually ₪150 to ₪200, set in the quote), or collection from the workshop at the Diamond Exchange in Ramat Gan',
-    he: 'בישראל, בשליח (העלות לפי העיר, בדרך כלל 150 עד 200 ₪, נקבעת בהצעת המחיר), או איסוף מהסדנה בבורסת היהלומים ברמת גן',
+    fr: 'en Israël, par coursier (frais selon la ville, en général 150 à 200 ₪, fixés dans le devis), ou retrait à l’atelier, sur rendez-vous, dans le quartier de la Bourse du diamant de Ramat Gan',
+    en: 'in Israel, by courier (fee depending on the city, usually ₪150 to ₪200, set in the quote), or collection from the workshop, by appointment, in the Diamond Exchange district of Ramat Gan',
+    he: 'בישראל, בשליח (העלות לפי העיר, בדרך כלל 150 עד 200 ₪, נקבעת בהצעת המחיר), או איסוף מהסדנה, בתיאום מראש, במתחם הבורסה ברמת גן',
   },
   /** Mention de TVA : découle de `vatStatus`, ne pas la saisir ici. */
   vatNotice: VAT_NOTICE[vatStatus],

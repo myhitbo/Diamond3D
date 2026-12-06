@@ -34,16 +34,19 @@ test('modèle de référence : le métal change le matériau et l’adresse', as
   await expect(page).toHaveURL(/metal=rose-gold-14k/);
 });
 
-test('bibliothèque : repliée, rangée en six collections, chaque lien mène à son modèle', async ({ page }) => {
+test('bibliothèque : repliée, rangée en trois collections, chaque lien mène à son modèle', async ({ page }) => {
   await page.goto('/fr/configurateur/ring-001');
   const library = page.getByTestId('reference-library');
   await expect(library).not.toHaveAttribute('open');
   await library.locator('summary').click();
-  for (const name of ['Signature diamant', 'Pierres de couleur', 'Perles', 'Or classique', 'Héritage', 'Audace'])
+  for (const name of ['Signature diamant', 'Perles', 'Or classique'])
     await expect(library.getByRole('navigation', { name: `Bibliothèque de modèles · ${name}` })).toBeVisible();
   const signature = library.getByRole('navigation', { name: 'Bibliothèque de modèles · Signature diamant' });
   await expect(signature.getByRole('link').first()).toHaveAttribute('href', '/fr/configurateur/ring-001');
-  expect(await page.goto('/fr/configurateur/ref-mossi-ring').then((r) => r?.status())).toBe(404);
+  await expect(library.getByRole('navigation')).toHaveCount(3);
+  // Retirés le 6/12 au soir : modèles d'allure ancienne ou de musée (propriétaire).
+  for (const id of ['ref-mossi-ring', 'ref-ruby-and-emerald-brooch', 'ref-kluger-cufflinks', 'ref-millennium-ring'])
+    expect(await page.goto(`/fr/configurateur/${id}`).then((r) => r?.status()), id).toBe(404);
   await page.goto('/fr/configurateur/ring-001');
   await library.locator('summary').click();
   await library.getByRole('link', { name: 'Chevalière', exact: true }).click();
@@ -58,13 +61,10 @@ test('modèle de référence en hébreu et en anglais : adresse traduite, crédi
   await expect(page.getByTestId('reference-credit')).toContainText('מאת Mint');
 });
 
-test('pierres de couleur d’un modèle de référence : rubis, émeraudes et perles ont leur propre nœud', async ({ page }) => {
-  await page.goto('/fr/configurateur/ref-ruby-and-emerald-brooch?debug=1');
+test('pierres et perles d’un modèle de référence : chacune a son propre nœud', async ({ page }) => {
+  await page.goto('/fr/configurateur/ref-diamond-wedding-ring?debug=1');
   await ready(page);
-  expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['gems_emerald', 'gems_ruby', 'metal']);
-  await page.goto('/fr/configurateur/ref-ruby-and-pearl-ring?debug=1');
-  await ready(page);
-  expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['gems', 'gems_ruby', 'metal', 'pearls']);
+  expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['gems', 'metal']);
   await page.goto('/fr/configurateur/ref-pearl-necklace?debug=1');
   await ready(page);
   expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['pearls']);

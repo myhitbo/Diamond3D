@@ -160,9 +160,13 @@ Hors de ce décompte : les 29 HDRI de studio et les 24 textures de métal (CC0),
 ## Collections (6/12)
 
 Sur l'avis de Yonathan (« une ligne marketing », le diamant au centre, des formes classiques et quelques modèles qui sortent de
-l'ordinaire) et l'accord du propriétaire : six collections, champ `collection` du catalogue (`REFERENCE_COLLECTIONS`,
+l'ordinaire) et l'accord du propriétaire : cinq collections, champ `collection` du catalogue (`REFERENCE_COLLECTIONS`,
 `src/models/reference/index.ts`) : Signature diamant (avec les trois bagues de l'atelier en tête), Pierres de couleur, Perles,
-Or classique, Héritage, Audace. 32 modèles de référence servis ; un modèle sans `collection` ne l'est pas (20 retirés : doublons,
-pièces hors de la ligne). La version archéologique pour l'atelier est abandonnée (propriétaire, 6/12) : lien révoqué,
+Or classique, Héritage. Le soir du 6/12, le propriétaire juge les modèles anciens « moches, incompatibles » avec la marque :
+retrait de la collection « Audace », puis de tout modèle d'allure ancienne, ethnographique ou de musée (« Héritage », « Pierres de
+couleur », bracelets de cuivre et de grès, parure victorienne, broches, médaillon perlé, boutons de manchette Kluger, collier
+Victucomacento). Restent trois collections et 11 modèles de référence : Signature diamant (bague de fiançailles et alliance
+diamant, séries de bagues, de pendentifs, de clips d'oreille), Or classique (chevalière, créole, jonc, séries de ras-de-cou et de
+bracelets), Perles (collier de perles). Des modèles modernes, portables et fabricables sont cherchés à part. La version archéologique pour l'atelier est abandonnée (propriétaire, 6/12) : lien révoqué,
 `NEXT_PUBLIC_REFERENCE_SCANS` mis à 0 sur la branche `atelier/modeles-complets` (la suppression de la branche est refusée par le
 proxy de la session : à supprimer depuis GitHub).

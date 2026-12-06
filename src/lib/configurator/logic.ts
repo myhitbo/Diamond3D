@@ -249,6 +249,8 @@ export { POSTER_DIR };
  * À refaire après tout changement de modèle ou d'éclairage : `npm run build`, puis `npm run render:posters`.
  */
 export function posterPath(m: ModelDefinition, s: ConfigState): string | null {
+  // Modèles de référence : pas d'image fixe (92 modèles × 7 métaux) ; l'indicateur de chargement seul.
+  if (m.source === 'reference') return null;
   const d = defaultState(m);
   if (s.composition !== d.composition || m.stoneSlots.some((slot) => s.stones[slot.id] !== d.stones[slot.id])) return null;
   return `${POSTER_DIR}/${m.id}-${s.metal}.webp`;

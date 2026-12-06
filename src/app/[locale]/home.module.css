@@ -197,13 +197,6 @@
   }
 }
 
-.heroFigure figcaption {
-  margin-top: -10px;
-  font-size: 12px;
-  letter-spacing: 0.04em;
-  color: var(--on-noir-muted);
-}
-
 /* Trois repères en pied du premier écran, entre deux filets. */
 .facts {
   position: relative;
@@ -357,17 +350,6 @@
   max-width: none;
   height: 100%;
   object-fit: contain;
-}
-
-.detail figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 56px 16px 22px;
-  background: linear-gradient(180deg, transparent, rgba(11, 10, 8, 0.92) 70%);
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-align: center;
-  color: var(--on-noir-muted);
 }
 
 .methodText {
@@ -582,16 +564,6 @@
   height: 100%;
   object-fit: contain;
   padding: 6%;
-}
-
-.solitaire figcaption {
-  position: absolute;
-  inset: auto 0 0;
-  padding: 40px 16px 22px;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-align: center;
-  color: var(--on-noir-muted);
 }
 
 @media (max-width: 1000px) {

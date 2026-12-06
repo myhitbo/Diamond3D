@@ -37,15 +37,15 @@ export type HomeContent = {
   cta: string;
   /** Sous l'appel principal : le seul modèle en ligne et le prix sur devis. */
   ctaNote: string;
-  image: { alt: string; caption: string };
+  image: { alt: string };
   /** Gros plan de la marquise (rendu 3D, vue de dessus). */
-  detail: { alt: string; caption: string };
+  detail: { alt: string };
   /** Galerie des quatre métaux (rendus 3D de l'ensemble marquise). `setName` précède le nom du métal dans le texte alternatif. */
   metalsTitle: string;
   metalsText: string;
   setName: string;
   /** Solitaire seul (section « Métaux et pierres »). */
-  solitaire: { alt: string; caption: string };
+  solitaire: { alt: string };
   /** Appel final, en bas de page. */
   finalTitle: string;
   pointsTitle: string;
@@ -73,13 +73,12 @@ export const HOME: Record<Locale, HomeContent> = {
     ctaNote: 'Premier modèle en ligne : l’ensemble marquise, en solitaire, en alliance ou les deux. Prix sur devis, sans engagement.',
     image: {
       alt: 'Ensemble marquise en or jaune : bague solitaire et alliance, vues de trois quarts.',
-      caption: 'L’ensemble marquise, rendu à partir du fichier de fabrication de l’atelier : une image 3D photoréaliste, pas une photo.',
     },
-    detail: { alt: 'Gros plan de la marquise en or jaune, entourée de six diamants ronds.', caption: 'Le solitaire vu de dessus : rendu 3D photoréaliste.' },
+    detail: { alt: 'Gros plan de la marquise en or jaune, entourée de six diamants ronds.' },
     metalsTitle: 'Un modèle, quatre métaux',
-    metalsText: 'L’ensemble marquise en or jaune, blanc ou rose et en platine. Rendus 3D photoréalistes du modèle de fabrication, pas des photos.',
+    metalsText: 'L’ensemble marquise en or jaune, blanc ou rose et en platine.',
     setName: 'Ensemble marquise',
-    solitaire: { alt: 'Le solitaire marquise en or jaune, vu de trois quarts.', caption: 'Le solitaire seul : rendu 3D photoréaliste.' },
+    solitaire: { alt: 'Le solitaire marquise en or jaune, vu de trois quarts.' },
     finalTitle: 'Composez la vôtre',
     pointsTitle: 'Comment nous travaillons',
     points: [
@@ -126,13 +125,12 @@ export const HOME: Record<Locale, HomeContent> = {
     ctaNote: 'First piece online: the marquise set, as a solitaire, a band or both. Priced on quote, with no obligation.',
     image: {
       alt: 'Marquise set in yellow gold: solitaire ring and band, seen at a three-quarter angle.',
-      caption: 'The marquise set, rendered from the workshop’s production file: a photorealistic 3D image, not a photo.',
     },
-    detail: { alt: 'Close-up of the marquise in yellow gold, surrounded by six round diamonds.', caption: 'The solitaire seen from above: a photorealistic 3D render.' },
+    detail: { alt: 'Close-up of the marquise in yellow gold, surrounded by six round diamonds.' },
     metalsTitle: 'One design, four metals',
-    metalsText: 'The marquise set in yellow, white or rose gold and in platinum. Photorealistic 3D renders of the production model, not photos.',
+    metalsText: 'The marquise set in yellow, white or rose gold and in platinum.',
     setName: 'Marquise set',
-    solitaire: { alt: 'The marquise solitaire in yellow gold, seen at a three-quarter angle.', caption: 'The solitaire on its own: a photorealistic 3D render.' },
+    solitaire: { alt: 'The marquise solitaire in yellow gold, seen at a three-quarter angle.' },
     finalTitle: 'Design yours',
     pointsTitle: 'How we work',
     points: [
@@ -178,13 +176,12 @@ export const HOME: Record<Locale, HomeContent> = {
     ctaNote: 'הדגם הראשון באתר: סט המרקיזה, כטבעת סוליטר, כטבעת נישואין או שתיהן יחד. המחיר לפי הצעת מחיר, ללא התחייבות.',
     image: {
       alt: 'סט מרקיזה בזהב צהוב: טבעת סוליטר וטבעת נישואין, במבט אלכסוני.',
-      caption: 'סט המרקיזה, בהדמיה מקובץ הייצור של הסדנה: הדמיה פוטו־ריאליסטית בתלת־ממד, לא תמונה.',
     },
-    detail: { alt: 'תקריב של המרקיזה בזהב צהוב, מוקפת שישה יהלומים עגולים.', caption: 'הסוליטר במבט מלמעלה: הדמיה פוטו־ריאליסטית בתלת־ממד.' },
+    detail: { alt: 'תקריב של המרקיזה בזהב צהוב, מוקפת שישה יהלומים עגולים.' },
     metalsTitle: 'דגם אחד, ארבע מתכות',
-    metalsText: 'סט המרקיזה בזהב צהוב, לבן או אדום ובפלטינה. הדמיות פוטו־ריאליסטיות בתלת־ממד של דגם הייצור, לא תמונות.',
+    metalsText: 'סט המרקיזה בזהב צהוב, לבן או אדום ובפלטינה.',
     setName: 'סט מרקיזה',
-    solitaire: { alt: 'סוליטר המרקיזה בזהב צהוב, במבט אלכסוני.', caption: 'הסוליטר לבדו: הדמיה פוטו־ריאליסטית בתלת־ממד.' },
+    solitaire: { alt: 'סוליטר המרקיזה בזהב צהוב, במבט אלכסוני.' },
     finalTitle: 'עצבו את שלכם',
     pointsTitle: 'איך אנחנו עובדים',
     points: [

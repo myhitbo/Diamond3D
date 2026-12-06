@@ -116,7 +116,6 @@ export default async function HomePage({ params }: { params: Params }) {
           <figure className={styles.heroFigure}>
             <span className={styles.halo} aria-hidden="true" />
             <Image src={HERO.src} width={HERO.width} height={HERO.height} alt={c.image.alt} sizes="(max-width: 900px) 100vw, 55vw" priority />
-            <figcaption>{c.image.caption}</figcaption>
           </figure>
           <ul className={styles.facts}>
             {c.heroFacts.map((f) => (
@@ -129,7 +128,6 @@ export default async function HomePage({ params }: { params: Params }) {
         <section className={styles.method} aria-labelledby="home-points">
           <figure className={`${styles.detail} on-noir`}>
             <Image src={DETAIL.src} width={DETAIL.width} height={DETAIL.height} alt={c.detail.alt} sizes="(max-width: 1000px) 100vw, 50vw" />
-            <figcaption>{c.detail.caption}</figcaption>
           </figure>
           <div className={styles.methodText}>
             <SectionTitle id="home-points" align="start">
@@ -187,7 +185,6 @@ export default async function HomePage({ params }: { params: Params }) {
           </div>
           <figure className={`${styles.solitaire} on-noir`}>
             <Image src={SOLITAIRE.src} width={SOLITAIRE.width} height={SOLITAIRE.height} alt={c.solitaire.alt} sizes="(max-width: 1000px) 100vw, 50vw" />
-            <figcaption>{c.solitaire.caption}</figcaption>
           </figure>
         </section>
 

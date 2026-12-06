@@ -16,9 +16,9 @@ const PAGES = [
   { url: '/fr/confidentialite', lang: 'fr', dir: 'ltr', h1: 'Politique de confidentialité', todo: '[à compléter :', marks: 3, alt: { en: '/en/privacy', he: '/he/privacy' } },
   { url: '/en/privacy', lang: 'en', dir: 'ltr', h1: 'Privacy policy', todo: '[to be completed:', marks: 3, alt: { fr: '/fr/confidentialite', he: '/he/privacy' } },
   { url: '/he/privacy', lang: 'he', dir: 'rtl', h1: 'מדיניות פרטיות', todo: '[להשלמה:', marks: 3, alt: { fr: '/fr/confidentialite', en: '/en/privacy' } },
-  { url: '/fr/cgv', lang: 'fr', dir: 'ltr', h1: 'Conditions générales de vente', todo: '[à compléter :', marks: 5, alt: { en: '/en/terms', he: '/he/terms' } },
-  { url: '/en/terms', lang: 'en', dir: 'ltr', h1: 'Terms of sale', todo: '[to be completed:', marks: 5, alt: { fr: '/fr/cgv', he: '/he/terms' } },
-  { url: '/he/terms', lang: 'he', dir: 'rtl', h1: 'תנאי מכירה', todo: '[להשלמה:', marks: 5, alt: { fr: '/fr/cgv', en: '/en/terms' } },
+  { url: '/fr/cgv', lang: 'fr', dir: 'ltr', h1: 'Conditions générales de vente', todo: '[à compléter :', marks: 0, final: true, alt: { en: '/en/terms', he: '/he/terms' } },
+  { url: '/en/terms', lang: 'en', dir: 'ltr', h1: 'Terms of sale', todo: '[to be completed:', marks: 0, final: true, alt: { fr: '/fr/cgv', he: '/he/terms' } },
+  { url: '/he/terms', lang: 'he', dir: 'rtl', h1: 'תנאי מכירה', todo: '[להשלמה:', marks: 0, final: true, alt: { fr: '/fr/cgv', en: '/en/terms' } },
 ];
 
 const FOOTER = {
@@ -36,9 +36,13 @@ test('pages légales en français, anglais et hébreu : 200, titre, langue, badg
     await expect(page.locator('html')).toHaveAttribute('dir', c.dir);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText(c.h1);
     await expect(page).toHaveTitle(`${c.h1} · JR Diamond`);
-    await expect(page.locator('main p').filter({ hasText: /Brouillon|Draft|טיוטה/ }).first()).toBeVisible();
+    // Conditions de vente : texte complet, sans badge ni marque (demande du propriétaire, 6/12).
+    const draft = page.locator('main p').filter({ hasText: /Brouillon|Draft|טיוטה|avocat|lawyer|עורך דין/ });
+    if ('final' in c) expect(await draft.count(), c.url).toBe(0);
+    else await expect(draft.first()).toBeVisible();
     // Informations de l'entreprise pas encore fournies : marquées, visibles, dans la langue de la page.
     const todo = page.locator('main mark');
+    if ('final' in c) expect(await todo.count(), c.url).toBe(0);
     expect(await todo.count(), c.url).toBeGreaterThanOrEqual(c.marks);
     if (c.marks > 0) {
       await expect(todo.first()).toContainText(c.todo);
@@ -222,4 +226,21 @@ test('FAQ : les conditions générales de vente sont annoncées au-dessus du tit
   await page.getByRole('link', { name: 'Lire les conditions générales de vente' }).click();
   await expect(page).toHaveURL(/\/fr\/cgv$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Conditions générales de vente');
+});
+
+test('accueil : la carte des conditions générales de vente précède celle des questions fréquentes (remarque d’Alex, 6/12)', async ({ page }) => {
+  for (const [url, terms, faq, href] of [
+    ['/fr', 'Conditions générales de vente', 'Questions fréquentes', '/fr/cgv'],
+    ['/en', 'Terms of sale', 'Frequently asked questions', '/en/terms'],
+    ['/he', 'תנאי מכירה', 'שאלות נפוצות', '/he/terms'],
+  ]) {
+    await page.goto(url);
+    const links = page.getByRole('main').locator('ul li a');
+    const hrefs = await links.evaluateAll((els) => els.map((e) => e.getAttribute('href')));
+    const i = hrefs.indexOf(href);
+    expect(i, url).toBeGreaterThanOrEqual(0);
+    expect(hrefs[i + 1], url).toBe(`${url}/faq`);
+    await expect(links.nth(i)).toContainText(terms);
+    await expect(links.nth(i + 1)).toContainText(faq);
+  }
 });

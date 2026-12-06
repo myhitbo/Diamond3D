@@ -82,6 +82,26 @@ test('adresses traduites : /en/configurator sert la page, l’ancienne adresse y
   await expect(page).toHaveURL(/\/fr\/configurateur\/ring-001$/);
 });
 
+test('configurateur sans modèle : /fr/configurateur, /en/configurator et /he/configurator mènent à la bague par défaut', async ({ page, request }) => {
+  // Ces adresses répondaient 404 jusqu'au 6/12 (signalé par le propriétaire). Elles ne doivent plus jamais disparaître.
+  for (const [from, to] of [
+    ['/fr/configurateur', '/fr/configurateur/ring-001'],
+    ['/en/configurator', '/en/configurator/ring-001'],
+    ['/he/configurator', '/he/configurator/ring-001'],
+    ['/en/configurateur', '/en/configurator/ring-001'],
+    ['/fr/configurateur?metal=rose-gold-18k', '/fr/configurateur/ring-001?metal=rose-gold-18k'],
+  ]) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(307);
+    expect(res.headers()['location'], from).toBe(to);
+  }
+  for (const path of ['/fr/configurateur', '/fr/configurateur/ring-001', '/fr/configurateur/ring-002', '/fr/configurateur/ring-003']) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('Page introuvable');
+  }
+});
+
 test('transformation : la demande part avec la description et une photo', async ({ page }) => {
   await page.goto('/fr/transformation');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Transformer un bijou de famille');

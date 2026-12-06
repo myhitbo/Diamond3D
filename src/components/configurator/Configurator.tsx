@@ -442,7 +442,7 @@ export default function Configurator({
                   className={styles.swatch}
                   style={
                     {
-                      '--swatch': METALS[id].render.color,
+                      '--swatch': METALS[id].swatch,
                     } as React.CSSProperties
                   }
                   onClick={() => dispatch({ type: 'change', change: { metal: id } })}

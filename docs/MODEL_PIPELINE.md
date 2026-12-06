@@ -24,7 +24,19 @@
    - l'écart de l'étape 3 est mesuré avant la retouche : il décrit la simplification seule, face au fichier de fabrication.
    Pourquoi après la simplification : retoucher le GLB brut double le nombre de triangles (46 084 au lieu de 27 357, mesuré le 14/11/2026), car la simplification verrouille les bords ouverts et les sommets déplacés. Régénéré depuis `Ring.3dm` le 14/11, le modèle est équivalent à celui publié le 3/11 (écart maximal 0,001 mm).
    `npm run models:retouch -- <id>` (retouche d'un modèle publié sans le `.3dm`) ne sert plus pour ring-001.
-5. **Rapports** : `src/models/<id>/geometry.json` et `src/models/<id>/asset.json`.
+5. **Ouverture des creux** (`scripts/models/bake-occlusion.mjs`, depuis le 6/12/2026) : pour chaque sommet de métal, la part du
+   studio qu'il voit, mesurée par 192 rayons lancés à 3,5 mm au plus (les creux entre griffes, sous les chatons, entre les deux
+   anneaux ; au-delà, l'autre côté de l'anneau ne compte pas). Écrite dans l'attribut `COLOR_0` des pièces de métal, sur 64
+   niveaux : rouge, l'ouverture de la pièce seule (une composition qui ne montre qu'une pièce) ; vert, la part masquée en plus par
+   les autres pièces du fichier (ensemble). Les pierres masquent pour moitié (elles renvoient elles-mêmes de la lumière). Le
+   matériau du métal (`src/components/configurator/metalMaterial.ts`) en tire des creux plus sombres, plus teintés et moins nets,
+   comme sur un bijou poli, où la lumière rebondit sur le métal avant de ressortir. Dernière étape, après la retouche (qui déplace
+   des sommets) ; aucun sommet n'est créé ni déplacé. Coût : 14 à 20 Ko par modèle (ring-001 : 194 096 → 208 764 octets ;
+   ring-002 : 285 200 → 299 500 ; ring-003 : 340 292 → 360 088), environ 2 minutes de calcul par modèle.
+   `npm run models:occlusion -- <id>` écrit la même chose dans un modèle déjà publié, sans le `.3dm` (fait ainsi le 6/12 pour les
+   trois bagues) ; il refuse un modèle qui l'a déjà. Le rapport `asset.json` porte les réglages (`occlusion`).
+   Les éléments des bagues assemblées n'en ont pas encore : le matériau les traite comme sans creux (`ensureOcclusion`).
+6. **Rapports** : `src/models/<id>/geometry.json` et `src/models/<id>/asset.json`.
 
 ## Choix du niveau de simplification (ring-001)
 

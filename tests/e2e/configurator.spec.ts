@@ -1,5 +1,9 @@
 import { expect, test, type Page } from '@playwright/test';
 import { firstFrameAgainstRest } from './first-frame';
+import { METALS } from '@/config/metals';
+
+/** Couleur du métal de la 3D, telle que la sonde la lit : celle du catalogue des métaux. */
+const color = (id: keyof typeof METALS) => METALS[id].render.color;
 
 const URL = '/fr/configurateur/ring-001?debug=1';
 
@@ -59,7 +63,7 @@ for (const [name, url] of [
     expect(frame.drawn).toBeGreaterThan(0.03);
     // … et c'est déjà l'image définitive : avec le métal blanc, près d'un pixel sur dix changeait ; avec le carré blanc, sept sur dix.
     expect(frame.changed, `part des pixels qui changent après la première image (écart le plus grand : ${frame.largest})`).toBeLessThan(0.002);
-    if (url.includes('rose-gold-18k')) expect(await page.evaluate(() => window.__jr!.metalColor())).toBe('#eebba0'); // le métal de l'adresse
+    if (url.includes('rose-gold-18k')) expect(await page.evaluate(() => window.__jr!.metalColor())).toBe(color('rose-gold-18k')); // le métal de l'adresse
   });
 }
 
@@ -74,13 +78,13 @@ test('le changement de métal modifie le matériau, pas la géométrie', async (
   await page.goto(URL);
   await ready(page);
   const nodesBefore = await page.evaluate(() => window.__jr!.visibleNodes());
-  expect(await page.evaluate(() => window.__jr!.metalColor())).toBe('#e9c98e'); // or jaune 14 carats, métal par défaut (atelier, 16/11)
+  expect(await page.evaluate(() => window.__jr!.metalColor())).toBe(color('yellow-gold-14k')); // métal par défaut (atelier, 16/11)
   await page.getByRole('radio', { name: 'Or rose', exact: true }).click();
-  await expect.poll(() => page.evaluate(() => window.__jr!.metalColor())).toBe('#eab39a');
+  await expect.poll(() => page.evaluate(() => window.__jr!.metalColor())).toBe(color('rose-gold-14k'));
   await expect(page.getByRole('radio', { name: 'Or rose', exact: true })).toHaveAttribute('aria-checked', 'true');
   // Passage en 18 carats : même couleur choisie, autre titre.
   await page.getByRole('radiogroup', { name: 'Titre de l’or' }).getByRole('radio', { name: '18 carats' }).click();
-  await expect.poll(() => page.evaluate(() => window.__jr!.metalColor())).toBe('#eebba0');
+  await expect.poll(() => page.evaluate(() => window.__jr!.metalColor())).toBe(color('rose-gold-18k'));
   await expect(page.getByText('Or rose 18 carats').first()).toBeVisible();
   expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(nodesBefore);
   // Le platine n'a pas de titre d'or.
@@ -259,7 +263,7 @@ test('réinitialiser revient à la configuration initiale', async ({ page }) => 
   await page.getByRole('radio', { name: 'Platine', exact: true }).click();
   await page.getByRole('radio', { name: 'Solitaire' }).click();
   await page.getByRole('button', { name: 'Réinitialiser' }).click();
-  await expect.poll(() => page.evaluate(() => window.__jr!.metalColor())).toBe('#e9c98e');
+  await expect.poll(() => page.evaluate(() => window.__jr!.metalColor())).toBe(color('yellow-gold-14k'));
   expect(await page.evaluate(() => window.__jr!.visibleNodes())).toHaveLength(8);
 });
 

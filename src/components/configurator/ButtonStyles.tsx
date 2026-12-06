@@ -61,7 +61,7 @@ function Sample({ n, locale }: { n: ButtonStyle; locale: Locale }) {
                   aria-checked={family === f.family}
                   tabIndex={radioTabIndex(family === f.family, i, true)}
                   className={styles.swatch}
-                  style={{ '--swatch': METALS[f.metal].render.color } as React.CSSProperties}
+                  style={{ '--swatch': METALS[f.metal].swatch } as React.CSSProperties}
                   onClick={() => setFamily(f.family)}
                 >
                   <span className={styles.swatchBall} aria-hidden="true" />

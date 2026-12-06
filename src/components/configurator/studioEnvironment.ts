@@ -74,7 +74,50 @@ const FLAGS: { lon: number; lat: number; w: number; h: number; strength: number 
  * - `mid` : la même tente, plus sombre sous l'horizon, avec des drapeaux plus marqués. Le métal garde sa teinte et le poli son
  *   contraste ; le fond reste celui de la page, puisque le canevas est transparent (planche A/B/C du 30/11, ligne C).
  */
-export type StudioTone = 'dark' | 'light' | 'mid';
+export type StudioTone = 'dark' | 'light' | 'mid' | 'jewel';
+
+type Flag = { lon: number; lat: number; w: number; h: number; strength: number };
+
+/**
+ * Ton `jewel` (6/12) : le studio que reflète le métal du configurateur. Boîtes à lumière très claires sur une tente en
+ * demi-teinte, dessous plus sombre, drapeaux noirs en accents : le métal poli a des reflets clairs (presque blancs au cœur des
+ * boîtes, teintés sur leurs bords) et des reflets sombres, comme sous les boîtes d'un photographe de joaillerie. Dans une tente
+ * presque uniforme (`mid`), il n'avait ni les uns ni les autres : l'or y tournait au kaki, l'or blanc à l'acier gris.
+ *
+ * Dessiné pour la vue 3/4 (la caméra est vers 46° de longitude, 30° de latitude), que le studio suit quand la caméra tourne
+ * (`Rig`, `Viewer.tsx`). Dans cette vue, la surface extérieure de l'anneau reflète un cercle du fond du studio : la boîte de
+ * droite, le contre-jour chaud, et entre eux les drapeaux ; les faces verticales (griffes) reflètent la latitude −30°, où se
+ * trouve le réflecteur bas. Niveaux contrôlés avec un relevé de ces directions : l'anneau ne doit tomber ni dans le noir
+ * (sous 0,05 : un métal blanc paraît noirci) ni dans une demi-teinte uniforme (0,3 partout : il paraît satiné).
+ */
+type Pair = [number, number];
+type Tent = { horizon: number; zenith: number; nadir: number; fall: number; lights: Light[]; flags: Flag[]; tint: { base: Pair; light: Pair; warm: Pair } };
+const JEWEL: Tent = {
+  // Lumière presque neutre (vert et bleu rapportés au rouge) : plus chaude, comme dans les autres tons, elle tirait l'or blanc
+  // et le platine vers le crème ; tout à fait neutre, l'or jaune tournait au citron (planche du 6/12).
+  tint: { base: [0.978, 0.945], light: [0.99, 0.972], warm: [0.9, 0.77] },
+  horizon: 0.55,
+  zenith: 0.9,
+  nadir: 0.12,
+  fall: 1.5,
+  lights: [
+    { lon: 50, lat: 38, w: 110, h: 60, intensity: 9, feather: 0.6, gradient: 0.35 }, // principale, derrière l'observateur
+    { lon: 0, lat: 82, w: 360, h: 28, intensity: 3, feather: 0.9 }, // plafond
+    { lon: -70, lat: 12, w: 44, h: 80, intensity: 7, feather: 0.6 }, // côté gauche
+    { lon: 132, lat: 12, w: 40, h: 80, intensity: 7, feather: 0.6 }, // côté droit
+    { lon: -140, lat: 24, w: 100, h: 44, intensity: 6, feather: 0.6, warm: true }, // contre-jour chaud
+    { lon: 44, lat: -26, w: 150, h: 30, intensity: 2, feather: 0.8 }, // réflecteur bas, côté observateur
+  ],
+  flags: [
+    { lon: -105, lat: 5, w: 36, h: 140, strength: 0.8 },
+    { lon: 170, lat: 22, w: 36, h: 80, strength: 0.85 },
+    { lon: 150, lat: -40, w: 60, h: 36, strength: 0.6 },
+    { lon: 92, lat: -34, w: 70, h: 40, strength: 0.6 },
+    { lon: 0, lat: 28, w: 20, h: 80, strength: 0.75 },
+    { lon: -40, lat: -44, w: 70, h: 34, strength: 0.5 },
+    { lon: 95, lat: 40, w: 24, h: 70, strength: 0.75 },
+  ],
+};
 
 /** `gem-center` : studio des pierres resserré pour la pierre centrale, dont les grandes facettes montrent de larges zones. */
 export type StudioVariant = 'metal' | 'gem' | 'gem-center';
@@ -98,10 +141,11 @@ const GEM_SPARKS: Light[] = Array.from({ length: 36 }, (_, i) => ({
  */
 export function createStudioEnvironment(width = 1024, variant: StudioVariant = 'metal', tone: StudioTone = 'dark'): THREE.DataTexture {
   const gem = variant !== 'metal';
-  const lights = variant === 'gem-center' ? [...STUDIO, ...GEM_STRIPS, ...GEM_SPARKS] : gem ? [...STUDIO, ...GEM_STRIPS] : STUDIO;
   // Les pierres gardent le studio sombre à bandes quel que soit le ton : c'est le contraste qui les fait briller.
   const tent = !gem && tone !== 'dark';
   const mid = tone === 'mid';
+  const jewel = tent && tone === 'jewel' ? JEWEL : null;
+  const lights = variant === 'gem-center' ? [...STUDIO, ...GEM_STRIPS, ...GEM_SPARKS] : gem ? [...STUDIO, ...GEM_STRIPS] : (jewel?.lights ?? STUDIO);
   const height = width / 2;
   const count = width * height;
   const r = new Float32Array(count);
@@ -139,22 +183,29 @@ export function createStudioEnvironment(width = 1024, variant: StudioVariant = '
     // Tente : lumineuse au zénith, plus sombre sous l'horizon (le métal garde des ombres, sans noir).
     // Pierres sur page claire : un fond de studio gris clair au lieu du noir (elles restent contrastées par les bandes).
     const gemLift = tone === 'light' && gem ? 0.3 + 0.2 * Math.max(sinLat, 0) : 0;
-    const base = tent ? (mid ? 0.42 : 0.62) + 0.5 * Math.max(sinLat, 0) - (mid ? 0.34 : 0.24) * Math.max(-sinLat, 0) : 0.05 + floor + horizon + gemLift;
+    const base = jewel
+      ? sinLat >= 0
+        ? jewel.horizon + (jewel.zenith - jewel.horizon) * sinLat
+        : jewel.nadir + (jewel.horizon - jewel.nadir) * (1 + sinLat) ** jewel.fall
+      : tent
+        ? (mid ? 0.42 : 0.62) + 0.5 * Math.max(sinLat, 0) - (mid ? 0.34 : 0.24) * Math.max(-sinLat, 0)
+        : 0.05 + floor + horizon + gemLift;
     r.fill(base, y * width, (y + 1) * width);
-    g.fill(base * 0.97, y * width, (y + 1) * width);
-    b.fill(base * 0.92, y * width, (y + 1) * width);
+    g.fill(base * (jewel ? jewel.tint.base[0] : 0.97), y * width, (y + 1) * width);
+    b.fill(base * (jewel ? jewel.tint.base[1] : 0.92), y * width, (y + 1) * width);
   }
   for (const s of lights) {
     box(s.lon, s.lat, s.w, s.h, (i, ax, ay, lat) => {
       let k = s.intensity * smoothstep(1, 1 - s.feather, ax) * smoothstep(1, 1 - s.feather, ay);
       if (s.gradient) k *= 1 - s.gradient * (0.5 - (0.5 * (lat - s.lat)) / (s.h / 2));
       r[i] += k;
-      g[i] += k * (s.warm ? 0.88 : 0.985);
-      b[i] += k * (s.warm ? 0.72 : 0.96);
+      const tint = jewel ? (s.warm ? jewel.tint.warm : jewel.tint.light) : s.warm ? [0.88, 0.72] : [0.985, 0.96];
+      g[i] += k * tint[0];
+      b[i] += k * tint[1];
     });
   }
   if (tent) {
-    for (const f of FLAGS) {
+    for (const f of jewel?.flags ?? FLAGS) {
       const strength = Math.min(f.strength * (mid ? 1.3 : 1), 0.93);
       box(f.lon, f.lat, f.w, f.h, (i, ax, ay) => {
         const keep = 1 - strength * smoothstep(1, 0.55, ax) * smoothstep(1, 0.55, ay);

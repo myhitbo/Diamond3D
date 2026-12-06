@@ -181,7 +181,7 @@ describe('clés, chemins et adresses (section 11)', () => {
     const c: LibraryConfig = { band: 'band-classic-18', head: 'head-round-4', stoneSize: '650', metal: 'white-gold-18k', origin: 'lab-grown' };
     expect(configKey(m, c)).toBe('band-classic-18_head-round-4_650_white-gold-18k_lab-grown');
     expect(visualKey(m, c)).toBe('band-classic-18_head-round-4_650_white-gold-18k');
-    expect(previewImagePath(m, c)).toBe('/images/apercus/v1/lib-solitaire/band-classic-18_head-round-4_650_white-gold-18k.jpg');
+    expect(previewImagePath(m, c)).toBe('/images/apercus/v2/lib-solitaire/band-classic-18_head-round-4_650_white-gold-18k.jpg');
     expect(previewPagePath('fr', m, c)).toBe('/fr/apercu/lib-solitaire/band-classic-18_head-round-4_650_white-gold-18k_lab-grown');
     expect(previewPagePath('he', m, c)).toBe('/he/preview/lib-solitaire/band-classic-18_head-round-4_650_white-gold-18k_lab-grown');
     expect(configuratorUrl('fr', m, c)).toBe(

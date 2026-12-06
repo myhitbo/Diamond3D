@@ -8,6 +8,7 @@ import ContactShadow from './ContactShadow';
 import { createStudioEnvironment } from './studioEnvironment';
 import type { ScenePiece } from '@/lib/configurator/assembly';
 import { instrumentRenderer, markReady, setProbe } from './debugProbe';
+import { countNeighbours, createMetalMaterial, ensureOcclusion } from './metalMaterial';
 
 export type ViewName = 'hero' | 'top' | 'side' | 'front';
 export type Quality = 'high' | 'low';
@@ -19,6 +20,8 @@ const VIEWS: Record<ViewName, [number, number, number]> = {
   side: [1, 0.12, 0],
   front: [0, 0.12, 1],
 };
+/** Angle de la vue 3/4 autour de l'axe vertical : le studio du métal est dessiné pour elle. */
+const HERO_AZIMUTH = Math.atan2(VIEWS.hero[0], VIEWS.hero[2]);
 const FOV = 28;
 /**
  * La scène est rendue en millimètres (le GLB est en mètres, norme glTF). Le shader de
@@ -93,13 +96,15 @@ function bakeToFloat(src: THREE.BufferGeometry, m: THREE.Matrix4): THREE.BufferG
 function useStudio() {
   return useMemo(
     () => ({
-      // Reflets du métal : studio mi-clair. Le fond visible reste celui de la page : le canevas est transparent.
+      // Reflets du métal : studio « bijou » (6/12 ; mi-clair du 30/11 au 6/12). Le fond visible reste celui de la page : le
+      // canevas est transparent.
       // 512 px de large, et non 1024 (du 20/11 au 5/12/2026). three.js prépare cette image avant la première image 3D (flous
       // par niveau de rugosité, sur des faces de largeur ÷ 4), et ce travail est quatre fois plus lourd à 1024 px : 0,5 s de
       // plus sur ordinateur et 0,4 s sur mobile ralenti, mesurés en rendu logiciel (docs/perf/2026-12-05_chargement.md).
       // À l'image, rien ne change : le métal poli (rugosité 0,08) lit des niveaux de 64 et 128 px de face, que les deux tailles
-      // fournissent ; écart mesuré sur cinq captures des trois bagues : 56 à 60 dB, 22 crans sur 255 au plus, au bord des reflets.
-      metal: createStudioEnvironment(512, 'metal', 'mid'),
+      // fournissent ; écart mesuré avec le studio mi-clair sur cinq captures des trois bagues : 56 à 60 dB, 22 crans sur 255 au
+      // plus, au bord des reflets. Le studio « bijou » n'a pas de détail plus fin : des boîtes aux bords fondus.
+      metal: createStudioEnvironment(512, 'metal', 'jewel'),
       gem: createStudioEnvironment(512, 'gem'),
       center: createStudioEnvironment(1024, 'gem-center'),
     }),
@@ -140,10 +145,8 @@ function Model({
   const invalidate = useThree((s) => s.invalidate);
   const gl = useThree((s) => s.gl);
 
-  const metalMat = useMemo(
-    () => new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.13, envMapIntensity: 1.15 }),
-    [],
-  );
+  // Métal poli : creux assombris et reflets sombres teintés (`metalMaterial.ts`).
+  const metalMat = useMemo(() => createMetalMaterial(), []);
   // Rendu simplifié des pierres (appareils lents) : un miroir à facettes qui reflète le studio.
   // Un matériau blanc diffus donnait des taches blanches, confondues avec le fond crème
   // (« les diamants disparaissent »). Ici, les bandes sombres du studio dessinent les facettes.
@@ -175,7 +178,10 @@ function Model({
       if (!obj?.isMesh) throw new Error(`Nœud absent du modèle 3D : ${p.node} (${p.url})`);
       // Placement (mm) × passage en mm × matrice du nœud, qui porte la déquantification (KHR_mesh_quantization) : à conserver.
       const full = new THREE.Matrix4().fromArray(p.matrix).multiply(M_TO_MM).multiply(obj.matrixWorld);
-      if (p.kind === 'metal') return { ...p, geometry: obj.geometry, matrix: full };
+      if (p.kind === 'metal') {
+        ensureOcclusion(obj.geometry);
+        return { ...p, geometry: obj.geometry, matrix: full };
+      }
       // Pierres : le lancer de rayons de MeshRefractionMaterial exige des positions flottantes
       // dans le repère de l'objet. On convertit et on intègre la transformation (≈ 5 000 triangles).
       const key = `${p.url}|${p.node}|${matrixKey(p.matrix)}`;
@@ -187,6 +193,15 @@ function Model({
 
   // Avant la première image aussi : demandée après elle, cette image-là serait dessinée une seconde fois pour rien.
   useLayoutEffect(() => invalidate(), [meshes, invalidate]);
+
+  // Creux comptés avec les pièces voisines quand tout le fichier est à l'écran (ensemble), sinon pièce par pièce. Réglé avant la
+  // première image (effet de mise en page), comme la couleur du métal.
+  useLayoutEffect(() => {
+    let total = 0;
+    for (const sc of scenes.values()) sc.traverse((o) => void ((o as THREE.Mesh).isMesh && total++));
+    countNeighbours(metalMat, pieces.length >= total);
+    invalidate();
+  }, [metalMat, pieces, scenes, invalidate]);
 
   useLayoutEffect(() => {
     if (debug)
@@ -279,6 +294,15 @@ function Rig({ view, debug, radius, keysRef }: { view: ViewerProps['view']; debu
   }, [view, distance, reduced]);
 
   const invalidate = useThree((s) => s.invalidate);
+
+  // Le studio que reflète le métal tourne avec la caméra autour de l'axe vertical : c'est la bague qui tourne sous des lumières
+  // fixes, comme sur le plateau tournant d'un photographe. Sous tous les angles, la boîte principale reste derrière l'observateur
+  // et le contre-jour derrière la bague ; avec un studio fixe, la bague vue de dos ne reflétait que le fond du studio.
+  // Lu à chaque image dessinée, après la mise à jour de la caméra par CameraControls (priorité −1).
+  useFrame(({ camera, scene }) => {
+    // L'angle des commandes reste défini caméra au zénith (vue de dessus), où la position seule ne donne plus de direction.
+    scene.environmentRotation.set(0, (ref.current?.azimuthAngle ?? Math.atan2(camera.position.x, camera.position.z)) - HERO_AZIMUTH, 0);
+  });
 
   // Clavier (WCAG 2.1.1) : les flèches tournent comme un glisser dans le même sens, + et − zooment, 0 revient à la vue 3/4.
   // Le sens des flèches ne s'inverse pas en hébreu : c'est un mouvement dans l'espace, pas un sens de lecture.

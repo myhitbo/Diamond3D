@@ -496,7 +496,7 @@ export default function LibraryConfigurator({
                   aria-checked={metal.family === family}
                   tabIndex={radioTabIndex(metal.family === family, i, true)}
                   className={styles.swatch}
-                  style={{ '--swatch': METALS[id].render.color } as React.CSSProperties}
+                  style={{ '--swatch': METALS[id].swatch } as React.CSSProperties}
                   onClick={() => change({ type: 'metal', metal: id })}
                 >
                   <span className={styles.swatchBall} aria-hidden="true" />

@@ -1,0 +1,284 @@
+{
+ "e1be293": {
+  "mesuréLe": [
+   "2026-12-06T09:03:17.036Z",
+   "2026-12-06T09:04:46.294Z",
+   "2026-12-06T09:05:16.226Z",
+   "2026-12-06T09:06:46.718Z",
+   "2026-12-06T09:07:16.603Z",
+   "2026-12-06T09:08:48.070Z"
+  ],
+  "scenarios": {
+   "ordinateur": {
+    "passes : première image 3D (ms)": [
+     2236,
+     2205,
+     2084,
+     2160,
+     2241,
+     2416
+    ],
+    "passes : montage de l’afficheur (ms)": [
+     329,
+     340,
+     238,
+     270,
+     303,
+     280
+    ],
+    "passes : montage → image (ms)": [
+     1907,
+     1865,
+     1846,
+     1890,
+     1938,
+     2136
+    ],
+    "passes : première peinture (ms)": [
+     208,
+     188,
+     152,
+     156,
+     172,
+     152
+    ],
+    "transféré (Ko)": {
+     "autres": 93,
+     "polices": 150,
+     "HTML": 10,
+     "CSS": 23,
+     "JavaScript": 551,
+     "modèle 3D": 136,
+     "total": 963
+    }
+   },
+   "mobile, rendu complet": {
+    "passes : première image 3D (ms)": [
+     7793,
+     7965,
+     8048,
+     8104,
+     8047,
+     8073
+    ],
+    "passes : montage de l’afficheur (ms)": [
+     3364,
+     3489,
+     3394,
+     3515,
+     3469,
+     3400
+    ],
+    "passes : montage → image (ms)": [
+     4429,
+     4476,
+     4654,
+     4589,
+     4578,
+     4673
+    ],
+    "passes : première peinture (ms)": [
+     940,
+     992,
+     1308,
+     1564,
+     960,
+     948
+    ],
+    "transféré (Ko)": {
+     "HTML": 10,
+     "CSS": 22,
+     "polices": 150,
+     "JavaScript": 544,
+     "autres": 81,
+     "modèle 3D": 136,
+     "total": 943
+    }
+   },
+   "mobile, rendu simplifié": {
+    "passes : première image 3D (ms)": [
+     7673,
+     7388,
+     7555,
+     7509,
+     7753,
+     7925
+    ],
+    "passes : montage de l’afficheur (ms)": [
+     3421,
+     3363,
+     3460,
+     3382,
+     3531,
+     3477
+    ],
+    "passes : montage → image (ms)": [
+     4252,
+     4025,
+     4095,
+     4127,
+     4222,
+     4448
+    ],
+    "passes : première peinture (ms)": [
+     960,
+     980,
+     960,
+     1004,
+     940,
+     952
+    ],
+    "transféré (Ko)": {
+     "HTML": 10,
+     "CSS": 22,
+     "polices": 150,
+     "JavaScript": 544,
+     "autres": 81,
+     "modèle 3D": 136,
+     "total": 943
+    }
+   }
+  }
+ },
+ "nouveau": {
+  "mesuréLe": [
+   "2026-12-06T09:03:46.785Z",
+   "2026-12-06T09:04:16.539Z",
+   "2026-12-06T09:05:46.792Z",
+   "2026-12-06T09:06:16.945Z",
+   "2026-12-06T09:07:46.967Z",
+   "2026-12-06T09:08:17.373Z"
+  ],
+  "scenarios": {
+   "ordinateur": {
+    "passes : première image 3D (ms)": [
+     2068,
+     2081,
+     2126,
+     2215,
+     2188,
+     2193
+    ],
+    "passes : montage de l’afficheur (ms)": [
+     284,
+     261,
+     287,
+     318,
+     265,
+     297
+    ],
+    "passes : montage → image (ms)": [
+     1784,
+     1820,
+     1839,
+     1897,
+     1923,
+     1896
+    ],
+    "passes : première peinture (ms)": [
+     172,
+     156,
+     180,
+     152,
+     168,
+     156
+    ],
+    "transféré (Ko)": {
+     "HTML": 10,
+     "autres": 94,
+     "polices": 150,
+     "CSS": 23,
+     "JavaScript": 552,
+     "modèle 3D": 147,
+     "total": 977
+    }
+   },
+   "mobile, rendu complet": {
+    "passes : première image 3D (ms)": [
+     7912,
+     8178,
+     8519,
+     7980,
+     8307,
+     8059
+    ],
+    "passes : montage de l’afficheur (ms)": [
+     3417,
+     3420,
+     3583,
+     3412,
+     3409,
+     3452
+    ],
+    "passes : montage → image (ms)": [
+     4495,
+     4758,
+     4936,
+     4568,
+     4898,
+     4607
+    ],
+    "passes : première peinture (ms)": [
+     1272,
+     924,
+     1584,
+     1292,
+     1572,
+     976
+    ],
+    "transféré (Ko)": {
+     "HTML": 10,
+     "CSS": 22,
+     "polices": 150,
+     "JavaScript": 546,
+     "autres": 81,
+     "modèle 3D": 147,
+     "total": 956
+    }
+   },
+   "mobile, rendu simplifié": {
+    "passes : première image 3D (ms)": [
+     7622,
+     7657,
+     7854,
+     7923,
+     7670,
+     8154
+    ],
+    "passes : montage de l’afficheur (ms)": [
+     3410,
+     3442,
+     3560,
+     3500,
+     3409,
+     3763
+    ],
+    "passes : montage → image (ms)": [
+     4212,
+     4215,
+     4294,
+     4423,
+     4261,
+     4391
+    ],
+    "passes : première peinture (ms)": [
+     1560,
+     1556,
+     952,
+     940,
+     1540,
+     992
+    ],
+    "transféré (Ko)": {
+     "HTML": 10,
+     "CSS": 22,
+     "polices": 150,
+     "JavaScript": 546,
+     "autres": 81,
+     "modèle 3D": 147,
+     "total": 956
+    }
+   }
+  }
+ }
+}

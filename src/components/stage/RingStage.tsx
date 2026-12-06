@@ -71,6 +71,21 @@ export type StageActor = { id: string; keys: StageKey[] };
 type Resolved = Required<Omit<StagePose, 'metal'>> & { color: THREE.Color; roughness: number };
 
 const DEFAULT_METAL: MetalId = 'yellow-gold-18k';
+/**
+ * Teintes du métal des versions de l'accueil : celles du configurateur du 16/11 au 6/12. Les versions gardent leur rendu (matériau
+ * simple, studio mi-clair ou clair) tant que l'atelier n'en a pas choisi une ; les teintes du configurateur (`METALS[…].render`)
+ * sont réglées depuis le 6/12 pour son studio « bijou » et son matériau du métal (`metalMaterial.ts`). À aligner avec la version
+ * retenue.
+ */
+const STAGE_COLORS: Record<MetalId, string> = {
+  'yellow-gold-14k': '#e9c98e',
+  'yellow-gold-18k': '#f0cc86',
+  'rose-gold-14k': '#eab39a',
+  'rose-gold-18k': '#eebba0',
+  'white-gold-14k': '#e6e5e1',
+  'white-gold-18k': '#e6e5e1',
+  'platinum-950': '#d9d4cc',
+};
 const NARROW = 820;
 const UPRIGHT = 5 / 6;
 /** Mise en page large : la taille de référence ne dépasse pas cette part de la largeur (égale à la hauteur en 16:10). */
@@ -88,7 +103,8 @@ const smooth = (t: number) => t * t * t * (t * (t * 6 - 15) + 10);
 /** `mirror` : mise en page de droite à gauche (hébreu) ; la scène est retournée horizontalement (place, lacet et roulis). */
 function resolve(key: StageKey, narrow: boolean, upright: boolean, mirror: boolean): Resolved {
   const p = { ...key.pose, ...(narrow ? key.narrow : null), ...(upright ? key.upright : null) };
-  const metal = METALS[p.metal ?? DEFAULT_METAL].render;
+  const id = p.metal ?? DEFAULT_METAL;
+  const metal = { color: STAGE_COLORS[id], roughness: METALS[id].render.roughness };
   const m = mirror ? -1 : 1;
   return {
     x: p.x * m,

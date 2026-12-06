@@ -15,7 +15,7 @@ Fichier statique, fabriqué à la construction du site (`src/lib/bot/catalogue.t
 |---|---|
 | `version` | `1` |
 | `api` | `/api/apercu` |
-| `urlTemplates` | `image` (`/images/apercus/v1/{model}/{visualKey}.jpg`), `page` et `configurator` par langue |
+| `urlTemplates` | `image` (`/images/apercus/v2/{model}/{visualKey}.jpg`), `page` et `configurator` par langue |
 | `keySeparator` | `_` |
 | `models[]` | `id`, `family` (`assembled` ou `workshop`), `status`, `workshopValidated`, `category`, `name` et `description` (fr, en, he), `keyOrder`, `visualKeyOrder`, `defaults` (avec `key`), `options` |
 | `stoneSizes[]` | `id`, `shape`, `lengthMm`, `widthMm`, `nominalCarat` (`value`, `provisional`, `confirmedByWorkshop`) ou `null` |
@@ -48,7 +48,7 @@ GET /api/apercu?model=lib-solitaire&locale=fr&head=head-round-4&carat=1&metal=wh
   "adjusted": { "field": "carat", "requested": 1, "stoneSize": "650" },
   "key": "band-classic-18_head-round-4_650_white-gold-18k_lab-grown",
   "pageUrl": "https://<site>/fr/apercu/lib-solitaire/band-classic-18_head-round-4_650_white-gold-18k_lab-grown",
-  "imageUrl": "https://<site>/images/apercus/v1/lib-solitaire/band-classic-18_head-round-4_650_white-gold-18k.jpg",
+  "imageUrl": "https://<site>/images/apercus/v2/lib-solitaire/band-classic-18_head-round-4_650_white-gold-18k.jpg",
   "configuratorUrl": "https://<site>/fr/configurateur/lib-solitaire?band=band-classic-18&head=head-round-4&stone-size=650&metal=white-gold-18k&origin=lab-grown",
   "title": "Solitaire à composer",
   "lines": ["Anneau : …", "Serti : …", "Pierre centrale : ronde 6,5 mm (≈ 1,00 ct)", "Métal : Or blanc 18 carats", "Origine : synthétique"],

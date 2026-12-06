@@ -2,7 +2,7 @@
   "$comment": "Fichier généré par scripts/models/build-model.mjs. Ne pas modifier à la main.",
   "modelId": "ring-003",
   "glb": "/models/ring-003/ring-003.glb",
-  "glbBytes": 340292,
+  "glbBytes": 360088,
   "rawGlbBytes": 7819484,
   "simplification": {
     "relativeError": 0.0005,
@@ -52,5 +52,13 @@
     "removedFaces": {},
     "addedCapTriangles": {},
     "note": "Écart volontaire par rapport au fichier de fabrication ; maxDeviationMm décrit la simplification, pas la retouche."
+  },
+  "occlusion": {
+    "appliedTo": "modèle publié (fichier CAO non relu)",
+    "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+    "rays": 192,
+    "reachMm": 3.5,
+    "levels": 64,
+    "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
   }
 }

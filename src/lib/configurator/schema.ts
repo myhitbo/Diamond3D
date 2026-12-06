@@ -84,6 +84,8 @@ export const Metal = z.object({
   titre: MetalTitre,
   /** Rendu uniquement : approximation visuelle à calibrer sur photographies réelles. */
   render: z.object({ color: z.string().regex(/^#[0-9a-f]{6}$/i), roughness: z.number().min(0).max(1) }),
+  /** Couleur de la pastille du métal dans les choix (interface) : plus franche que la réflectance, pour distinguer les ors. */
+  swatch: z.string().regex(/^#[0-9a-f]{6}$/i),
   /**
    * Densité nominale publiée (g/cm³), pour une estimation de poids seulement.
    * `corroborated` : la valeur est recoupée par au moins une seconde source indépendante.

@@ -1,0 +1,715 @@
+{
+ "note": "Chaque commit construit dans un arbre de travail à part (ses propres dépendances), mesuré avec scripts/perf/measure.mjs du 5/12 : Chromium 158, rendu logiciel SwiftShader, 3 passes, médianes. Les valeurs absolues dépendent de la machine et de l’heure ; seuls les écarts d’une même série se comparent.",
+ "commits": [
+  {
+   "commit": "2c52d05",
+   "date": "15/11 11:50",
+   "sujet": "campagne de mesure du 15/11 (référence)",
+   "mesuréLe": "2026-12-05T22:30:27.052Z",
+   "scenarios": {
+    "ordinateur": {
+     "première image 3D (ms)": 2113,
+     "montage de l’afficheur (ms)": 246,
+     "montage → image (ms)": 1867,
+     "première peinture (ms)": 276,
+     "images/s (rendu logiciel)": 5.2,
+     "passes : première image 3D (ms)": [
+      2394,
+      1955,
+      2113
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 8,
+      "polices": 128,
+      "JavaScript": 520,
+      "autres": 28,
+      "modèle 3D": 136,
+      "total": 828
+     }
+    },
+    "mobile, rendu complet": {
+     "première image 3D (ms)": 7571,
+     "montage de l’afficheur (ms)": 2818,
+     "montage → image (ms)": 4753,
+     "première peinture (ms)": 676,
+     "images/s (rendu logiciel)": 3.4,
+     "passes : première image 3D (ms)": [
+      7571,
+      7565,
+      7831
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 8,
+      "polices": 128,
+      "JavaScript": 520,
+      "autres": 28,
+      "modèle 3D": 136,
+      "total": 828
+     }
+    },
+    "mobile, rendu simplifié": {
+     "première image 3D (ms)": 6947,
+     "montage de l’afficheur (ms)": 2854,
+     "montage → image (ms)": 4093,
+     "première peinture (ms)": 664,
+     "images/s (rendu logiciel)": 26.6,
+     "passes : première image 3D (ms)": [
+      7113,
+      6947,
+      6824
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 8,
+      "polices": 128,
+      "JavaScript": 520,
+      "autres": 28,
+      "modèle 3D": 136,
+      "total": 828
+     }
+    }
+   }
+  },
+  {
+   "commit": "936735a",
+   "date": "16/11 21:37",
+   "sujet": "lien de partage, pierres de couleur sur demande",
+   "mesuréLe": "2026-12-05T22:31:52.161Z",
+   "scenarios": {
+    "ordinateur": {
+     "première image 3D (ms)": 2063,
+     "montage de l’afficheur (ms)": 273,
+     "montage → image (ms)": 1790,
+     "première peinture (ms)": 256,
+     "images/s (rendu logiciel)": 3.8,
+     "passes : première image 3D (ms)": [
+      2078,
+      1899,
+      2063
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 9,
+      "polices": 128,
+      "JavaScript": 521,
+      "autres": 28,
+      "modèle 3D": 136,
+      "total": 829
+     }
+    },
+    "mobile, rendu complet": {
+     "première image 3D (ms)": 7852,
+     "montage de l’afficheur (ms)": 3066,
+     "montage → image (ms)": 4786,
+     "première peinture (ms)": 696,
+     "images/s (rendu logiciel)": 4.3,
+     "passes : première image 3D (ms)": [
+      7852,
+      7568,
+      7966
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 9,
+      "polices": 128,
+      "JavaScript": 521,
+      "autres": 28,
+      "modèle 3D": 136,
+      "total": 829
+     }
+    },
+    "mobile, rendu simplifié": {
+     "première image 3D (ms)": 7010,
+     "montage de l’afficheur (ms)": 2821,
+     "montage → image (ms)": 4189,
+     "première peinture (ms)": 904,
+     "images/s (rendu logiciel)": 26.7,
+     "passes : première image 3D (ms)": [
+      7070,
+      7010,
+      6956
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 9,
+      "polices": 128,
+      "JavaScript": 521,
+      "autres": 28,
+      "modèle 3D": 136,
+      "total": 829
+     }
+    }
+   }
+  },
+  {
+   "commit": "dff41fb",
+   "date": "17/11 19:01",
+   "sujet": "refonte visuelle du 17/11 (polices, en-tête, accueil)",
+   "mesuréLe": "2026-12-05T22:33:18.396Z",
+   "scenarios": {
+    "ordinateur": {
+     "première image 3D (ms)": 1979,
+     "montage de l’afficheur (ms)": 216,
+     "montage → image (ms)": 1763,
+     "première peinture (ms)": 260,
+     "images/s (rendu logiciel)": 3.8,
+     "passes : première image 3D (ms)": [
+      1979,
+      1929,
+      2190
+     ],
+     "transféré (Ko)": {
+      "polices": 128,
+      "CSS": 10,
+      "HTML": 7,
+      "JavaScript": 521,
+      "autres": 30,
+      "modèle 3D": 136,
+      "total": 832
+     }
+    },
+    "mobile, rendu complet": {
+     "première image 3D (ms)": 7773,
+     "montage de l’afficheur (ms)": 2943,
+     "montage → image (ms)": 4830,
+     "première peinture (ms)": 728,
+     "images/s (rendu logiciel)": 3.4,
+     "passes : première image 3D (ms)": [
+      7773,
+      7909,
+      7706
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 10,
+      "polices": 128,
+      "JavaScript": 521,
+      "autres": 30,
+      "modèle 3D": 136,
+      "total": 832
+     }
+    },
+    "mobile, rendu simplifié": {
+     "première image 3D (ms)": 7172,
+     "montage de l’afficheur (ms)": 2864,
+     "montage → image (ms)": 4308,
+     "première peinture (ms)": 736,
+     "images/s (rendu logiciel)": 25.6,
+     "passes : première image 3D (ms)": [
+      7301,
+      7172,
+      7149
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 10,
+      "polices": 128,
+      "JavaScript": 521,
+      "autres": 30,
+      "modèle 3D": 136,
+      "total": 832
+     }
+    }
+   }
+  },
+  {
+   "commit": "754ffab",
+   "date": "17/11 19:31",
+   "sujet": "Next 16.4.2 → 16.4.6",
+   "mesuréLe": "2026-12-05T22:34:45.162Z",
+   "scenarios": {
+    "ordinateur": {
+     "première image 3D (ms)": 2067,
+     "montage de l’afficheur (ms)": 249,
+     "montage → image (ms)": 1818,
+     "première peinture (ms)": 268,
+     "images/s (rendu logiciel)": 3.9,
+     "passes : première image 3D (ms)": [
+      2099,
+      2026,
+      2067
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "polices": 128,
+      "CSS": 10,
+      "JavaScript": 521,
+      "autres": 30,
+      "modèle 3D": 136,
+      "total": 832
+     }
+    },
+    "mobile, rendu complet": {
+     "première image 3D (ms)": 7873,
+     "montage de l’afficheur (ms)": 3038,
+     "montage → image (ms)": 4835,
+     "première peinture (ms)": 748,
+     "images/s (rendu logiciel)": 3,
+     "passes : première image 3D (ms)": [
+      7694,
+      7873,
+      7882
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 10,
+      "JavaScript": 521,
+      "polices": 128,
+      "autres": 30,
+      "modèle 3D": 136,
+      "total": 832
+     }
+    },
+    "mobile, rendu simplifié": {
+     "première image 3D (ms)": 7302,
+     "montage de l’afficheur (ms)": 2953,
+     "montage → image (ms)": 4349,
+     "première peinture (ms)": 756,
+     "images/s (rendu logiciel)": 23.9,
+     "passes : première image 3D (ms)": [
+      7179,
+      7329,
+      7302
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 10,
+      "polices": 128,
+      "JavaScript": 521,
+      "autres": 30,
+      "modèle 3D": 136,
+      "total": 832
+     }
+    }
+   }
+  },
+  {
+   "commit": "9e046de",
+   "date": "20/11 09:31",
+   "sujet": "réalisme de la 3D : studio d’éclairage à boîtes dégradées (1024 px), métaux polis ; en-tête avec menu complet",
+   "mesuréLe": "2026-12-05T22:36:19.542Z",
+   "scenarios": {
+    "ordinateur": {
+     "première image 3D (ms)": 2905,
+     "montage de l’afficheur (ms)": 266,
+     "montage → image (ms)": 2639,
+     "première peinture (ms)": 252,
+     "images/s (rendu logiciel)": 3.9,
+     "passes : première image 3D (ms)": [
+      2905,
+      2514,
+      2950
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "polices": 150,
+      "CSS": 13,
+      "JavaScript": 526,
+      "autres": 41,
+      "modèle 3D": 136,
+      "total": 874
+     }
+    },
+    "mobile, rendu complet": {
+     "première image 3D (ms)": 8766,
+     "montage de l’afficheur (ms)": 2942,
+     "montage → image (ms)": 5824,
+     "première peinture (ms)": 784,
+     "images/s (rendu logiciel)": 3.2,
+     "passes : première image 3D (ms)": [
+      8996,
+      8468,
+      8766
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 12,
+      "polices": 150,
+      "JavaScript": 521,
+      "autres": 21,
+      "modèle 3D": 136,
+      "total": 847
+     }
+    },
+    "mobile, rendu simplifié": {
+     "première image 3D (ms)": 8082,
+     "montage de l’afficheur (ms)": 2974,
+     "montage → image (ms)": 5108,
+     "première peinture (ms)": 1040,
+     "images/s (rendu logiciel)": 20.3,
+     "passes : première image 3D (ms)": [
+      8082,
+      8322,
+      8080
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 12,
+      "polices": 150,
+      "JavaScript": 521,
+      "autres": 21,
+      "modèle 3D": 136,
+      "total": 847
+     }
+    }
+   }
+  },
+  {
+   "commit": "fc29181",
+   "date": "20/11 14:10",
+   "sujet": "reflets adoucis (éclairage « doux »)",
+   "mesuréLe": "2026-12-05T22:37:57.160Z",
+   "scenarios": {
+    "ordinateur": {
+     "première image 3D (ms)": 2826,
+     "montage de l’afficheur (ms)": 267,
+     "montage → image (ms)": 2559,
+     "première peinture (ms)": 248,
+     "images/s (rendu logiciel)": 3.6,
+     "passes : première image 3D (ms)": [
+      2826,
+      2906,
+      2690
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "polices": 150,
+      "CSS": 13,
+      "JavaScript": 529,
+      "autres": 41,
+      "modèle 3D": 136,
+      "total": 876
+     }
+    },
+    "mobile, rendu complet": {
+     "première image 3D (ms)": 9099,
+     "montage de l’afficheur (ms)": 3143,
+     "montage → image (ms)": 5956,
+     "première peinture (ms)": 776,
+     "images/s (rendu logiciel)": 2.9,
+     "passes : première image 3D (ms)": [
+      9789,
+      8966,
+      9099
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 12,
+      "polices": 150,
+      "JavaScript": 522,
+      "autres": 21,
+      "modèle 3D": 136,
+      "total": 848
+     }
+    },
+    "mobile, rendu simplifié": {
+     "première image 3D (ms)": 8413,
+     "montage de l’afficheur (ms)": 3194,
+     "montage → image (ms)": 5219,
+     "première peinture (ms)": 768,
+     "images/s (rendu logiciel)": 21.6,
+     "passes : première image 3D (ms)": [
+      8432,
+      8413,
+      8137
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 12,
+      "polices": 150,
+      "JavaScript": 522,
+      "autres": 21,
+      "modèle 3D": 136,
+      "total": 848
+     }
+    }
+   }
+  },
+  {
+   "commit": "483ee88",
+   "date": "20/11 19:14",
+   "sujet": "trois versions de l’accueil",
+   "mesuréLe": "2026-12-05T22:39:33.930Z",
+   "scenarios": {
+    "ordinateur": {
+     "première image 3D (ms)": 2685,
+     "montage de l’afficheur (ms)": 285,
+     "montage → image (ms)": 2400,
+     "première peinture (ms)": 260,
+     "images/s (rendu logiciel)": 3.9,
+     "passes : première image 3D (ms)": [
+      2685,
+      2556,
+      2756
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 13,
+      "polices": 150,
+      "JavaScript": 534,
+      "autres": 41,
+      "modèle 3D": 136,
+      "total": 881
+     }
+    },
+    "mobile, rendu complet": {
+     "première image 3D (ms)": 9079,
+     "montage de l’afficheur (ms)": 3241,
+     "montage → image (ms)": 5838,
+     "première peinture (ms)": 1084,
+     "images/s (rendu logiciel)": 3.2,
+     "passes : première image 3D (ms)": [
+      8998,
+      9479,
+      9079
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 12,
+      "polices": 150,
+      "JavaScript": 523,
+      "autres": 21,
+      "modèle 3D": 136,
+      "total": 849
+     }
+    },
+    "mobile, rendu simplifié": {
+     "première image 3D (ms)": 8407,
+     "montage de l’afficheur (ms)": 2988,
+     "montage → image (ms)": 5419,
+     "première peinture (ms)": 764,
+     "images/s (rendu logiciel)": 24.3,
+     "passes : première image 3D (ms)": [
+      8421,
+      8407,
+      8328
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 12,
+      "polices": 150,
+      "JavaScript": 523,
+      "autres": 21,
+      "modèle 3D": 136,
+      "total": 849
+     }
+    }
+   }
+  },
+  {
+   "commit": "29eaa64",
+   "date": "24/11 15:07",
+   "sujet": "réponses de l’atelier du 16/11 fusionnées",
+   "mesuréLe": "2026-12-05T22:41:08.578Z",
+   "scenarios": {
+    "ordinateur": {
+     "première image 3D (ms)": 2564,
+     "montage de l’afficheur (ms)": 278,
+     "montage → image (ms)": 2286,
+     "première peinture (ms)": 256,
+     "images/s (rendu logiciel)": 5.3,
+     "passes : première image 3D (ms)": [
+      2564,
+      2435,
+      2685
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 13,
+      "polices": 150,
+      "JavaScript": 534,
+      "autres": 42,
+      "modèle 3D": 136,
+      "total": 882
+     }
+    },
+    "mobile, rendu complet": {
+     "première image 3D (ms)": 9178,
+     "montage de l’afficheur (ms)": 3074,
+     "montage → image (ms)": 6104,
+     "première peinture (ms)": 768,
+     "images/s (rendu logiciel)": 3.1,
+     "passes : première image 3D (ms)": [
+      9196,
+      9178,
+      8693
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 12,
+      "polices": 150,
+      "JavaScript": 523,
+      "autres": 21,
+      "modèle 3D": 136,
+      "total": 849
+     }
+    },
+    "mobile, rendu simplifié": {
+     "première image 3D (ms)": 8369,
+     "montage de l’afficheur (ms)": 3200,
+     "montage → image (ms)": 5169,
+     "première peinture (ms)": 776,
+     "images/s (rendu logiciel)": 22.6,
+     "passes : première image 3D (ms)": [
+      8144,
+      8530,
+      8369
+     ],
+     "transféré (Ko)": {
+      "HTML": 7,
+      "CSS": 12,
+      "polices": 150,
+      "JavaScript": 523,
+      "autres": 21,
+      "modèle 3D": 136,
+      "total": 849
+     }
+    }
+   }
+  },
+  {
+   "commit": "b8f5db6",
+   "date": "26/11 13:31",
+   "sujet": "logo, deux solitaires, cinq styles de boutons",
+   "mesuréLe": "2026-12-05T22:42:44.952Z",
+   "scenarios": {
+    "ordinateur": {
+     "première image 3D (ms)": 2786,
+     "montage de l’afficheur (ms)": 334,
+     "montage → image (ms)": 2452,
+     "première peinture (ms)": 312,
+     "images/s (rendu logiciel)": 3.6,
+     "passes : première image 3D (ms)": [
+      2786,
+      2489,
+      2818
+     ],
+     "transféré (Ko)": {
+      "polices": 150,
+      "CSS": 16,
+      "HTML": 9,
+      "JavaScript": 539,
+      "autres": 58,
+      "modèle 3D": 136,
+      "total": 909
+     }
+    },
+    "mobile, rendu complet": {
+     "première image 3D (ms)": 9081,
+     "montage de l’afficheur (ms)": 3118,
+     "montage → image (ms)": 5963,
+     "première peinture (ms)": 856,
+     "images/s (rendu logiciel)": 3.2,
+     "passes : première image 3D (ms)": [
+      9081,
+      9961,
+      8963
+     ],
+     "transféré (Ko)": {
+      "HTML": 9,
+      "CSS": 15,
+      "polices": 150,
+      "JavaScript": 529,
+      "autres": 47,
+      "modèle 3D": 136,
+      "total": 886
+     }
+    },
+    "mobile, rendu simplifié": {
+     "première image 3D (ms)": 8438,
+     "montage de l’afficheur (ms)": 3306,
+     "montage → image (ms)": 5132,
+     "première peinture (ms)": 820,
+     "images/s (rendu logiciel)": 22.4,
+     "passes : première image 3D (ms)": [
+      8438,
+      7922,
+      8445
+     ],
+     "transféré (Ko)": {
+      "HTML": 9,
+      "CSS": 15,
+      "polices": 150,
+      "JavaScript": 529,
+      "autres": 47,
+      "modèle 3D": 136,
+      "total": 886
+     }
+    }
+   }
+  },
+  {
+   "commit": "270c8a4",
+   "date": "04/12 19:26",
+   "sujet": "270c8a4 : rendu revu du 30/11, dix styles de boutons, bibliothèque d’éléments (interrupteur fermé)",
+   "mesuréLe": "2026-12-05T22:44:26.105Z",
+   "scenarios": {
+    "ordinateur": {
+     "première image 3D (ms)": 3156,
+     "montage de l’afficheur (ms)": 262,
+     "montage → image (ms)": 2894,
+     "première peinture (ms)": 256,
+     "images/s (rendu logiciel)": 4.4,
+     "passes : première image 3D (ms)": [
+      3203,
+      3106,
+      3156
+     ],
+     "transféré (Ko)": {
+      "HTML": 9,
+      "polices": 150,
+      "CSS": 23,
+      "JavaScript": 550,
+      "autres": 93,
+      "modèle 3D": 136,
+      "total": 960
+     }
+    },
+    "mobile, rendu complet": {
+     "première image 3D (ms)": 9605,
+     "montage de l’afficheur (ms)": 3328,
+     "montage → image (ms)": 6277,
+     "première peinture (ms)": 1324,
+     "images/s (rendu logiciel)": 3.3,
+     "passes : première image 3D (ms)": [
+      9605,
+      9691,
+      9090
+     ],
+     "transféré (Ko)": {
+      "HTML": 9,
+      "polices": 150,
+      "CSS": 22,
+      "autres": 81,
+      "JavaScript": 543,
+      "modèle 3D": 136,
+      "total": 941
+     }
+    },
+    "mobile, rendu simplifié": {
+     "première image 3D (ms)": 9487,
+     "montage de l’afficheur (ms)": 3694,
+     "montage → image (ms)": 5793,
+     "première peinture (ms)": 1000,
+     "images/s (rendu logiciel)": 20.8,
+     "passes : première image 3D (ms)": [
+      8999,
+      9487,
+      10245
+     ],
+     "transféré (Ko)": {
+      "HTML": 9,
+      "polices": 150,
+      "CSS": 22,
+      "JavaScript": 543,
+      "autres": 81,
+      "modèle 3D": 136,
+      "total": 941
+     }
+    }
+   }
+  }
+ ]
+}

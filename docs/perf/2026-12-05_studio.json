@@ -1,0 +1,127 @@
+{
+ "note": "Tailles des textures d’environnement « métal, pavé, pierre centrale » en pixels de large ; 1024,512,1024 = code du 4/12 ; 512,512,1024 = retenu. Passes entrelacées, médianes en ms. Rendu logiciel SwiftShader : le coût graphique y est exagéré.",
+ "essais": [
+  {
+   "mesuréLe": "2026-12-05T22:48:34.255Z",
+   "résultats": [
+    {
+     "profil": "ordinateur",
+     "studio": "1024,512,1024",
+     "passes": 5,
+     "image3D": 3029,
+     "montage": 297,
+     "montage→afficheur": 166,
+     "studioJs": 125,
+     "afficheur→modèle": 2120,
+     "modèle→image": 457,
+     "rendusJs": 26,
+     "rendusGpu": 0,
+     "detail": "3242/2981/3029/3073/3006"
+    },
+    {
+     "profil": "ordinateur",
+     "studio": "512,512,1024",
+     "passes": 5,
+     "image3D": 2544,
+     "montage": 272,
+     "montage→afficheur": 177,
+     "studioJs": 91,
+     "afficheur→modèle": 1608,
+     "modèle→image": 486,
+     "rendusJs": 20,
+     "rendusGpu": 0,
+     "detail": "2544/2578/2495/2751/2419"
+    },
+    {
+     "profil": "ordinateur",
+     "studio": "512,512,512",
+     "passes": 5,
+     "image3D": 2490,
+     "montage": 249,
+     "montage→afficheur": 177,
+     "studioJs": 64,
+     "afficheur→modèle": 1639,
+     "modèle→image": 435,
+     "rendusJs": 17,
+     "rendusGpu": 0,
+     "detail": "2442/2588/2433/2599/2490"
+    },
+    {
+     "profil": "ordinateur",
+     "studio": "256,256,256",
+     "passes": 5,
+     "image3D": 2399,
+     "montage": 267,
+     "montage→afficheur": 171,
+     "studioJs": 26,
+     "afficheur→modèle": 1508,
+     "modèle→image": 451,
+     "rendusJs": 18,
+     "rendusGpu": 0,
+     "detail": "2399/2479/2355/2750/2380"
+    },
+    {
+     "profil": "ordinateur",
+     "studio": "1024,512,512",
+     "passes": 5,
+     "image3D": 3087,
+     "montage": 260,
+     "montage→afficheur": 169,
+     "studioJs": 93,
+     "afficheur→modèle": 2178,
+     "modèle→image": 469,
+     "rendusJs": 27,
+     "rendusGpu": 0,
+     "detail": "2979/3087/2923/3164/3186"
+    }
+   ]
+  },
+  {
+   "mesuréLe": "2026-12-05T22:54:00.068Z",
+   "résultats": [
+    {
+     "profil": "mobile",
+     "studio": "1024,512,1024",
+     "passes": 4,
+     "image3D": 9354,
+     "montage": 3321,
+     "montage→afficheur": 1930,
+     "studioJs": 362,
+     "afficheur→modèle": 3524,
+     "modèle→image": 593,
+     "rendusJs": 83,
+     "rendusGpu": 0,
+     "detail": "9271/8981/9514/9354"
+    },
+    {
+     "profil": "mobile",
+     "studio": "512,512,1024",
+     "passes": 4,
+     "image3D": 8979,
+     "montage": 3336,
+     "montage→afficheur": 1865,
+     "studioJs": 369,
+     "afficheur→modèle": 3243,
+     "modèle→image": 619,
+     "rendusJs": 75,
+     "rendusGpu": 0,
+     "detail": "8785/8636/8979/9180"
+    },
+    {
+     "profil": "mobile",
+     "studio": "256,512,1024",
+     "passes": 4,
+     "image3D": 8335,
+     "montage": 3279,
+     "montage→afficheur": 1852,
+     "studioJs": 258,
+     "afficheur→modèle": 2657,
+     "modèle→image": 544,
+     "rendusJs": 67,
+     "rendusGpu": 0,
+     "detail": "8335/8435/8183/8165"
+    }
+   ]
+  }
+ ]
+}

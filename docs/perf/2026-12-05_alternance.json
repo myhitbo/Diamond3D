@@ -1,0 +1,404 @@
+{
+ "note": "Campagnes scripts/perf/measure.mjs lancées en alternance (avant, après, avant, après) le 5/12 : « avant » = commit 270c8a4 ; « après » = même code avec le studio du métal à 512 px et l’image fixe servie dès l’ouverture de la page. Rendu logiciel SwiftShader.",
+ "avant": {
+  "commit": "270c8a4",
+  "séries": [
+   {
+    "mesuréLe": "2026-12-05T23:35:09.727Z",
+    "scenarios": {
+     "ordinateur": {
+      "passes : première image 3D (ms)": [
+       2879,
+       2717,
+       2769
+      ],
+      "passes : montage → image (ms)": [
+       2582,
+       2488,
+       2527
+      ],
+      "passes : première peinture (ms)": [
+       208,
+       248,
+       192
+      ],
+      "passes : images/s": [
+       5.3,
+       5,
+       4.8
+      ],
+      "transféré (Ko)": {
+       "HTML": 9,
+       "polices": 150,
+       "CSS": 23,
+       "JavaScript": 550,
+       "autres": 93,
+       "modèle 3D": 136,
+       "total": 961
+      }
+     },
+     "mobile, rendu complet": {
+      "passes : première image 3D (ms)": [
+       8650,
+       8697,
+       8709
+      ],
+      "passes : montage → image (ms)": [
+       5445,
+       5476,
+       5502
+      ],
+      "passes : première peinture (ms)": [
+       924,
+       924,
+       1260
+      ],
+      "passes : images/s": [
+       4.2,
+       4.2,
+       3.7
+      ],
+      "transféré (Ko)": {
+       "HTML": 9,
+       "CSS": 22,
+       "polices": 150,
+       "JavaScript": 543,
+       "autres": 81,
+       "modèle 3D": 136,
+       "total": 941
+      }
+     },
+     "mobile, rendu simplifié": {
+      "passes : première image 3D (ms)": [
+       8290,
+       8278,
+       8306
+      ],
+      "passes : montage → image (ms)": [
+       5087,
+       5010,
+       5088
+      ],
+      "passes : première peinture (ms)": [
+       952,
+       928,
+       932
+      ],
+      "passes : images/s": [
+       23,
+       25.2,
+       21.9
+      ],
+      "transféré (Ko)": {
+       "HTML": 9,
+       "CSS": 22,
+       "polices": 150,
+       "JavaScript": 543,
+       "autres": 81,
+       "modèle 3D": 136,
+       "total": 941
+      }
+     }
+    }
+   },
+   {
+    "mesuréLe": "2026-12-05T23:38:14.510Z",
+    "scenarios": {
+     "ordinateur": {
+      "passes : première image 3D (ms)": [
+       2867,
+       2836,
+       2827
+      ],
+      "passes : montage → image (ms)": [
+       2556,
+       2586,
+       2563
+      ],
+      "passes : première peinture (ms)": [
+       172,
+       188,
+       220
+      ],
+      "passes : images/s": [
+       4.8,
+       4.7,
+       4.9
+      ],
+      "transféré (Ko)": {
+       "HTML": 9,
+       "polices": 150,
+       "CSS": 23,
+       "JavaScript": 550,
+       "autres": 93,
+       "modèle 3D": 136,
+       "total": 961
+      }
+     },
+     "mobile, rendu complet": {
+      "passes : première image 3D (ms)": [
+       8993,
+       8966,
+       8813
+      ],
+      "passes : montage → image (ms)": [
+       5634,
+       5656,
+       5569
+      ],
+      "passes : première peinture (ms)": [
+       996,
+       928,
+       972
+      ],
+      "passes : images/s": [
+       3.7,
+       4,
+       3.6
+      ],
+      "transféré (Ko)": {
+       "HTML": 9,
+       "CSS": 22,
+       "polices": 150,
+       "JavaScript": 543,
+       "autres": 81,
+       "modèle 3D": 136,
+       "total": 941
+      }
+     },
+     "mobile, rendu simplifié": {
+      "passes : première image 3D (ms)": [
+       8375,
+       8329,
+       8521
+      ],
+      "passes : montage → image (ms)": [
+       5098,
+       5056,
+       5301
+      ],
+      "passes : première peinture (ms)": [
+       952,
+       1276,
+       1276
+      ],
+      "passes : images/s": [
+       23.2,
+       24.4,
+       24.8
+      ],
+      "transféré (Ko)": {
+       "HTML": 9,
+       "CSS": 22,
+       "polices": 150,
+       "JavaScript": 543,
+       "autres": 81,
+       "modèle 3D": 136,
+       "total": 941
+      }
+     }
+    }
+   }
+  ]
+ },
+ "après": {
+  "séries": [
+   {
+    "mesuréLe": "2026-12-05T23:36:39.908Z",
+    "scenarios": {
+     "ordinateur": {
+      "passes : première image 3D (ms)": [
+       2412,
+       2331,
+       2328
+      ],
+      "passes : montage → image (ms)": [
+       2151,
+       2082,
+       2083
+      ],
+      "passes : première peinture (ms)": [
+       152,
+       268,
+       196
+      ],
+      "passes : images/s": [
+       5.1,
+       4.8,
+       4.9
+      ],
+      "transféré (Ko)": {
+       "HTML": 10,
+       "autres": 93,
+       "CSS": 23,
+       "polices": 150,
+       "JavaScript": 551,
+       "modèle 3D": 136,
+       "total": 962
+      }
+     },
+     "mobile, rendu complet": {
+      "passes : première image 3D (ms)": [
+       8366,
+       8492,
+       8580
+      ],
+      "passes : montage → image (ms)": [
+       4950,
+       5009,
+       5128
+      ],
+      "passes : première peinture (ms)": [
+       1288,
+       1596,
+       940
+      ],
+      "passes : images/s": [
+       3.5,
+       3.9,
+       3.9
+      ],
+      "transféré (Ko)": {
+       "HTML": 10,
+       "CSS": 22,
+       "polices": 150,
+       "autres": 81,
+       "JavaScript": 544,
+       "modèle 3D": 136,
+       "total": 942
+      }
+     },
+     "mobile, rendu simplifié": {
+      "passes : première image 3D (ms)": [
+       7986,
+       7804,
+       8119
+      ],
+      "passes : montage → image (ms)": [
+       4405,
+       4342,
+       4636
+      ],
+      "passes : première peinture (ms)": [
+       1272,
+       984,
+       984
+      ],
+      "passes : images/s": [
+       23.3,
+       21.5,
+       22.5
+      ],
+      "transféré (Ko)": {
+       "HTML": 10,
+       "CSS": 22,
+       "polices": 150,
+       "autres": 81,
+       "JavaScript": 544,
+       "modèle 3D": 136,
+       "total": 942
+      }
+     }
+    }
+   },
+   {
+    "mesuréLe": "2026-12-05T23:39:44.454Z",
+    "scenarios": {
+     "ordinateur": {
+      "passes : première image 3D (ms)": [
+       2324,
+       2461,
+       2359
+      ],
+      "passes : montage → image (ms)": [
+       2060,
+       2138,
+       2064
+      ],
+      "passes : première peinture (ms)": [
+       156,
+       172,
+       184
+      ],
+      "passes : images/s": [
+       5,
+       5,
+       5
+      ],
+      "transféré (Ko)": {
+       "HTML": 10,
+       "autres": 93,
+       "CSS": 23,
+       "polices": 150,
+       "JavaScript": 551,
+       "modèle 3D": 136,
+       "total": 962
+      }
+     },
+     "mobile, rendu complet": {
+      "passes : première image 3D (ms)": [
+       8315,
+       8462,
+       8275
+      ],
+      "passes : montage → image (ms)": [
+       4979,
+       4781,
+       4849
+      ],
+      "passes : première peinture (ms)": [
+       944,
+       980,
+       960
+      ],
+      "passes : images/s": [
+       3.8,
+       3.9,
+       10.1
+      ],
+      "transféré (Ko)": {
+       "HTML": 10,
+       "CSS": 22,
+       "polices": 150,
+       "JavaScript": 544,
+       "autres": 81,
+       "modèle 3D": 136,
+       "total": 942
+      }
+     },
+     "mobile, rendu simplifié": {
+      "passes : première image 3D (ms)": [
+       8110,
+       7692,
+       8126
+      ],
+      "passes : montage → image (ms)": [
+       4709,
+       4318,
+       4641
+      ],
+      "passes : première peinture (ms)": [
+       972,
+       980,
+       1296
+      ],
+      "passes : images/s": [
+       21.5,
+       21.8,
+       22.6
+      ],
+      "transféré (Ko)": {
+       "HTML": 10,
+       "CSS": 22,
+       "polices": 150,
+       "JavaScript": 544,
+       "autres": 81,
+       "modèle 3D": 136,
+       "total": 942
+      }
+     }
+    }
+   }
+  ]
+ }
+}

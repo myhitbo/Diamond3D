@@ -1,5 +1,6 @@
 import { ModelDefinition, type ConfigState, type MetalFamily, type MetalId, type MetalTitre, type RequestStone, type StoneShape } from './schema';
 import { METALS } from '@/config/metals';
+import { POSTER_DIR, SLOT_PARAM } from './names';
 
 export function defaultState(m: ModelDefinition): ConfigState {
   return {
@@ -197,7 +198,7 @@ export function pickMetal(m: ModelDefinition, family: MetalFamily, titre: MetalT
  * Configuration dans l'adresse de la page : un lien partagé (WhatsApp, e-mail du devis) rouvre la même bague, sans compte.
  * Paramètres courts et lisibles ; aucune donnée personnelle, seulement les choix du configurateur.
  */
-export const SLOT_PARAM = 'stone-';
+export { SLOT_PARAM };
 export const CONFIG_PARAMS = ['composition', 'metal', 'origin'] as const;
 
 /** Paramètres d'adresse qui décrivent la configuration (tous les choix, même ceux par défaut, pour qu'un lien reste stable). */
@@ -239,8 +240,7 @@ export function shareUrl(m: ModelDefinition, s: ConfigState, pageUrl: string): s
   return u.toString();
 }
 
-/** Dossier des images fixes de la scène (`scripts/render/posters.ts`), servi depuis `public/`. */
-export const POSTER_DIR = '/images/affiches';
+export { POSTER_DIR };
 
 /**
  * Image fixe montrée pendant le chargement de la 3D, et à sa place sans WebGL : capture de la scène du configurateur, vue 3/4,

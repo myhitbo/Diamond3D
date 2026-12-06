@@ -119,8 +119,8 @@ test('déclaration : état de conformité daté ; formulaires : lien vers la pol
   const status = page.locator('section#etat');
   await expect(status.getByRole('heading', { level: 2 })).toHaveText('État de conformité');
   await expect(status).toContainText('Dernière vérification');
-  await expect(status).toContainText('1 décembre 2026');
-  // Vérification du 15/11, refaite les 16, 17, 20, 26 et 30/11 : contrôles automatiques (axe-core et contrôles complémentaires), pas de lecteur d'écran.
+  await expect(status).toContainText('6 décembre 2026');
+  // Vérification du 15/11, refaite les 16, 17, 20, 26 et 30/11, puis les 1er et 6/12 : contrôles automatiques (axe-core et contrôles complémentaires), pas de lecteur d'écran.
   await expect(status).toContainText('Partielle au niveau AA');
   await expect(status).toContainText('axe-core 4.14.0');
   await expect(status.getByRole('heading', { level: 3, name: 'Lecteurs d’écran testés' })).toBeVisible();

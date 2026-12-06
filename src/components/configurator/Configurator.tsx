@@ -1,7 +1,7 @@
 'use client';
 
 import dynamic from 'next/dynamic';
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
+import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import { useProgress } from '@react-three/drei';
 import { getModel, listModels } from '@/models';
 import { METALS } from '@/config/metals';
@@ -27,6 +27,7 @@ import {
   stoneSummary,
   type StoneRequest,
 } from '@/lib/configurator/logic';
+import { earlyPosterScript } from '@/lib/configurator/earlyPoster';
 import type { Quality, ViewName } from './Viewer';
 import { initProbe, setProbe } from './debugProbe';
 import { GemIcon, ShapeIcon } from './ChoiceIcons';
@@ -98,6 +99,14 @@ export function radioKeys(e: KeyboardEvent<HTMLElement>) {
 /** Arrêt de tabulation d'un bouton radio : le choix en cours (ou le premier si aucun n'est choisi). */
 export const radioTabIndex = (checked: boolean, index: number, anyChecked: boolean) => (checked || (!anyChecked && index === 0) ? 0 : -1);
 
+const noSubscription = () => () => {};
+/**
+ * Vrai au rendu du serveur et pendant l'hydratation de la page qu'il a écrite ; faux ensuite, et à tout rendu fait dans le
+ * navigateur (arrivée par un lien interne, préversion autonome). Sert à n'écrire un script que dans le HTML servi : React
+ * n'exécute jamais une balise de script qu'il crée lui-même dans le navigateur.
+ */
+export const useServerMarkup = () => useSyncExternalStore(noSubscription, () => false, () => true);
+
 export function hasWebGL() {
   try {
     const c = document.createElement('canvas');
@@ -142,6 +151,8 @@ export default function Configurator({
   const [ready, setReady] = useState(false);
   // Image fixe introuvable (préversion autonome, qui ne sert pas `public/`) : on n'affiche que l'indicateur de chargement.
   const [posterFailed, setPosterFailed] = useState(false);
+  const posterRef = useRef<HTMLImageElement | null>(null);
+  const serverMarkup = useServerMarkup();
   // `?affiche=1` : scène sans lumière au sol ni ombre, pour fabriquer les images fixes (scripts/render/posters.ts).
   const [bare, setBare] = useState(false);
   const [webgl, setWebgl] = useState<boolean | null>(null);
@@ -185,6 +196,9 @@ export default function Configurator({
     if (hasConfigParams(model, q)) dispatch({ type: 'change', change: configFromParams(model, q) });
     // Arrivée depuis la fiche d'aperçu par « Demander un devis » (cahier du configurateur, IMG-15) : formulaire ouvert.
     if (q.get('devis') === '1') setQuoteOpen(true);
+    // Image fixe posée par le script de la page et déjà en échec : l'événement d'erreur est passé avant l'hydratation.
+    const img = posterRef.current;
+    if (img?.getAttribute('src') && img.complete && img.naturalWidth === 0) setPosterFailed(true);
     setWebgl(hasWebGL());
     /* eslint-enable react-hooks/set-state-in-effect */
   }, [diagnostic, model]);
@@ -224,6 +238,9 @@ export default function Configurator({
   const metal = METALS[state.metal];
   // Pendant le chargement de la 3D, puis jamais plus ; sans WebGL, elle suit les choix de métal (une image par métal).
   const poster = !posterFailed && (webgl === false || (webgl && !ready)) ? posterPath(model, state) : null;
+  // La balise de l'image est dans la page dès le HTML servi (`webgl === null` : adresse pas encore lue par React). Le script
+  // écrit à sa suite lui a déjà donné l'image du métal de l'adresse (`earlyPoster.ts`) : on n'y touche pas avant de savoir.
+  const posterTag = !posterFailed && (webgl === null || poster !== null);
   const composition = model.compositions.find((c) => c.id === state.composition)!;
   const pieces = composition.pieces;
   const centerSlot = model.stoneSlots.find((s) => pieces.includes(s.piece));
@@ -281,20 +298,29 @@ export default function Configurator({
     <div className={compare ? `${styles.shell} ${styles.withStyleBar}` : styles.shell} data-buttons={buttons} data-gem={gemAttribute(buttons)}>
       <section className={styles.stage} aria-label={model.name[locale]}>
         {/* Placée avant la scène 3D, donc dessous : la première image 3D la recouvre exactement (même cadrage, même éclairage),
-            puis elle est retirée. Affichée une fois la configuration de l'adresse lue, pour ne jamais montrer un autre métal. */}
-        {poster && (
+            puis elle est retirée. Son adresse dépend du métal de l'adresse de la page, que le serveur ne voit pas : la balise
+            est servie sans adresse, et le script qui la suit la lui donne pendant la lecture du HTML, avant le JavaScript du
+            site. Jamais un autre métal que celui du lien. */}
+        {posterTag && (
           // eslint-disable-next-line @next/next/no-img-element -- la préversion autonome n'a pas next/image ; image déjà optimisée
           <img
+            ref={(img) => {
+              posterRef.current = img;
+              // L'adresse de l'image n'est pas une propriété React : le script de la page l'a peut-être déjà posée, et la
+              // réécrire à l'identique relancerait son chargement. Elle n'est écrite que si elle change.
+              if (img && poster && img.getAttribute('src') !== poster) img.setAttribute('src', poster);
+            }}
             className={styles.poster}
-            src={poster}
             alt={webgl === false ? `${model.name[locale]}, ${metal.name[locale]}` : ''}
             aria-hidden={webgl === false ? undefined : true}
             data-testid="poster"
             fetchPriority="high"
             decoding="async"
+            suppressHydrationWarning
             onError={() => setPosterFailed(true)}
           />
         )}
+        {serverMarkup && <script dangerouslySetInnerHTML={{ __html: earlyPosterScript(model) }} />}
         {webgl === false ? (
           <p className={styles.notice} data-over-poster={!!poster}>
             {t.noWebgl}

@@ -94,7 +94,12 @@ function useStudio() {
   return useMemo(
     () => ({
       // Reflets du métal : studio mi-clair. Le fond visible reste celui de la page : le canevas est transparent.
-      metal: createStudioEnvironment(1024, 'metal', 'mid'),
+      // 512 px de large, et non 1024 (du 20/11 au 5/12/2026). three.js prépare cette image avant la première image 3D (flous
+      // par niveau de rugosité, sur des faces de largeur ÷ 4), et ce travail est quatre fois plus lourd à 1024 px : 0,5 s de
+      // plus sur ordinateur et 0,4 s sur mobile ralenti, mesurés en rendu logiciel (docs/perf/2026-12-05_chargement.md).
+      // À l'image, rien ne change : le métal poli (rugosité 0,08) lit des niveaux de 64 et 128 px de face, que les deux tailles
+      // fournissent ; écart mesuré sur cinq captures des trois bagues : 56 à 60 dB, 22 crans sur 255 au plus, au bord des reflets.
+      metal: createStudioEnvironment(512, 'metal', 'mid'),
       gem: createStudioEnvironment(512, 'gem'),
       center: createStudioEnvironment(1024, 'gem-center'),
     }),

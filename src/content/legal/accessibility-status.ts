@@ -7,10 +7,11 @@
  * dit quelle solution de remplacement nous proposons. Chaque texte existe dans les trois langues.
  * Changer aussi `ACCESSIBILITY_UPDATED` (`accessibility.ts`), date de mise à jour de la déclaration.
  *
- * Vérification du 15 novembre 2026, refaite le 16 novembre après l'ajout du bouton « Partager cette configuration » le 17 novembre après la refonte visuelle (bandeaux noirs, scène 3D sombre), le 20 novembre après les versions de l'accueil le 26 novembre après l'ajout du second modèle (solitaire marquise), du choix du modèle et du logo de l'atelier, et le 30 novembre après le rendu 3D revu (image fixe pendant le chargement ; sans WebGL, image de la bague et message, sans les commandes de vue ; Chromium en local, WebKit et Firefox par l'intégration continue), et le 1er décembre après les cinq styles de boutons « en diamant » et le mode « WhatsApp seul » des deux formulaires (`tests/e2e/whatsapp-only.spec.ts`, build fait avec le numéro WhatsApp et sans e-mail : l'état de la production) ; mêmes résultats : `tests/e2e/accessibility.spec.ts` (axe-core et contrôles complémentaires), tout vert sur
+ * Vérification du 15 novembre 2026, refaite le 16 novembre après l'ajout du bouton « Partager cette configuration » le 17 novembre après la refonte visuelle (bandeaux noirs, scène 3D sombre), le 20 novembre après les versions de l'accueil le 26 novembre après l'ajout du second modèle (solitaire marquise), du choix du modèle et du logo de l'atelier, et le 30 novembre après le rendu 3D revu (image fixe pendant le chargement ; sans WebGL, image de la bague et message, sans les commandes de vue ; Chromium en local, WebKit et Firefox par l'intégration continue), et le 1er décembre après les cinq styles de boutons « en diamant » et le mode « WhatsApp seul » des deux formulaires (`tests/e2e/whatsapp-only.spec.ts`, build fait avec le numéro WhatsApp et sans e-mail : l'état de la production), et le 6 décembre après l'image fixe servie dès l'ouverture de la page (la balise est dans la page avant le JavaScript du site, ignorée des lecteurs d'écran tant que la 3D charge ; `tests/e2e/early-poster.spec.ts`) ; mêmes résultats : `tests/e2e/accessibility.spec.ts` (axe-core et contrôles complémentaires), tout vert sur
  * Chromium (ordinateur et téléphone simulés), WebKit (iPhone et iPad simulés, sans le parcours complet à la touche Tab) et
  * Firefox (pages sans 3D). Les chiffres ci-dessous en viennent : à
- * recompter si la liste des pages du test change. Recompte du 1/12 : 47 pages (une par langue : `npx playwright test --list
+ * recompter si la liste des pages du test change. Recompte du 6/12 : 50 pages, les conditions de vente s'étant ajoutées le 5/12
+ * (47 le 1/12 ; une par langue : `npx playwright test --list
  * --project=desktop tests/e2e/accessibility.spec.ts`, lignes « axe-core ») et 30 états (8 par langue dans ce fichier, 2 par
  * langue dans `whatsapp-only.spec.ts`). Le chiffre précédent (56 : 32 pages et 24 états) ne comptait ni les versions de
  * l'accueil ni la page des styles de boutons, pourtant contrôlées. Aucun test avec un vrai lecteur d'écran : ne rien écrire dans `screenReaders`
@@ -43,7 +44,7 @@ export const AXE_VERSION = '4.14.0';
 const dict = (l: (typeof LOCALES)[number]) => DICTIONARIES[l];
 
 export const ACCESSIBILITY_STATUS: AccessibilityStatus = {
-  checkedOn: '2026-12-01',
+  checkedOn: '2026-12-06',
   // Partielle : les contrôles automatiques ne trouvent plus de défaut, mais des limites restent (ci-dessous) et la vérification
   // n'est pas complète (ni audit manuel, ni lecteur d'écran). Ne passer à « full » qu'après ces deux vérifications.
   conformance: 'partial',
@@ -71,9 +72,9 @@ export const ACCESSIBILITY_STATUS: AccessibilityStatus = {
       he: 'לפני התיקונים, axe-core מצא שלוש בעיות: טקסט זהוב בהיר מדי כמעט בכל הדפים (ניגודיות של 3.4 ל־1 במקום 4.5 ל־1 לפחות), קישור „FAQ” בגרסה הצרפתית ששמו כפי שהוא מוקרא בקורא מסך היה שונה מהטקסט המוצג בטלפון, וקישורים למקורות קטנים וצפופים מדי. שלושתן תוקנו.',
     },
     {
-      fr: 'Après corrections : aucun défaut relevé par axe-core sur les 77 vues contrôlées (47 pages et 30 états de formulaire ou du configurateur, dans les trois langues), sur ordinateur, téléphone et tablette, avec les trois moteurs.',
-      en: 'After fixes: no problem found by axe-core on the 77 views checked (47 pages and 30 states of the forms or the configurator, in the three languages), on computer, phone and tablet, with all three engines.',
-      he: 'לאחר התיקונים: axe-core לא מצא אף בעיה ב־77 התצוגות שנבדקו (47 דפים ו־30 מצבים של הטפסים או של עיצוב התכשיט, בשלוש השפות), במחשב, בטלפון ובטאבלט, בשלושת המנועים.',
+      fr: 'Après corrections : aucun défaut relevé par axe-core sur les 80 vues contrôlées (50 pages et 30 états de formulaire ou du configurateur, dans les trois langues), sur ordinateur, téléphone et tablette, avec les trois moteurs.',
+      en: 'After fixes: no problem found by axe-core on the 80 views checked (50 pages and 30 states of the forms or the configurator, in the three languages), on computer, phone and tablet, with all three engines.',
+      he: 'לאחר התיקונים: axe-core לא מצא אף בעיה ב־80 התצוגות שנבדקו (50 דפים ו־30 מצבים של הטפסים או של עיצוב התכשיט, בשלוש השפות), במחשב, בטלפון ובטאבלט, בשלושת המנועים.',
     },
     {
       fr: 'Les contrôles complémentaires et la relecture du code ont révélé, et nous avons corrigé : sur téléphone, des boutons qui recevaient le focus restaient cachés derrière la vue 3D ; quelques boutons et liens de moins de 24 px ; des erreurs de formulaire qui ne s’affichaient que dans une bulle passagère du navigateur ; une vue 3D qu’on ne pouvait pas faire tourner au clavier ; un groupe de boutons dont le nom restait en français dans les autres langues.',

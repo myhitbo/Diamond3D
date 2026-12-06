@@ -1,0 +1,596 @@
+{
+ "note": "Instant où l’image fixe de la bague est peinte (entrée largest-contentful-paint de l’image), première peinture de la page, 3D prête. Profils : ordinateur ; mobile avec processeur ralenti 4 fois et 4G lente (1,6 Mbit/s, 150 ms). Serveur local (HTTP/1.1) pour les trois variantes ; site en ligne (HTTP/2, depuis la machine de mesure) avant et après la mise en ligne.",
+ "serveur local": {
+  "avant (image demandée par le JavaScript du site)": {
+   "mesuréLe": "2026-12-05T23:07:40.558Z",
+   "profils": [
+    {
+     "profil": "ordinateur",
+     "adresse": "/fr/configurateur/ring-001?debug=1",
+     "image": "/images/affiches/ring-001-yellow-gold-14k.webp",
+     "passes : première peinture (ms)": [
+      152,
+      136,
+      156,
+      164,
+      132
+     ],
+     "passes : image fixe peinte (ms)": [
+      396,
+      352,
+      360,
+      296,
+      288
+     ],
+     "passes : 3D prête (ms)": [
+      3485,
+      3162,
+      3182,
+      3174,
+      3129
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "ordinateur",
+     "adresse": "/fr/configurateur/ring-001?metal=rose-gold-18k&debug=1",
+     "image": "/images/affiches/ring-001-rose-gold-18k.webp",
+     "passes : première peinture (ms)": [
+      144,
+      148,
+      136,
+      148,
+      152
+     ],
+     "passes : image fixe peinte (ms)": [
+      356,
+      364,
+      348,
+      316,
+      348
+     ],
+     "passes : 3D prête (ms)": [
+      2994,
+      3152,
+      3181,
+      3352,
+      3257
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "mobile (processeur ÷4, 4G lente)",
+     "adresse": "/fr/configurateur/ring-001?debug=1",
+     "image": "/images/affiches/ring-001-yellow-gold-14k.webp",
+     "passes : première peinture (ms)": [
+      1296,
+      1268,
+      936,
+      972,
+      932
+     ],
+     "passes : image fixe peinte (ms)": [
+      4312,
+      4216,
+      4120,
+      4104,
+      4192
+     ],
+     "passes : 3D prête (ms)": [
+      9006,
+      9036,
+      9060,
+      8812,
+      8850
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "mobile (processeur ÷4, 4G lente)",
+     "adresse": "/fr/configurateur/ring-001?metal=rose-gold-18k&debug=1",
+     "image": "/images/affiches/ring-001-rose-gold-18k.webp",
+     "passes : première peinture (ms)": [
+      960,
+      1012,
+      1280,
+      972,
+      936
+     ],
+     "passes : image fixe peinte (ms)": [
+      4088,
+      4108,
+      4168,
+      4276,
+      4068
+     ],
+     "passes : 3D prête (ms)": [
+      9492,
+      9131,
+      9025,
+      9112,
+      9095
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    }
+   ]
+  },
+  "script de la page seul": {
+   "mesuréLe": "2026-12-05T23:09:56.414Z",
+   "profils": [
+    {
+     "profil": "ordinateur",
+     "adresse": "/fr/configurateur/ring-001?debug=1",
+     "image": "/images/affiches/ring-001-yellow-gold-14k.webp",
+     "passes : première peinture (ms)": [
+      148,
+      128,
+      148,
+      124,
+      152
+     ],
+     "passes : image fixe peinte (ms)": [
+      164,
+      128,
+      148,
+      124,
+      164
+     ],
+     "passes : 3D prête (ms)": [
+      2583,
+      2500,
+      2472,
+      2607,
+      2611
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "ordinateur",
+     "adresse": "/fr/configurateur/ring-001?metal=rose-gold-18k&debug=1",
+     "image": "/images/affiches/ring-001-rose-gold-18k.webp",
+     "passes : première peinture (ms)": [
+      128,
+      144,
+      120,
+      144,
+      160
+     ],
+     "passes : image fixe peinte (ms)": [
+      156,
+      176,
+      120,
+      160,
+      160
+     ],
+     "passes : 3D prête (ms)": [
+      2671,
+      2541,
+      2480,
+      2619,
+      2589
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "mobile (processeur ÷4, 4G lente)",
+     "adresse": "/fr/configurateur/ring-001?debug=1",
+     "image": "/images/affiches/ring-001-yellow-gold-14k.webp",
+     "passes : première peinture (ms)": [
+      948,
+      964,
+      904,
+      932,
+      936
+     ],
+     "passes : image fixe peinte (ms)": [
+      1776,
+      1780,
+      1784,
+      1780,
+      1764
+     ],
+     "passes : 3D prête (ms)": [
+      8445,
+      8539,
+      8277,
+      8300,
+      8409
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "mobile (processeur ÷4, 4G lente)",
+     "adresse": "/fr/configurateur/ring-001?metal=rose-gold-18k&debug=1",
+     "image": "/images/affiches/ring-001-rose-gold-18k.webp",
+     "passes : première peinture (ms)": [
+      1292,
+      964,
+      960,
+      1296,
+      968
+     ],
+     "passes : image fixe peinte (ms)": [
+      2308,
+      1764,
+      1784,
+      2036,
+      1748
+     ],
+     "passes : 3D prête (ms)": [
+      8248,
+      8557,
+      8887,
+      9264,
+      9022
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    }
+   ]
+  },
+  "script de la page et en-tête de préchargement (retenu)": {
+   "mesuréLe": "2026-12-05T23:26:35.461Z",
+   "profils": [
+    {
+     "profil": "ordinateur",
+     "adresse": "/fr/configurateur/ring-001?debug=1",
+     "image": "/images/affiches/ring-001-yellow-gold-14k.webp",
+     "passes : première peinture (ms)": [
+      180,
+      152,
+      128,
+      288,
+      144
+     ],
+     "passes : image fixe peinte (ms)": [
+      180,
+      152,
+      128,
+      288,
+      144
+     ],
+     "passes : 3D prête (ms)": [
+      2782,
+      2829,
+      2561,
+      2631,
+      2820
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "ordinateur",
+     "adresse": "/fr/configurateur/ring-001?metal=rose-gold-18k&debug=1",
+     "image": "/images/affiches/ring-001-rose-gold-18k.webp",
+     "passes : première peinture (ms)": [
+      136,
+      136,
+      140,
+      144,
+      160
+     ],
+     "passes : image fixe peinte (ms)": [
+      136,
+      136,
+      140,
+      144,
+      160
+     ],
+     "passes : 3D prête (ms)": [
+      2609,
+      2865,
+      2302,
+      2837,
+      2702
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "mobile (processeur ÷4, 4G lente)",
+     "adresse": "/fr/configurateur/ring-001?debug=1",
+     "image": "/images/affiches/ring-001-yellow-gold-14k.webp",
+     "passes : première peinture (ms)": [
+      968,
+      1296,
+      972,
+      980,
+      1604
+     ],
+     "passes : image fixe peinte (ms)": [
+      1092,
+      1296,
+      1072,
+      1028,
+      1604
+     ],
+     "passes : 3D prête (ms)": [
+      8413,
+      8632,
+      8358,
+      8439,
+      8366
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "mobile (processeur ÷4, 4G lente)",
+     "adresse": "/fr/configurateur/ring-001?metal=rose-gold-18k&debug=1",
+     "image": "/images/affiches/ring-001-rose-gold-18k.webp",
+     "passes : première peinture (ms)": [
+      952,
+      1572,
+      912,
+      1584,
+      1560
+     ],
+     "passes : image fixe peinte (ms)": [
+      1072,
+      1572,
+      1076,
+      1584,
+      1560
+     ],
+     "passes : 3D prête (ms)": [
+      8451,
+      8403,
+      8549,
+      8691,
+      8809
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    }
+   ]
+  }
+ },
+ "site en ligne": {
+  "avant la mise en ligne": {
+   "mesuréLe": "2026-12-05T23:48:32.377Z",
+   "site": "https://jr-diamond.vercel.app",
+   "profils": [
+    {
+     "profil": "ordinateur",
+     "adresse": "/fr/configurateur/ring-001?debug=1",
+     "image": [
+      "/images/affiches/ring-001-yellow-gold-14k.webp"
+     ],
+     "en-tête Link reçu": [
+      ""
+     ],
+     "protocoles": {
+      "page": {
+       "protocole": "h2",
+       "réponse": 397
+      },
+      "css": {
+       "protocole": "h2",
+       "début": 768,
+       "fin": 898,
+       "initiateur": "link"
+      },
+      "image": {
+       "protocole": "h2",
+       "début": 1143,
+       "fin": 1232,
+       "initiateur": "img"
+      }
+     },
+     "passes : première peinture (ms)": [
+      1020,
+      772,
+      592,
+      548,
+      580,
+      580
+     ],
+     "passes : image fixe peinte (ms)": [
+      1256,
+      960,
+      728,
+      732,
+      772,
+      752
+     ],
+     "passes : 3D prête (ms)": [
+      3945,
+      3526,
+      3310,
+      3495,
+      3336,
+      3144
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "ordinateur",
+     "adresse": "/fr/configurateur/ring-001?metal=rose-gold-18k&debug=1",
+     "image": [
+      "/images/affiches/ring-001-rose-gold-18k.webp"
+     ],
+     "en-tête Link reçu": [
+      ""
+     ],
+     "protocoles": {
+      "page": {
+       "protocole": "h2",
+       "réponse": 415
+      },
+      "css": {
+       "protocole": "h2",
+       "début": 435,
+       "fin": 473,
+       "initiateur": "link"
+      },
+      "image": {
+       "protocole": "h2",
+       "début": 709,
+       "fin": 843,
+       "initiateur": "img"
+      }
+     },
+     "passes : première peinture (ms)": [
+      584,
+      596,
+      496,
+      544,
+      636,
+      648
+     ],
+     "passes : image fixe peinte (ms)": [
+      900,
+      748,
+      684,
+      724,
+      816,
+      704
+     ],
+     "passes : 3D prête (ms)": [
+      3374,
+      3391,
+      3261,
+      3277,
+      3496,
+      3350
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "mobile (processeur ÷4, 4G lente)",
+     "adresse": "/fr/configurateur/ring-001?debug=1",
+     "image": [
+      "/images/affiches/ring-001-yellow-gold-14k.webp"
+     ],
+     "en-tête Link reçu": [
+      ""
+     ],
+     "protocoles": {
+      "page": {
+       "protocole": "h2",
+       "réponse": 508
+      },
+      "css": {
+       "protocole": "h2",
+       "début": 557,
+       "fin": 1182,
+       "initiateur": "link"
+      },
+      "image": {
+       "protocole": "h2",
+       "début": 3728,
+       "fin": 4458,
+       "initiateur": "img"
+      }
+     },
+     "passes : première peinture (ms)": [
+      1880,
+      1860,
+      1908,
+      1860,
+      1836,
+      1888
+     ],
+     "passes : image fixe peinte (ms)": [
+      4480,
+      4528,
+      4488,
+      4460,
+      4492,
+      4500
+     ],
+     "passes : 3D prête (ms)": [
+      9003,
+      9043,
+      9396,
+      9034,
+      9229,
+      9066
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    },
+    {
+     "profil": "mobile (processeur ÷4, 4G lente)",
+     "adresse": "/fr/configurateur/ring-001?metal=rose-gold-18k&debug=1",
+     "image": [
+      "/images/affiches/ring-001-rose-gold-18k.webp"
+     ],
+     "en-tête Link reçu": [
+      ""
+     ],
+     "protocoles": {
+      "page": {
+       "protocole": "h2",
+       "réponse": 504
+      },
+      "css": {
+       "protocole": "h2",
+       "début": 555,
+       "fin": 1057,
+       "initiateur": "link"
+      },
+      "image": {
+       "protocole": "h2",
+       "début": 3844,
+       "fin": 4561,
+       "initiateur": "img"
+      }
+     },
+     "passes : première peinture (ms)": [
+      1896,
+      1840,
+      1912,
+      2136,
+      1856,
+      1876
+     ],
+     "passes : image fixe peinte (ms)": [
+      4592,
+      4456,
+      4512,
+      4836,
+      4588,
+      4576
+     ],
+     "passes : 3D prête (ms)": [
+      9172,
+      9108,
+      9121,
+      9379,
+      9533,
+      9257
+     ],
+     "images demandées par passe": [
+      1
+     ]
+    }
+   ]
+  }
+ }
+}

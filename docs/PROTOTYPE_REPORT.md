@@ -170,6 +170,35 @@ Rendu logiciel (SwiftShader, sans GPU) ; trois passes, médianes. Fichiers : `do
 
 La fiche est rendue à chaque demande depuis le 4/12 (voir `docs/PREVIEWS.md`). Les 258 Ko d'écart sur ordinateur sont le préchargement par Next des pages liées dans le menu et le pied de page (FAQ, accessibilité, confidentialité, configurateur), après l'affichage : le menu est replié sur téléphone, d'où l'écart. Choix de mesure [I] : le seuil de 500 Ko porte sur ce que la page charge pour s'afficher ; si le cahier vise aussi le préchargement, il faut passer `prefetch={false}` aux liens de l'en-tête sur la fiche. `scripts/perf/fiche.mjs` relève les deux valeurs et la répartition par type.
 
+### Recherche du 5 décembre 2026 : ce qui a ralenti le chargement, et ce qui a été repris
+
+Dossier complet : `docs/perf/2026-12-05_chargement.md` (méthode, dix commits mesurés, essai des tailles de texture, trace du navigateur, comparaison des images, limites). Fichiers bruts : `docs/perf/2026-12-05_*.json`.
+
+**Cause principale** [V] : le 20/11 (commit `9e046de`), la texture d'éclairage du métal était passée de 512 à 1024 px de large ; three.js en calcule une pyramide floutée au chargement, quatre fois plus lourde. C'est le seul palier net de la série (+ 0,8 à 0,9 s dans les trois scénarios, entièrement entre le montage du composant 3D et sa première image). Revenue à 512 px le 5/12 : l'image rendue ne change pas (56 à 60 dB, 22 crans sur 255 au plus), parce que le métal, avec sa rugosité de 0,08, ne lisait pas le niveau ajouté.
+
+Campagnes en alternance du 5/12 (ancien code `270c8a4`, nouveau code, deux fois ; 6 passes par scénario) :
+
+| Première image 3D (médiane, étendue) [V] | Avant | Après | Écart |
+|---|---|---|---|
+| Ordinateur | 2,83 s (2,72 à 2,88) | 2,35 s (2,32 à 2,46) | − 0,49 s |
+| Mobile, rendu complet (processeur ÷4, 4G lente) | 8,76 s (8,65 à 8,99) | 8,41 s (8,28 à 8,58) | − 0,35 s |
+| Mobile, rendu simplifié | 8,32 s (8,28 à 8,52) | 8,05 s (7,69 à 8,13) | − 0,27 s |
+| Volume transféré (ordinateur / mobile) | 961 / 941 Ko | 962 / 942 Ko | + 1 Ko |
+
+**Image fixe dès l'ouverture de la page** [V] : la page servie porte la balise de l'image et un court script qui lit le métal dans l'adresse ; pour les adresses courantes, un en-tête `Link` fait précharger l'image dès la réponse du serveur (`src/lib/configurator/earlyPoster.ts`). Serveur local, 5 passes par adresse :
+
+| Instant où la bague est peinte [V] | Avant | Après |
+|---|---|---|
+| Ordinateur | 0,29 à 0,40 s | 0,13 à 0,29 s, avec la première image de la page |
+| Mobile ralenti | 4,07 à 4,31 s (moyenne 4,17 s) | 1,03 à 1,60 s (moyenne 1,30 s) |
+| Mobile ralenti, première image de la page | 1,06 s en moyenne | 1,24 s en moyenne |
+
+**Lecture**
+- Les chiffres de deux jours différents ne se comparent pas : le code du 15/11, remesuré le 5/12, donne 2,1 / 7,6 / 6,9 s, contre 2,2 / 6,5 / 6,7 s le 15/11 [V]. Dans une même soirée, la machine dérive encore de 10 % en une heure : seules des mesures entrelacées départagent deux variantes.
+- Près des deux tiers du chargement mesuré sur ordinateur sont le rendu logiciel lui-même (trace : 1,8 s d'attente du processus graphique sur 2,9 s) [V]. Sur un appareil qui a une carte graphique, le gain de la texture sera faible en temps [I] ; le gain de l'image fixe tient au réseau et se retrouve [I]. À mesurer sur appareil réel.
+- Avec l'en-tête, la première image de la page recule de 0,2 s en moyenne sur le mobile ralenti (l'image concurrence la feuille de style sur le serveur local en HTTP/1.1) et la bague avance de 2,9 s [V].
+- Non traité : 150 Ko de polices préchargées sur chaque page dans les trois écritures ; textures de 1024 px des versions A et B de l'accueil.
+
 ## D. Résultats des tests (exécutés)
 
 | Suite | Résultat |

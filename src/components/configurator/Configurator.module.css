@@ -34,6 +34,12 @@
   user-select: none;
 }
 
+/* La balise est servie sans adresse : le script de la page la lui donne selon le métal du lien (`earlyPoster.ts`). Sans
+   adresse (autre composition, script non exécuté), rien n'est dessiné. */
+.poster:not([src]) {
+  visibility: hidden;
+}
+
 .stage canvas {
   display: block;
   outline: none;
@@ -146,8 +152,10 @@
   pointer-events: none;
 }
 
-/* Sur l'image fixe : l'indicateur passe en haut de la scène, au-dessus de la bague. */
-.loader[data-over-poster='true'] {
+/* Sur l'image fixe : l'indicateur passe en haut de la scène, au-dessus de la bague. Second sélecteur : dès le HTML servi,
+   quand le script de la page a donné son adresse à l'image, avant que React ne le sache. */
+.loader[data-over-poster='true'],
+.poster[src] ~ .loader {
   justify-content: flex-start;
   padding-top: 28px;
 }

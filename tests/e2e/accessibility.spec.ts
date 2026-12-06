@@ -162,7 +162,7 @@ test.describe('axe-core, WCAG 2.0 à 2.2, niveaux A et AA', () => {
     // Autres modèles : des solitaires, sans choix de composition, avec le choix du modèle en tête du panneau. Bague assemblée
     // (lib-solitaire) : avec l'interrupteur ouvert seulement (IMG-20, ACC-07). Modèle de référence d'un tiers (avec une pierre),
     // bibliothèque dépliée par `openAllDetails`.
-    for (const modelId of ['ring-002', 'ring-003', 'ref-diamond-wedding-ring', ...(process.env.E2E_LIBRARY ? ['lib-solitaire'] : [])]) {
+    for (const modelId of ['ring-002', 'ring-003', 'ref-engagement-ring', ...(process.env.E2E_LIBRARY ? ['lib-solitaire'] : [])]) {
       test(`configurateur du solitaire (${modelId}) : 3D chargée, devis ouvert (${locale})`, async ({ page }) => {
         await openConfigurator(page, locale, modelId);
         await openAllDetails(page);

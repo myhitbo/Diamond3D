@@ -165,8 +165,9 @@ l'ordinaire) et l'accord du propriétaire : cinq collections, champ `collection`
 Or classique, Héritage. Le soir du 6/12, le propriétaire juge les modèles anciens « moches, incompatibles » avec la marque :
 retrait de la collection « Audace », puis de tout modèle d'allure ancienne, ethnographique ou de musée (« Héritage », « Pierres de
 couleur », bracelets de cuivre et de grès, parure victorienne, broches, médaillon perlé, boutons de manchette Kluger, collier
-Victucomacento). Restent trois collections et 11 modèles de référence : Signature diamant (bague de fiançailles et alliance
-diamant, séries de bagues, de pendentifs, de clips d'oreille), Or classique (chevalière, créole, jonc, séries de ras-de-cou et de
-bracelets), Perles (collier de perles). Des modèles modernes, portables et fabricables sont cherchés à part. La version archéologique pour l'atelier est abandonnée (propriétaire, 6/12) : lien révoqué,
+Victucomacento). Puis, sur la liste des sources à écarter (tout `06-references-musees`, les musées de Małopolska, les kits Free Game) : retrait
+des cinq séries Free Game et de l'alliance diamant (Zenodo). Restent trois collections et 5 modèles de référence, tous de Mint :
+Signature diamant (bague de fiançailles, après les trois bagues de l'atelier), Or classique (chevalière, créole, jonc), Perles
+(collier de perles). Des modèles modernes, portables et fabricables sont cherchés à part. La version archéologique pour l'atelier est abandonnée (propriétaire, 6/12) : lien révoqué,
 `NEXT_PUBLIC_REFERENCE_SCANS` mis à 0 sur la branche `atelier/modeles-complets` (la suppression de la branche est refusée par le
 proxy de la session : à supprimer depuis GitHub).

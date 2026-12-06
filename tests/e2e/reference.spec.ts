@@ -44,8 +44,8 @@ test('bibliothèque : repliée, rangée en trois collections, chaque lien mène 
   const signature = library.getByRole('navigation', { name: 'Bibliothèque de modèles · Signature diamant' });
   await expect(signature.getByRole('link').first()).toHaveAttribute('href', '/fr/configurateur/ring-001');
   await expect(library.getByRole('navigation')).toHaveCount(3);
-  // Retirés le 6/12 au soir : modèles d'allure ancienne ou de musée (propriétaire).
-  for (const id of ['ref-mossi-ring', 'ref-ruby-and-emerald-brooch', 'ref-kluger-cufflinks', 'ref-millennium-ring'])
+  // Retirés le 6/12 au soir : modèles d'allure ancienne, de musée ou de kits de jeu (propriétaire).
+  for (const id of ['ref-mossi-ring', 'ref-ruby-and-emerald-brooch', 'ref-kluger-cufflinks', 'ref-millennium-ring', 'ref-ring-shapes-set', 'ref-diamond-wedding-ring'])
     expect(await page.goto(`/fr/configurateur/${id}`).then((r) => r?.status()), id).toBe(404);
   await page.goto('/fr/configurateur/ring-001');
   await library.locator('summary').click();
@@ -61,10 +61,7 @@ test('modèle de référence en hébreu et en anglais : adresse traduite, crédi
   await expect(page.getByTestId('reference-credit')).toContainText('מאת Mint');
 });
 
-test('pierres et perles d’un modèle de référence : chacune a son propre nœud', async ({ page }) => {
-  await page.goto('/fr/configurateur/ref-diamond-wedding-ring?debug=1');
-  await ready(page);
-  expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['gems', 'metal']);
+test('perles d’un modèle de référence : leur propre nœud', async ({ page }) => {
   await page.goto('/fr/configurateur/ref-pearl-necklace?debug=1');
   await ready(page);
   expect(await page.evaluate(() => window.__jr!.visibleNodes())).toEqual(['pearls']);

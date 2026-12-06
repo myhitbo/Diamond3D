@@ -2,7 +2,7 @@
   "$comment": "Fichier généré par scripts/models/build-model.mjs. Ne pas modifier à la main.",
   "modelId": "ring-001",
   "glb": "/models/ring-001/ring-001.glb",
-  "glbBytes": 194096,
+  "glbBytes": 196520,
   "rawGlbBytes": 4208804,
   "simplification": {
     "relativeError": 0.0005,
@@ -18,7 +18,7 @@
     },
     "B__metal_settings_side": {
       "trianglesRaw": 87816,
-      "trianglesWeb": 7889,
+      "trianglesWeb": 8252,
       "maxDeviationMm": 0.0206,
       "p99DeviationMm": 0.0112
     },
@@ -59,7 +59,7 @@
       "p99DeviationMm": 0.013
     }
   },
-  "trianglesWeb": 27357,
+  "trianglesWeb": 27720,
   "maxDeviationMm": 0.0206,
   "webRetouch": {
     "appliedTo": "modèle simplifié issu du .3dm",
@@ -69,12 +69,8 @@
       "A__metal_settings_side": 14,
       "B__metal_settings_side": 32
     },
-    "removedFaces": {
-      "B__metal_settings_side": 452
-    },
-    "addedCapTriangles": {
-      "B__metal_settings_side": 89
-    },
+    "removedFaces": {},
+    "addedCapTriangles": {},
     "note": "Écart volontaire par rapport au fichier de fabrication ; maxDeviationMm décrit la simplification, pas la retouche."
   }
 }

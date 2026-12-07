@@ -547,6 +547,22 @@
   color: var(--muted);
 }
 
+.termsNote {
+  margin: 14px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--gold);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.termsNote a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
 .note a {
   color: var(--ink);
   text-decoration-color: var(--gold-soft);
@@ -554,7 +570,8 @@
 }
 
 /* Lien seul sur sa ligne (guide de la taille) : cible d'au moins 24 px de haut (WCAG 2.5.8). */
-.note .standaloneLink {
+.note .standaloneLink,
+.termsNote .standaloneLink {
   display: inline-block;
   padding-block: 3px;
 }

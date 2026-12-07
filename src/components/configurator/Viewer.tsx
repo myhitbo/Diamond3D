@@ -31,7 +31,11 @@ const FOV = 28;
  */
 const M_TO_MM = new THREE.Matrix4().makeScale(1000, 1000, 1000);
 // Valeurs de CameraControls.ACTION (camera-controls) : rotation, travelling avant, gestes tactiles.
-const ACTION = { NONE: 0, ROTATE: 1, DOLLY: 16, TOUCH_ROTATE: 64, TOUCH_DOLLY: 1024 } as const;
+const ACTION = { NONE: 0, ROTATE: 1, TRUCK: 2, DOLLY: 16, TOUCH_ROTATE: 64, TOUCH_DOLLY_TRUCK: 4096 } as const;
+/** Zoom le plus proche : 12 % de la distance de départ (une pierre de 1 mm fait alors une soixantaine de pixels sur téléphone). */
+const ZOOM_MIN = 0.12;
+/** Pas des boutons + et − : un quart de la distance en cours. */
+const ZOOM_STEP = 0.25;
 /** Pas du clavier : 15° par flèche, 15 % de la distance de départ par appui sur + ou −. */
 const KEY_ANGLE = (15 * Math.PI) / 180;
 const KEY_DOLLY = 0.15;
@@ -59,12 +63,14 @@ export type ViewerProps = {
   /** Aspect de chaque pierre, par pièce (clé de `ScenePiece`) puis par numéro de pierre ; une pierre absente reste un diamant. */
   stoneLooks?: Record<string, readonly StoneLook[]>;
   /** Pierre cerclée d'or (celle que la personne est en train de changer). */
-  selectedStone?: { piece: string; stone: number } | null;
+  selectedStone?: { piece: string; stone: number; touched?: boolean } | null;
   /** Une pierre a été touchée ou cliquée sur la bague. */
   onPickStone?: (piece: string, stone: number) => void;
   /** Nombre de pierres de chaque pièce de pierres à l'écran, connu une fois les fichiers lus. */
   onStoneCounts?: (counts: Record<string, number>) => void;
   view: { name: ViewName; nonce: number };
+  /** Boutons + et − de la scène : `step` vaut 1 (approcher) ou −1 (reculer), `nonce` change à chaque appui. */
+  zoom?: { step: number; nonce: number };
   quality: Quality;
   debug?: boolean;
   label: string;
@@ -340,7 +346,9 @@ function Model({
   // le côté touché »). Seulement quand la pierre change : pas à chaque rendu, ni en changeant son aspect.
   const focusKey = selectedStone ? `${selectedStone.piece}|${selectedStone.stone}` : '';
   useEffect(() => {
-    if (!selectedStone || !focusRef?.current) return;
+    // Pierre touchée sur la bague : le visiteur a déjà cadré sa vue (zoom, rotation), elle ne bouge pas. Pierre atteinte par les
+    // boutons du bandeau : la caméra va la chercher.
+    if (!selectedStone || selectedStone.touched || !focusRef?.current) return;
     const m = meshes.find((x) => x.key === selectedStone.piece);
     const ids = m?.geometry.getAttribute('stone');
     if (!m || !ids) return;
@@ -535,18 +543,21 @@ function Preload({ pieces, onLoaded }: { pieces: ScenePiece[]; onLoaded: (pieces
 
 function Rig({
   view,
+  zoom,
   debug,
   radius,
   keysRef,
   focusRef,
 }: {
   view: ViewerProps['view'];
+  zoom?: ViewerProps['zoom'];
   debug?: boolean;
   radius: number;
   keysRef: MutableRefObject<KeyHandler | null>;
   focusRef: MutableRefObject<FocusHandler | null>;
 }) {
   const ref = useRef<CameraControls>(null);
+  const invalidate = useThree((s) => s.invalidate);
   const distance = radius / Math.sin(((FOV / 2) * Math.PI) / 180);
   // Réduction des animations demandée par le système : changements de vue instantanés, sans inertie après un glisser.
   const reduced = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
@@ -558,7 +569,20 @@ function Rig({
     void c.setLookAt(d.x, d.y, d.z, 0, 0, 0, view.nonce > 0 && !reduced);
   }, [view, distance, reduced]);
 
-  const invalidate = useThree((s) => s.invalidate);
+  // Zoom libre (propriétaire, 7/12 : « je veux qu'on puisse zoomer sur un diamant et le cliquer ») : la caméra s'approche jusqu'à
+  // 12 % de la distance de départ, vers l'endroit pincé ou pointé (`dollyToCursor`), et deux doigts déplacent la vue. Le point
+  // visé reste dans la bague (`setBoundary`) : elle ne sort jamais du cadre pour de bon ; un bouton de vue ou la touche 0 recentre.
+  useEffect(() => {
+    ref.current?.setBoundary(new THREE.Box3(new THREE.Vector3(-radius, -radius, -radius), new THREE.Vector3(radius, radius, radius)));
+  }, [radius]);
+  useEffect(() => {
+    const c = ref.current;
+    if (!c || !zoom?.nonce) return;
+    void c.dolly(c.distance * ZOOM_STEP * zoom.step, !reduced);
+    invalidate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- un appui, un pas
+  }, [zoom?.nonce]);
+
 
   // Clavier (WCAG 2.1.1) : les flèches tournent comme un glisser dans le même sens, + et − zooment, 0 revient à la vue 3/4.
   // Le sens des flèches ne s'inverse pas en hébreu : c'est un mouvement dans l'espace, pas un sens de lecture.
@@ -627,15 +651,15 @@ function Rig({
     <CameraControls
       ref={ref}
       makeDefault
-      minDistance={distance * 0.45}
+      minDistance={distance * ZOOM_MIN}
+      dollyToCursor
       maxDistance={distance * 2}
       minPolarAngle={0.05}
       maxPolarAngle={Math.PI - 0.05}
       smoothTime={reduced ? 0 : 0.3}
       draggingSmoothTime={reduced ? 0 : 0.08}
-      truckSpeed={0}
-      mouseButtons={{ left: ACTION.ROTATE, middle: ACTION.DOLLY, right: ACTION.NONE, wheel: ACTION.DOLLY }}
-      touches={{ one: ACTION.TOUCH_ROTATE, two: ACTION.TOUCH_DOLLY, three: ACTION.NONE }}
+      mouseButtons={{ left: ACTION.ROTATE, middle: ACTION.DOLLY, right: ACTION.TRUCK, wheel: ACTION.DOLLY }}
+      touches={{ one: ACTION.TOUCH_ROTATE, two: ACTION.TOUCH_DOLLY_TRUCK, three: ACTION.NONE }}
     />
   );
 }
@@ -789,7 +813,7 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
           )}
         </Suspense>
       )}
-      <Rig view={props.view} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} focusRef={focusRef} />
+      <Rig view={props.view} zoom={props.zoom} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} focusRef={focusRef} />
       <DebugInfo debug={props.debug} />
     </Canvas>
   );

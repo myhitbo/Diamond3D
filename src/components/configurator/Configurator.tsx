@@ -173,6 +173,7 @@ export default function Configurator({
   const [sideLooks, setSideLooks] = useState<Record<string, StoneLook[]>>({});
   /** Pierre touchée sur la bague, en cours de changement. */
   const [picked, setPicked] = useState<StoneRef | null>(null);
+  const [zoom, setZoom] = useState({ step: 0, nonce: 0 });
   /** Nombre de pierres de chaque pièce de pierres à l'écran (connu quand la 3D a lu ses fichiers). */
   const [stoneCounts, setStoneCounts] = useState<Record<string, number>>({});
   /** Nombre de clics sur un bouton « sur demande » : seul ce geste fait défiler la page jusqu'au formulaire déjà ouvert. */
@@ -276,7 +277,7 @@ export default function Configurator({
     .filter(Boolean)
     .join(' ');
   const onReady = useCallback(() => setReady(true), []);
-  const onPickStone = useCallback((piece: string, stone: number) => setPicked({ piece, stone }), []);
+  const onPickStone = useCallback((piece: string, stone: number) => setPicked({ piece, stone, touched: true }), []);
   const lockQuality = useRef(false);
   const onQualityDrop = useCallback(() => {
     if (!lockQuality.current) setQuality('low');
@@ -352,6 +353,17 @@ export default function Configurator({
             {t.stonePicker.open}
           </button>
         )}
+        {/* Zoom au doigt sans pincer, et à la souris sans molette : en haut de la scène, à l'opposé de « Changer une pierre ». */}
+        {webgl && (
+          <div className={styles.zoom} role="group" aria-label={t.zoomLabel}>
+            <button type="button" className={styles.zoomButton} aria-label={t.zoomIn} onClick={() => setZoom((z) => ({ step: 1, nonce: z.nonce + 1 }))}>
+              +
+            </button>
+            <button type="button" className={styles.zoomButton} aria-label={t.zoomOut} onClick={() => setZoom((z) => ({ step: -1, nonce: z.nonce + 1 }))}>
+              −
+            </button>
+          </div>
+        )}
         <div className={styles.frame}>
         {/* Placée avant la scène 3D, donc dessous : la première image 3D la recouvre exactement (même cadrage, même éclairage),
             puis elle est retirée. Son adresse dépend du métal de l'adresse de la page, que le serveur ne voit pas : la balise
@@ -391,6 +403,7 @@ export default function Configurator({
             onPickStone={onPickStone}
             onStoneCounts={setStoneCounts}
             view={view}
+            zoom={zoom}
             quality={quality}
             debug={debug}
             label={t.canvasLabel}
@@ -424,8 +437,9 @@ export default function Configurator({
             onReset={resetStones}
             onClose={() => {
               setPicked(null);
-              // Retour à la vue 3/4 : la bague entière, bas de l'anneau compris, après un gros plan sur une petite pierre.
-              setView((x) => ({ name: 'hero', nonce: x.nonce + 1 }));
+              // Retour à la vue 3/4 après un gros plan amené par les boutons du bandeau ; une pierre touchée sur la bague
+              // laisse la vue où le visiteur l'a réglée (zoom, rotation).
+              if (!picked.touched) setView((x) => ({ name: 'hero', nonce: x.nonce + 1 }));
             }}
             radioKeys={radioKeys}
           />

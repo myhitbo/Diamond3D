@@ -83,6 +83,36 @@ test('chaque petite pierre visible se choisit en la touchant, même à quelques 
   await expect(picker).toHaveCount(0);
 });
 
+test('zoomer sur une pierre puis la toucher : la vue reste où le visiteur l’a réglée', async ({ page }) => {
+  await page.goto('/fr/configurateur/ring-003?debug=1');
+  await ready(page);
+  const start = await page.evaluate(() => window.__jr!.cameraDistance());
+  // Zoom de la molette vers une petite pierre : elle reste sous le pointeur et grossit.
+  const box = (await page.locator('canvas').first().boundingBox())!;
+  const before = (await page.evaluate(() => window.__jr!.stonePoint('A__gem_side', 28)))!;
+  await page.mouse.move(box.x + before.x, box.y + before.y);
+  await page.mouse.wheel(0, -600);
+  await expect.poll(() => page.evaluate(() => window.__jr!.cameraDistance()), { timeout: 30_000 }).toBeLessThan(start * 0.9);
+  await page.waitForTimeout(1_500);
+  const distance = await page.evaluate(() => window.__jr!.cameraDistance());
+  await tapStone(page, 'A__gem_side', 28);
+  const picker = page.getByTestId('stone-picker');
+  await expect(picker.locator('[aria-live]')).toHaveText('Petite pierre 29 sur 38', { timeout: 30_000 });
+  // Pierre touchée : ni rotation ni zoom automatiques, et « Fermer » ne ramène pas la vue de départ.
+  await page.waitForTimeout(1_000);
+  expect(await page.evaluate(() => window.__jr!.cameraDistance())).toBeCloseTo(distance, 1);
+  await picker.getByRole('button', { name: 'Fermer' }).click();
+  await page.waitForTimeout(1_000);
+  expect(await page.evaluate(() => window.__jr!.cameraDistance())).toBeCloseTo(distance, 1);
+  // Un bouton de vue recentre la bague entière.
+  await page.getByRole('button', { name: 'Dessus' }).click();
+  await expect.poll(() => page.evaluate(() => window.__jr!.cameraDistance()), { timeout: 30_000 }).toBeCloseTo(start, 0);
+  const zoomIn = page.getByRole('group', { name: 'Zoom' }).getByRole('button', { name: 'Zoomer', exact: true });
+  for (let i = 0; i < 4; i++) await zoomIn.click();
+  // Quatre pas d'un quart : la caméra est au moins deux fois plus près, plus près que l'ancienne limite (45 %).
+  await expect.poll(() => page.evaluate(() => window.__jr!.cameraDistance()), { timeout: 30_000 }).toBeLessThan(start * 0.4);
+});
+
 test('le choix montre d’emblée les petites pierres, sans passer par les flèches', async ({ page }) => {
   await page.goto('/fr/configurateur/ring-003?debug=1');
   await ready(page);

@@ -7,7 +7,8 @@ import { GemIcon, ShapeIcon } from './ChoiceIcons';
 import styles from './StonePicker.module.css';
 
 /** Une pierre de la bague : sa pièce (clé de la scène) et son numéro dans la pièce. */
-export type StoneRef = { piece: string; stone: number };
+/** `touched` : pierre choisie en la touchant sur la bague (la vue du visiteur est gardée), et non par les boutons du bandeau. */
+export type StoneRef = { piece: string; stone: number; touched?: boolean };
 
 /**
  * Choix pierre par pierre (6/12, propriétaire : « pouvoir cliquer sur la bague, sélectionner quel diamant changer en émeraude »).

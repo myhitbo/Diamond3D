@@ -211,7 +211,9 @@ const fr = {
   /** Modèles de référence de tiers (`src/models/reference`). */
   reference: {
     library: 'Bibliothèque de modèles',
-    libraryNote: 'Modèles de référence de musées et de créateurs, réalisés par l’atelier sur devis.',
+    libraryNote: 'Modèles de base dessinés en CAO pour le site et modèles de créateurs, réalisés par l’atelier sur devis.',
+    diamonds: 'Nombre de diamants',
+    diamondCount: (n: number) => `${n} diamants`,
     mention: 'Modèle d’un tiers, pas un fichier de fabrication de l’atelier. Les pierres de la 3D donnent leur couleur, pas leur qualité.',
     mentionGenerated: 'Modèle de base dessiné en CAO pour le site, pas encore un fichier de fabrication de l’atelier : l’atelier l’adapte à votre commande.',
     credit: (title: string, author: string) => `« ${title} », par ${author}`,
@@ -455,7 +457,9 @@ const en: Dict = {
   faqBack: 'Configure a piece',
   reference: {
     library: 'Model library',
-    libraryNote: 'Reference models from museums and designers, made by the workshop on quotation.',
+    libraryNote: 'Base models drawn in CAD for the site and designer models, made by the workshop on quotation.',
+    diamonds: 'Number of diamonds',
+    diamondCount: (n: number) => `${n} diamonds`,
     mention: 'Third-party model, not a workshop production file. The stones in the 3D view show their colour, not their quality.',
     mentionGenerated: 'Base model drawn in CAD for the site, not yet a workshop production file: the workshop adapts it to your order.',
     credit: (title: string, author: string) => `“${title}” by ${author}`,
@@ -688,7 +692,9 @@ const he: Dict = {
   /** טיוטה ראשונה בעברית, לבדיקת אברהם (LNG-03). */
   reference: {
     library: 'ספריית דגמים',
-    libraryNote: 'דגמי ייחוס ממוזיאונים ומעצבים, המיוצרים בסדנה לפי הצעת מחיר.',
+    libraryNote: 'דגמי בסיס ששורטטו ב־CAD עבור האתר ודגמים של מעצבים, המיוצרים בסדנה לפי הצעת מחיר.',
+    diamonds: 'מספר היהלומים',
+    diamondCount: (n: number) => `${n} יהלומים`,
     mention: 'דגם של צד שלישי, ולא קובץ ייצור של הסדנה. האבנים בתלת־ממד מראות את צבען, לא את איכותן.',
     mentionGenerated: 'דגם בסיס ששורטט ב־CAD עבור האתר, ועדיין אינו קובץ ייצור של הסדנה: הסדנה מתאימה אותו להזמנה שלכם.',
     credit: (title: string, author: string) => `„${title}”, מאת ${author}`,

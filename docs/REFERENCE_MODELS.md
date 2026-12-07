@@ -183,3 +183,15 @@ anneaux (seuls deux profils gardés), les autres poids et tailles des mêmes sol
 Maillage tiré des surfaces exactes, face par face, avec des normales lissées à l'intérieur de chaque face : les arêtes vives
 restent vives (un lissage global les noircissait en dents de scie, vu à l'écran). Mention sous la 3D : « Modèle de base dessiné
 en CAO pour le site, pas encore un fichier de fabrication de l'atelier » (`mentionGenerated`). Géométrie non validée pour la fonte.
+
+## Collection moderne (7/12)
+
+Demande du propriétaire (« Mets tout sur le site », « si ils sont tous en 3D »), fichiers préparés par le fil « Enrichir la bibliothèque 3D de bijoux » dans `/mnt/project-files/collection-moderne/site/` (66 pièces, `manifest.json`). CAO originale générée par le code (CadQuery), CC0, auteur noté « JR Diamond ». Elle **remplace les six bagues de la CAO générée du 6/12** (même générateur, doublons : `ref-cao-*` retirés).
+
+- **En ligne : 61 pages.** 49 bijoux, plus 12 pages « nombre de diamants » : l'alliance demi-éternité 2,2 mm et la bague empilable se règlent de 3 à 15 diamants (`family`, `diamonds` du catalogue ; `referenceVariants`, sélecteur « Nombre de diamants » sous le titre, une page et un GLB par nombre ; métal et origine suivent dans l'adresse). Les variantes ne sont pas listées dans la bibliothèque (`isReferenceVariant`).
+- **Écartés** : segment de 5 maillons et fermoir du bracelet tennis, motif de bracelet Maguen David (pièces détachées, pas des bijoux portables) ; variantes « 11 diamants » et « 7 diamants », identiques aux modèles de base. La chevalière et la flamme en calligraphie avaient été retirées par le propriétaire avant l'envoi.
+- **Collections** : Signature diamant (bagues de l'atelier et bagues de fiançailles), Alliances, Boucles d'oreilles, Pendentifs, Bracelet tennis, Maguen David, Haï, Ha'esh sheli (Breslev), Perles, Or classique.
+- Métal à l'arrivée : celui du rendu de la pièce, en 18 carats (`defaultMetal`). Le poids d'or 18 k du manifeste est gardé dans le catalogue (`weightGold18kG`) mais pas affiché.
+- Construction : `node scripts/reference/build-reference.mjs /mnt/project-files/collection-moderne/site <id…>` ; matériaux « Diamant » et « Perle » rangés par `stones` ; perles ramenées à 6 000 triangles (normales recalculées) ; plafond propre (`maxTriangles`) pour le bracelet tennis (40 000) et le Maguen David pavé (50 000), sous 400 Ko.
+- Cadrage : rayon minimal de 10 mm (`sceneFraming`), sinon un pendentif de 9 mm sortait de l'écran en vue 3/4.
+- Taille de bague : 52 (France) pour toutes les bagues ; une autre taille se régénère dans le fil de la bibliothèque.

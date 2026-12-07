@@ -1,4 +1,4 @@
-import type { Localized, ModelDefinition } from '@/lib/configurator/schema';
+import type { Localized, MetalId, ModelDefinition } from '@/lib/configurator/schema';
 import catalog from './catalog.json';
 import facts from './facts.json';
 
@@ -13,8 +13,19 @@ import facts from './facts.json';
  */
 
 type Category = 'ring' | 'brooch' | 'bracelet' | 'necklace' | 'earrings' | 'pendant' | 'cufflinks' | 'set';
-type Collection = 'signature' | 'pearls' | 'gold';
-type Entry = (typeof catalog.models)[number] & { worn?: boolean; generated?: boolean; collection?: Collection; category: Category; credit: { license: 'CC0-1.0' | 'CC-BY-4.0' } };
+type Collection = 'signature' | 'alliances' | 'earrings' | 'pendants' | 'tennis' | 'maguen' | 'hai' | 'breslev' | 'pearls' | 'gold';
+type Entry = (typeof catalog.models)[number] & {
+  worn?: boolean;
+  generated?: boolean;
+  collection?: Collection;
+  category: Category;
+  credit: { license: 'CC0-1.0' | 'CC-BY-4.0' };
+  /** Métal montré à l'arrivée (collection moderne : celui de son rendu). Sinon or jaune 14 carats, le métal par défaut de l'atelier. */
+  defaultMetal?: MetalId;
+  /** Nombre de diamants au choix : la famille (identifiant du modèle de base) et le nombre de diamants de ce modèle. */
+  family?: string;
+  diamonds?: number;
+};
 type Facts = { glb: string; bytes: number; nodes: Record<string, { triangles: number; boundsMm: number[][] }> };
 
 export const REFERENCE_CATEGORIES: Record<Category, Localized> = {
@@ -35,6 +46,13 @@ export const REFERENCE_CATEGORIES: Record<Category, Localized> = {
  */
 export const REFERENCE_COLLECTIONS: Record<Collection, { name: Localized; workshop?: string[] }> = {
   signature: { name: { fr: 'Signature diamant', en: 'Diamond signature', he: 'חתימת יהלום' }, workshop: ['ring-001', 'ring-002', 'ring-003'] },
+  alliances: { name: { fr: 'Alliances', en: 'Wedding bands', he: 'טבעות נישואין' } },
+  earrings: { name: { fr: 'Boucles d’oreilles', en: 'Earrings', he: 'עגילים' } },
+  pendants: { name: { fr: 'Pendentifs', en: 'Pendants', he: 'תליונים' } },
+  tennis: { name: { fr: 'Bracelet tennis', en: 'Tennis bracelet', he: 'צמיד טניס' } },
+  maguen: { name: { fr: 'Maguen David', en: 'Star of David', he: 'מגן דוד' } },
+  hai: { name: { fr: 'Haï', en: 'Chai', he: 'חי' } },
+  breslev: { name: { fr: 'Ha’esh sheli (Breslev)', en: 'Ha’esh sheli (Breslov)', he: 'האש שלי (ברסלב)' } },
   pearls: { name: { fr: 'Perles', en: 'Pearls', he: 'פנינים' } },
   gold: { name: { fr: 'Or classique', en: 'Classic gold', he: 'זהב קלאסי' } },
 };
@@ -44,6 +62,19 @@ export const REFERENCE_COLLECTIONS: Record<Collection, { name: Localized; worksh
  * de tiers ni un fichier de fabrication de l'atelier.
  */
 export const isGeneratedReference = (id: string): boolean => (catalog.models as Entry[]).some((e) => e.id === id && e.generated);
+
+/** Autres nombres de diamants du même modèle (lui compris), du plus petit au plus grand ; vide si le nombre n'est pas réglable. */
+export function referenceVariants(id: string): { id: string; diamonds: number }[] {
+  const family = (catalog.models as Entry[]).find((e) => e.id === id)?.family;
+  if (!family) return [];
+  return (catalog.models as Entry[])
+    .filter((e) => e.family === family && e.diamonds)
+    .map((e) => ({ id: e.id, diamonds: e.diamonds! }))
+    .toSorted((a, b) => a.diamonds - b.diamonds);
+}
+
+/** Variante d'un autre modèle (autre nombre de diamants) : servie, mais pas listée dans la bibliothèque. */
+export const isReferenceVariant = (id: string): boolean => (catalog.models as Entry[]).some((e) => e.id === id && e.family && e.family !== id);
 
 /** Collection d'un modèle de référence servi. */
 export const referenceCollection = (id: string): Collection | undefined => (catalog.models as Entry[]).find((e) => e.id === id)?.collection;
@@ -111,7 +142,7 @@ function definition(e: Entry): ModelDefinition {
     defaultComposition: 'piece',
     metals: {
       options: ['yellow-gold-14k', 'white-gold-14k', 'rose-gold-14k', 'yellow-gold-18k', 'white-gold-18k', 'rose-gold-18k', 'platinum-950'],
-      default: 'yellow-gold-14k',
+      default: e.defaultMetal ?? 'yellow-gold-14k',
       availabilityConfirmed: false,
     },
     stoneSlots: [],

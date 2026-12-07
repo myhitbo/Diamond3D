@@ -3,7 +3,7 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import { useProgress } from '@react-three/drei';
-import { getConfiguratorModel, isGeneratedReference, listModels, listReferenceModels, REFERENCE_COLLECTIONS, referenceCollection } from '@/models';
+import { getConfiguratorModel, isGeneratedReference, isReferenceVariant, listModels, listReferenceModels, REFERENCE_COLLECTIONS, referenceCollection, referenceVariants } from '@/models';
 import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
 import { configuratorPath } from '@/lib/routes';
@@ -77,7 +77,9 @@ function sceneFraming(m: ModelDefinition) {
   const lo = [0, 1, 2].map((i) => Math.min(...all.map((b) => b[0][i])));
   const hi = [0, 1, 2].map((i) => Math.max(...all.map((b) => b[1][i])));
   const size = hi.map((h, i) => h - lo[i]);
-  const radiusMm = Math.hypot(size[0], size[1], size[2]) / 2;
+  // Plancher de 10 mm : un petit bijou (pendentif de 9 mm, puce) cadré au plus juste sortait de l'écran en vue 3/4 (contrôle du
+  // 7/12 sur la collection moderne) ; avec ce plancher, il garde de la marge, comme une bague.
+  const radiusMm = Math.max(Math.hypot(size[0], size[1], size[2]) / 2, 10);
   // Repère Rhino : Z vers le haut, donc la hauteur à l'écran est l'étendue en Z.
   return { radiusMm, shadowYMm: -(size[2] / 2 + 0.3) };
 }
@@ -490,6 +492,25 @@ export default function Configurator({
             texte n'apparaissait que pour ces modèles et chargeait l'écran du téléphone). Le crédit reste exigé par la licence. */}
         {reference && <ReferenceCredit model={model} locale={locale} />}
         {!model.workshopValidated && <p className={styles.badge}>{t.draftBadge}</p>}
+
+        {/* Nombre de diamants au choix (collection moderne) : chaque nombre est son propre fichier 3D, chargé par sa page ;
+            le métal et l'origine choisis suivent. */}
+        {reference && referenceVariants(model.id).length > 1 && (
+          <Field title={t.reference.diamonds}>
+            <nav className={styles.models} aria-label={t.reference.diamonds} data-testid="diamond-count">
+              {referenceVariants(model.id).map((v) => (
+                <a
+                  key={v.id}
+                  href={`${configuratorPath(locale, v.id)}?${new URLSearchParams({ metal: state.metal, origin: state.diamondOrigin })}`}
+                  aria-current={v.id === model.id ? 'page' : undefined}
+                  aria-label={t.reference.diamondCount(v.diamonds)}
+                >
+                  {v.diamonds}
+                </a>
+              ))}
+            </nav>
+          </Field>
+        )}
 
         {/* Un modèle sans variante de composition (un solitaire seul) n'a pas ce choix. */}
         {model.compositions.length > 1 && (
@@ -962,7 +983,8 @@ function ReferenceCredit({ model, locale }: { model: ModelDefinition; locale: Lo
  */
 function ReferenceLibrary({ locale, current }: { locale: Locale; current: string }) {
   const t = DICTIONARIES[locale].reference;
-  const all = listReferenceModels();
+  // Les autres nombres de diamants d'un modèle ne sont pas listés : on les choisit sur sa page.
+  const all = listReferenceModels().filter((m) => !isReferenceVariant(m.id));
   const groups = (Object.keys(REFERENCE_COLLECTIONS) as (keyof typeof REFERENCE_COLLECTIONS)[])
     .map((col) => ({
       col,

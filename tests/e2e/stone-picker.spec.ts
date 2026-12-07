@@ -83,15 +83,20 @@ test('chaque petite pierre visible se choisit en la touchant, même à quelques 
   await expect(picker).toHaveCount(0);
 });
 
-test('zoomer sur une pierre puis la toucher : la vue reste où le visiteur l’a réglée', async ({ page }) => {
+test('zoomer sur une pierre puis la toucher : la vue reste où le visiteur l’a réglée', async ({ page, browserName, isMobile }) => {
   await page.goto('/fr/configurateur/ring-003?debug=1');
   await ready(page);
   const start = await page.evaluate(() => window.__jr!.cameraDistance());
   // Zoom de la molette vers une petite pierre : elle reste sous le pointeur et grossit.
   const box = (await page.locator('canvas').first().boundingBox())!;
   const before = (await page.evaluate(() => window.__jr!.stonePoint('A__gem_side', 28)))!;
-  await page.mouse.move(box.x + before.x, box.y + before.y);
-  await page.mouse.wheel(0, -600);
+  // WebKit mobile n'a pas de molette dans Playwright : le bouton + y fait le zoom (vers le centre de la vue).
+  if (browserName === 'webkit' && isMobile) {
+    await page.getByRole('group', { name: 'Zoom' }).getByRole('button', { name: 'Zoomer', exact: true }).click();
+  } else {
+    await page.mouse.move(box.x + before.x, box.y + before.y);
+    await page.mouse.wheel(0, -600);
+  }
   await expect.poll(() => page.evaluate(() => window.__jr!.cameraDistance()), { timeout: 30_000 }).toBeLessThan(start * 0.9);
   await page.waitForTimeout(1_500);
   const distance = await page.evaluate(() => window.__jr!.cameraDistance());

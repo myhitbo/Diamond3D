@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import HeaderMenu from './HeaderMenu';
 import Monogram from './Monogram';
+import PaletteSwitch from './PaletteSwitch';
 import { isGuideLocale } from '@/content/guides/types';
 import { DICTIONARIES } from '@/i18n/dictionaries';
 import { LOCALES, type Locale } from '@/lib/configurator/schema';
@@ -83,6 +84,7 @@ export default function SiteHeader({
               {LOCALE_LABELS[l]}
             </Link>
           ))}
+          <PaletteSwitch locale={locale} />
         </nav>
       </div>
     </header>

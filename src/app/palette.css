@@ -1,0 +1,81 @@
+/*
+ * Deux palettes, au choix du visiteur (bouton de l'en-tête, PaletteSwitch.tsx) : noir et or par défaut ; palette claire quand
+ * <html data-palette="claire"> : fond blanc cassé, texte noir, or réduit à des filets pleins, sans dégradé. Les bandeaux sombres
+ * (en-tête, pied de page, sections .on-noir de l'accueil) gardent leur balisage : leurs variables sont redéfinies sur place.
+ * Le configurateur n'est pas touché (ses .on-noir ne sont pas dans .vitrine).
+ * Contrastes sur #f1ede5 : texte #0a0a0a 18:1 ; --on-noir-muted #57524b 7,0:1 ; --champagne #6f5630 6,0:1.
+ */
+.palette-switch {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-inline-start: 4px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: var(--on-noir-muted);
+  cursor: pointer;
+  transition: color 0.25s ease;
+}
+
+.palette-switch:hover {
+  color: var(--champagne);
+}
+
+html[data-palette='claire'] :is(.site-header, .site-footer, .menu-panel, .vitrine .on-noir) {
+  --noir: #f1ede5;
+  --noir-soft: #e9e4da;
+  --ivory: #0a0a0a;
+  --on-noir-muted: #57524b;
+  --champagne: #6f5630;
+  --gold-fill: #a88a55;
+  --line-noir: rgba(10, 10, 10, 0.12);
+  --foil-line: linear-gradient(#b39663, #b39663);
+  --grain: none;
+}
+
+html[data-palette='claire'] :is(.site-header, .menu-panel) {
+  --noir: #fbf9f5;
+}
+
+html[data-palette='claire'] .site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+html[data-palette='claire'] .site-header::after {
+  opacity: 0.55;
+}
+
+html[data-palette='claire'] .site-footer {
+  background: #fbf9f5;
+  border-top: 1px solid var(--line);
+}
+
+/* Accueil : lumière blanche au centre des bandeaux, tuiles claires, bouton noir, bague qui se pose depuis la lumière. */
+html[data-palette='claire'] .vitrine {
+  --glow: #ffffff;
+  --tile-a: #ffffff;
+  --tile-b: #ebe6dc;
+  --cta-bg: #0a0a0a;
+  --cta-ink: #ffffff;
+  --cta-hover: #2b2925;
+  --cta-shadow: none;
+  --cta-shadow-hover: none;
+  --ignite-from: brightness(2.1) contrast(0.55) saturate(0.2);
+  --ignite-mid: brightness(1.6) contrast(0.7) saturate(0.4);
+}
+
+/* Titres : noir plein, aucun or en dégradé. */
+html[data-palette='claire'] .foil {
+  color: inherit;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+html[data-palette='claire'] .page-veil {
+  background: #fbf9f5;
+}

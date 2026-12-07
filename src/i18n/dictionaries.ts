@@ -21,6 +21,7 @@ const fr = {
   onRequest: 'sur demande',
   navFaqShort: 'FAQ',
   navTermsShort: 'CGV',
+  configTermsNote: 'Livraison, annulation, retour, mise à taille et garantie :',
   otherShapesNote: 'Une autre forme demande une tête de sertissage dédiée, pas encore modélisée : l’aperçu 3D reste celui de la marquise. Choisissez une forme pour la demander à l’atelier dans votre devis.',
   otherStones: 'Autres pierres',
   otherStonesNote: 'L’émeraude, le saphir et le rubis proposés ici sont naturels. Choisissez une pierre : la 3D la montre à la place de la pierre centrale, et elle est demandée à l’atelier dans votre devis.',
@@ -276,6 +277,7 @@ const en: Dict = {
   onRequest: 'on request',
   navFaqShort: 'FAQ',
   navTermsShort: 'Terms',
+  configTermsNote: 'Delivery, cancellation, returns, resizing and warranty:',
   otherShapesNote: 'Another shape needs a dedicated setting head, not yet modelled: the 3D preview keeps showing the marquise. Pick a shape to request it from the workshop in your quote.',
   otherStones: 'Other stones',
   otherStonesNote: 'The emerald, sapphire and ruby offered here are natural. Pick a stone: the 3D shows it in place of the centre stone, and it is requested from the workshop in your quote.',
@@ -507,6 +509,7 @@ const he: Dict = {
   onRequest: 'לפי בקשה',
   navFaqShort: 'שאלות',
   navTermsShort: 'תנאי מכירה',
+  configTermsNote: 'משלוח, ביטול, החזרה, התאמת מידה ואחריות:',
   otherShapesNote: 'צורה אחרת דורשת ראש שיבוץ ייעודי שעדיין לא עוצב: התצוגה התלת־ממדית ממשיכה להציג את המרקיזה. בחרו צורה כדי לבקש אותה מהסדנה בהצעת המחיר.',
   // Traduction IA, à faire relire par un locuteur natif (comme le reste de la version hébraïque).
   otherStones: 'אבנים אחרות',

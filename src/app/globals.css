@@ -151,6 +151,28 @@ button {
   color: var(--on-noir-muted);
 }
 
+/* Lien des CGV dans le bandeau : 24 px de haut au moins (marges négatives : le bandeau garde sa hauteur). */
+.topbar a {
+  display: inline-block;
+  padding: 6px 0;
+  margin: -6px 0;
+  color: var(--champagne);
+  text-decoration: underline;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
+.topbar a:hover {
+  color: var(--ivory);
+}
+
+/* Tablette : la signature passerait sur deux lignes (en-tête plus haut que `--header-h`) ; le lien des CGV reste seul. */
+@media (max-width: 1099px) {
+  .topbar-tagline {
+    display: none;
+  }
+}
+
 /* Rangée principale : menu | monogramme et nom au centre | langues. */
 .header-row {
   display: grid;

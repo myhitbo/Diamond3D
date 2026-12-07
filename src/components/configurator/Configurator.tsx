@@ -6,7 +6,7 @@ import { useProgress } from '@react-three/drei';
 import { getConfiguratorModel, isGeneratedReference, listModels, listReferenceModels, REFERENCE_COLLECTIONS, referenceCollection } from '@/models';
 import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
-import { configuratorPath } from '@/lib/routes';
+import { configuratorPath, termsPath } from '@/lib/routes';
 import { LIBRARY_ENABLED } from '@/config/library';
 import { isColorStone, type ColorStone, type StoneLook } from '@/config/colorStones';
 import { assembleWorkshop } from '@/lib/configurator/assembly';
@@ -699,6 +699,15 @@ export default function Configurator({
           </dl>
           {!reference && <p className={styles.note}>{t.weightNote}</p>}
           <p className={styles.note}>{t.priceNote}</p>
+          {/* Conditions générales de vente au moment du devis (remarque d'Alexandre, 7/12 : « plus visibles »). Pas dans la préversion. */}
+          {quoteEnabled && (
+            <p className={styles.termsNote}>
+              {t.configTermsNote}{' '}
+              <a href={termsPath(locale)} className={styles.standaloneLink}>
+                {t.navTerms}
+              </a>
+            </p>
+          )}
           {quoteEnabled ? (
             <button
               type="button"

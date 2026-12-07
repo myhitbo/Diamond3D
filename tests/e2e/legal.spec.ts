@@ -225,12 +225,12 @@ test('menu : lien vers les conditions générales de vente, juste avant la FAQ (
     const at = hrefs.indexOf(href);
     expect(at, url).toBeGreaterThanOrEqual(0);
     expect(hrefs[at + 1], url).toBe(url);
-    await expect(page.getByRole('banner').getByRole('link', { name: names })).toHaveAttribute('href', href);
+    await expect(page.locator('.site-header nav a:visible').filter({ hasText: names })).toHaveAttribute('href', href);
   }
   await page.goto('/fr/faq');
   const menu = page.getByRole('banner').locator('details.menu');
   if (await menu.isVisible()) await menu.locator('summary').click();
-  await page.getByRole('banner').getByRole('link', { name: /^(CGV|Conditions générales de vente)$/ }).click();
+  await page.locator('.site-header nav a:visible').filter({ hasText: /^(CGV|Conditions générales de vente)$/ }).click();
   await expect(page).toHaveURL(/\/fr\/cgv$/);
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Conditions générales de vente');
   // La page des questions fréquentes ne porte plus l'encadré des CGV : elles sont dans le menu.
@@ -252,5 +252,22 @@ test('accueil : la carte des conditions générales de vente précède celle des
     expect(hrefs[i + 1], url).toBe(`${url}/faq`);
     await expect(links.nth(i)).toContainText(terms);
     await expect(links.nth(i + 1)).toContainText(faq);
+  }
+});
+
+test('CGV visibles sans ouvrir le menu : bandeau de l’en-tête (hors téléphone) et configurateur, près du devis (remarque d’Alexandre, 7/12)', async ({ page }) => {
+  for (const [locale, label, href] of [
+    ['fr', 'Conditions générales de vente', '/fr/cgv'],
+    ['en', 'Terms of sale', '/en/terms'],
+    ['he', 'תנאי מכירה', '/he/terms'],
+  ] as const) {
+    await page.goto(`/${locale}/faq`);
+    const topbar = page.locator('.topbar');
+    if (await topbar.isVisible()) await expect(topbar.getByRole('link', { name: label, exact: true })).toHaveAttribute('href', href);
+    await page.goto(`/${locale}/configurateur/ring-001`.replace('/en/configurateur', '/en/configurator').replace('/he/configurateur', '/he/configurator'));
+    const link = page.getByRole('main').getByRole('link', { name: label, exact: true });
+    await expect(link).toHaveAttribute('href', href);
+    await link.scrollIntoViewIfNeeded();
+    await expect(link).toBeVisible();
   }
 });

@@ -353,6 +353,131 @@ function Model({
     // eslint-disable-next-line react-hooks/exhaustive-deps -- seulement quand la pierre choisie change (focusKey)
   }, [focusKey, meshes, offset, focusRef]);
 
+  // Toucher une pierre la choisit. Sur un téléphone, une petite pierre fait 8 à 10 px et ses voisines sont à la même distance :
+  // un toucher exact sur son maillage (l'ancien `onClick`) échouait dès 6 px d'écart (mesuré le 7/12 : 0 sur 5), d'où « je ne vois
+  // que la pierre centrale » (propriétaire). Le toucher choisit donc la pierre visible la plus proche du doigt, dans un rayon de
+  // doigt (24 px) ou de souris (10 px) autour de son contour ; une pierre cachée par le métal ou tournée de l'autre côté est écartée.
+  const group = useRef<THREE.Group>(null);
+  const pickable = useMemo(() => {
+    const out: { piece: string; stone: number; center: boolean; c: THREE.Vector3; r: number }[] = [];
+    for (const m of meshes) {
+      if (m.kind !== 'gem' || m.tint) continue;
+      const ids = m.geometry.getAttribute('stone');
+      const pos = m.geometry.getAttribute('position');
+      if (!ids || !pos) continue;
+      const sums = new Map<number, { c: THREE.Vector3; n: number }>();
+      for (let i = 0; i < pos.count; i++) {
+        const id = Math.round(ids.getX(i));
+        const e = sums.get(id) ?? { c: new THREE.Vector3(), n: 0 };
+        e.c.x += pos.getX(i);
+        e.c.y += pos.getY(i);
+        e.c.z += pos.getZ(i);
+        e.n++;
+        sums.set(id, e);
+      }
+      const byId = new Map<number, (typeof out)[number]>();
+      for (const [stone, e] of sums) {
+        const o = { piece: m.key, stone, center: m.gem === 'center', c: e.c.divideScalar(e.n).add(offset), r: 0 };
+        byId.set(stone, o);
+        out.push(o);
+      }
+      // Rayon de chaque pierre : son sommet le plus éloigné du centre.
+      for (let i = 0; i < pos.count; i++) {
+        const o = byId.get(Math.round(ids.getX(i)));
+        if (o) o.r = Math.max(o.r, Math.hypot(pos.getX(i) + offset.x - o.c.x, pos.getY(i) + offset.y - o.c.y, pos.getZ(i) + offset.z - o.c.z));
+      }
+    }
+    return out;
+  }, [meshes, offset]);
+  const stoneAt = useCallback(
+    (x: number, y: number, reach: number) => {
+      const rect = gl.domElement.getBoundingClientRect();
+      const ray = new THREE.Raycaster();
+      // Première surface sous le doigt : si c'est la pierre centrale, elle est candidate d'office.
+      ray.setFromCamera(new THREE.Vector2(((x - rect.left) / rect.width) * 2 - 1, 1 - ((y - rect.top) / rect.height) * 2), camera);
+      const under = group.current ? ray.intersectObject(group.current, true)[0] : undefined;
+      const onCenter = !!under && pickable.some((o) => o.center && o.piece === under.object.name);
+      // Si c'est une petite pierre, elle est visible à cet endroit, même de biais sur le flanc de l'anneau.
+      let touched: (typeof pickable)[number] | undefined;
+      if (under?.faceIndex != null && !onCenter) {
+        const g = (under.object as THREE.Mesh).geometry;
+        const ids = g.getAttribute('stone');
+        const stone = ids ? Math.round(ids.getX(g.index ? g.index.getX(under.faceIndex * 3) : under.faceIndex * 3)) : -1;
+        touched = pickable.find((o) => o.piece === under.object.name && o.stone === stone);
+      }
+      const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+      const v = new THREE.Vector3();
+      const near: { o: (typeof pickable)[number]; gap: number; d: number }[] = [];
+      for (const o of pickable) {
+        // Petite pierre de l'autre côté de l'anneau : jamais choisie à travers la bague.
+        if (!o.center && o !== touched && v.copy(camera.position).sub(o.c).normalize().dot(o.c.clone().normalize()) < 0.05) continue;
+        v.copy(o.c).project(camera);
+        if (v.z > 1) continue;
+        const sx = rect.left + ((v.x + 1) / 2) * rect.width;
+        const sy = rect.top + ((1 - v.y) / 2) * rect.height;
+        v.copy(o.c).addScaledVector(right, o.r).project(camera);
+        const radius = Math.abs(rect.left + ((v.x + 1) / 2) * rect.width - sx);
+        const d = Math.hypot(x - sx, y - sy);
+        // Écart entre le doigt et le contour de la pierre. La pierre centrale part avec 4 px de retard : une petite pierre collée
+        // à elle (épaule, galerie) passe devant quand le doigt la touche ou la frôle, sinon la grande pierre les prendrait toutes.
+        // Son rayon est celui du sommet le plus éloigné (cœur, marquise) : hors de son maillage, il est compté à 60 %.
+        const gap = o.center ? (onCenter ? 0 : Math.max(0, d - radius * 0.6)) + 4 : Math.max(0, d - radius);
+        if (gap <= reach) near.push({ o, gap, d });
+      }
+      near.sort((a, b) => a.gap - b.gap || a.d - b.d);
+      // Cachée par le métal (galerie sous la tête, épaule derrière une griffe) : la pierre suivante est essayée.
+      for (const { o } of near.slice(0, 6)) {
+        const to = o.c.clone().sub(camera.position);
+        const dist = to.length();
+        ray.set(camera.position, to.normalize());
+        const hit = group.current ? ray.intersectObject(group.current, true)[0] : undefined;
+        if (o.center || o === touched || !hit || hit.distance >= dist - o.r * 1.5) return o;
+      }
+      return null;
+    },
+    [pickable, camera, gl],
+  );
+  useEffect(() => {
+    if (!onPickStone) return;
+    const el = gl.domElement;
+    let down: { x: number; y: number; t: number; id: number } | null = null;
+    let hover = 0;
+    const onDown = (e: PointerEvent) => {
+      down = e.isPrimary ? { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId } : null;
+    };
+    const onUp = (e: PointerEvent) => {
+      const d = down;
+      down = null;
+      // Un glisser (rotation de la vue), un appui long ou un second doigt (zoom) ne choisissent rien.
+      if (!d || d.id !== e.pointerId || e.timeStamp - d.t > 600 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) return;
+      const o = stoneAt(e.clientX, e.clientY, e.pointerType === 'mouse' ? 10 : 24);
+      if (o) onPickStone(o.piece, o.stone);
+    };
+    const onCancel = () => {
+      down = null;
+    };
+    // À la souris, la main montre qu'une pierre se choisit.
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.buttons) return;
+      cancelAnimationFrame(hover);
+      hover = requestAnimationFrame(() => {
+        el.style.cursor = stoneAt(e.clientX, e.clientY, 10) ? 'pointer' : '';
+      });
+    };
+    el.addEventListener('pointerdown', onDown);
+    el.addEventListener('pointerup', onUp);
+    el.addEventListener('pointercancel', onCancel);
+    el.addEventListener('pointermove', onMove);
+    return () => {
+      cancelAnimationFrame(hover);
+      el.style.cursor = '';
+      el.removeEventListener('pointerdown', onDown);
+      el.removeEventListener('pointerup', onUp);
+      el.removeEventListener('pointercancel', onCancel);
+      el.removeEventListener('pointermove', onMove);
+    };
+  }, [gl, onPickStone, stoneAt]);
+
   // Scène prête : à l'image d'animation qui suit la première où la bague est dessinée (compilation des shaders comprise). Le
   // décompte part du dessin lui-même, pas d'un effet : selon la charge, les effets passent avant ou après cette première image,
   // et la scène se disait prête une image plus tard, après un second dessin inutile.
@@ -369,7 +494,7 @@ function Model({
   useEffect(() => () => cancelAnimationFrame(readyFrame.current), []);
 
   return (
-    <group position={offset}>
+    <group ref={group} position={offset}>
       {meshes.map((m) =>
         m.kind === 'metal' ? (
           <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={metalMat} />
@@ -389,7 +514,6 @@ function Model({
                 bounces={bounces}
                 looks={looks}
                 selected={selectedStone?.piece === m.key ? selectedStone.stone : -1}
-                onPick={onPickStone && !m.tint ? (stone) => onPickStone(m.key, stone) : undefined}
               />
             );
           })()

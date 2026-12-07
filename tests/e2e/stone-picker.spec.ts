@@ -18,10 +18,11 @@ test('toucher une petite pierre l’ouvre dans le choix ; rubis, puis toutes les
   await page.goto('/fr/configurateur/ring-003?debug=1');
   await ready(page);
   await expect(page.getByTestId('stone-picker')).toHaveCount(0);
-  await tapStone(page, 'A__gem_side', 30);
+  // Une pierre tournée vers la caméra : une pierre cachée par l'anneau ne se choisit plus à travers le métal (7/12).
+  await tapStone(page, 'A__gem_side', 28);
   const picker = page.getByTestId('stone-picker');
   await expect(picker).toBeVisible({ timeout: 30_000 });
-  await expect(picker).toContainText('Petite pierre 31 sur 38');
+  await expect(picker).toContainText('Petite pierre 29 sur 38');
   await picker.getByRole('radio', { name: 'Rubis' }).click();
   await expect(picker.getByRole('radio', { name: 'Rubis' })).toHaveAttribute('aria-checked', 'true');
   await expect(page.locator('#viewer-description')).toContainText('1 petite pierre en rubis');
@@ -46,6 +47,40 @@ test('au clavier : « Changer une pierre » commence par la pierre centrale ; le
   await expect(picker).toContainText('Petite pierre 1 sur 38');
   await picker.getByRole('button', { name: 'Tout en diamant' }).click();
   await expect(page.getByTestId('color-preview')).toHaveCount(0);
+});
+
+test('chaque petite pierre visible se choisit en la touchant, même à quelques pixels de son centre ; un glisser ne choisit rien', async ({ page }) => {
+  test.setTimeout(180_000);
+  await page.goto('/fr/configurateur/ring-003?debug=1');
+  await ready(page);
+  const box = (await page.locator('canvas').first().boundingBox())!;
+  // Pierres bien tournées vers la caméra, dans le cadre.
+  const stones = await page.evaluate(() => {
+    const out: { stone: number; x: number; y: number }[] = [];
+    for (let s = 0; s < 38; s++) {
+      const pt = window.__jr!.stonePoint('A__gem_side', s);
+      if (pt && window.__jr!.stoneFacing('A__gem_side', s) > 0.6) out.push({ stone: s, x: pt.x, y: pt.y });
+    }
+    return out;
+  });
+  expect(stones.length).toBeGreaterThan(5);
+  const picker = page.getByTestId('stone-picker');
+  for (const s of stones) {
+    // 3 px à côté du centre : l'ancien toucher exact, sur une pierre de 8 px, échouait déjà là sur téléphone.
+    await page.mouse.click(box.x + s.x + 3, box.y + s.y);
+    await expect(picker.locator('[aria-live]'), `pierre ${s.stone + 1}`).toHaveText(`Petite pierre ${s.stone + 1} sur 38`, { timeout: 30_000 });
+    await picker.getByRole('button', { name: 'Fermer' }).click();
+    await expect(picker).toHaveCount(0);
+    // La vue revient au 3/4 : attendre que la pierre suivante soit revenue à sa place.
+    await expect.poll(async () => (await page.evaluate((i) => window.__jr!.stonePoint('A__gem_side', i), s.stone))?.x, { timeout: 30_000 }).toBeCloseTo(s.x, 0);
+  }
+  // Un glisser sur une pierre fait tourner la vue et ne choisit rien.
+  const first = stones[0];
+  await page.mouse.move(box.x + first.x, box.y + first.y);
+  await page.mouse.down();
+  await page.mouse.move(box.x + first.x + 40, box.y + first.y + 5, { steps: 4 });
+  await page.mouse.up();
+  await expect(picker).toHaveCount(0);
 });
 
 test('le choix montre d’emblée les petites pierres, sans passer par les flèches', async ({ page }) => {

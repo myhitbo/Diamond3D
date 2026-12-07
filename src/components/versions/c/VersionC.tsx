@@ -15,7 +15,7 @@ const RingStage = dynamic(() => import('@/components/stage/RingStage'), { ssr: f
 
 /** Rendus fixes (Cycles) affichés à la place de la scène quand WebGL manque. */
 const FALLBACK: Record<Family, string> = {
-  yellow: '/images/rendus/ring-001-or-jaune-cycles-v2.webp',
+  yellow: '/images/rendus/ring-001-or-jaune-cycles-v3.webp',
   white: '/images/rendus/ring-001-or-blanc-cycles.webp',
   rose: '/images/rendus/ring-001-or-rose-cycles.webp',
   platinum: '/images/rendus/ring-001-platine-cycles.webp',

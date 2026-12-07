@@ -89,6 +89,31 @@
   height: 26px;
 }
 
+.scope {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin: 8px 0 2px;
+}
+
+.scopeButton {
+  min-height: 32px;
+  border: 1px solid var(--line-noir);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 12px;
+  letter-spacing: 0.04em;
+  color: var(--ivory);
+  cursor: pointer;
+}
+
+.scopeButton[aria-pressed='true'] {
+  border-color: var(--gold-fill);
+  background: var(--gold-fill);
+  color: var(--noir);
+}
+
 .more {
   display: flex;
   flex-wrap: wrap;

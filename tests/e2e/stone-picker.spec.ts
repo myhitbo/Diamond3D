@@ -48,6 +48,23 @@ test('au clavier : « Changer une pierre » commence par la pierre centrale ; le
   await expect(page.getByTestId('color-preview')).toHaveCount(0);
 });
 
+test('le choix montre d’emblée les petites pierres, sans passer par les flèches', async ({ page }) => {
+  await page.goto('/fr/configurateur/ring-003?debug=1');
+  await ready(page);
+  await page.getByRole('button', { name: 'Changer une pierre' }).click();
+  const picker = page.getByTestId('stone-picker');
+  const scope = picker.getByRole('group', { name: 'Quelle pierre ?' });
+  await expect(scope.getByRole('button', { name: 'Pierre centrale' })).toHaveAttribute('aria-pressed', 'true');
+  await scope.getByRole('button', { name: 'Petites pierres (38)' }).click();
+  await expect(picker.locator('[aria-live]')).toHaveText('Petite pierre 1 sur 38');
+  await expect(scope.getByRole('button', { name: 'Petites pierres (38)' })).toHaveAttribute('aria-pressed', 'true');
+  await picker.getByRole('radio', { name: 'Émeraude' }).click();
+  await picker.getByRole('button', { name: /Toutes les petites pierres/ }).click();
+  await expect(page.locator('#viewer-description')).toContainText('38 petites pierres en émeraude');
+  await scope.getByRole('button', { name: 'Pierre centrale' }).click();
+  await expect(picker.locator('[aria-live]')).toHaveText('Pierre centrale');
+});
+
 test('la bague tourne pour présenter la pierre choisie à la caméra', async ({ page }) => {
   await page.goto('/fr/configurateur/ring-003?debug=1');
   await ready(page);

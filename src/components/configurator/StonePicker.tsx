@@ -78,6 +78,16 @@ export default function StonePicker({
           {t.close}
         </button>
       </div>
+      {sides.length > 0 && sides.length < stones.length && (
+        <div className={styles.scope} role="group" aria-label={t.scope}>
+          <button type="button" className={styles.scopeButton} aria-pressed={!!current?.center} onClick={() => current?.center || onPick(stones[0])}>
+            {t.center}
+          </button>
+          <button type="button" className={styles.scopeButton} aria-pressed={!current?.center} onClick={() => current?.center && onPick(sides[0])}>
+            {t.sides(sides.length)}
+          </button>
+        </div>
+      )}
       <div className={styles.looks} role="radiogroup" aria-label={`${t.lookLabel} – ${label}`} onKeyDown={radioKeys}>
         {STONE_LOOKS.map((l) => (
           <button

@@ -1,0 +1,51 @@
+/*
+ * Palette « bijouterie » (essai, branche palette-claire) : fond blanc cassé, texte noir, or réduit à des filets pleins, sans
+ * dégradé. Les bandeaux sombres (en-tête, pied de page, sections .on-noir de l'accueil) gardent leur balisage : leurs variables
+ * sont redéfinies sur place. Le configurateur n'est pas touché (ses .on-noir ne sont pas dans .vitrine).
+ * Contrastes sur #f1ede5 : texte #0a0a0a 18:1 ; --on-noir-muted #57524b 7,0:1 ; --champagne #6f5630 6,0:1.
+ */
+.site-header,
+.site-footer,
+.menu-panel,
+.vitrine .on-noir {
+  --noir: #f1ede5;
+  --noir-soft: #e9e4da;
+  --ivory: #0a0a0a;
+  --on-noir-muted: #57524b;
+  --champagne: #6f5630;
+  --gold-fill: #a88a55;
+  --line-noir: rgba(10, 10, 10, 0.12);
+  --foil-line: linear-gradient(#b39663, #b39663);
+  --grain: none;
+}
+
+.site-header,
+.menu-panel {
+  --noir: #fbf9f5;
+}
+
+.site-header {
+  border-bottom: 1px solid var(--line);
+}
+
+.site-header::after {
+  opacity: 0.55;
+}
+
+.site-footer {
+  background: #fbf9f5;
+  border-top: 1px solid var(--line);
+}
+
+/* Titres : noir plein, aucun or en dégradé. */
+.foil,
+.vitrine .foil {
+  color: inherit;
+  background: none;
+  -webkit-text-fill-color: currentColor;
+  animation: none;
+}
+
+.page-veil {
+  background: #fbf9f5;
+}

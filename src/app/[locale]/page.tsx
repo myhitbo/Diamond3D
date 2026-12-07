@@ -103,7 +103,7 @@ export default async function HomePage({ params }: { params: Params }) {
   return (
     <>
       <SiteHeader locale={locale} path="/" />
-      <main id={MAIN_ID} className={styles.home}>
+      <main id={MAIN_ID} className={`${styles.home} vitrine`}>
         {/* ---------- Premier écran ---------- */}
         <section className={`${styles.hero} on-noir`} aria-labelledby="home-title">
           <div className={styles.heroText}>

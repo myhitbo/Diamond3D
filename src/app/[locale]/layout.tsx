@@ -9,6 +9,7 @@ import { siteMetadata } from '@/lib/metadata';
 import { localeOrDefault } from '@/lib/routes';
 import '../globals.css';
 import '../motion.css';
+import '../palette.css';
 
 // Titres : Didone à fort contraste (axe de taille optique : déliés plus fins dans les grands titres).
 const display = Bodoni_Moda({ subsets: ['latin'], style: ['normal', 'italic'], axes: ['opsz'], variable: '--font-bodoni', display: 'swap' });

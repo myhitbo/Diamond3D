@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useLayoutEffect, useMemo, useRef } from 'react';
-import { useFrame, useThree, type ThreeEvent } from '@react-three/fiber';
+import { useFrame, useThree } from '@react-three/fiber';
 import * as THREE from 'three';
 import { MeshBVH, MeshBVHUniformStruct, SAH, shaderIntersectFunction, shaderStructs } from 'three-mesh-bvh';
 import { COLOR_STONES, STONE_LOOKS, type StoneLook } from '@/config/colorStones';
@@ -195,7 +195,6 @@ export function StoneMesh({
   bounces,
   looks,
   selected = -1,
-  onPick,
 }: {
   name: string;
   geometry: THREE.BufferGeometry;
@@ -204,7 +203,6 @@ export function StoneMesh({
   /** Aspect de chaque pierre du maillage, par numéro ; une pierre absente est un diamant. */
   looks: readonly StoneLook[];
   selected?: number;
-  onPick?: (stone: number) => void;
 }) {
   const invalidate = useThree((s) => s.invalidate);
   // Construit pendant le rendu, donc avant la première image où la pierre paraît (règle de la première image 3D).
@@ -258,16 +256,5 @@ export function StoneMesh({
     (m.uniforms.projectionMatrixInverse.value as THREE.Matrix4).copy(camera.projectionMatrixInverse);
   });
 
-  // Toucher une pierre la choisit ; un glisser (rotation de la vue) ne choisit rien.
-  const pick = onPick
-    ? (e: ThreeEvent<MouseEvent>) => {
-        if (e.delta > 6 || e.faceIndex == null) return;
-        e.stopPropagation();
-        const ids = geometry.getAttribute('stone');
-        const vertex = geometry.index ? geometry.index.getX(e.faceIndex * 3) : e.faceIndex * 3;
-        onPick(Math.round(ids.getX(vertex)));
-      }
-    : undefined;
-
-  return <mesh ref={ref} name={name} geometry={geometry} matrixAutoUpdate={false} material={material} onClick={pick} />;
+  return <mesh ref={ref} name={name} geometry={geometry} matrixAutoUpdate={false} material={material} />;
 }

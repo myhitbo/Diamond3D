@@ -31,13 +31,19 @@ const FOV = 28;
  */
 const M_TO_MM = new THREE.Matrix4().makeScale(1000, 1000, 1000);
 // Valeurs de CameraControls.ACTION (camera-controls) : rotation, travelling avant, gestes tactiles.
-const ACTION = { NONE: 0, ROTATE: 1, DOLLY: 16, TOUCH_ROTATE: 64, TOUCH_DOLLY: 1024 } as const;
+const ACTION = { NONE: 0, ROTATE: 1, TRUCK: 2, DOLLY: 16, TOUCH_ROTATE: 64, TOUCH_DOLLY_TRUCK: 4096 } as const;
+/** Zoom le plus proche : 12 % de la distance de départ (une pierre de 1 mm fait alors une soixantaine de pixels sur téléphone). */
+const ZOOM_MIN = 0.12;
+/** Pas des boutons + et − : un quart de la distance en cours. */
+const ZOOM_STEP = 0.25;
 /** Pas du clavier : 15° par flèche, 15 % de la distance de départ par appui sur + ou −. */
 const KEY_ANGLE = (15 * Math.PI) / 180;
 const KEY_DOLLY = 0.15;
 
 /** Touche du clavier sur la vue 3D ; renvoie vrai si elle a été traitée (le défilement de la page est alors empêché). */
 type KeyHandler = (key: string) => boolean;
+/** Tourne la caméra vers un point de la bague (en mm, repère de la scène), pour montrer la pierre choisie. */
+type FocusHandler = (point: THREE.Vector3, center: boolean) => void;
 
 export type ViewerProps = {
   /**
@@ -57,12 +63,14 @@ export type ViewerProps = {
   /** Aspect de chaque pierre, par pièce (clé de `ScenePiece`) puis par numéro de pierre ; une pierre absente reste un diamant. */
   stoneLooks?: Record<string, readonly StoneLook[]>;
   /** Pierre cerclée d'or (celle que la personne est en train de changer). */
-  selectedStone?: { piece: string; stone: number } | null;
+  selectedStone?: { piece: string; stone: number; touched?: boolean } | null;
   /** Une pierre a été touchée ou cliquée sur la bague. */
   onPickStone?: (piece: string, stone: number) => void;
   /** Nombre de pierres de chaque pièce de pierres à l'écran, connu une fois les fichiers lus. */
   onStoneCounts?: (counts: Record<string, number>) => void;
   view: { name: ViewName; nonce: number };
+  /** Boutons + et − de la scène : `step` vaut 1 (approcher) ou −1 (reculer), `nonce` change à chaque appui. */
+  zoom?: { step: number; nonce: number };
   quality: Quality;
   debug?: boolean;
   label: string;
@@ -224,9 +232,11 @@ function Model({
   env,
   envCenter,
   gemCache,
+  focusRef,
 }: Pick<ViewerProps, 'pieces' | 'centerMm' | 'metal' | 'centerGem' | 'stoneLooks' | 'selectedStone' | 'onPickStone' | 'onStoneCounts' | 'quality' | 'debug' | 'onReady'> & {
   env: THREE.Texture;
   envCenter: THREE.Texture;
+  focusRef?: MutableRefObject<FocusHandler | null>;
   gemCache: GemCache;
 }) {
   const urls = useMemo(() => [...new Set(pieces.map((p) => p.url))], [pieces]);
@@ -317,8 +327,164 @@ function Model({
           const r = gl.domElement.getBoundingClientRect();
           return { x: ((c.x + 1) / 2) * r.width, y: ((1 - c.y) / 2) * r.height };
         },
+        // Cosinus de l'angle entre la pierre (vue du centre de la bague) et la caméra : 1 quand la pierre fait face à l'objectif.
+        stoneFacing: (key: string, stone: number) => {
+          const m = meshes.find((x) => x.key === key);
+          if (!m) return NaN;
+          const pos = m.geometry.getAttribute('position');
+          const ids = m.geometry.getAttribute('stone');
+          const c = new THREE.Vector3();
+          let n = 0;
+          for (let i = 0; i < pos.count; i++) if (Math.round(ids.getX(i)) === stone) (c.x += pos.getX(i), c.y += pos.getY(i), c.z += pos.getZ(i), n++);
+          return c.divideScalar(Math.max(n, 1)).add(offset).normalize().dot(camera.position.clone().normalize());
+        },
       });
   }, [debug, pieces, metalMat, gl, gemCache, meshes, offset, camera]);
+
+  // Pierre choisie (touchée, ou atteinte par les flèches du choix) : la bague tourne pour la présenter à la caméra, sinon une
+  // petite pierre de l'anneau change souvent de l'autre côté, hors de la vue (propriétaire, 6/12 : « il faut que ça tourne vers
+  // le côté touché »). Seulement quand la pierre change : pas à chaque rendu, ni en changeant son aspect.
+  const focusKey = selectedStone ? `${selectedStone.piece}|${selectedStone.stone}` : '';
+  useEffect(() => {
+    // Pierre touchée sur la bague : le visiteur a déjà cadré sa vue (zoom, rotation), elle ne bouge pas. Pierre atteinte par les
+    // boutons du bandeau : la caméra va la chercher.
+    if (!selectedStone || selectedStone.touched || !focusRef?.current) return;
+    const m = meshes.find((x) => x.key === selectedStone.piece);
+    const ids = m?.geometry.getAttribute('stone');
+    if (!m || !ids) return;
+    const pos = m.geometry.getAttribute('position');
+    const c = new THREE.Vector3();
+    let n = 0;
+    for (let i = 0; i < pos.count; i++) if (Math.round(ids.getX(i)) === selectedStone.stone) (c.x += pos.getX(i), c.y += pos.getY(i), c.z += pos.getZ(i), n++);
+    if (!n) return;
+    focusRef.current(c.divideScalar(n).add(offset), m.gem === 'center');
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- seulement quand la pierre choisie change (focusKey)
+  }, [focusKey, meshes, offset, focusRef]);
+
+  // Toucher une pierre la choisit. Sur un téléphone, une petite pierre fait 8 à 10 px et ses voisines sont à la même distance :
+  // un toucher exact sur son maillage (l'ancien `onClick`) échouait dès 6 px d'écart (mesuré le 7/12 : 0 sur 5), d'où « je ne vois
+  // que la pierre centrale » (propriétaire). Le toucher choisit donc la pierre visible la plus proche du doigt, dans un rayon de
+  // doigt (24 px) ou de souris (10 px) autour de son contour ; une pierre cachée par le métal ou tournée de l'autre côté est écartée.
+  const group = useRef<THREE.Group>(null);
+  const pickable = useMemo(() => {
+    const out: { piece: string; stone: number; center: boolean; c: THREE.Vector3; r: number }[] = [];
+    for (const m of meshes) {
+      if (m.kind !== 'gem' || m.tint) continue;
+      const ids = m.geometry.getAttribute('stone');
+      const pos = m.geometry.getAttribute('position');
+      if (!ids || !pos) continue;
+      const sums = new Map<number, { c: THREE.Vector3; n: number }>();
+      for (let i = 0; i < pos.count; i++) {
+        const id = Math.round(ids.getX(i));
+        const e = sums.get(id) ?? { c: new THREE.Vector3(), n: 0 };
+        e.c.x += pos.getX(i);
+        e.c.y += pos.getY(i);
+        e.c.z += pos.getZ(i);
+        e.n++;
+        sums.set(id, e);
+      }
+      const byId = new Map<number, (typeof out)[number]>();
+      for (const [stone, e] of sums) {
+        const o = { piece: m.key, stone, center: m.gem === 'center', c: e.c.divideScalar(e.n).add(offset), r: 0 };
+        byId.set(stone, o);
+        out.push(o);
+      }
+      // Rayon de chaque pierre : son sommet le plus éloigné du centre.
+      for (let i = 0; i < pos.count; i++) {
+        const o = byId.get(Math.round(ids.getX(i)));
+        if (o) o.r = Math.max(o.r, Math.hypot(pos.getX(i) + offset.x - o.c.x, pos.getY(i) + offset.y - o.c.y, pos.getZ(i) + offset.z - o.c.z));
+      }
+    }
+    return out;
+  }, [meshes, offset]);
+  const stoneAt = useCallback(
+    (x: number, y: number, reach: number) => {
+      const rect = gl.domElement.getBoundingClientRect();
+      const ray = new THREE.Raycaster();
+      // Première surface sous le doigt : si c'est la pierre centrale, elle est candidate d'office.
+      ray.setFromCamera(new THREE.Vector2(((x - rect.left) / rect.width) * 2 - 1, 1 - ((y - rect.top) / rect.height) * 2), camera);
+      const under = group.current ? ray.intersectObject(group.current, true)[0] : undefined;
+      const onCenter = !!under && pickable.some((o) => o.center && o.piece === under.object.name);
+      // Si c'est une petite pierre, elle est visible à cet endroit, même de biais sur le flanc de l'anneau.
+      let touched: (typeof pickable)[number] | undefined;
+      if (under?.faceIndex != null && !onCenter) {
+        const g = (under.object as THREE.Mesh).geometry;
+        const ids = g.getAttribute('stone');
+        const stone = ids ? Math.round(ids.getX(g.index ? g.index.getX(under.faceIndex * 3) : under.faceIndex * 3)) : -1;
+        touched = pickable.find((o) => o.piece === under.object.name && o.stone === stone);
+      }
+      const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+      const v = new THREE.Vector3();
+      const near: { o: (typeof pickable)[number]; gap: number; d: number }[] = [];
+      for (const o of pickable) {
+        // Petite pierre de l'autre côté de l'anneau : jamais choisie à travers la bague.
+        if (!o.center && o !== touched && v.copy(camera.position).sub(o.c).normalize().dot(o.c.clone().normalize()) < 0.05) continue;
+        v.copy(o.c).project(camera);
+        if (v.z > 1) continue;
+        const sx = rect.left + ((v.x + 1) / 2) * rect.width;
+        const sy = rect.top + ((1 - v.y) / 2) * rect.height;
+        v.copy(o.c).addScaledVector(right, o.r).project(camera);
+        const radius = Math.abs(rect.left + ((v.x + 1) / 2) * rect.width - sx);
+        const d = Math.hypot(x - sx, y - sy);
+        // Écart entre le doigt et le contour de la pierre. La pierre centrale part avec 4 px de retard : une petite pierre collée
+        // à elle (épaule, galerie) passe devant quand le doigt la touche ou la frôle, sinon la grande pierre les prendrait toutes.
+        // Son rayon est celui du sommet le plus éloigné (cœur, marquise) : hors de son maillage, il est compté à 60 %.
+        const gap = o.center ? (onCenter ? 0 : Math.max(0, d - radius * 0.6)) + 4 : Math.max(0, d - radius);
+        if (gap <= reach) near.push({ o, gap, d });
+      }
+      near.sort((a, b) => a.gap - b.gap || a.d - b.d);
+      // Cachée par le métal (galerie sous la tête, épaule derrière une griffe) : la pierre suivante est essayée.
+      for (const { o } of near.slice(0, 6)) {
+        const to = o.c.clone().sub(camera.position);
+        const dist = to.length();
+        ray.set(camera.position, to.normalize());
+        const hit = group.current ? ray.intersectObject(group.current, true)[0] : undefined;
+        if (o.center || o === touched || !hit || hit.distance >= dist - o.r * 1.5) return o;
+      }
+      return null;
+    },
+    [pickable, camera, gl],
+  );
+  useEffect(() => {
+    if (!onPickStone) return;
+    const el = gl.domElement;
+    let down: { x: number; y: number; t: number; id: number } | null = null;
+    let hover = 0;
+    const onDown = (e: PointerEvent) => {
+      down = e.isPrimary ? { x: e.clientX, y: e.clientY, t: e.timeStamp, id: e.pointerId } : null;
+    };
+    const onUp = (e: PointerEvent) => {
+      const d = down;
+      down = null;
+      // Un glisser (rotation de la vue), un appui long ou un second doigt (zoom) ne choisissent rien.
+      if (!d || d.id !== e.pointerId || e.timeStamp - d.t > 600 || Math.hypot(e.clientX - d.x, e.clientY - d.y) > 8) return;
+      const o = stoneAt(e.clientX, e.clientY, e.pointerType === 'mouse' ? 10 : 24);
+      if (o) onPickStone(o.piece, o.stone);
+    };
+    const onCancel = () => {
+      down = null;
+    };
+    // À la souris, la main montre qu'une pierre se choisit.
+    const onMove = (e: PointerEvent) => {
+      if (e.pointerType !== 'mouse' || e.buttons) return;
+      cancelAnimationFrame(hover);
+      hover = requestAnimationFrame(() => {
+        el.style.cursor = stoneAt(e.clientX, e.clientY, 10) ? 'pointer' : '';
+      });
+    };
+    el.addEventListener('pointerdown', onDown);
+    el.addEventListener('pointerup', onUp);
+    el.addEventListener('pointercancel', onCancel);
+    el.addEventListener('pointermove', onMove);
+    return () => {
+      cancelAnimationFrame(hover);
+      el.style.cursor = '';
+      el.removeEventListener('pointerdown', onDown);
+      el.removeEventListener('pointerup', onUp);
+      el.removeEventListener('pointercancel', onCancel);
+      el.removeEventListener('pointermove', onMove);
+    };
+  }, [gl, onPickStone, stoneAt]);
 
   // Scène prête : à l'image d'animation qui suit la première où la bague est dessinée (compilation des shaders comprise). Le
   // décompte part du dessin lui-même, pas d'un effet : selon la charge, les effets passent avant ou après cette première image,
@@ -336,7 +502,7 @@ function Model({
   useEffect(() => () => cancelAnimationFrame(readyFrame.current), []);
 
   return (
-    <group position={offset}>
+    <group ref={group} position={offset}>
       {meshes.map((m) =>
         m.kind === 'metal' ? (
           <mesh key={m.key} name={m.key} geometry={m.geometry} matrix={m.matrix} matrixAutoUpdate={false} material={metalMat} />
@@ -356,7 +522,6 @@ function Model({
                 bounces={bounces}
                 looks={looks}
                 selected={selectedStone?.piece === m.key ? selectedStone.stone : -1}
-                onPick={onPickStone && !m.tint ? (stone) => onPickStone(m.key, stone) : undefined}
               />
             );
           })()
@@ -376,8 +541,23 @@ function Preload({ pieces, onLoaded }: { pieces: ScenePiece[]; onLoaded: (pieces
   return null;
 }
 
-function Rig({ view, debug, radius, keysRef }: { view: ViewerProps['view']; debug?: boolean; radius: number; keysRef: MutableRefObject<KeyHandler | null> }) {
+function Rig({
+  view,
+  zoom,
+  debug,
+  radius,
+  keysRef,
+  focusRef,
+}: {
+  view: ViewerProps['view'];
+  zoom?: ViewerProps['zoom'];
+  debug?: boolean;
+  radius: number;
+  keysRef: MutableRefObject<KeyHandler | null>;
+  focusRef: MutableRefObject<FocusHandler | null>;
+}) {
   const ref = useRef<CameraControls>(null);
+  const invalidate = useThree((s) => s.invalidate);
   const distance = radius / Math.sin(((FOV / 2) * Math.PI) / 180);
   // Réduction des animations demandée par le système : changements de vue instantanés, sans inertie après un glisser.
   const reduced = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
@@ -389,7 +569,20 @@ function Rig({ view, debug, radius, keysRef }: { view: ViewerProps['view']; debu
     void c.setLookAt(d.x, d.y, d.z, 0, 0, 0, view.nonce > 0 && !reduced);
   }, [view, distance, reduced]);
 
-  const invalidate = useThree((s) => s.invalidate);
+  // Zoom libre (propriétaire, 7/12 : « je veux qu'on puisse zoomer sur un diamant et le cliquer ») : la caméra s'approche jusqu'à
+  // 12 % de la distance de départ, vers l'endroit pincé ou pointé (`dollyToCursor`), et deux doigts déplacent la vue. Le point
+  // visé reste dans la bague (`setBoundary`) : elle ne sort jamais du cadre pour de bon ; un bouton de vue ou la touche 0 recentre.
+  useEffect(() => {
+    ref.current?.setBoundary(new THREE.Box3(new THREE.Vector3(-radius, -radius, -radius), new THREE.Vector3(radius, radius, radius)));
+  }, [radius]);
+  useEffect(() => {
+    const c = ref.current;
+    if (!c || !zoom?.nonce) return;
+    void c.dolly(c.distance * ZOOM_STEP * zoom.step, !reduced);
+    invalidate();
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- un appui, un pas
+  }, [zoom?.nonce]);
+
 
   // Clavier (WCAG 2.1.1) : les flèches tournent comme un glisser dans le même sens, + et − zooment, 0 revient à la vue 3/4.
   // Le sens des flèches ne s'inverse pas en hébreu : c'est un mouvement dans l'espace, pas un sens de lecture.
@@ -416,6 +609,31 @@ function Rig({ view, debug, radius, keysRef }: { view: ViewerProps['view']; debu
     };
   }, [keysRef, distance, reduced, invalidate]);
 
+  // Vers la pierre choisie : la caméra passe du côté de la pierre, un peu au-dessus, à la même distance. La pierre centrale garde
+  // la vue 3/4, qui la montre déjà de face.
+  useEffect(() => {
+    focusRef.current = (point, center) => {
+      const c = ref.current;
+      if (!c) return;
+      // Entre la direction de la pierre (vue du centre de la bague) et la vue 3/4 : face à la pierre, la bague se présentait de
+      // profil, réduite à un trait ; à mi-chemin, la pierre est en vue et la bague garde son volume.
+      const hero = new THREE.Vector3(...VIEWS.hero).normalize();
+      const dir = center ? hero : point.clone().setLength(1).add(hero.multiplyScalar(0.7)).normalize();
+      // Petite pierre : la caméra la vise et s'approche (moitié de la distance de départ), sinon une pierre de 1 mm reste
+      // minuscule, surtout au-dessus du bandeau sur téléphone. En fermant le bandeau, la vue 3/4 revient (`Configurator`).
+      const target = center ? new THREE.Vector3() : point.clone();
+      const eye = target.clone().add(dir.multiplyScalar(center ? distance : distance * 0.5));
+      const now = new THREE.Vector3();
+      c.getPosition(now);
+      if (now.distanceTo(eye) < distance * 0.05) return;
+      void c.setLookAt(eye.x, eye.y, eye.z, target.x, target.y, target.z, !reduced);
+      invalidate();
+    };
+    return () => {
+      focusRef.current = null;
+    };
+  }, [focusRef, reduced, invalidate, distance]);
+
   useEffect(() => {
     if (!debug) return;
     setProbe({
@@ -433,15 +651,15 @@ function Rig({ view, debug, radius, keysRef }: { view: ViewerProps['view']; debu
     <CameraControls
       ref={ref}
       makeDefault
-      minDistance={distance * 0.45}
+      minDistance={distance * ZOOM_MIN}
+      dollyToCursor
       maxDistance={distance * 2}
       minPolarAngle={0.05}
       maxPolarAngle={Math.PI - 0.05}
       smoothTime={reduced ? 0 : 0.3}
       draggingSmoothTime={reduced ? 0 : 0.08}
-      truckSpeed={0}
-      mouseButtons={{ left: ACTION.ROTATE, middle: ACTION.DOLLY, right: ACTION.NONE, wheel: ACTION.DOLLY }}
-      touches={{ one: ACTION.TOUCH_ROTATE, two: ACTION.TOUCH_DOLLY, three: ACTION.NONE }}
+      mouseButtons={{ left: ACTION.ROTATE, middle: ACTION.DOLLY, right: ACTION.TRUCK, wheel: ACTION.DOLLY }}
+      touches={{ one: ACTION.TOUCH_ROTATE, two: ACTION.TOUCH_DOLLY_TRUCK, three: ACTION.NONE }}
     />
   );
 }
@@ -502,6 +720,7 @@ class LoadBoundary extends Component<{ onError: (error: unknown) => void; childr
 export default function Viewer(props: ViewerProps & { errorFallback: (retry: () => void) => ReactNode; radiusMm: number; shadowYMm: number }) {
   const env = useStudio();
   const keysRef = useRef<KeyHandler | null>(null);
+  const focusRef = useRef<FocusHandler | null>(null);
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
     if (e.altKey || e.ctrlKey || e.metaKey) return;
     if (keysRef.current?.(e.key)) e.preventDefault();
@@ -583,6 +802,7 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
             env={env.gem}
             envCenter={env.center}
             gemCache={gemCache}
+            focusRef={focusRef}
           />
           {props.floor !== false && <FloorGlow y={props.shadowYMm} radius={props.radiusMm} />}
           {props.floor !== false && (
@@ -593,7 +813,7 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
           )}
         </Suspense>
       )}
-      <Rig view={props.view} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} />
+      <Rig view={props.view} zoom={props.zoom} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} focusRef={focusRef} />
       <DebugInfo debug={props.debug} />
     </Canvas>
   );

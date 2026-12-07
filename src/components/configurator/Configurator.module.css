@@ -26,6 +26,13 @@
   inset: 0;
 }
 
+/* Choix pierre par pierre ouvert : le cadre de la 3D s'arrête au-dessus du bandeau (`--picker-h`, mesuré par `StonePicker`),
+   la caméra garde son cadrage et la bague entière reste visible, bas de l'anneau compris (remarque du 6/12). */
+.stage:has([data-testid='stone-picker']) .frame {
+  bottom: calc(var(--picker-h, 0px) + 18px);
+  mask-image: none;
+}
+
 /* Image fixe de la scène (même cadrage que la vue 3/4) : un carré de la hauteur de la scène, centré, comme le champ vertical de
    la caméra ; la scène rogne les côtés quand elle est plus étroite que haute, comme la 3D. */
 .poster {
@@ -66,6 +73,33 @@
   gap: 10px;
   padding: 0 16px 22px;
   pointer-events: none;
+}
+
+.zoom {
+  position: absolute;
+  top: 12px;
+  inset-inline-start: 12px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.zoomButton {
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--line-noir);
+  border-radius: 999px;
+  background: rgba(23, 21, 15, 0.78);
+  font: inherit;
+  font-size: 20px;
+  line-height: 1;
+  color: var(--ivory);
+  cursor: pointer;
+}
+
+.zoomButton:focus-visible {
+  outline-color: var(--champagne);
 }
 
 .views {
@@ -513,6 +547,22 @@
   color: var(--muted);
 }
 
+.termsNote {
+  margin: 14px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid var(--gold);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.termsNote a {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration-color: var(--gold);
+  text-underline-offset: 3px;
+}
+
 .note a {
   color: var(--ink);
   text-decoration-color: var(--gold-soft);
@@ -520,7 +570,8 @@
 }
 
 /* Lien seul sur sa ligne (guide de la taille) : cible d'au moins 24 px de haut (WCAG 2.5.8). */
-.note .standaloneLink {
+.note .standaloneLink,
+.termsNote .standaloneLink {
   display: inline-block;
   padding-block: 3px;
 }

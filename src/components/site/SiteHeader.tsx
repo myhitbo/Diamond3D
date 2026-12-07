@@ -54,7 +54,16 @@ export default function SiteHeader({
         <a href={`#${MAIN_ID}`}>{t.skipToContent}</a>
         <Link href={accessibilityPath(locale)}>{t.navAccessibility}</Link>
       </div>
-      <p className="topbar">{t.brandTagline}</p>
+      {/* Bandeau : signature et conditions générales de vente, visibles sans ouvrir le menu (remarque d'Alexandre, 7/12). */}
+      <p className="topbar">
+        <span className="topbar-tagline">
+          {t.brandTagline}
+          <span aria-hidden="true"> · </span>
+        </span>
+        <Link href={termsPath(locale)} aria-current={path === '/cgv' ? 'page' : undefined}>
+          {t.navTerms}
+        </Link>
+      </p>
       <div className="header-row">
         {/* Ordinateur : menu en ligne. Tablette et téléphone : bouton « Menu » (élément details, sans JavaScript). Un seul des
             deux est affiché ; l'autre (display: none) sort aussi de l'arbre d'accessibilité. */}

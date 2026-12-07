@@ -6,7 +6,7 @@ import { useProgress } from '@react-three/drei';
 import { getConfiguratorModel, isGeneratedReference, isReferenceVariant, listModels, listReferenceModels, REFERENCE_COLLECTIONS, referenceCollection, referenceVariants } from '@/models';
 import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
-import { configuratorPath } from '@/lib/routes';
+import { configuratorPath, termsPath } from '@/lib/routes';
 import { LIBRARY_ENABLED } from '@/config/library';
 import { isColorStone, type ColorStone, type StoneLook } from '@/config/colorStones';
 import { assembleWorkshop } from '@/lib/configurator/assembly';
@@ -175,6 +175,7 @@ export default function Configurator({
   const [sideLooks, setSideLooks] = useState<Record<string, StoneLook[]>>({});
   /** Pierre touchée sur la bague, en cours de changement. */
   const [picked, setPicked] = useState<StoneRef | null>(null);
+  const [zoom, setZoom] = useState({ step: 0, nonce: 0 });
   /** Nombre de pierres de chaque pièce de pierres à l'écran (connu quand la 3D a lu ses fichiers). */
   const [stoneCounts, setStoneCounts] = useState<Record<string, number>>({});
   /** Nombre de clics sur un bouton « sur demande » : seul ce geste fait défiler la page jusqu'au formulaire déjà ouvert. */
@@ -278,7 +279,7 @@ export default function Configurator({
     .filter(Boolean)
     .join(' ');
   const onReady = useCallback(() => setReady(true), []);
-  const onPickStone = useCallback((piece: string, stone: number) => setPicked({ piece, stone }), []);
+  const onPickStone = useCallback((piece: string, stone: number) => setPicked({ piece, stone, touched: true }), []);
   const lockQuality = useRef(false);
   const onQualityDrop = useCallback(() => {
     if (!lockQuality.current) setQuality('low');
@@ -348,6 +349,23 @@ export default function Configurator({
     <div className={compare ? `${styles.shell} ${styles.withStyleBar}` : styles.shell} data-buttons={buttons} data-gem={gemAttribute(buttons)}>
       <section className={styles.stage} aria-label={model.name[locale]}>
         {/* Cadre de la 3D et de l'image fixe : sur téléphone, il s'arrête au-dessus des boutons de vue, qui ne cachent plus la bague. */}
+        {/* En haut de la scène, avant la 3D dans l'ordre de tabulation, pas dans la barre du bas : là, il remontait les boutons de vue sur le bas de la bague (téléphone). */}
+        {webgl && !picked && pickable.length > 0 && (
+          <button type="button" className={pickerStyles.opener} onClick={() => setPicked(pickable[0])} title={t.stonePicker.hint}>
+            {t.stonePicker.open}
+          </button>
+        )}
+        {/* Zoom au doigt sans pincer, et à la souris sans molette : en haut de la scène, à l'opposé de « Changer une pierre ». */}
+        {webgl && (
+          <div className={styles.zoom} role="group" aria-label={t.zoomLabel}>
+            <button type="button" className={styles.zoomButton} aria-label={t.zoomIn} onClick={() => setZoom((z) => ({ step: 1, nonce: z.nonce + 1 }))}>
+              +
+            </button>
+            <button type="button" className={styles.zoomButton} aria-label={t.zoomOut} onClick={() => setZoom((z) => ({ step: -1, nonce: z.nonce + 1 }))}>
+              −
+            </button>
+          </div>
+        )}
         <div className={styles.frame}>
         {/* Placée avant la scène 3D, donc dessous : la première image 3D la recouvre exactement (même cadrage, même éclairage),
             puis elle est retirée. Son adresse dépend du métal de l'adresse de la page, que le serveur ne voit pas : la balise
@@ -387,6 +405,7 @@ export default function Configurator({
             onPickStone={onPickStone}
             onStoneCounts={setStoneCounts}
             view={view}
+            zoom={zoom}
             quality={quality}
             debug={debug}
             label={t.canvasLabel}
@@ -418,7 +437,12 @@ export default function Configurator({
             onLook={(look) => setLook(picked, look)}
             onAllSide={setAllSide}
             onReset={resetStones}
-            onClose={() => setPicked(null)}
+            onClose={() => {
+              setPicked(null);
+              // Retour à la vue 3/4 après un gros plan amené par les boutons du bandeau ; une pierre touchée sur la bague
+              // laisse la vue où le visiteur l'a réglée (zoom, rotation).
+              if (!picked.touched) setView((x) => ({ name: 'hero', nonce: x.nonce + 1 }));
+            }}
             radioKeys={radioKeys}
           />
         )}
@@ -449,11 +473,6 @@ export default function Configurator({
               </button>
             ))}
           </div>
-          )}
-          {webgl && !picked && pickable.length > 0 && (
-            <button type="button" className={pickerStyles.opener} onClick={() => setPicked(pickable[0])} title={t.stonePicker.hint}>
-              {t.stonePicker.open}
-            </button>
           )}
           {webgl !== false && <p className={styles.hint}>{t.hint}</p>}
           {/* Téléphone : la scène reste collée en haut de l'écran ; ce raccourci y reste avec elle et mène au récapitulatif et au devis
@@ -720,6 +739,15 @@ export default function Configurator({
           </dl>
           {!reference && <p className={styles.note}>{t.weightNote}</p>}
           <p className={styles.note}>{t.priceNote}</p>
+          {/* Conditions générales de vente au moment du devis (remarque d'Alexandre, 7/12 : « plus visibles »). Pas dans la préversion. */}
+          {quoteEnabled && (
+            <p className={styles.termsNote}>
+              {t.configTermsNote}{' '}
+              <a href={termsPath(locale)} className={styles.standaloneLink}>
+                {t.navTerms}
+              </a>
+            </p>
+          )}
           {quoteEnabled ? (
             <button
               type="button"

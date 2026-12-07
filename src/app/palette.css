@@ -5,6 +5,11 @@
  * Le configurateur n'est pas touché (ses .on-noir ne sont pas dans .vitrine).
  * Contrastes sur #f1ede5 : texte #0a0a0a 18:1 ; --on-noir-muted #57524b 7,0:1 ; --champagne #6f5630 6,0:1.
  */
+/* Le bouton (32 px) est plus haut que les liens de langue : centrés, ils ne s'étirent pas. */
+.lang {
+  align-items: center;
+}
+
 .palette-switch {
   display: inline-flex;
   align-items: center;

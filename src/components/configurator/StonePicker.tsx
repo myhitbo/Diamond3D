@@ -1,13 +1,14 @@
 'use client';
 
-import type { KeyboardEvent } from 'react';
+import { useLayoutEffect, useRef, type KeyboardEvent } from 'react';
 import { STONE_LOOKS, type StoneLook } from '@/config/colorStones';
 import type { Dict } from '@/i18n/dictionaries';
 import { GemIcon, ShapeIcon } from './ChoiceIcons';
 import styles from './StonePicker.module.css';
 
 /** Une pierre de la bague : sa pièce (clé de la scène) et son numéro dans la pièce. */
-export type StoneRef = { piece: string; stone: number };
+/** `touched` : pierre choisie en la touchant sur la bague (la vue du visiteur est gardée), et non par les boutons du bandeau. */
+export type StoneRef = { piece: string; stone: number; touched?: boolean };
 
 /**
  * Choix pierre par pierre (6/12, propriétaire : « pouvoir cliquer sur la bague, sélectionner quel diamant changer en émeraude »).
@@ -46,8 +47,24 @@ export default function StonePicker({
   const look = lookOf(picked);
   const go = (step: number) => onPick(stones[(i + step + stones.length) % stones.length]);
 
+  // Hauteur du bandeau, donnée à la scène (`--picker-h`) : le cadre de la 3D s'arrête au-dessus, la bague entière reste visible.
+  const box = useRef<HTMLDivElement>(null);
+  useLayoutEffect(() => {
+    const el = box.current;
+    const stage = el?.parentElement;
+    if (!el || !stage) return;
+    const set = () => stage.style.setProperty('--picker-h', `${el.offsetHeight}px`);
+    set();
+    const ro = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(set);
+    ro?.observe(el);
+    return () => {
+      ro?.disconnect();
+      stage.style.removeProperty('--picker-h');
+    };
+  }, []);
+
   return (
-    <div className={`${styles.picker} on-noir`} role="region" aria-label={t.open} data-testid="stone-picker">
+    <div ref={box} className={`${styles.picker} on-noir`} role="region" aria-label={t.open} data-testid="stone-picker">
       <div className={styles.head}>
         <button type="button" className={styles.step} onClick={() => go(-1)} aria-label={t.previous}>
           ‹
@@ -62,6 +79,16 @@ export default function StonePicker({
           {t.close}
         </button>
       </div>
+      {sides.length > 0 && sides.length < stones.length && (
+        <div className={styles.scope} role="group" aria-label={t.scope}>
+          <button type="button" className={styles.scopeButton} aria-pressed={!!current?.center} onClick={() => current?.center || onPick(stones[0])}>
+            {t.center}
+          </button>
+          <button type="button" className={styles.scopeButton} aria-pressed={!current?.center} onClick={() => current?.center && onPick(sides[0])}>
+            {t.sides(sides.length)}
+          </button>
+        </div>
+      )}
       <div className={styles.looks} role="radiogroup" aria-label={`${t.lookLabel} – ${label}`} onKeyDown={radioKeys}>
         {STONE_LOOKS.map((l) => (
           <button

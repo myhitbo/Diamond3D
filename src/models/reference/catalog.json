@@ -1657,124 +1657,1620 @@
    "worn": true
   },
   {
-   "id": "ref-cao-solitaire-4-griffes",
-   "source": "cao-generee/solitaire-4-griffes.glb",
+   "id": "ref-bague-solitaire-4g-cathedrale-1ct",
+   "source": "glb/bague-solitaire-4g-cathedrale-1ct.glb",
    "category": "ring",
-   "sizeMm": 24.5,
+   "sizeMm": 24.81,
    "name": {
-    "fr": "Solitaire 4 griffes",
-    "en": "Four-claw solitaire",
-    "he": "סוליטר 4 שיניים"
+    "fr": "Solitaire 4 griffes cathédrale 1 ct",
+    "en": "Four-claw cathedral solitaire, 1 ct",
+    "he": "סוליטר קתדרלה 4 שיניים, 1 קראט"
    },
    "credit": {
-    "title": "Solitaire 4 griffes, brillant 1 ct, anneau confort 2 mm",
+    "title": "Solitaire 4 griffes cathédrale 1 ct",
     "author": "JR Diamond",
     "license": "CC0-1.0",
-    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
    },
-   "sha256": "c7ac1959592a1886786dc737022c9565892be2735145413fc1d611de6e7daf0b",
+   "sha256": "812496541f7341396a97193e919d76f81f598eaf038a7fa1ace681304d163301",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
    "collection": "signature",
-   "generated": true
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 3.49
   },
   {
-   "id": "ref-cao-solitaire-6-griffes",
-   "source": "cao-generee/solitaire-6-griffes.glb",
+   "id": "ref-bague-solitaire-4g-profil-bas-050ct",
+   "source": "glb/bague-solitaire-4g-profil-bas-050ct.glb",
    "category": "ring",
-   "sizeMm": 24.5,
+   "sizeMm": 23.25,
    "name": {
-    "fr": "Solitaire 6 griffes",
-    "en": "Six-claw solitaire",
-    "he": "סוליטר 6 שיניים"
+    "fr": "Solitaire 4 griffes profil bas 0,50 ct",
+    "en": "Four-claw low-profile solitaire, 0.50 ct",
+    "he": "סוליטר נמוך 4 שיניים, 0.50 קראט"
    },
    "credit": {
-    "title": "Solitaire 6 griffes, brillant 1 ct, anneau confort 2 mm",
+    "title": "Solitaire 4 griffes profil bas 0,50 ct",
     "author": "JR Diamond",
     "license": "CC0-1.0",
-    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
    },
-   "sha256": "8ded5bae24d31189a5b3bfc789214c9a6c277dee0f6dc07d3b438a5892a26afa",
+   "sha256": "b95592a9efb1471f83ac67c758e8884f014333fe651c1a8cc5adb8c31e4dc41d",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
    "collection": "signature",
-   "generated": true
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 2.45
   },
   {
-   "id": "ref-cao-alliance-demi-eternite",
-   "source": "cao-generee/alliance-demi-eternite.glb",
+   "id": "ref-bague-solitaire-6g-cathedrale-1ct",
+   "source": "glb/bague-solitaire-6g-cathedrale-1ct.glb",
    "category": "ring",
-   "sizeMm": 22.13,
+   "sizeMm": 24.81,
    "name": {
-    "fr": "Alliance demi-éternité",
-    "en": "Half-eternity band",
-    "he": "טבעת חצי נצח"
+    "fr": "Solitaire 6 griffes cathédrale 1 ct",
+    "en": "Six-claw cathedral solitaire, 1 ct",
+    "he": "סוליטר קתדרלה 6 שיניים, 1 קראט"
    },
    "credit": {
-    "title": "Alliance demi-éternité 2,5 mm, 19 brillants de 1,5 mm",
+    "title": "Solitaire 6 griffes cathédrale 1 ct",
     "author": "JR Diamond",
     "license": "CC0-1.0",
-    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
    },
-   "sha256": "61c4230c7181092fd52a64666bb7486c8355dc804cb17b22210b0ec39a7d5fbf",
+   "sha256": "8f29ae628c0bed290f8312af7688c130b3effa507aad82323a28b95443540a73",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
    "collection": "signature",
-   "generated": true
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 3.57
   },
   {
-   "id": "ref-cao-alliance-eternite",
-   "source": "cao-generee/alliance-eternite.glb",
+   "id": "ref-bague-solitaire-6g-profil-bas-070ct",
+   "source": "glb/bague-solitaire-6g-profil-bas-070ct.glb",
    "category": "ring",
-   "sizeMm": 22.13,
+   "sizeMm": 23.62,
    "name": {
-    "fr": "Alliance éternité",
-    "en": "Eternity band",
-    "he": "טבעת נצח"
+    "fr": "Solitaire 6 griffes profil bas 0,70 ct",
+    "en": "Six-claw low-profile solitaire, 0.70 ct",
+    "he": "סוליטר נמוך 6 שיניים, 0.70 קראט"
    },
    "credit": {
-    "title": "Alliance éternité 2,5 mm, 37 brillants de 1,5 mm",
+    "title": "Solitaire 6 griffes profil bas 0,70 ct",
     "author": "JR Diamond",
     "license": "CC0-1.0",
-    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
    },
-   "sha256": "828c17b8d2c32f4f0c2ec4391d67eae3e79486ea10a9ec62d56d4216cedc9585",
+   "sha256": "85cb903aa0022c5ef6fdca11b762293b1a71dbd3751655126bdbd837cd0f57a3",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
    "collection": "signature",
-   "generated": true
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 2.53
   },
   {
-   "id": "ref-cao-alliance-confort",
-   "source": "cao-generee/alliance-confort.glb",
+   "id": "ref-bague-solitaire-halo-cache-1ct",
+   "source": "glb/bague-solitaire-halo-cache-1ct.glb",
    "category": "ring",
-   "sizeMm": 20.39,
+   "sizeMm": 24.81,
+   "name": {
+    "fr": "Solitaire halo caché 1 ct",
+    "en": "Hidden-halo solitaire, 1 ct",
+    "he": "סוליטר עם הילה נסתרת, 1 קראט"
+   },
+   "credit": {
+    "title": "Solitaire halo caché 1 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "20517d8fa04a3b11d0f26ed477d2286aabee534814b965c27638f82101ba97b7",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "signature",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 3.76
+  },
+  {
+   "id": "ref-bague-halo-rond-070ct",
+   "source": "glb/bague-halo-rond-070ct.glb",
+   "category": "ring",
+   "sizeMm": 23.77,
+   "name": {
+    "fr": "Bague halo rond 0,70 ct",
+    "en": "Round halo ring, 0.70 ct",
+    "he": "טבעת הילה עגולה, 0.70 קראט"
+   },
+   "credit": {
+    "title": "Bague halo rond 0,70 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "938afed1f7616c99f333c29b655bef92a924bc05238094be5e6b4464e2e5dcec",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "signature",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 3.67
+  },
+  {
+   "id": "ref-bague-solitaire-ovale-150ct",
+   "source": "glb/bague-solitaire-ovale-150ct.glb",
+   "category": "ring",
+   "sizeMm": 24.81,
+   "name": {
+    "fr": "Solitaire ovale 1,50 ct",
+    "en": "Oval solitaire, 1.50 ct",
+    "he": "סוליטר אובלי, 1.50 קראט"
+   },
+   "credit": {
+    "title": "Solitaire ovale 1,50 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "45940b4fc712e02d9eb7d331f4f9ddbcce41ed881f8ee8804de37c20f52cab36",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "signature",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 3.53
+  },
+  {
+   "id": "ref-bague-solitaire-taille-emeraude-150ct",
+   "source": "glb/bague-solitaire-taille-emeraude-150ct.glb",
+   "category": "ring",
+   "sizeMm": 24.49,
+   "name": {
+    "fr": "Solitaire taille émeraude 1,50 ct",
+    "en": "Emerald-cut solitaire, 1.50 ct",
+    "he": "סוליטר בליטוש אמרלד, 1.50 קראט"
+   },
+   "credit": {
+    "title": "Solitaire taille émeraude 1,50 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "34a31aef3abfb5dc5bc18a3d0b34f2a577ffe8606a138d862c99163f1cc1e079",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "signature",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 3.53
+  },
+  {
+   "id": "ref-bague-trilogie-070-030ct",
+   "source": "glb/bague-trilogie-070-030ct.glb",
+   "category": "ring",
+   "sizeMm": 23.87,
+   "name": {
+    "fr": "Trilogie 0,70 + 2 × 0,30 ct",
+    "en": "Three-stone ring, 0.70 + 2 × 0.30 ct",
+    "he": "טבעת שלוש אבנים, 0.70 + 2 × 0.30 קראט"
+   },
+   "credit": {
+    "title": "Trilogie 0,70 + 2 x 0,30 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "27e9d392c84d72b4eeb3aac028a9b67511ce251c76d68d473331a989919e6e57",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "signature",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 3.11
+  },
+  {
+   "id": "ref-bague-solitaire-epaules-pave-070ct",
+   "source": "glb/bague-solitaire-epaules-pave-070ct.glb",
+   "category": "ring",
+   "sizeMm": 23.92,
+   "name": {
+    "fr": "Solitaire épaules pavées 0,70 ct",
+    "en": "Solitaire with pavé shoulders, 0.70 ct",
+    "he": "סוליטר עם כתפיים משובצות, 0.70 קראט"
+   },
+   "credit": {
+    "title": "Solitaire épaules pavées 0,70 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "0e362860c276f0a4d2573d8ae65eefead060c05c2312d37f4a7ca0377c1dd2d9",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "signature",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 3.49
+  },
+  {
+   "id": "ref-bague-solitaire-clos-070ct",
+   "source": "glb/bague-solitaire-clos-070ct.glb",
+   "category": "ring",
+   "sizeMm": 23.77,
+   "name": {
+    "fr": "Solitaire serti clos moderne 0,70 ct",
+    "en": "Modern bezel-set solitaire, 0.70 ct",
+    "he": "סוליטר בשיבוץ סגור מודרני, 0.70 קראט"
+   },
+   "credit": {
+    "title": "Solitaire serti clos moderne 0,70 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "3e172885ae5bad366e1424a2cd8c4fedab5d031ba0e8e9774a731d129815a8c4",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "signature",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 2.97
+  },
+  {
+   "id": "ref-bague-toi-et-moi-rond-poire",
+   "source": "glb/bague-toi-et-moi-rond-poire.glb",
+   "category": "ring",
+   "sizeMm": 23.3,
+   "name": {
+    "fr": "Toi et moi rond + poire, 2 × 0,50 ct",
+    "en": "Toi et moi, round + pear, 2 × 0.50 ct",
+    "he": "טבעת \"את ואני\", עגול + טיפה, 2 × 0.50 קראט"
+   },
+   "credit": {
+    "title": "Toi et moi rond + poire 2 x 0,50 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "9f19e517bde5cffd0dacbb1e34726a70f33295d1bf2458ad653d7a56b4986cdc",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "signature",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 3.49
+  },
+  {
+   "id": "ref-alliance-demi-eternite-2-2mm",
+   "source": "glb/alliance-demi-eternite-2-2mm.glb",
+   "category": "ring",
+   "sizeMm": 20.62,
+   "name": {
+    "fr": "Alliance demi-éternité 2,2 mm, 11 diamants",
+    "en": "Half-eternity band, 2.2 mm, 11 diamonds",
+    "he": "טבעת חצי נצח, 2.2 מ״מ, 11 יהלומים"
+   },
+   "credit": {
+    "title": "Alliance demi-éternité 2,2 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "33499a1dc295887692e78a950809c49004d13364b6f2c3e9d6f5e4d20b62cf53",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 3.91,
+   "family": "ref-alliance-demi-eternite-2-2mm",
+   "diamonds": 11
+  },
+  {
+   "id": "ref-alliance-eternite-1-8mm",
+   "source": "glb/alliance-eternite-1-8mm.glb",
+   "category": "ring",
+   "sizeMm": 21.17,
+   "name": {
+    "fr": "Alliance éternité 1,8 mm",
+    "en": "Eternity band, 1.8 mm",
+    "he": "טבעת נצח, 1.8 מ״מ"
+   },
+   "credit": {
+    "title": "Alliance éternité 1,8 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "d2eb87e07dcb3e8bc6ac5c458d7c3b93d816ccb862eb832d7501adf7fcd496fd",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 3.34
+  },
+  {
+   "id": "ref-bague-empilable-7-diamants",
+   "source": "glb/bague-empilable-7-diamants.glb",
+   "category": "ring",
+   "sizeMm": 20.24,
+   "name": {
+    "fr": "Bague empilable, 7 diamants",
+    "en": "Stacking ring, 7 diamonds",
+    "he": "טבעת לשילוב, 7 יהלומים"
+   },
+   "credit": {
+    "title": "Bague empilable 7 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "afd12291d445e8a8b3cdb7abaed8de58e6b8c5fabaa1869e26e132d35a997216",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 2.18,
+   "family": "ref-bague-empilable-7-diamants",
+   "diamonds": 7
+  },
+  {
+   "id": "ref-alliance-confort-4mm",
+   "source": "glb/alliance-confort-4mm.glb",
+   "category": "ring",
+   "sizeMm": 20.14,
    "name": {
     "fr": "Alliance confort 4 mm",
     "en": "Comfort-fit band, 4 mm",
-    "he": "טבעת נישואין קומפורט 4 מ״מ"
+    "he": "טבעת נישואין קומפורט, 4 מ״מ"
    },
    "credit": {
     "title": "Alliance confort 4 mm",
     "author": "JR Diamond",
     "license": "CC0-1.0",
-    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
    },
-   "sha256": "e4dd2363cadd08de8d02c642e9f81659dff7e1d32bb4c862226379dc0e57e650",
-   "collection": "gold",
-   "generated": true
+   "sha256": "8e6d2bd07f6b834212f0727eb78db98c15d2ae786454b02046866e182baebbe4",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 4.99
   },
   {
-   "id": "ref-cao-alliance-demi-jonc",
-   "source": "cao-generee/alliance-demi-jonc.glb",
+   "id": "ref-alliance-plate-3mm",
+   "source": "glb/alliance-plate-3mm.glb",
    "category": "ring",
-   "sizeMm": 20.39,
+   "sizeMm": 19.95,
    "name": {
-    "fr": "Alliance demi-jonc 3 mm",
-    "en": "Half-round band, 3 mm",
-    "he": "טבעת נישואין חצי עגולה 3 מ״מ"
+    "fr": "Alliance plate 3 mm",
+    "en": "Flat band, 3 mm",
+    "he": "טבעת נישואין שטוחה, 3 מ״מ"
    },
    "credit": {
-    "title": "Alliance demi-jonc 3 mm",
+    "title": "Alliance plate 3 mm",
     "author": "JR Diamond",
     "license": "CC0-1.0",
-    "url": "https://github.com/myhitbo/Diamond3D/tree/main/scripts/cao-generee"
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
    },
-   "sha256": "a7b713a608aab8ff2ef6c280f10bdd0ffa6b7be2a47bec9286c7540107470bc5",
-   "collection": "gold",
-   "generated": true
+   "sha256": "f1d2b376d3b98abc08179b3412597bf1e80ca74d52742f562bea9b5652c126eb",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 4.5
+  },
+  {
+   "id": "ref-alliance-lame-2-5mm",
+   "source": "glb/alliance-lame-2-5mm.glb",
+   "category": "ring",
+   "sizeMm": 20.55,
+   "name": {
+    "fr": "Alliance lame 2,5 mm",
+    "en": "Knife-edge band, 2.5 mm",
+    "he": "טבעת נישואין להב, 2.5 מ״מ"
+   },
+   "credit": {
+    "title": "Alliance lame (knife edge) 2,5 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "e4c90f78b1c523bf58e38ee1f48773170d0deeadae033191bce3a7faeda3abba",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 2.96
+  },
+  {
+   "id": "ref-alliance-confort-2mm",
+   "source": "glb/alliance-confort-2mm.glb",
+   "category": "ring",
+   "sizeMm": 19.74,
+   "name": {
+    "fr": "Alliance fine confort 2 mm",
+    "en": "Slim comfort-fit band, 2 mm",
+    "he": "טבעת נישואין קומפורט דקה, 2 מ״מ"
+   },
+   "credit": {
+    "title": "Alliance fine confort 2 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "7e56d21202ef35abdc82649890e063b65134cef42fb6e76c02146802074366a9",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 2.27
+  },
+  {
+   "id": "ref-puces-4g-025ct",
+   "source": "glb/puces-4g-025ct.glb",
+   "category": "earrings",
+   "sizeMm": 13.96,
+   "name": {
+    "fr": "Puces 4 griffes 2 × 0,25 ct",
+    "en": "Four-claw studs, 2 × 0.25 ct",
+    "he": "עגילים צמודים 4 שיניים, 2 × 0.25 קראט"
+   },
+   "credit": {
+    "title": "Puces 4 griffes 2 x 0,25 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "d0fda598722fb281cb7073e8c78180e5b74c6bcb03fa2ffae97efd2b1c467d43",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "earrings",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 0.28
+  },
+  {
+   "id": "ref-puces-4g-050ct",
+   "source": "glb/puces-4g-050ct.glb",
+   "category": "earrings",
+   "sizeMm": 14.55,
+   "name": {
+    "fr": "Puces 4 griffes 2 × 0,50 ct",
+    "en": "Four-claw studs, 2 × 0.50 ct",
+    "he": "עגילים צמודים 4 שיניים, 2 × 0.50 קראט"
+   },
+   "credit": {
+    "title": "Puces 4 griffes 2 x 0,50 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "018329487bddb633805b8eec943857be8b1cf0c28de84fd5dfad4ccebfd80484",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "earrings",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 0.33
+  },
+  {
+   "id": "ref-puces-serti-clos-030ct",
+   "source": "glb/puces-serti-clos-030ct.glb",
+   "category": "earrings",
+   "sizeMm": 13.87,
+   "name": {
+    "fr": "Puces serti clos 2 × 0,30 ct",
+    "en": "Bezel-set studs, 2 × 0.30 ct",
+    "he": "עגילים צמודים בשיבוץ סגור, 2 × 0.30 קראט"
+   },
+   "credit": {
+    "title": "Puces serti clos 2 x 0,30 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "37e31996fe3b95946fcce77c91461ec1a73c5073bdb516666c5db227dcb63402",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "earrings",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 0.56
+  },
+  {
+   "id": "ref-puces-halo-020ct",
+   "source": "glb/puces-halo-020ct.glb",
+   "category": "earrings",
+   "sizeMm": 13.87,
+   "name": {
+    "fr": "Puces halo 2 × 0,20 ct",
+    "en": "Halo studs, 2 × 0.20 ct",
+    "he": "עגילים צמודים עם הילה, 2 × 0.20 קראט"
+   },
+   "credit": {
+    "title": "Puces halo 2 x 0,20 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "e7af7807b7b5f11ece61fe4a85ae1631f54c47dc62ab9e64aa14d008b3949199",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "earrings",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 0.62
+  },
+  {
+   "id": "ref-puces-perle-6mm",
+   "source": "glb/puces-perle-6mm.glb",
+   "category": "earrings",
+   "sizeMm": 17.3,
+   "name": {
+    "fr": "Puces perle 6 mm",
+    "en": "Pearl studs, 6 mm",
+    "he": "עגילי פנינה צמודים, 6 מ״מ"
+   },
+   "credit": {
+    "title": "Puces perle 6 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "9f3e9bd4fc72b269c1711719d05d6f9f3d6c78a2de3f8219822aaa583306a0e5",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "pearls",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 0.17
+  },
+  {
+   "id": "ref-puces-perle-7mm",
+   "source": "glb/puces-perle-7mm.glb",
+   "category": "earrings",
+   "sizeMm": 18.3,
+   "name": {
+    "fr": "Puces perle 7 mm",
+    "en": "Pearl studs, 7 mm",
+    "he": "עגילי פנינה צמודים, 7 מ״מ"
+   },
+   "credit": {
+    "title": "Puces perle 7 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "166710dcf17a1aa6e416a925dfa430b8364758b256c3a68cc167708724a6f0e9",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "pearls",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 0.2
+  },
+  {
+   "id": "ref-puces-perle-8mm",
+   "source": "glb/puces-perle-8mm.glb",
+   "category": "earrings",
+   "sizeMm": 19.3,
+   "name": {
+    "fr": "Puces perle 8 mm",
+    "en": "Pearl studs, 8 mm",
+    "he": "עגילי פנינה צמודים, 8 מ״מ"
+   },
+   "credit": {
+    "title": "Puces perle 8 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "751aedeb2b1374d2a4d5dd4029b31e24abb1aba8ec27b7489be7170b24120d51",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "pearls",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 0.23
+  },
+  {
+   "id": "ref-creoles-pave-14mm",
+   "source": "glb/creoles-pave-14mm.glb",
+   "category": "earrings",
+   "sizeMm": 14.38,
+   "name": {
+    "fr": "Créoles pavées 14 mm",
+    "en": "Pavé hoops, 14 mm",
+    "he": "עגילי חישוק משובצים, 14 מ״מ"
+   },
+   "credit": {
+    "title": "Créoles pavées 14 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "f9cdcf4b85d5ccaaf70c806fc262ab6f1493579e190b699086e12b3cefbe5ad5",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "earrings",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 1.68
+  },
+  {
+   "id": "ref-creoles-pave-12mm",
+   "source": "glb/creoles-pave-12mm.glb",
+   "category": "earrings",
+   "sizeMm": 12.39,
+   "name": {
+    "fr": "Créoles pavées 12 mm",
+    "en": "Pavé hoops, 12 mm",
+    "he": "עגילי חישוק משובצים, 12 מ״מ"
+   },
+   "credit": {
+    "title": "Créoles pavées 12 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "18142ad66a720ee3798704a173a0dc1f2a7736a294365cb0caa7d1847e3abaa8",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "earrings",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 1.22
+  },
+  {
+   "id": "ref-pendentif-solitaire-050ct",
+   "source": "glb/pendentif-solitaire-050ct.glb",
+   "category": "pendant",
+   "sizeMm": 8.79,
+   "name": {
+    "fr": "Pendentif solitaire 0,50 ct",
+    "en": "Solitaire pendant, 0.50 ct",
+    "he": "תליון סוליטר, 0.50 קראט"
+   },
+   "credit": {
+    "title": "Pendentif solitaire 0,50 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "f63bc90269f7dc6f67413afd99d6f31b0d201b7e2a688adba4a03e64d980cad6",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "pendants",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 0.34
+  },
+  {
+   "id": "ref-pendentif-serti-clos-030ct",
+   "source": "glb/pendentif-serti-clos-030ct.glb",
+   "category": "pendant",
+   "sizeMm": 8.31,
+   "name": {
+    "fr": "Pendentif serti clos 0,30 ct",
+    "en": "Bezel-set pendant, 0.30 ct",
+    "he": "תליון בשיבוץ סגור, 0.30 קראט"
+   },
+   "credit": {
+    "title": "Pendentif serti clos 0,30 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "c04c401efdc20e91d8dcde5fd8e534ef7c74bfa54b9a1d8dcae96bfd1128cc8a",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "pendants",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 0.52
+  },
+  {
+   "id": "ref-pendentif-halo-030ct",
+   "source": "glb/pendentif-halo-030ct.glb",
+   "category": "pendant",
+   "sizeMm": 10.89,
+   "name": {
+    "fr": "Pendentif halo 0,30 ct",
+    "en": "Halo pendant, 0.30 ct",
+    "he": "תליון הילה, 0.30 קראט"
+   },
+   "credit": {
+    "title": "Pendentif halo 0,30 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "e33a0fee9d88600efcf79a7826d6a3626f43e27853ed04cef07436ca12416ab4",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "pendants",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 0.5
+  },
+  {
+   "id": "ref-pendentif-perle-8mm",
+   "source": "glb/pendentif-perle-8mm.glb",
+   "category": "pendant",
+   "sizeMm": 12.5,
+   "name": {
+    "fr": "Pendentif perle 8 mm",
+    "en": "Pearl pendant, 8 mm",
+    "he": "תליון פנינה, 8 מ״מ"
+   },
+   "credit": {
+    "title": "Pendentif perle 8 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "3db019a95b1c21420cf8311cd1d7eba469de549576b9deb4bd69516a27d3a55e",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "pearls",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 0.23
+  },
+  {
+   "id": "ref-pendentif-perle-7mm",
+   "source": "glb/pendentif-perle-7mm.glb",
+   "category": "pendant",
+   "sizeMm": 11.5,
+   "name": {
+    "fr": "Pendentif perle 7 mm",
+    "en": "Pearl pendant, 7 mm",
+    "he": "תליון פנינה, 7 מ״מ"
+   },
+   "credit": {
+    "title": "Pendentif perle 7 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "89dfe34cc132933087dc42804ae2a4f7bc86b2fa7dd74ee228e137dd18a6b269",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "pearls",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 0.2
+  },
+  {
+   "id": "ref-bracelet-tennis-17cm",
+   "source": "glb/bracelet-tennis-17cm.glb",
+   "category": "bracelet",
+   "sizeMm": 59.92,
+   "name": {
+    "fr": "Bracelet tennis 17 cm",
+    "en": "Tennis bracelet, 17 cm",
+    "he": "צמיד טניס, 17 ס״מ"
+   },
+   "credit": {
+    "title": "Bracelet tennis 17 cm (49 maillons + fermoir boîte)",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "7d83dd93be719f741373761b144a6dfc4bcb918fff8b1c3026c0ca4f76412a10",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "tennis",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 12.31,
+   "maxTriangles": 40000
+  },
+  {
+   "id": "ref-pendentif-maguen-david-contour",
+   "source": "glb/pendentif-maguen-david-contour.glb",
+   "category": "pendant",
+   "sizeMm": 14.65,
+   "name": {
+    "fr": "Pendentif Maguen David entrelacé 12 mm",
+    "en": "Interlaced Star of David pendant, 12 mm",
+    "he": "תליון מגן דוד שזור, 12 מ״מ"
+   },
+   "credit": {
+    "title": "Pendentif Maguen David entrelacé 12 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "1f94195bc19753a117a8a9c02d145b0e711f9cbab47f0fbb763c58e2bd813d90",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "maguen",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 0.98
+  },
+  {
+   "id": "ref-pendentif-maguen-david-pave",
+   "source": "glb/pendentif-maguen-david-pave.glb",
+   "category": "pendant",
+   "sizeMm": 15.65,
+   "name": {
+    "fr": "Pendentif Maguen David pavé 13 mm",
+    "en": "Pavé Star of David pendant, 13 mm",
+    "he": "תליון מגן דוד משובץ, 13 מ״מ"
+   },
+   "credit": {
+    "title": "Pendentif Maguen David pavé 13 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "0efefd19c6c26621abaa2880381d29d1332ab0e36616afdf77efe30d57cb93ef",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "maguen",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 1.27,
+   "maxTriangles": 50000
+  },
+  {
+   "id": "ref-pendentif-maguen-david-diamant-central",
+   "source": "glb/pendentif-maguen-david-diamant-central.glb",
+   "category": "pendant",
+   "sizeMm": 16.65,
+   "name": {
+    "fr": "Pendentif Maguen David diamant central 0,20 ct",
+    "en": "Star of David pendant with centre diamond, 0.20 ct",
+    "he": "תליון מגן דוד עם יהלום מרכזי, 0.20 קראט"
+   },
+   "credit": {
+    "title": "Pendentif Maguen David diamant central 0,20 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "77b169b7c984a097c4cd431b94ba3e685b1bd31ef7017ed76d5f82621172b519",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "maguen",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 0.96
+  },
+  {
+   "id": "ref-pendentif-maguen-david-plein-mini",
+   "source": "glb/pendentif-maguen-david-plein-mini.glb",
+   "category": "pendant",
+   "sizeMm": 10.44,
+   "name": {
+    "fr": "Pendentif Maguen David plein mini 8 mm",
+    "en": "Mini solid Star of David pendant, 8 mm",
+    "he": "תליון מגן דוד מלא מיני, 8 מ״מ"
+   },
+   "credit": {
+    "title": "Pendentif Maguen David plein mini 8 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "2ee1356bcfcdf5c293686680753a46f80eb0d2a90b8f3da981c36b6814085d4c",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "maguen",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 0.48
+  },
+  {
+   "id": "ref-puces-maguen-david",
+   "source": "glb/puces-maguen-david.glb",
+   "category": "earrings",
+   "sizeMm": 12.89,
+   "name": {
+    "fr": "Puces Maguen David 7 mm, diamants 2 × 0,05 ct",
+    "en": "Star of David studs, 7 mm, diamonds 2 × 0.05 ct",
+    "he": "עגילים צמודים מגן דוד, 7 מ״מ, יהלומים 2 × 0.05 קראט"
+   },
+   "credit": {
+    "title": "Puces Maguen David 7 mm, diamants 2 x 0,05 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "58b5227ae666b15c3b068480119f3892328c96b7accb0fe91a0cff7dd06db06a",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "maguen",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 0.43
+  },
+  {
+   "id": "ref-bague-maguen-david",
+   "source": "glb/bague-maguen-david.glb",
+   "category": "ring",
+   "sizeMm": 20.01,
+   "name": {
+    "fr": "Bague Maguen David 8 mm",
+    "en": "Star of David ring, 8 mm",
+    "he": "טבעת מגן דוד, 8 מ״מ"
+   },
+   "credit": {
+    "title": "Bague Maguen David 8 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "973d82fd41ed1537d49ff6bd5df452251fc17dbccbdd6551a6d2c3adb8ed4990",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "maguen",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 2.43
+  },
+  {
+   "id": "ref-pendentif-hai-or",
+   "source": "glb/pendentif-hai-or.glb",
+   "category": "pendant",
+   "sizeMm": 13.5,
+   "name": {
+    "fr": "Pendentif Haï or poli 11 mm",
+    "en": "Polished gold Chai pendant, 11 mm",
+    "he": "תליון חי זהב מלוטש, 11 מ״מ"
+   },
+   "credit": {
+    "title": "Pendentif Haï or poli 11 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "8014b0a73058e114670c585e331ecc46076939ac3fc55cf4886bf86d7b78e512",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "hai",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 1.13
+  },
+  {
+   "id": "ref-pendentif-hai-pave",
+   "source": "glb/pendentif-hai-pave.glb",
+   "category": "pendant",
+   "sizeMm": 14.85,
+   "name": {
+    "fr": "Pendentif Haï pavé 12 mm",
+    "en": "Pavé Chai pendant, 12 mm",
+    "he": "תליון חי משובץ, 12 מ״מ"
+   },
+   "credit": {
+    "title": "Pendentif Haï pavé 12 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "c25ceb1f1036d730b45716da563fe8ca222add213ea5e2cbc7a37e74059b83d5",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "hai",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 1.33
+  },
+  {
+   "id": "ref-pendentif-hai-medaille",
+   "source": "glb/pendentif-hai-medaille.glb",
+   "category": "pendant",
+   "sizeMm": 15.5,
+   "name": {
+    "fr": "Médaille Haï ajourée 13 mm, diamant 0,03 ct",
+    "en": "Openwork Chai medal, 13 mm, diamond 0.03 ct",
+    "he": "מדליון חי מחורר, 13 מ״מ, יהלום 0.03 קראט"
+   },
+   "credit": {
+    "title": "Médaille Haï ajourée 13 mm, diamant 0,03 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "c8c46a543100cf0acef79b896d534f2c0fb16da7fbbe22590d80c04b6571cb66",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "hai",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 1.8
+  },
+  {
+   "id": "ref-puces-hai",
+   "source": "glb/puces-hai.glb",
+   "category": "earrings",
+   "sizeMm": 11.9,
+   "name": {
+    "fr": "Puces Haï 7 mm",
+    "en": "Chai studs, 7 mm",
+    "he": "עגילים צמודים חי, 7 מ״מ"
+   },
+   "credit": {
+    "title": "Puces Haï 7 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "659e40c7afaef94b78030e4ea44d01cf35bfd0a0ee749ffef50fdf5e47e285ff",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "hai",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 0.57
+  },
+  {
+   "id": "ref-bague-hai",
+   "source": "glb/bague-hai.glb",
+   "category": "ring",
+   "sizeMm": 19.7,
+   "name": {
+    "fr": "Bague Haï 7 mm",
+    "en": "Chai ring, 7 mm",
+    "he": "טבעת חי, 7 מ״מ"
+   },
+   "credit": {
+    "title": "Bague Haï 7 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "8c8da85f841e07586fda1600e3e00d11cdfe8732b977d30f236cc191d7645068",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "hai",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 2.57
+  },
+  {
+   "id": "ref-pendentif-haesh-sheli-flamme",
+   "source": "glb/pendentif-haesh-sheli-flamme.glb",
+   "category": "pendant",
+   "sizeMm": 19.8,
+   "name": {
+    "fr": "Pendentif Ha'esh sheli flamme, diamant 0,05 ct",
+    "en": "Ha’esh sheli flame pendant, diamond 0.05 ct",
+    "he": "תליון להבה \"האש שלי\", יהלום 0.05 קראט"
+   },
+   "credit": {
+    "title": "Pendentif Ha'esh sheli flamme, diamant 0,05 ct",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "449003e370456c176f1b9f7ec14ee43bf4ce19f451779f9ac2cbf335118b76c5",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "breslev",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 1.97
+  },
+  {
+   "id": "ref-pendentif-haesh-sheli-barrette",
+   "source": "glb/pendentif-haesh-sheli-barrette.glb",
+   "category": "pendant",
+   "sizeMm": 27.9,
+   "name": {
+    "fr": "Pendentif Ha'esh sheli barrette 22 × 5 mm",
+    "en": "Ha’esh sheli bar pendant, 22 × 5 mm",
+    "he": "תליון מוט \"האש שלי\", 22 × 5 מ״מ"
+   },
+   "credit": {
+    "title": "Pendentif Ha'esh sheli barrette 22 x 5 mm",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "089d5a3810eb57f135731d839efa9ad3e7afd1469c5452a7f433ea3178f81227",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "breslev",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 1.72
+  },
+  {
+   "id": "ref-pendentif-haesh-sheli-medaille",
+   "source": "glb/pendentif-haesh-sheli-medaille.glb",
+   "category": "pendant",
+   "sizeMm": 17.5,
+   "name": {
+    "fr": "Médaille Ha'esh sheli 15 mm, phrase en cercle",
+    "en": "Ha’esh sheli medal, 15 mm, phrase in a circle",
+    "he": "מדליון \"האש שלי\", 15 מ״מ, משפט במעגל"
+   },
+   "credit": {
+    "title": "Médaille Ha'esh sheli 15 mm, phrase en cercle",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "a5ef28d5678f61ece768337fb6bf110100d51dc285c7dbf1703c9522d354f9bc",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "breslev",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 2.77
+  },
+  {
+   "id": "ref-bague-haesh-sheli",
+   "source": "glb/bague-haesh-sheli.glb",
+   "category": "ring",
+   "sizeMm": 19.55,
+   "name": {
+    "fr": "Jonc Ha'esh sheli 4 mm gravé",
+    "en": "Ha’esh sheli engraved band, 4 mm",
+    "he": "טבעת \"האש שלי\" חרוטה, 4 מ״מ"
+   },
+   "credit": {
+    "title": "Jonc Ha'esh sheli 4 mm gravé",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "5fafbace37304bb5e6647367eea846428a379364ede771c693e3e4e38141fe20",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "breslev",
+   "generated": true,
+   "defaultMetal": "yellow-gold-18k",
+   "weightGold18kG": 5.07
+  },
+  {
+   "id": "ref-alliance-demi-eternite-2-2mm-03d",
+   "source": "glb/alliance-demi-eternite-2-2mm-03d.glb",
+   "category": "ring",
+   "sizeMm": 20.6,
+   "name": {
+    "fr": "Alliance demi-éternité 2,2 mm, 3 diamants",
+    "en": "Half-eternity band, 2.2 mm, 3 diamonds",
+    "he": "טבעת חצי נצח, 2.2 מ״מ, 3 יהלומים"
+   },
+   "credit": {
+    "title": "Alliance demi-éternité 2,2 mm - 3 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "0afca844340354456fe63b39ecfca3e2528887ee26b58ffb489a3b35948cb1e6",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 4.09,
+   "family": "ref-alliance-demi-eternite-2-2mm",
+   "diamonds": 3
+  },
+  {
+   "id": "ref-alliance-demi-eternite-2-2mm-05d",
+   "source": "glb/alliance-demi-eternite-2-2mm-05d.glb",
+   "category": "ring",
+   "sizeMm": 20.6,
+   "name": {
+    "fr": "Alliance demi-éternité 2,2 mm, 5 diamants",
+    "en": "Half-eternity band, 2.2 mm, 5 diamonds",
+    "he": "טבעת חצי נצח, 2.2 מ״מ, 5 יהלומים"
+   },
+   "credit": {
+    "title": "Alliance demi-éternité 2,2 mm - 5 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "fff71e40445aa888bb22986fd8ea00e5bc0becf94c1aa47f823c33e6bdbe7326",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 4.04,
+   "family": "ref-alliance-demi-eternite-2-2mm",
+   "diamonds": 5
+  },
+  {
+   "id": "ref-alliance-demi-eternite-2-2mm-07d",
+   "source": "glb/alliance-demi-eternite-2-2mm-07d.glb",
+   "category": "ring",
+   "sizeMm": 20.6,
+   "name": {
+    "fr": "Alliance demi-éternité 2,2 mm, 7 diamants",
+    "en": "Half-eternity band, 2.2 mm, 7 diamonds",
+    "he": "טבעת חצי נצח, 2.2 מ״מ, 7 יהלומים"
+   },
+   "credit": {
+    "title": "Alliance demi-éternité 2,2 mm - 7 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "ab85336244fd8c5331d0c409cfa0260cce91c931a3809508f1c3e4ab3cd1d585",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 4.0,
+   "family": "ref-alliance-demi-eternite-2-2mm",
+   "diamonds": 7
+  },
+  {
+   "id": "ref-alliance-demi-eternite-2-2mm-09d",
+   "source": "glb/alliance-demi-eternite-2-2mm-09d.glb",
+   "category": "ring",
+   "sizeMm": 20.6,
+   "name": {
+    "fr": "Alliance demi-éternité 2,2 mm, 9 diamants",
+    "en": "Half-eternity band, 2.2 mm, 9 diamonds",
+    "he": "טבעת חצי נצח, 2.2 מ״מ, 9 יהלומים"
+   },
+   "credit": {
+    "title": "Alliance demi-éternité 2,2 mm - 9 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "a602383811f349e4418ab3e6048cad2556230e4e1e7ad8f8d72c9251664b5189",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 3.96,
+   "family": "ref-alliance-demi-eternite-2-2mm",
+   "diamonds": 9
+  },
+  {
+   "id": "ref-alliance-demi-eternite-2-2mm-13d",
+   "source": "glb/alliance-demi-eternite-2-2mm-13d.glb",
+   "category": "ring",
+   "sizeMm": 21.2,
+   "name": {
+    "fr": "Alliance demi-éternité 2,2 mm, 13 diamants",
+    "en": "Half-eternity band, 2.2 mm, 13 diamonds",
+    "he": "טבעת חצי נצח, 2.2 מ״מ, 13 יהלומים"
+   },
+   "credit": {
+    "title": "Alliance demi-éternité 2,2 mm - 13 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "d1e47aa7538f4554e0f2fd40ca5282b32c31eb3dbc02ef906826f61412cfe3f2",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 3.87,
+   "family": "ref-alliance-demi-eternite-2-2mm",
+   "diamonds": 13
+  },
+  {
+   "id": "ref-alliance-demi-eternite-2-2mm-15d",
+   "source": "glb/alliance-demi-eternite-2-2mm-15d.glb",
+   "category": "ring",
+   "sizeMm": 21.2,
+   "name": {
+    "fr": "Alliance demi-éternité 2,2 mm, 15 diamants",
+    "en": "Half-eternity band, 2.2 mm, 15 diamonds",
+    "he": "טבעת חצי נצח, 2.2 מ״מ, 15 יהלומים"
+   },
+   "credit": {
+    "title": "Alliance demi-éternité 2,2 mm - 15 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "b2953a8296e86698d29791ae8aa3630e9c759c6b1770cc8be64f9a21abf4cebf",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "white-gold-18k",
+   "weightGold18kG": 3.82,
+   "family": "ref-alliance-demi-eternite-2-2mm",
+   "diamonds": 15
+  },
+  {
+   "id": "ref-bague-empilable-03d",
+   "source": "glb/bague-empilable-03d.glb",
+   "category": "ring",
+   "sizeMm": 20.24,
+   "name": {
+    "fr": "Bague empilable, 3 diamants",
+    "en": "Stacking ring, 3 diamonds",
+    "he": "טבעת לשילוב, 3 יהלומים"
+   },
+   "credit": {
+    "title": "Bague empilable - 3 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "9eddc020bf2ba0b4ab576859b367f1bc64a154bc4aed878da32eb380dbb0c46f",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 2.18,
+   "family": "ref-bague-empilable-7-diamants",
+   "diamonds": 3
+  },
+  {
+   "id": "ref-bague-empilable-05d",
+   "source": "glb/bague-empilable-05d.glb",
+   "category": "ring",
+   "sizeMm": 20.24,
+   "name": {
+    "fr": "Bague empilable, 5 diamants",
+    "en": "Stacking ring, 5 diamonds",
+    "he": "טבעת לשילוב, 5 יהלומים"
+   },
+   "credit": {
+    "title": "Bague empilable - 5 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "18f1a7e5b07003fad86b6baf147ba0f33b412ab40333de6e9259c112a122742f",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 2.18,
+   "family": "ref-bague-empilable-7-diamants",
+   "diamonds": 5
+  },
+  {
+   "id": "ref-bague-empilable-09d",
+   "source": "glb/bague-empilable-09d.glb",
+   "category": "ring",
+   "sizeMm": 20.24,
+   "name": {
+    "fr": "Bague empilable, 9 diamants",
+    "en": "Stacking ring, 9 diamonds",
+    "he": "טבעת לשילוב, 9 יהלומים"
+   },
+   "credit": {
+    "title": "Bague empilable - 9 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "ff53da4890ae711bf7f210f914137e56a338fccdaf146152155db167714704a9",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 2.18,
+   "family": "ref-bague-empilable-7-diamants",
+   "diamonds": 9
+  },
+  {
+   "id": "ref-bague-empilable-11d",
+   "source": "glb/bague-empilable-11d.glb",
+   "category": "ring",
+   "sizeMm": 20.24,
+   "name": {
+    "fr": "Bague empilable, 11 diamants",
+    "en": "Stacking ring, 11 diamonds",
+    "he": "טבעת לשילוב, 11 יהלומים"
+   },
+   "credit": {
+    "title": "Bague empilable - 11 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "def2bae11d1875513c3604201aba9cd0d6d3986adfad0409adb8878c02fb3369",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 2.18,
+   "family": "ref-bague-empilable-7-diamants",
+   "diamonds": 11
+  },
+  {
+   "id": "ref-bague-empilable-13d",
+   "source": "glb/bague-empilable-13d.glb",
+   "category": "ring",
+   "sizeMm": 20.24,
+   "name": {
+    "fr": "Bague empilable, 13 diamants",
+    "en": "Stacking ring, 13 diamonds",
+    "he": "טבעת לשילוב, 13 יהלומים"
+   },
+   "credit": {
+    "title": "Bague empilable - 13 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "b981997ed030adacc8fb0e4e5760ddd412980763a4193bb36ac8ce098af74476",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 2.18,
+   "family": "ref-bague-empilable-7-diamants",
+   "diamonds": 13
+  },
+  {
+   "id": "ref-bague-empilable-15d",
+   "source": "glb/bague-empilable-15d.glb",
+   "category": "ring",
+   "sizeMm": 20.29,
+   "name": {
+    "fr": "Bague empilable, 15 diamants",
+    "en": "Stacking ring, 15 diamonds",
+    "he": "טבעת לשילוב, 15 יהלומים"
+   },
+   "credit": {
+    "title": "Bague empilable - 15 diamants",
+    "author": "JR Diamond",
+    "license": "CC0-1.0",
+    "url": "https://github.com/myhitbo/Diamond3D/blob/main/docs/REFERENCE_MODELS.md"
+   },
+   "sha256": "3c0417aa2fd4703e7ce30f23dc3cfaa8a32a0d917db00aced916f72300330fcc",
+   "stones": {
+    "Diamant": "gems",
+    "Perle": "pearls"
+   },
+   "collection": "alliances",
+   "generated": true,
+   "defaultMetal": "rose-gold-18k",
+   "weightGold18kG": 2.18,
+   "family": "ref-bague-empilable-7-diamants",
+   "diamonds": 15
   }
  ]
 }

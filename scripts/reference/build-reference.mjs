@@ -19,6 +19,7 @@ import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 
 const MAX_TRIANGLES = 60000;
+const MAX_PEARL_TRIANGLES = 6000;
 const GEM_MATERIAL = /diamond|gem|crystal|ruby|emerald|sapphire|zircon|brilliant|jewel|stone|glass/i;
 
 const [srcDir, ...only] = process.argv.slice(2);
@@ -132,7 +133,8 @@ for (const item of catalog.models) {
     // Métal : normales de la source ignorées (souvent une par face, elles empêchent la soudure et la simplification) ; recalculées lisses.
     // Sauf pour la CAO générée (`generated`) : ses normales viennent des surfaces exactes, lissées à l'intérieur de chaque face, et
     // gardent les arêtes vives (un lissage global les noircissait en dents de scie). Elle reste sous le plafond de triangles.
-    if (fam.n && (name !== 'metal' || item.generated)) prim.setAttribute('NORMAL', out.createAccessor().setType('VEC3').setArray(new Float32Array(fam.n)).setBuffer(buffer));
+    // Perles : normales recalculées lisses (sphère), pour que la soudure permette la simplification.
+    if (fam.n && name !== 'pearls' && (name !== 'metal' || item.generated)) prim.setAttribute('NORMAL', out.createAccessor().setType('VEC3').setArray(new Float32Array(fam.n)).setBuffer(buffer));
     prim.setMaterial(out.createMaterial(name));
     scene.addChild(out.createNode(name).setMesh(out.createMesh(name).addPrimitive(prim)));
   }
@@ -143,9 +145,11 @@ for (const item of catalog.models) {
       const before = prim.getIndices().getCount() / 3;
       // Les pierres gardent leurs facettes ; le métal est simplifié au besoin.
       // Erreur relative croissante tant que le plafond n'est pas atteint (scans très denses, maillages fendus).
+      // Plafond propre à l'entrée (`maxTriangles`) pour un bijou très serti ; perles (sphères lisses) ramenées à `MAX_PEARL_TRIANGLES`.
+      const cap = mesh.getName() === 'metal' ? (item.maxTriangles ?? MAX_TRIANGLES) : mesh.getName() === 'pearls' ? MAX_PEARL_TRIANGLES : Infinity;
       for (const error of [0.01, 0.03, 0.1])
-        if (mesh.getName() === 'metal' && prim.getIndices().getCount() / 3 > MAX_TRIANGLES * 1.05)
-          simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: MAX_TRIANGLES / (prim.getIndices().getCount() / 3), error, lockBorder: false });
+        if (prim.getIndices().getCount() / 3 > cap * 1.05)
+          simplifyPrimitive(prim, { simplifier: MeshoptSimplifier, ratio: cap / (prim.getIndices().getCount() / 3), error, lockBorder: false });
       const tris = prim.getIndices().getCount() / 3;
       if (!prim.getAttribute('NORMAL')) prim.setAttribute('NORMAL', smoothNormals(out, prim, buffer));
       const b = prim.getAttribute('POSITION');

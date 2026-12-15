@@ -1,7 +1,7 @@
 {
  "ref-cluster-earrings": {
   "glb": "/models/reference/ref-cluster-earrings.glb",
-  "bytes": 251380,
+  "bytes": 265556,
   "sourceBytes": 1047176,
   "nodes": {
    "metal": {
@@ -32,11 +32,18 @@
     15,
     3.881
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-ruby-and-pearl-ring": {
   "glb": "/models/reference/ref-ruby-and-pearl-ring.glb",
-  "bytes": 300644,
+  "bytes": 318252,
   "sourceBytes": 2488220,
   "nodes": {
    "metal": {
@@ -115,11 +122,18 @@
     9.72,
     11.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-krakow-mayors-ring": {
   "glb": "/models/reference/ref-krakow-mayors-ring.glb",
-  "bytes": 220064,
+  "bytes": 229740,
   "sourceBytes": 788512,
   "nodes": {
    "metal": {
@@ -150,11 +164,18 @@
     11.5,
     9.459
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-chased-antique-ring": {
   "glb": "/models/reference/ref-chased-antique-ring.glb",
-  "bytes": 255948,
+  "bytes": 270076,
   "sourceBytes": 4993716,
   "nodes": {
    "metal": {
@@ -185,11 +206,18 @@
     7.96,
     10.104
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-temple-ring": {
   "glb": "/models/reference/ref-temple-ring.glb",
-  "bytes": 257904,
+  "bytes": 272188,
   "sourceBytes": 9929640,
   "nodes": {
    "metal": {
@@ -220,11 +248,18 @@
     9.029,
     15
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-cluster-earring-no-1": {
   "glb": "/models/reference/ref-cluster-earring-no-1.glb",
-  "bytes": 254620,
+  "bytes": 269072,
   "sourceBytes": 9434748,
   "nodes": {
    "metal": {
@@ -255,11 +290,18 @@
     14.999,
     2.819
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-uzyce-fibula": {
   "glb": "/models/reference/ref-uzyce-fibula.glb",
-  "bytes": 19800,
+  "bytes": 21668,
   "sourceBytes": 1188400,
   "nodes": {
    "metal": {
@@ -290,11 +332,18 @@
     6.485,
     2.874
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-victorian-jewellery-set-1895": {
   "glb": "/models/reference/ref-victorian-jewellery-set-1895.glb",
-  "bytes": 199980,
+  "bytes": 216204,
   "sourceBytes": 9111620,
   "nodes": {
    "metal": {
@@ -325,11 +374,18 @@
     4.971,
     14.767
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-engagement-ring": {
   "glb": "/models/reference/ref-engagement-ring.glb",
-  "bytes": 82500,
+  "bytes": 86300,
   "sourceBytes": 1395128,
   "nodes": {
    "metal": {
@@ -360,11 +416,18 @@
     11.5,
     3.825
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-signet-ring": {
   "glb": "/models/reference/ref-signet-ring.glb",
-  "bytes": 85012,
+  "bytes": 88084,
   "sourceBytes": 1245068,
   "nodes": {
    "metal": {
@@ -395,11 +458,18 @@
     10.544,
     6.816
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-hoop-earring": {
   "glb": "/models/reference/ref-hoop-earring.glb",
-  "bytes": 77872,
+  "bytes": 79432,
   "sourceBytes": 1211024,
   "nodes": {
    "metal": {
@@ -430,11 +500,18 @@
     14.779,
     2.698
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bangle": {
   "glb": "/models/reference/ref-bangle.glb",
-  "bytes": 88792,
+  "bytes": 96308,
   "sourceBytes": 1951856,
   "nodes": {
    "metal": {
@@ -465,11 +542,18 @@
     5.637,
     34.806
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pearl-necklace": {
   "glb": "/models/reference/ref-pearl-necklace.glb",
-  "bytes": 98192,
+  "bytes": 88636,
   "sourceBytes": 1644472,
   "nodes": {
    "pearls": {
@@ -500,11 +584,18 @@
     12.58,
     79.968
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-ring-shapes-set": {
   "glb": "/models/reference/ref-ring-shapes-set.glb",
-  "bytes": 54692,
+  "bytes": 55380,
   "sourceBytes": 618432,
   "nodes": {
    "metal": {
@@ -551,11 +642,18 @@
     1.882,
     0.778
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendant-shapes-set": {
   "glb": "/models/reference/ref-pendant-shapes-set.glb",
-  "bytes": 169016,
+  "bytes": 175592,
   "sourceBytes": 2206212,
   "nodes": {
    "metal": {
@@ -602,11 +700,18 @@
     15.907,
     5.25
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-ear-clips-and-cuffs": {
   "glb": "/models/reference/ref-ear-clips-and-cuffs.glb",
-  "bytes": 86072,
+  "bytes": 93804,
   "sourceBytes": 2410136,
   "nodes": {
    "metal": {
@@ -653,11 +758,18 @@
     2.744,
     1.906
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-choker-shapes-set": {
   "glb": "/models/reference/ref-choker-shapes-set.glb",
-  "bytes": 161040,
+  "bytes": 176560,
   "sourceBytes": 3948520,
   "nodes": {
    "metal": {
@@ -688,11 +800,18 @@
     24.889,
     17.778
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bracelet-shapes-set": {
   "glb": "/models/reference/ref-bracelet-shapes-set.glb",
-  "bytes": 96704,
+  "bytes": 99028,
   "sourceBytes": 2043620,
   "nodes": {
    "metal": {
@@ -723,11 +842,18 @@
     3.405,
     9.459
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-armlets": {
   "glb": "/models/reference/ref-armlets.glb",
-  "bytes": 86664,
+  "bytes": 94072,
   "sourceBytes": 5058420,
   "nodes": {
    "metal": {
@@ -774,11 +900,18 @@
     3.751,
     8.009
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-anklets": {
   "glb": "/models/reference/ref-anklets.glb",
-  "bytes": 249184,
+  "bytes": 275988,
   "sourceBytes": 5047476,
   "nodes": {
    "metal": {
@@ -809,11 +942,18 @@
     0.768,
     9.726
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-shikilia-milele-ring": {
   "glb": "/models/reference/ref-shikilia-milele-ring.glb",
-  "bytes": 258532,
+  "bytes": 281768,
   "sourceBytes": 7811734,
   "nodes": {
    "metal": {
@@ -844,11 +984,18 @@
     9.472,
     11.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-dolphin-brooch": {
   "glb": "/models/reference/ref-roman-dolphin-brooch.glb",
-  "bytes": 251276,
+  "bytes": 260172,
   "sourceBytes": 2153188,
   "nodes": {
    "metal": {
@@ -879,11 +1026,18 @@
     18.031,
     22.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-fibula-from-castile": {
   "glb": "/models/reference/ref-roman-fibula-from-castile.glb",
-  "bytes": 251568,
+  "bytes": 270408,
   "sourceBytes": 1266848,
   "nodes": {
    "metal": {
@@ -914,11 +1068,18 @@
     15.445,
     7.561
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-rhynie-brooch": {
   "glb": "/models/reference/ref-rhynie-brooch.glb",
-  "bytes": 19504,
+  "bytes": 21520,
   "sourceBytes": 196352,
   "nodes": {
    "metal": {
@@ -949,11 +1110,18 @@
     22.5,
     3.842
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-trumpet-brooch": {
   "glb": "/models/reference/ref-roman-trumpet-brooch.glb",
-  "bytes": 245548,
+  "bytes": 257592,
   "sourceBytes": 3145768,
   "nodes": {
    "metal": {
@@ -984,7 +1152,14 @@
     5.489,
     22.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-trumpet-brooch-2": {
   "glb": "/models/reference/ref-roman-trumpet-brooch-2.glb",

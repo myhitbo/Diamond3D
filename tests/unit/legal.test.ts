@@ -29,11 +29,20 @@ describe('pages légales : les trois langues se suivent', () => {
   }
 
   it('badge « Brouillon » dans chaque langue ; l’hébreu signale aussi la traduction à relire', () => {
-    for (const page of Object.values(PAGES)) {
+    for (const page of [ACCESSIBILITY, PRIVACY]) {
       expect(page.fr.badge).toMatch(/^Brouillon · à valider par un avocat/);
       expect(page.en.badge).toMatch(/^Draft · to be reviewed by a lawyer/);
       expect(page.he.badge).toMatch(/טיוטה/);
       expect(page.he.badge).toMatch(/תרגום/);
+    }
+  });
+
+  it('conditions de vente : ni badge, ni mention d’avocat, ni information manquante (demande du propriétaire, 6/12)', () => {
+    for (const l of LOCALES) {
+      expect(TERMS[l].badge).toBe('');
+      const text = JSON.stringify(TERMS[l].sections);
+      expect(text).not.toMatch(/avocat|lawyer|עורך דין|\{email\}/);
+      for (const token of text.match(/\{(\w+)\}/g) ?? []) expect(BUSINESS[token.slice(1, -1) as keyof typeof BUSINESS], token).not.toBeNull();
     }
   });
 
@@ -86,7 +95,7 @@ describe('informations de l’entreprise (src/config/business.ts)', () => {
     expect(businessText('accessibilityContactName', 'he').text).toBe('יונתן כהן');
     expect(BUSINESS.accessibilityContactPhone).toBe('+972 55-255-0455');
     for (const l of ['fr', 'en', 'he'] as const) expect(businessText('premisesAccess', l).text).toMatch(/55-255-0455/);
-    for (const f of ['email', 'accessibilityContactEmail', 'cancellation'] as const) expect(BUSINESS[f]).toBeNull();
+    for (const f of ['email', 'accessibilityContactEmail'] as const) expect(BUSINESS[f]).toBeNull();
   });
 });
 
@@ -130,9 +139,9 @@ describe('politique de confidentialité : conforme au code', () => {
 describe('conditions générales de vente : brouillon fidèle à la FAQ', () => {
   const fr = TERMS.fr.sections.flatMap(sectionTexts).join(' ');
 
-  it('les points juridiques restent à compléter tant que l’avocat ne les a pas fixés', () => {
+  it('annulation, risque du transport et droit applicable sont rédigés (6/12)', () => {
     for (const f of ['cancellation', 'transportRisk', 'governingLaw'] as const) {
-      expect(BUSINESS[f], f).toBeNull();
+      expect(BUSINESS[f], f).not.toBeNull();
       expect(fr, f).toContain(`{${f}}`);
     }
   });

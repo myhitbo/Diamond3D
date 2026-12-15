@@ -71,7 +71,7 @@ export default function LegalPageView({ page, locale, updated, slots = {} }: { p
     <main id={MAIN_ID} className={styles.page}>
       <h1 className={styles.title}>{page.title}</h1>
       <p className={styles.lede}>{page.lede}</p>
-      <p className={styles.badge}>{page.badge}</p>
+      {page.badge && <p className={styles.badge}>{page.badge}</p>}
       <p className={styles.updated}>{page.updated(formatLegalDate(updated, locale))}</p>
 
       {page.sections.map((s) => (

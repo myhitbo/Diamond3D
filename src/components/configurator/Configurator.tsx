@@ -3,11 +3,12 @@
 import dynamic from 'next/dynamic';
 import { useCallback, useEffect, useMemo, useReducer, useRef, useState, useSyncExternalStore, type KeyboardEvent, type ReactNode } from 'react';
 import { useProgress } from '@react-three/drei';
-import { getModel, listModels } from '@/models';
+import { getConfiguratorModel, isGeneratedReference, isReferenceVariant, listModels, listReferenceModels, REFERENCE_COLLECTIONS, referenceCollection, referenceVariants } from '@/models';
 import { METALS } from '@/config/metals';
 import { DICTIONARIES, formatNumber } from '@/i18n/dictionaries';
-import { configuratorPath } from '@/lib/routes';
+import { configuratorPath, termsPath } from '@/lib/routes';
 import { LIBRARY_ENABLED } from '@/config/library';
+import { isColorStone, type ColorStone, type StoneLook } from '@/config/colorStones';
 import { assembleWorkshop } from '@/lib/configurator/assembly';
 import type { ConfigState, Locale, ModelDefinition } from '@/lib/configurator/schema';
 import {
@@ -24,6 +25,7 @@ import {
   pickMetal,
   posterPath,
   shareUrl,
+  stoneChoicesMessage,
   stoneSummary,
   type StoneRequest,
 } from '@/lib/configurator/logic';
@@ -33,6 +35,8 @@ import { initProbe, setProbe } from './debugProbe';
 import { GemIcon, ShapeIcon } from './ChoiceIcons';
 import DiagnosticPanel from './DiagnosticPanel';
 import QuoteForm from './QuoteForm';
+import StonePicker, { type StoneRef } from './StonePicker';
+import pickerStyles from './StonePicker.module.css';
 import styles from './Configurator.module.css';
 
 // Le moteur 3D n'est chargé qu'à l'affichage du configurateur : il ne pèse pas sur le reste du site.
@@ -73,7 +77,9 @@ function sceneFraming(m: ModelDefinition) {
   const lo = [0, 1, 2].map((i) => Math.min(...all.map((b) => b[0][i])));
   const hi = [0, 1, 2].map((i) => Math.max(...all.map((b) => b[1][i])));
   const size = hi.map((h, i) => h - lo[i]);
-  const radiusMm = Math.hypot(size[0], size[1], size[2]) / 2;
+  // Plancher de 10 mm : un petit bijou (pendentif de 9 mm, puce) cadré au plus juste sortait de l'écran en vue 3/4 (contrôle du
+  // 7/12 sur la collection moderne) ; avec ce plancher, il garde de la marge, comme une bague.
+  const radiusMm = Math.max(Math.hypot(size[0], size[1], size[2]) / 2, 10);
   // Repère Rhino : Z vers le haut, donc la hauteur à l'écran est l'étendue en Z.
   return { radiusMm, shadowYMm: -(size[2] / 2 + 0.3) };
 }
@@ -132,7 +138,9 @@ export default function Configurator({
   emailQuotes?: boolean;
   diagnostic?: boolean;
 }) {
-  const model = getModel(modelId)!;
+  const model = getConfiguratorModel(modelId)!;
+  /** Modèle de référence d'un tiers : ni pierres modélisées, ni poids, ni image fixe ; crédit et mention sous la 3D. */
+  const reference = model.source === 'reference';
   const t = DICTIONARIES[locale];
   // La préversion autonome n'a que cette page : pas de liens vers les guides du site.
   const guideLinks = quoteEnabled ? t.guideLinks : null;
@@ -161,6 +169,15 @@ export default function Configurator({
   const [quoteOpen, setQuoteOpen] = useState(false);
   /** Forme ou pierre non modélisées demandées par un bouton « sur demande » : pré-remplissent le message du devis. */
   const [request, setRequest] = useState<StoneRequest>({});
+  // Pierre de couleur montrée à la place du diamant central (aperçu d'une pierre sur demande) ; rien n'entre dans l'adresse.
+  const [colorStone, setColorStone] = useState<ColorStone | null>(null);
+  /** Petites pierres changées une par une (pièce de la scène → aspect de chaque pierre) ; rien n'entre dans l'adresse. */
+  const [sideLooks, setSideLooks] = useState<Record<string, StoneLook[]>>({});
+  /** Pierre touchée sur la bague, en cours de changement. */
+  const [picked, setPicked] = useState<StoneRef | null>(null);
+  const [zoom, setZoom] = useState({ step: 0, nonce: 0 });
+  /** Nombre de pierres de chaque pièce de pierres à l'écran (connu quand la 3D a lu ses fichiers). */
+  const [stoneCounts, setStoneCounts] = useState<Record<string, number>>({});
   /** Nombre de clics sur un bouton « sur demande » : seul ce geste fait défiler la page jusqu'au formulaire déjà ouvert. */
   const [requestCount, setRequestCount] = useState(0);
   /** Résultat du bouton « partager » : lien copié, ou lien affiché à copier à la main (presse-papiers refusé). */
@@ -240,7 +257,7 @@ export default function Configurator({
   const poster = !posterFailed && (webgl === false || (webgl && !ready)) ? posterPath(model, state) : null;
   // La balise de l'image est dans la page dès le HTML servi (`webgl === null` : adresse pas encore lue par React). Le script
   // écrit à sa suite lui a déjà donné l'image du métal de l'adresse (`earlyPoster.ts`) : on n'y touche pas avant de savoir.
-  const posterTag = !posterFailed && (webgl === null || poster !== null);
+  const posterTag = !reference && !posterFailed && (webgl === null || poster !== null);
   const composition = model.compositions.find((c) => c.id === state.composition)!;
   const pieces = composition.pieces;
   const centerSlot = model.stoneSlots.find((s) => pieces.includes(s.piece));
@@ -255,10 +272,14 @@ export default function Configurator({
     `${model.name[locale]}.`,
     `${t.composition}${t.colon}${composition.name[locale]}. ${composition.description[locale]}`,
     `${t.metal}${t.colon}${metal.name[locale]}.`,
-    `${t.stones}${t.colon}${stones.map(stoneLine).join(t.semicolon)}.`,
-    `${t.origin}${t.colon}${t.origins[state.diamondOrigin]}.`,
-  ].join(' ');
+    ...(reference ? [] : [`${t.stones}${t.colon}${stones.map(stoneLine).join(t.semicolon)}.`, `${t.origin}${t.colon}${t.origins[state.diamondOrigin]}.`]),
+    colorStone ? t.colorPreview(t.requestStones[colorStone]) : '',
+    stoneChoicesMessage(t.stonePicker, null, sideLooks) ?? '',
+  ]
+    .filter(Boolean)
+    .join(' ');
   const onReady = useCallback(() => setReady(true), []);
+  const onPickStone = useCallback((piece: string, stone: number) => setPicked({ piece, stone, touched: true }), []);
   const lockQuality = useRef(false);
   const onQualityDrop = useCallback(() => {
     if (!lockQuality.current) setQuality('low');
@@ -287,6 +308,36 @@ export default function Configurator({
     dispatch({ type: 'reset' });
     setView((v) => ({ name: 'hero', nonce: v.nonce + 1 }));
   };
+  // Choix pierre par pierre : la pierre centrale d'abord, puis les petites pierres de chaque pièce visible.
+  const centerPieces = scene.filter((p) => p.kind === 'gem' && p.gem === 'center').map((p) => p.key);
+  const pickable = scene
+    .filter((p) => p.kind === 'gem' && !p.tint && stoneCounts[p.key])
+    .sort((a, b) => Number(b.gem === 'center') - Number(a.gem === 'center'))
+    .flatMap((p) => Array.from({ length: stoneCounts[p.key] }, (_, stone) => ({ piece: p.key, stone, center: p.gem === 'center' })));
+  const visibleSideLooks = Object.fromEntries(Object.entries(sideLooks).filter(([k]) => stoneCounts[k] && !centerPieces.includes(k)));
+  const lookOf = (r: StoneRef): StoneLook => (centerPieces.includes(r.piece) ? (colorStone ?? 'diamond') : (sideLooks[r.piece]?.[r.stone] ?? 'diamond'));
+  const setLook = (r: StoneRef, look: StoneLook) => {
+    if (centerPieces.includes(r.piece)) {
+      setColorStone(look === 'diamond' ? null : look);
+      setRequest((q) => ({ ...q, stone: look === 'diamond' ? undefined : look }));
+      return;
+    }
+    setSideLooks((all) => {
+      const looks = [...(all[r.piece] ?? Array<StoneLook>(stoneCounts[r.piece] ?? 0).fill('diamond'))];
+      looks[r.stone] = look;
+      return { ...all, [r.piece]: looks };
+    });
+  };
+  const setAllSide = (look: StoneLook) =>
+    setSideLooks(Object.fromEntries(pickable.filter((x) => !x.center).map((x) => [x.piece, Array<StoneLook>(stoneCounts[x.piece]).fill(look)])));
+  const resetStones = () => {
+    setSideLooks({});
+    setColorStone(null);
+    setRequest((q) => ({ ...q, stone: undefined }));
+  };
+  const stoneChoices = stoneChoicesMessage(t.stonePicker, null, visibleSideLooks);
+  const requestMessage = [buildRequestMessage(t, model, state, request), stoneChoices].filter(Boolean).join('\n') || undefined;
+
   // Une forme et une pierre se cumulent : chaque bouton remplace seulement son propre choix.
   const ask = (change: StoneRequest) => {
     setRequest((r) => ({ ...r, ...change }));
@@ -297,6 +348,25 @@ export default function Configurator({
   return (
     <div className={compare ? `${styles.shell} ${styles.withStyleBar}` : styles.shell} data-buttons={buttons} data-gem={gemAttribute(buttons)}>
       <section className={styles.stage} aria-label={model.name[locale]}>
+        {/* Cadre de la 3D et de l'image fixe : sur téléphone, il s'arrête au-dessus des boutons de vue, qui ne cachent plus la bague. */}
+        {/* En haut de la scène, avant la 3D dans l'ordre de tabulation, pas dans la barre du bas : là, il remontait les boutons de vue sur le bas de la bague (téléphone). */}
+        {webgl && !picked && pickable.length > 0 && (
+          <button type="button" className={pickerStyles.opener} onClick={() => setPicked(pickable[0])} title={t.stonePicker.hint}>
+            {t.stonePicker.open}
+          </button>
+        )}
+        {/* Zoom au doigt sans pincer, et à la souris sans molette : en haut de la scène, à l'opposé de « Changer une pierre ». */}
+        {webgl && (
+          <div className={styles.zoom} role="group" aria-label={t.zoomLabel}>
+            <button type="button" className={styles.zoomButton} aria-label={t.zoomIn} onClick={() => setZoom((z) => ({ step: 1, nonce: z.nonce + 1 }))}>
+              +
+            </button>
+            <button type="button" className={styles.zoomButton} aria-label={t.zoomOut} onClick={() => setZoom((z) => ({ step: -1, nonce: z.nonce + 1 }))}>
+              −
+            </button>
+          </div>
+        )}
+        <div className={styles.frame}>
         {/* Placée avant la scène 3D, donc dessous : la première image 3D la recouvre exactement (même cadrage, même éclairage),
             puis elle est retirée. Son adresse dépend du métal de l'adresse de la page, que le serveur ne voit pas : la balise
             est servie sans adresse, et le script qui la suit la lui donne pendant la lecture du HTML, avant le JavaScript du
@@ -320,7 +390,7 @@ export default function Configurator({
             onError={() => setPosterFailed(true)}
           />
         )}
-        {serverMarkup && <script dangerouslySetInnerHTML={{ __html: earlyPosterScript(model) }} />}
+        {serverMarkup && !reference && <script dangerouslySetInnerHTML={{ __html: earlyPosterScript(model) }} />}
         {webgl === false ? (
           <p className={styles.notice} data-over-poster={!!poster}>
             {t.noWebgl}
@@ -329,7 +399,13 @@ export default function Configurator({
           <Viewer
             pieces={scene}
             metal={metal.render}
+            centerGem={colorStone ?? undefined}
+            stoneLooks={sideLooks}
+            selectedStone={picked}
+            onPickStone={onPickStone}
+            onStoneCounts={setStoneCounts}
             view={view}
+            zoom={zoom}
             quality={quality}
             debug={debug}
             label={t.canvasLabel}
@@ -350,6 +426,26 @@ export default function Configurator({
             )}
           />
         ) : null}
+        </div>
+        {webgl && picked && pickable.length > 0 && (
+          <StonePicker
+            t={t.stonePicker}
+            stones={pickable}
+            picked={picked}
+            lookOf={lookOf}
+            onPick={setPicked}
+            onLook={(look) => setLook(picked, look)}
+            onAllSide={setAllSide}
+            onReset={resetStones}
+            onClose={() => {
+              setPicked(null);
+              // Retour à la vue 3/4 après un gros plan amené par les boutons du bandeau ; une pierre touchée sur la bague
+              // laisse la vue où le visiteur l'a réglée (zoom, rotation).
+              if (!picked.touched) setView((x) => ({ name: 'hero', nonce: x.nonce + 1 }));
+            }}
+            radioKeys={radioKeys}
+          />
+        )}
         {webgl && (
           <>
             <p id="viewer-description" className="visually-hidden" aria-live="polite" aria-atomic="true">
@@ -387,7 +483,7 @@ export default function Configurator({
             </a>
           )}
           {/* Mention de la famille sous la 3D (EF-10, TXT-01), avec les bagues assemblées : interrupteur fermé, rien ne change. */}
-          {LIBRARY_ENABLED && (
+          {!reference && LIBRARY_ENABLED && (
             <p className={styles.mention} data-testid="family-mention">
               {t.library.workshopMention}
             </p>
@@ -408,9 +504,32 @@ export default function Configurator({
             ))}
           </nav>
         )}
+        {otherModels && <ReferenceLibrary locale={locale} current={model.id} />}
         <h1 className={styles.title}>{model.name[locale]}</h1>
         <p className={styles.lede}>{model.description[locale]}</p>
+        {/* Modèle de référence : mention et crédit sous le titre, pas dans la scène (retour du 6/12 : sous « Demander un devis », ce
+            texte n'apparaissait que pour ces modèles et chargeait l'écran du téléphone). Le crédit reste exigé par la licence. */}
+        {reference && <ReferenceCredit model={model} locale={locale} />}
         {!model.workshopValidated && <p className={styles.badge}>{t.draftBadge}</p>}
+
+        {/* Nombre de diamants au choix (collection moderne) : chaque nombre est son propre fichier 3D, chargé par sa page ;
+            le métal et l'origine choisis suivent. */}
+        {reference && referenceVariants(model.id).length > 1 && (
+          <Field title={t.reference.diamonds}>
+            <nav className={styles.models} aria-label={t.reference.diamonds} data-testid="diamond-count">
+              {referenceVariants(model.id).map((v) => (
+                <a
+                  key={v.id}
+                  href={`${configuratorPath(locale, v.id)}?${new URLSearchParams({ metal: state.metal, origin: state.diamondOrigin })}`}
+                  aria-current={v.id === model.id ? 'page' : undefined}
+                  aria-label={t.reference.diamondCount(v.diamonds)}
+                >
+                  {v.diamonds}
+                </a>
+              ))}
+            </nav>
+          </Field>
+        )}
 
         {/* Un modèle sans variante de composition (un solitaire seul) n'a pas ce choix. */}
         {model.compositions.length > 1 && (
@@ -442,7 +561,7 @@ export default function Configurator({
                   className={styles.swatch}
                   style={
                     {
-                      '--swatch': METALS[id].swatch,
+                      '--swatch': METALS[id].render.color,
                     } as React.CSSProperties
                   }
                   onClick={() => dispatch({ type: 'change', change: { metal: id } })}
@@ -526,12 +645,24 @@ export default function Configurator({
                 tag={t.onRequest}
                 enabled={quoteEnabled}
                 options={centerSlot.stonesOnRequest.map((stone) => ({ id: stone, label: t.requestStones[stone], icon: <GemIcon stone={stone} className={styles.requestIcon} /> }))}
-                onPick={(stone) => ask({ stone })}
+                onPick={(stone) => {
+                  setColorStone(isColorStone(stone) ? stone : null);
+                  ask({ stone });
+                }}
               />
+            )}
+            {colorStone && (
+              <p className={styles.note} data-testid="color-preview">
+                {t.colorPreview(t.requestStones[colorStone])}{' '}
+                <button type="button" className={styles.textButton} onClick={() => setColorStone(null)}>
+                  {t.colorPreviewReset}
+                </button>
+              </p>
             )}
           </Field>
         )}
 
+        {!reference && (
         <Field title={t.origin}>
           <Choices
             label={t.origin}
@@ -544,6 +675,7 @@ export default function Configurator({
           />
           <p className={styles.note}>{t.originNote}</p>
         </Field>
+        )}
 
         {model.geometry.fingerSize && (
           <Field title={t.size}>
@@ -574,24 +706,28 @@ export default function Configurator({
               <dt>{t.metal}</dt>
               <dd>{metal.name[locale]}</dd>
             </div>
-            <div>
-              <dt>{t.stones}</dt>
-              <dd>
-                {stones.map((g) => (
-                  <span key={g.shape} className={styles.stoneLine}>
-                    {stoneLine(g)}
-                  </span>
-                ))}
-              </dd>
-            </div>
-            <div>
-              <dt>{t.origin}</dt>
-              <dd>{t.origins[state.diamondOrigin]}</dd>
-            </div>
-            <div>
-              <dt>{t.weight}</dt>
-              <dd>{t.weightValue(formatNumber(locale, weight, 1))}</dd>
-            </div>
+            {!reference && (
+              <>
+                <div>
+                  <dt>{t.stones}</dt>
+                  <dd>
+                    {stones.map((g) => (
+                      <span key={g.shape} className={styles.stoneLine}>
+                        {stoneLine(g)}
+                      </span>
+                    ))}
+                  </dd>
+                </div>
+                <div>
+                  <dt>{t.origin}</dt>
+                  <dd>{t.origins[state.diamondOrigin]}</dd>
+                </div>
+                <div>
+                  <dt>{t.weight}</dt>
+                  <dd>{t.weightValue(formatNumber(locale, weight, 1))}</dd>
+                </div>
+              </>
+            )}
             <div>
               <dt>{t.delay}</dt>
               <dd>{t.delayValue}</dd>
@@ -601,8 +737,17 @@ export default function Configurator({
               <dd>{t.priceOnQuote}</dd>
             </div>
           </dl>
-          <p className={styles.note}>{t.weightNote}</p>
+          {!reference && <p className={styles.note}>{t.weightNote}</p>}
           <p className={styles.note}>{t.priceNote}</p>
+          {/* Conditions générales de vente au moment du devis (remarque d'Alexandre, 7/12 : « plus visibles »). Pas dans la préversion. */}
+          {quoteEnabled && (
+            <p className={styles.termsNote}>
+              {t.configTermsNote}{' '}
+              <a href={termsPath(locale)} className={styles.standaloneLink}>
+                {t.navTerms}
+              </a>
+            </p>
+          )}
           {quoteEnabled ? (
             <button
               type="button"
@@ -660,7 +805,7 @@ export default function Configurator({
                 locale={locale}
                 state={state}
                 t={t.quote}
-                suggestedMessage={buildRequestMessage(t, model, state, request)}
+                suggestedMessage={requestMessage}
                 emailEnabled={emailQuotes}
                 scrollRequest={requestCount}
                 onClose={() => {
@@ -689,6 +834,7 @@ export default function Configurator({
                 {model.geometry.source.file} · {model.geometry.source.application}
               </dd>
             </div>
+            {!reference && (
             <div>
               <dt>{t.webModel}</dt>
               <dd>
@@ -699,6 +845,7 @@ export default function Configurator({
                 )}
               </dd>
             </div>
+            )}
           </dl>
           <p className={styles.note}>{t.caratNote}</p>
         </details>
@@ -832,5 +979,66 @@ export function Loader({ label, overPoster }: { label: string; overPoster: boole
         <span className={styles.loaderBar} style={{ transform: `scaleX(${Math.max(progress, 4) / 100})` }} />
       </span>
     </div>
+  );
+}
+
+/** Mention et crédit d'un modèle de référence (attribution exigée par CC-BY 4.0 : titre, auteur, licence, source, modifications). */
+function ReferenceCredit({ model, locale }: { model: ModelDefinition; locale: Locale }) {
+  const t = DICTIONARIES[locale].reference;
+  const c = model.credit!;
+  const licenseUrl = c.license === 'CC0-1.0' ? 'https://creativecommons.org/publicdomain/zero/1.0/' : 'https://creativecommons.org/licenses/by/4.0/';
+  return (
+    <div className={styles.referenceCredit} data-testid="family-mention">
+      <p>{isGeneratedReference(model.id) ? t.mentionGenerated : t.mention}</p>
+      <p data-testid="reference-credit">
+        {t.credit(c.title, c.author)} · {t.license}{' '}
+        <a href={licenseUrl} rel="license noopener" target="_blank" dir="ltr">
+          {c.license === 'CC0-1.0' ? 'CC0 1.0' : 'CC BY 4.0'}
+        </a>{' '}
+        ·{' '}
+        <a href={c.url} rel="noopener" target="_blank" dir="ltr">
+          {t.source}
+        </a>
+        . {c.changes[locale]}
+      </p>
+    </div>
+  );
+}
+
+/**
+ * Bibliothèque des modèles de référence, rangée par catégorie puis par nom : liens simples, comme le choix des modèles de
+ * l'atelier. Toujours repliée à l'arrivée : ouverte, ses 89 liens repoussaient le titre et les choix sous l'écran.
+ */
+function ReferenceLibrary({ locale, current }: { locale: Locale; current: string }) {
+  const t = DICTIONARIES[locale].reference;
+  // Les autres nombres de diamants d'un modèle ne sont pas listés : on les choisit sur sa page.
+  const all = listReferenceModels().filter((m) => !isReferenceVariant(m.id));
+  const groups = (Object.keys(REFERENCE_COLLECTIONS) as (keyof typeof REFERENCE_COLLECTIONS)[])
+    .map((col) => ({
+      col,
+      models: [
+        ...(REFERENCE_COLLECTIONS[col].workshop ?? []).map((id) => getConfiguratorModel(id)).filter((m) => m !== undefined),
+        ...all.filter((m) => referenceCollection(m.id) === col).toSorted((a, b) => a.name[locale].localeCompare(b.name[locale], locale, { numeric: true })),
+      ],
+    }))
+    .filter((g) => g.models.length);
+  if (!all.length) return null;
+  return (
+    <details className={styles.referenceLibrary} data-testid="reference-library">
+      <summary>
+        {t.library} ({groups.reduce((n, g) => n + g.models.length, 0)})
+      </summary>
+      <p className={styles.note}>{t.libraryNote}</p>
+      {groups.map((g) => (
+        <nav key={g.col} className={styles.models} aria-label={`${t.library} · ${REFERENCE_COLLECTIONS[g.col].name[locale]}`}>
+          <h2 className={styles.referenceGroup}>{REFERENCE_COLLECTIONS[g.col].name[locale]}</h2>
+          {g.models.map((m) => (
+            <a key={m.id} href={configuratorPath(locale, m.id)} aria-current={m.id === current ? 'page' : undefined}>
+              {m.name[locale]}
+            </a>
+          ))}
+        </nav>
+      ))}
+    </details>
   );
 }

@@ -84,8 +84,6 @@ export const Metal = z.object({
   titre: MetalTitre,
   /** Rendu uniquement : approximation visuelle à calibrer sur photographies réelles. */
   render: z.object({ color: z.string().regex(/^#[0-9a-f]{6}$/i), roughness: z.number().min(0).max(1) }),
-  /** Couleur de la pastille du métal dans les choix (interface) : plus franche que la réflectance, pour distinguer les ors. */
-  swatch: z.string().regex(/^#[0-9a-f]{6}$/i),
   /**
    * Densité nominale publiée (g/cm³), pour une estimation de poids seulement.
    * `corroborated` : la valeur est recoupée par au moins une seconde source indépendante.
@@ -144,12 +142,19 @@ const StoneSlot = z.object({
 
 export const ModelDefinition = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
-  /** Famille (R-02) : une bague d'atelier vient d'un fichier de fabrication de l'atelier ; sa mention est TXT-01. */
-  source: z.literal('workshop-cad'),
+  /**
+   * Famille (R-02) : une bague d'atelier vient d'un fichier de fabrication de l'atelier ; sa mention est TXT-01.
+   * `reference` : modèle de référence d'un tiers (licence CC0 ou CC-BY), que l'atelier réalise sur devis dans le métal choisi ;
+   * il porte alors `credit` (auteur, licence, adresse de la source), affiché sous la 3D.
+   */
+  source: z.enum(['workshop-cad', 'reference']),
+  credit: z
+    .object({ title: z.string().min(1), author: z.string().min(1), license: z.enum(['CC0-1.0', 'CC-BY-4.0']), url: z.string().url(), changes: Localized })
+    .optional(),
   status: z.enum(['draft', 'review', 'published']),
   /** Une publication exige la validation explicite de l'atelier. */
   workshopValidated: z.boolean(),
-  category: z.enum(['ring', 'engagement-ring', 'wedding-band', 'ring-set']),
+  category: z.enum(['ring', 'engagement-ring', 'wedding-band', 'ring-set', 'brooch', 'bracelet', 'necklace', 'earrings', 'pendant', 'cufflinks', 'set']),
   name: Localized,
   description: Localized,
   geometry: Geometry,

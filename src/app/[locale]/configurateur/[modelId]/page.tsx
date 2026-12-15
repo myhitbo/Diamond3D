@@ -7,17 +7,17 @@ import { LOCALES, type Locale } from '@/lib/configurator/schema';
 import { notFoundMetadata, pageMetadata } from '@/lib/metadata';
 import { mailerStatus } from '@/lib/quote/mailer';
 import { configuratorPath, languageAlternates } from '@/lib/routes';
-import { getAnyModel, listModels } from '@/models';
+import { getQuotableModel, listModels, listReferenceModels } from '@/models';
 
 type Params = Promise<{ locale: string; modelId: string }>;
 
 export function generateStaticParams() {
-  return LOCALES.flatMap((locale) => listModels().map((m) => ({ locale, modelId: m.id })));
+  return LOCALES.flatMap((locale) => [...listModels(), ...listReferenceModels()].map((m) => ({ locale, modelId: m.id })));
 }
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {
   const { locale, modelId } = await params;
-  const model = getAnyModel(modelId);
+  const model = getQuotableModel(modelId);
   if (!model || !LOCALES.includes(locale as Locale)) return notFoundMetadata(locale);
   return pageMetadata(locale as Locale, {
     title: model.name[locale as Locale],
@@ -29,7 +29,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
 export default async function Page({ params }: { params: Params }) {
   const { locale, modelId } = await params;
-  const model = getAnyModel(modelId);
+  const model = getQuotableModel(modelId);
   if (!model || !LOCALES.includes(locale as Locale)) notFound();
   return (
     <>

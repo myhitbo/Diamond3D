@@ -186,3 +186,5 @@ Première image ou vidéo de plus de 250 px chargée et visible, ou LCP. Liaison
 - [R17] https://help.vrai.com (404) · [R18] https://www.vrai.com/robots.txt · [R19] https://www.vrai.com/cart (404)
 
 **Relevé du 26/11 (cookies).** « Cookie Settings » ouvre un panneau : « Accept All Cookies », « Only required cookies », trois interrupteurs éteints et « Confirm Selections » (V). Le texte lie « Confirm Selections » et « Only required cookies » à l'acceptation de la notice de confidentialité et des conditions d'utilisation (V) : non cliqué. Pas de nouvelle capture ; celle du 15/11, prise après « Accept All Cookies », n'est plus utilisée.
+
+**Relevé du 6/12 (capture du PDF).** Sur accord du propriétaire, cookies refusés par « Cookie Settings » puis « Only required cookies » ; la fenêtre se ferme (V). Fiche « Signature Hidden Halo Ring », ovale, or jaune 18 k : 1 265 $, « Estimated to ship by Mon, Dec 21 » (V). `llms.txt` : présentation du site et plans pour l'indexation, aucune demande d'identification (copie du 26/11 relue ; début identique le 6/12).

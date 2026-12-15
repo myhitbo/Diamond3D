@@ -6,7 +6,7 @@ import type { Locale } from '@/lib/configurator/schema';
  * Sources des affirmations (CLAUDE.md, « Réponses de l'atelier déjà acquises », et la FAQ, qui dit la même chose) :
  * - modèle 3D tiré du fichier de fabrication : vrai pour ring-001, le seul modèle en ligne (pipeline `.3dm` → GLB, retouche web
  *   demandée par l'atelier) ; formulation reprise de la FAQ (`3d-fidele`) ;
- * - atelier à la Bourse du diamant de Ramat Gan ; 14 jours ouvrés pour une pièce du catalogue (atelier, 3/11) ;
+ * - atelier dans le quartier de la Bourse du diamant de Ramat Gan (rue HaRakon, atelier 29/11) ; 14 jours ouvrés pour une pièce du catalogue (atelier, 3/11) ;
  * - métaux, pierres et certificats (atelier, 22/10 et 3/11) ;
  * - première mise à taille offerte, payante après un an (atelier, 3/11 : « Première mise à taille offerte. Après un an,
  *   payante ») ; point de départ de l'année à confirmer (question 81 de `docs/QUESTIONS_ATELIER.md`) ;
@@ -37,15 +37,15 @@ export type HomeContent = {
   cta: string;
   /** Sous l'appel principal : le seul modèle en ligne et le prix sur devis. */
   ctaNote: string;
-  image: { alt: string; caption: string };
+  image: { alt: string };
   /** Gros plan de la marquise (rendu 3D, vue de dessus). */
-  detail: { alt: string; caption: string };
+  detail: { alt: string };
   /** Galerie des quatre métaux (rendus 3D de l'ensemble marquise). `setName` précède le nom du métal dans le texte alternatif. */
   metalsTitle: string;
   metalsText: string;
   setName: string;
   /** Solitaire seul (section « Métaux et pierres »). */
-  solitaire: { alt: string; caption: string };
+  solitaire: { alt: string };
   /** Appel final, en bas de page. */
   finalTitle: string;
   pointsTitle: string;
@@ -55,30 +55,30 @@ export type HomeContent = {
   materials: { term: string; text: string }[];
   moreTitle: string;
   /** `guides` : `null` dans une langue sans guides (hébreu). */
-  more: { transformation: HomeCard; guides: HomeCard | null; faq: HomeCard };
+  /** `terms` : conditions générales de vente, placées juste avant la FAQ (remarque d'Alex, 6/12). */
+  more: { transformation: HomeCard; guides: HomeCard | null; terms: HomeCard; faq: HomeCard };
 };
 
 export const HOME: Record<Locale, HomeContent> = {
   fr: {
-    shareTitle: 'Joaillerie à la Bourse du diamant de Ramat Gan',
+    shareTitle: 'Joaillerie du quartier de la Bourse du diamant, Ramat Gan',
     description:
-      'Bagues en or et en platine, diamants naturels ou synthétiques, fabriquées par notre atelier de la Bourse du diamant de Ramat Gan. Configurez votre bague en 3D, prix sur devis.',
+      'Bagues en or et en platine, diamants naturels ou synthétiques, fabriquées par notre atelier du quartier de la Bourse du diamant de Ramat Gan. Configurez votre bague en 3D, prix sur devis.',
     eyebrow: 'L’atelier en direct',
     title: ['Votre bague, ', 'vue en 3D', ', fabriquée à Ramat Gan'],
-    heroFacts: ['Or 14 et 18 carats, platine', 'Diamants naturels ou synthétiques', '14 jours ouvrés à partir de la commande'],
-    lede: 'JR Diamond est un atelier de joaillerie installé à la Bourse du diamant de Ramat Gan. Choisissez en 3D le métal et le diamant de votre bague : l’atelier vous répond avec un devis, puis la fabrique.',
+    heroFacts: ['Or 14 et 18 carats, platine', 'Diamants naturels ou synthétiques', '14 jours ouvrés après le paiement'],
+    lede: 'JR Diamond est un atelier de joaillerie installé dans le quartier de la Bourse du diamant de Ramat Gan. Choisissez en 3D le métal et le diamant de votre bague : l’atelier vous répond avec un devis, puis la fabrique.',
     draft: 'Brouillon · page en attente de relecture par l’atelier',
     cta: 'Configurer une bague',
     ctaNote: 'Premier modèle en ligne : l’ensemble marquise, en solitaire, en alliance ou les deux. Prix sur devis, sans engagement.',
     image: {
       alt: 'Ensemble marquise en or jaune : bague solitaire et alliance, vues de trois quarts.',
-      caption: 'L’ensemble marquise, rendu à partir du fichier de fabrication de l’atelier : une image 3D photoréaliste, pas une photo.',
     },
-    detail: { alt: 'Gros plan de la marquise en or jaune, entourée de six diamants ronds.', caption: 'Le solitaire vu de dessus : rendu 3D photoréaliste.' },
-    metalsTitle: 'Un modèle, quatre métaux',
-    metalsText: 'L’ensemble marquise en or jaune, blanc ou rose et en platine. Rendus 3D photoréalistes du modèle de fabrication, pas des photos.',
+    detail: { alt: 'Gros plan de la marquise en or jaune, entourée de six diamants ronds.' },
+    metalsTitle: 'Chaque modèle, quatre métaux',
+    metalsText: 'Ici, l’ensemble marquise : or jaune, blanc ou rose, et platine.',
     setName: 'Ensemble marquise',
-    solitaire: { alt: 'Le solitaire marquise en or jaune, vu de trois quarts.', caption: 'Le solitaire seul : rendu 3D photoréaliste.' },
+    solitaire: { alt: 'Le solitaire marquise en or jaune, vu de trois quarts.' },
     finalTitle: 'Composez la vôtre',
     pointsTitle: 'Comment nous travaillons',
     points: [
@@ -87,8 +87,8 @@ export const HOME: Record<Locale, HomeContent> = {
         text: 'La bague que vous faites tourner est tirée du fichier CAO avec lequel l’atelier la fabrique. Elle n’est pas redessinée pour le site : seuls quelques détails sont simplifiés pour l’écran. Les couleurs, elles, restent celles d’un écran.',
       },
       {
-        title: 'Un atelier à la Bourse du diamant de Ramat Gan',
-        text: 'C’est notre atelier qui fabrique votre bijou. Comptez 14 jours ouvrés à partir de la commande pour un modèle du catalogue.',
+        title: 'Un atelier dans le quartier de la Bourse du diamant',
+        text: 'C’est notre atelier qui fabrique votre bijou. Comptez 14 jours ouvrés, du paiement à la bague prête, pour un modèle du catalogue.',
       },
       {
         title: 'Un prix sur devis',
@@ -108,29 +108,29 @@ export const HOME: Record<Locale, HomeContent> = {
     more: {
       transformation: { title: 'Transformer un bijou de famille', text: 'Refondre l’or d’un bijou hérité et réutiliser ses pierres dans une nouvelle création.' },
       guides: { title: 'Guides', text: 'Synthétique ou naturel, formes de diamant, or 14 ou 18 carats, taille de doigt : des explications courtes et sourcées.' },
+      terms: { title: 'Conditions générales de vente', text: 'Devis, prix, paiement, fabrication, livraison, annulation, mise à taille et garantie : les règles de votre commande.' },
       faq: { title: 'Questions fréquentes', text: 'Délais, certificats, mise à taille, entretien : nos réponses.' },
     },
   },
   en: {
-    shareTitle: 'Fine jewellery from the Diamond Exchange, Ramat Gan',
+    shareTitle: 'Fine jewellery from the Diamond Exchange district, Ramat Gan',
     description:
-      'Gold and platinum rings with natural or lab-grown diamonds, made by our workshop at the Diamond Exchange in Ramat Gan. Configure your ring in 3D, priced on quote.',
+      'Gold and platinum rings with natural or lab-grown diamonds, made by our workshop in the Diamond Exchange district of Ramat Gan. Configure your ring in 3D, priced on quote.',
     eyebrow: 'Straight from the workshop',
     title: ['Your ring, ', 'seen in 3D', ', made in Ramat Gan'],
-    heroFacts: ['14 or 18 karat gold, platinum', 'Natural or lab-grown diamonds', '14 working days from your order'],
-    lede: 'JR Diamond is a jewellery workshop at the Diamond Exchange in Ramat Gan. Choose the metal and the diamond of your ring in 3D: the workshop replies with a quote, then makes it.',
+    heroFacts: ['14 or 18 karat gold, platinum', 'Natural or lab-grown diamonds', '14 working days after payment'],
+    lede: 'JR Diamond is a jewellery workshop in the Diamond Exchange district of Ramat Gan. Choose the metal and the diamond of your ring in 3D: the workshop replies with a quote, then makes it.',
     draft: 'Draft · page awaiting review by the workshop',
     cta: 'Configure a ring',
     ctaNote: 'First piece online: the marquise set, as a solitaire, a band or both. Priced on quote, with no obligation.',
     image: {
       alt: 'Marquise set in yellow gold: solitaire ring and band, seen at a three-quarter angle.',
-      caption: 'The marquise set, rendered from the workshop’s production file: a photorealistic 3D image, not a photo.',
     },
-    detail: { alt: 'Close-up of the marquise in yellow gold, surrounded by six round diamonds.', caption: 'The solitaire seen from above: a photorealistic 3D render.' },
-    metalsTitle: 'One design, four metals',
-    metalsText: 'The marquise set in yellow, white or rose gold and in platinum. Photorealistic 3D renders of the production model, not photos.',
+    detail: { alt: 'Close-up of the marquise in yellow gold, surrounded by six round diamonds.' },
+    metalsTitle: 'Every design, four metals',
+    metalsText: 'Shown here, the marquise set: yellow, white or rose gold, and platinum.',
     setName: 'Marquise set',
-    solitaire: { alt: 'The marquise solitaire in yellow gold, seen at a three-quarter angle.', caption: 'The solitaire on its own: a photorealistic 3D render.' },
+    solitaire: { alt: 'The marquise solitaire in yellow gold, seen at a three-quarter angle.' },
     finalTitle: 'Design yours',
     pointsTitle: 'How we work',
     points: [
@@ -139,8 +139,8 @@ export const HOME: Record<Locale, HomeContent> = {
         text: 'The ring you turn on screen is taken from the CAD file the workshop makes it from. It is not redrawn for the website: only a few details are simplified for the screen. Colours, however, remain those of a screen.',
       },
       {
-        title: 'A workshop at the Diamond Exchange in Ramat Gan',
-        text: 'Your piece is made by our own workshop. Allow 14 working days from your order for a piece from our catalogue.',
+        title: 'A workshop in the Diamond Exchange district',
+        text: 'Your piece is made by our own workshop. Allow 14 working days, from payment to the ring being ready, for a piece from our catalogue.',
       },
       {
         title: 'Priced on quote',
@@ -160,28 +160,28 @@ export const HOME: Record<Locale, HomeContent> = {
     more: {
       transformation: { title: 'Give a family piece a new life', text: 'Melt down the gold of an inherited piece and reuse its stones in a new design.' },
       guides: { title: 'Guides', text: 'Lab-grown or natural, diamond shapes, 14 or 18 karat gold, ring size: short, sourced explanations.' },
+      terms: { title: 'Terms of sale', text: 'Quote, price, payment, production, delivery, cancellation, resizing and warranty: the rules of your order.' },
       faq: { title: 'Frequently asked questions', text: 'Lead times, certificates, resizing, care: our answers.' },
     },
   },
   he: {
-    shareTitle: 'תכשיטים מבורסת היהלומים ברמת גן',
-    description: 'טבעות זהב ופלטינה עם יהלומים טבעיים או יהלומי מעבדה, בייצור הסדנה שלנו בבורסת היהלומים ברמת גן. עצבו את הטבעת בתלת־ממד, המחיר לפי הצעת מחיר.',
+    shareTitle: 'תכשיטים ממתחם הבורסה ברמת גן',
+    description: 'טבעות זהב ופלטינה עם יהלומים טבעיים או יהלומי מעבדה, בייצור הסדנה שלנו במתחם הבורסה ברמת גן. עצבו את הטבעת בתלת־ממד, המחיר לפי הצעת מחיר.',
     eyebrow: 'ישר מהסדנה',
     title: ['הטבעת שלכם, ', 'בתלת־ממד', ', מיוצרת ברמת גן'],
-    heroFacts: ['זהב 14 או 18 קראט, פלטינה', 'יהלומים טבעיים או יהלומי מעבדה', '14 ימי עבודה מיום ההזמנה'],
-    lede: 'JR Diamond היא סדנת תכשיטים בבורסת היהלומים ברמת גן. בחרו בתלת־ממד את המתכת ואת היהלום של הטבעת: הסדנה משיבה בהצעת מחיר, ואחר כך מייצרת אותה.',
+    heroFacts: ['זהב 14 או 18 קראט, פלטינה', 'יהלומים טבעיים או יהלומי מעבדה', '14 ימי עבודה מהתשלום'],
+    lede: 'JR Diamond היא סדנת תכשיטים במתחם הבורסה ברמת גן. בחרו בתלת־ממד את המתכת ואת היהלום של הטבעת: הסדנה משיבה בהצעת מחיר, ואחר כך מייצרת אותה.',
     draft: 'טיוטה · העמוד ממתין לאישור הסדנה · תרגום ממתין להגהה',
     cta: 'עיצוב טבעת',
     ctaNote: 'הדגם הראשון באתר: סט המרקיזה, כטבעת סוליטר, כטבעת נישואין או שתיהן יחד. המחיר לפי הצעת מחיר, ללא התחייבות.',
     image: {
       alt: 'סט מרקיזה בזהב צהוב: טבעת סוליטר וטבעת נישואין, במבט אלכסוני.',
-      caption: 'סט המרקיזה, בהדמיה מקובץ הייצור של הסדנה: הדמיה פוטו־ריאליסטית בתלת־ממד, לא תמונה.',
     },
-    detail: { alt: 'תקריב של המרקיזה בזהב צהוב, מוקפת שישה יהלומים עגולים.', caption: 'הסוליטר במבט מלמעלה: הדמיה פוטו־ריאליסטית בתלת־ממד.' },
-    metalsTitle: 'דגם אחד, ארבע מתכות',
-    metalsText: 'סט המרקיזה בזהב צהוב, לבן או אדום ובפלטינה. הדמיות פוטו־ריאליסטיות בתלת־ממד של דגם הייצור, לא תמונות.',
+    detail: { alt: 'תקריב של המרקיזה בזהב צהוב, מוקפת שישה יהלומים עגולים.' },
+    metalsTitle: 'כל דגם, ארבע מתכות',
+    metalsText: 'כאן, סט המרקיזה: זהב צהוב, לבן או אדום, ופלטינה.',
     setName: 'סט מרקיזה',
-    solitaire: { alt: 'סוליטר המרקיזה בזהב צהוב, במבט אלכסוני.', caption: 'הסוליטר לבדו: הדמיה פוטו־ריאליסטית בתלת־ממד.' },
+    solitaire: { alt: 'סוליטר המרקיזה בזהב צהוב, במבט אלכסוני.' },
     finalTitle: 'עצבו את שלכם',
     pointsTitle: 'איך אנחנו עובדים',
     points: [
@@ -189,7 +189,7 @@ export const HOME: Record<Locale, HomeContent> = {
         title: 'המודל התלת־ממדי נלקח מקובץ הייצור',
         text: 'הטבעת שאתם מסובבים על המסך נלקחה מקובץ ה־CAD שממנו הסדנה מייצרת אותה. היא לא שורטטה מחדש לאתר: רק כמה פרטים פושטו לתצוגה. הצבעים, לעומת זאת, הם צבעי מסך.',
       },
-      { title: 'סדנה בבורסת היהלומים ברמת גן', text: 'הסדנה שלנו היא שמייצרת את התכשיט שלכם. זמן הייצור: 14 ימי עבודה מיום ההזמנה, לתכשיט מהקטלוג שלנו.' },
+      { title: 'סדנה במתחם הבורסה ברמת גן', text: 'הסדנה שלנו היא שמייצרת את התכשיט שלכם. זמן הייצור: 14 ימי עבודה, מהתשלום ועד שהטבעת מוכנה, לתכשיט מהקטלוג שלנו.' },
       { title: 'מחיר לפי הצעת מחיר', text: 'המחיר תלוי במתכת, בקראט הזהב ובאבנים שבחרתם. הסדנה משיבה בהצעת מחיר תוך 24 עד 48 שעות עבודה, ללא התחייבות.' },
       { title: 'התאמת המידה הראשונה חינם', text: 'אם הטבעת לא במידה, התאמת המידה הראשונה חינם במהלך השנה הראשונה.' },
     ],
@@ -205,6 +205,7 @@ export const HOME: Record<Locale, HomeContent> = {
     more: {
       transformation: { title: 'חיים חדשים לתכשיט משפחתי', text: 'להתיך את הזהב של תכשיט שעבר בירושה ולשבץ את האבנים שלו בתכשיט חדש.' },
       guides: null,
+      terms: { title: 'תנאי מכירה', text: 'הצעת מחיר, מחיר, תשלום, ייצור, משלוח, ביטול, התאמת מידה ואחריות: הכללים של ההזמנה שלכם.' },
       faq: { title: 'שאלות נפוצות', text: 'זמני ייצור, תעודות, התאמת מידה, טיפול בתכשיט: התשובות שלנו.' },
     },
   },

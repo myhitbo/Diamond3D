@@ -12,16 +12,16 @@ test('accueil : « / » mène à /fr, appel vers le configurateur, retour par le
   await page.goto('/');
   await expect(page).toHaveURL(/\/fr$/);
   await expect(page.locator('html')).toHaveAttribute('lang', 'fr');
-  await expect(page).toHaveTitle('JR Diamond · Joaillerie à la Bourse du diamant de Ramat Gan');
+  await expect(page).toHaveTitle('JR Diamond · Joaillerie du quartier de la Bourse du diamant, Ramat Gan');
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Votre bague, vue en 3D, fabriquée à Ramat Gan');
   await expect(page.getByText('Brouillon · page en attente de relecture par l’atelier')).toBeVisible();
   await expect(page.locator('link[rel="canonical"]')).toHaveAttribute('href', /\/fr$/);
   await expect(page.locator('link[rel="alternate"][hreflang="he"]')).toHaveAttribute('href', /\/he$/);
-  // Le rendu 3D réel, présenté comme tel.
+  // Le rendu 3D réel ; plus de légende « rendu 3D photoréaliste » sous les images (retirée le 6/12, propriétaire).
   const render = page.getByRole('img', { name: /Ensemble marquise en or jaune/ });
   await expect(render).toBeVisible();
   expect(await render.evaluate((img: HTMLImageElement) => img.complete && img.naturalWidth > 0)).toBe(true);
-  await expect(page.getByText(/une image 3D photoréaliste, pas une photo/)).toBeVisible();
+  await expect(page.getByText(/photoréaliste/)).toHaveCount(0);
   // Liens du corps de page : transformation, guides, FAQ.
   const main = page.getByRole('main');
   await expect(main.getByRole('link', { name: /Transformer un bijou de famille/ })).toHaveAttribute('href', '/fr/transformation');
@@ -80,6 +80,26 @@ test('adresses traduites : /en/configurator sert la page, l’ancienne adresse y
   // Le changement de langue garde la page et traduit l'adresse.
   await page.getByRole('link', { name: 'FR', exact: true }).click();
   await expect(page).toHaveURL(/\/fr\/configurateur\/ring-001$/);
+});
+
+test('configurateur sans modèle : /fr/configurateur, /en/configurator et /he/configurator mènent à la bague par défaut', async ({ page, request }) => {
+  // Ces adresses répondaient 404 jusqu'au 6/12 (signalé par le propriétaire). Elles ne doivent plus jamais disparaître.
+  for (const [from, to] of [
+    ['/fr/configurateur', '/fr/configurateur/ring-001'],
+    ['/en/configurator', '/en/configurator/ring-001'],
+    ['/he/configurator', '/he/configurator/ring-001'],
+    ['/en/configurateur', '/en/configurator/ring-001'],
+    ['/fr/configurateur?metal=rose-gold-18k', '/fr/configurateur/ring-001?metal=rose-gold-18k'],
+  ]) {
+    const res = await request.get(from, { maxRedirects: 0 });
+    expect(res.status(), from).toBe(307);
+    expect(res.headers()['location'], from).toBe(to);
+  }
+  for (const path of ['/fr/configurateur', '/fr/configurateur/ring-001', '/fr/configurateur/ring-002', '/fr/configurateur/ring-003']) {
+    const res = await page.goto(path);
+    expect(res?.status(), path).toBe(200);
+    await expect(page.getByRole('heading', { level: 1 })).not.toHaveText('Page introuvable');
+  }
 });
 
 test('transformation : la demande part avec la description et une photo', async ({ page }) => {
@@ -285,8 +305,8 @@ test('aperçu de lien partagé : balises Open Graph dans le HTML du serveur, ima
   for (const p of ['og:title', 'og:description', 'og:url', 'og:image', 'og:site_name', 'og:locale']) expect(head, p).toContain(`property="${p}"`);
   expect(head).toMatch(/<meta property="og:image" content="https:\/\/[^"]+\/images\/apercu-partage\.jpg"/);
   // Accueil : la marque est dans l'onglet et dans og:site_name, pas répétée dans le titre de l'aperçu.
-  expect(head).toContain('<title>JR Diamond · Joaillerie à la Bourse du diamant de Ramat Gan</title>');
-  expect(head).toContain('<meta property="og:title" content="Joaillerie à la Bourse du diamant de Ramat Gan"/>');
+  expect(head).toContain('<title>JR Diamond · Joaillerie du quartier de la Bourse du diamant, Ramat Gan</title>');
+  expect(head).toContain('<meta property="og:title" content="Joaillerie du quartier de la Bourse du diamant, Ramat Gan"/>');
   expect(head).toContain('<meta property="og:site_name" content="JR Diamond"/>');
 
   await page.goto('/he/faq');

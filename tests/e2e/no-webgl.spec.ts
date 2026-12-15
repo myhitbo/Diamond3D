@@ -15,7 +15,8 @@ test.beforeEach(async ({ page }) => {
 test('sans WebGL : message explicite, options toujours lisibles', async ({ page }) => {
   await page.goto('/fr/configurateur/ring-001');
   await expect(page.getByText('WebGL indisponible', { exact: false })).toBeVisible();
-  await expect(page.getByText('Sur devis')).toBeVisible();
+  // « exact » : la bibliothèque de modèles dit aussi « réalisés par l’atelier sur devis ».
+  await expect(page.getByText('Sur devis', { exact: true })).toBeVisible();
 });
 
 test('sans WebGL : image fixe de la bague dans le métal choisi, sans les commandes de la vue 3D', async ({ page }) => {

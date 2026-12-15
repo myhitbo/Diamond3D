@@ -1,0 +1,6212 @@
+{
+ "ref-cluster-earrings": {
+  "glb": "/models/reference/ref-cluster-earrings.glb",
+  "bytes": 251380,
+  "sourceBytes": 1047176,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 92856,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -9.736,
+      -15,
+      -3.881
+     ],
+     [
+      9.736,
+      15,
+      3.881
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.736,
+    -15,
+    -3.881
+   ],
+   [
+    9.736,
+    15,
+    3.881
+   ]
+  ]
+ },
+ "ref-ruby-and-pearl-ring": {
+  "glb": "/models/reference/ref-ruby-and-pearl-ring.glb",
+  "bytes": 300644,
+  "sourceBytes": 2488220,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 66804,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -10.464,
+      -9.72,
+      -11.5
+     ],
+     [
+      11.183,
+      9.72,
+      11.5
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 320,
+    "triangles": 320,
+    "boundsMm": [
+     [
+      -9.45,
+      -9.338,
+      -11.264
+     ],
+     [
+      -6.101,
+      9.372,
+      11.18
+     ]
+    ]
+   },
+   "gems_ruby": {
+    "trianglesBefore": 384,
+    "triangles": 384,
+    "boundsMm": [
+     [
+      -11.183,
+      -5.022,
+      -6.52
+     ],
+     [
+      -5.535,
+      5.082,
+      6.334
+     ]
+    ]
+   },
+   "pearls": {
+    "trianglesBefore": 6390,
+    "triangles": 6390,
+    "boundsMm": [
+     [
+      -9.092,
+      -8.931,
+      -9.206
+     ],
+     [
+      -6.852,
+      8.935,
+      9.175
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -11.183,
+    -9.72,
+    -11.5
+   ],
+   [
+    11.183,
+    9.72,
+    11.5
+   ]
+  ]
+ },
+ "ref-krakow-mayors-ring": {
+  "glb": "/models/reference/ref-krakow-mayors-ring.glb",
+  "bytes": 220064,
+  "sourceBytes": 788512,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 49999,
+    "triangles": 49999,
+    "boundsMm": [
+     [
+      -8.901,
+      -11.5,
+      -9.459
+     ],
+     [
+      8.901,
+      11.5,
+      9.459
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -8.901,
+    -11.5,
+    -9.459
+   ],
+   [
+    8.901,
+    11.5,
+    9.459
+   ]
+  ]
+ },
+ "ref-chased-antique-ring": {
+  "glb": "/models/reference/ref-chased-antique-ring.glb",
+  "bytes": 255948,
+  "sourceBytes": 4993716,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 113220,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -11.5,
+      -7.96,
+      -10.104
+     ],
+     [
+      11.5,
+      7.96,
+      10.104
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -11.5,
+    -7.96,
+    -10.104
+   ],
+   [
+    11.5,
+    7.96,
+    10.104
+   ]
+  ]
+ },
+ "ref-temple-ring": {
+  "glb": "/models/reference/ref-temple-ring.glb",
+  "bytes": 257904,
+  "sourceBytes": 9929640,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 270208,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -14.748,
+      -9.029,
+      -14.996
+     ],
+     [
+      14.748,
+      9.029,
+      15
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -14.748,
+    -9.029,
+    -14.996
+   ],
+   [
+    14.748,
+    9.029,
+    15
+   ]
+  ]
+ },
+ "ref-cluster-earring-no-1": {
+  "glb": "/models/reference/ref-cluster-earring-no-1.glb",
+  "bytes": 254620,
+  "sourceBytes": 9434748,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 276872,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -12.785,
+      -15,
+      -2.818
+     ],
+     [
+      12.779,
+      14.999,
+      2.819
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -12.785,
+    -15,
+    -2.818
+   ],
+   [
+    12.779,
+    14.999,
+    2.819
+   ]
+  ]
+ },
+ "ref-uzyce-fibula": {
+  "glb": "/models/reference/ref-uzyce-fibula.glb",
+  "bytes": 19800,
+  "sourceBytes": 1188400,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 3992,
+    "triangles": 3992,
+    "boundsMm": [
+     [
+      -22.5,
+      -6.485,
+      -2.874
+     ],
+     [
+      22.5,
+      6.485,
+      2.874
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -6.485,
+    -2.874
+   ],
+   [
+    22.5,
+    6.485,
+    2.874
+   ]
+  ]
+ },
+ "ref-victorian-jewellery-set-1895": {
+  "glb": "/models/reference/ref-victorian-jewellery-set-1895.glb",
+  "bytes": 199980,
+  "sourceBytes": 9111620,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 47019,
+    "triangles": 47019,
+    "boundsMm": [
+     [
+      -30,
+      -4.971,
+      -14.767
+     ],
+     [
+      30,
+      4.971,
+      14.767
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -30,
+    -4.971,
+    -14.767
+   ],
+   [
+    30,
+    4.971,
+    14.767
+   ]
+  ]
+ },
+ "ref-engagement-ring": {
+  "glb": "/models/reference/ref-engagement-ring.glb",
+  "bytes": 82500,
+  "sourceBytes": 1395128,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 18960,
+    "triangles": 18960,
+    "boundsMm": [
+     [
+      -9.461,
+      -11.5,
+      -3.825
+     ],
+     [
+      9.461,
+      11.5,
+      3.825
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.461,
+    -11.5,
+    -3.825
+   ],
+   [
+    9.461,
+    11.5,
+    3.825
+   ]
+  ]
+ },
+ "ref-signet-ring": {
+  "glb": "/models/reference/ref-signet-ring.glb",
+  "bytes": 85012,
+  "sourceBytes": 1245068,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 19824,
+    "triangles": 19824,
+    "boundsMm": [
+     [
+      -11.5,
+      -10.544,
+      -6.816
+     ],
+     [
+      11.5,
+      10.544,
+      6.816
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -11.5,
+    -10.544,
+    -6.816
+   ],
+   [
+    11.5,
+    10.544,
+    6.816
+   ]
+  ]
+ },
+ "ref-hoop-earring": {
+  "glb": "/models/reference/ref-hoop-earring.glb",
+  "bytes": 77872,
+  "sourceBytes": 1211024,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 18674,
+    "triangles": 18674,
+    "boundsMm": [
+     [
+      -15,
+      -14.779,
+      -2.698
+     ],
+     [
+      15,
+      14.779,
+      2.698
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -15,
+    -14.779,
+    -2.698
+   ],
+   [
+    15,
+    14.779,
+    2.698
+   ]
+  ]
+ },
+ "ref-bangle": {
+  "glb": "/models/reference/ref-bangle.glb",
+  "bytes": 88792,
+  "sourceBytes": 1951856,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 19406,
+    "triangles": 19406,
+    "boundsMm": [
+     [
+      -35,
+      -5.637,
+      -34.806
+     ],
+     [
+      35,
+      5.637,
+      34.806
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -5.637,
+    -34.806
+   ],
+   [
+    35,
+    5.637,
+    34.806
+   ]
+  ]
+ },
+ "ref-pearl-necklace": {
+  "glb": "/models/reference/ref-pearl-necklace.glb",
+  "bytes": 98192,
+  "sourceBytes": 1644472,
+  "nodes": {
+   "pearls": {
+    "trianglesBefore": 19378,
+    "triangles": 19378,
+    "boundsMm": [
+     [
+      -80,
+      -12.58,
+      -79.968
+     ],
+     [
+      80,
+      12.58,
+      79.968
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -80,
+    -12.58,
+    -79.968
+   ],
+   [
+    80,
+    12.58,
+    79.968
+   ]
+  ]
+ },
+ "ref-ring-shapes-set": {
+  "glb": "/models/reference/ref-ring-shapes-set.glb",
+  "bytes": 54692,
+  "sourceBytes": 618432,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 6552,
+    "triangles": 6552,
+    "boundsMm": [
+     [
+      -11.5,
+      -1.882,
+      -0.778
+     ],
+     [
+      11.5,
+      1.882,
+      0.778
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 1536,
+    "triangles": 1536,
+    "boundsMm": [
+     [
+      -5.432,
+      -1.882,
+      -0.592
+     ],
+     [
+      6.546,
+      1.872,
+      0.592
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -11.5,
+    -1.882,
+    -0.778
+   ],
+   [
+    11.5,
+    1.882,
+    0.778
+   ]
+  ]
+ },
+ "ref-pendant-shapes-set": {
+  "glb": "/models/reference/ref-pendant-shapes-set.glb",
+  "bytes": 169016,
+  "sourceBytes": 2206212,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 29444,
+    "triangles": 29444,
+    "boundsMm": [
+     [
+      -17.5,
+      -15.907,
+      -5.25
+     ],
+     [
+      17.5,
+      15.907,
+      5.25
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 7560,
+    "triangles": 7560,
+    "boundsMm": [
+     [
+      3.291,
+      -13.855,
+      1.412
+     ],
+     [
+      5.609,
+      15.803,
+      2.065
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -17.5,
+    -15.907,
+    -5.25
+   ],
+   [
+    17.5,
+    15.907,
+    5.25
+   ]
+  ]
+ },
+ "ref-ear-clips-and-cuffs": {
+  "glb": "/models/reference/ref-ear-clips-and-cuffs.glb",
+  "bytes": 86072,
+  "sourceBytes": 2410136,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 19984,
+    "triangles": 19984,
+    "boundsMm": [
+     [
+      -15,
+      -2.744,
+      -1.906
+     ],
+     [
+      15,
+      2.744,
+      1.906
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 88,
+    "triangles": 88,
+    "boundsMm": [
+     [
+      -3.837,
+      -1.836,
+      0.235
+     ],
+     [
+      -1.135,
+      -1.206,
+      0.315
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -15,
+    -2.744,
+    -1.906
+   ],
+   [
+    15,
+    2.744,
+    1.906
+   ]
+  ]
+ },
+ "ref-choker-shapes-set": {
+  "glb": "/models/reference/ref-choker-shapes-set.glb",
+  "bytes": 161040,
+  "sourceBytes": 3948520,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 39556,
+    "triangles": 39556,
+    "boundsMm": [
+     [
+      -80,
+      -24.889,
+      -17.778
+     ],
+     [
+      80,
+      24.889,
+      17.778
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -80,
+    -24.889,
+    -17.778
+   ],
+   [
+    80,
+    24.889,
+    17.778
+   ]
+  ]
+ },
+ "ref-bracelet-shapes-set": {
+  "glb": "/models/reference/ref-bracelet-shapes-set.glb",
+  "bytes": 96704,
+  "sourceBytes": 2043620,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 22632,
+    "triangles": 22632,
+    "boundsMm": [
+     [
+      -35,
+      -3.405,
+      -9.459
+     ],
+     [
+      35,
+      3.405,
+      9.459
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -3.405,
+    -9.459
+   ],
+   [
+    35,
+    3.405,
+    9.459
+   ]
+  ]
+ },
+ "ref-armlets": {
+  "glb": "/models/reference/ref-armlets.glb",
+  "bytes": 86664,
+  "sourceBytes": 5058420,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 20252,
+    "triangles": 20252,
+    "boundsMm": [
+     [
+      -35,
+      -3.751,
+      -8.009
+     ],
+     [
+      35,
+      3.751,
+      8.009
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 68,
+    "triangles": 68,
+    "boundsMm": [
+     [
+      -10.591,
+      -1.649,
+      4.876
+     ],
+     [
+      -8.651,
+      1.261,
+      5.571
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -3.751,
+    -8.009
+   ],
+   [
+    35,
+    3.751,
+    8.009
+   ]
+  ]
+ },
+ "ref-anklets": {
+  "glb": "/models/reference/ref-anklets.glb",
+  "bytes": 249184,
+  "sourceBytes": 5047476,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 64462,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -35,
+      -0.768,
+      -9.726
+     ],
+     [
+      35,
+      0.768,
+      9.726
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -0.768,
+    -9.726
+   ],
+   [
+    35,
+    0.768,
+    9.726
+   ]
+  ]
+ },
+ "ref-shikilia-milele-ring": {
+  "glb": "/models/reference/ref-shikilia-milele-ring.glb",
+  "bytes": 258532,
+  "sourceBytes": 7811734,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 156233,
+    "triangles": 59994,
+    "boundsMm": [
+     [
+      -3.481,
+      -9.472,
+      -11.5
+     ],
+     [
+      3.481,
+      9.472,
+      11.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -3.481,
+    -9.472,
+    -11.5
+   ],
+   [
+    3.481,
+    9.472,
+    11.5
+   ]
+  ]
+ },
+ "ref-roman-dolphin-brooch": {
+  "glb": "/models/reference/ref-roman-dolphin-brooch.glb",
+  "bytes": 251276,
+  "sourceBytes": 2153188,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 60000,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -20.959,
+      -18.031,
+      -22.5
+     ],
+     [
+      20.959,
+      18.031,
+      22.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -20.959,
+    -18.031,
+    -22.5
+   ],
+   [
+    20.959,
+    18.031,
+    22.5
+   ]
+  ]
+ },
+ "ref-roman-fibula-from-castile": {
+  "glb": "/models/reference/ref-roman-fibula-from-castile.glb",
+  "bytes": 251568,
+  "sourceBytes": 1266848,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 149970,
+    "triangles": 59791,
+    "boundsMm": [
+     [
+      -22.5,
+      -15.445,
+      -7.561
+     ],
+     [
+      22.5,
+      15.445,
+      7.561
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -15.445,
+    -7.561
+   ],
+   [
+    22.5,
+    15.445,
+    7.561
+   ]
+  ]
+ },
+ "ref-rhynie-brooch": {
+  "glb": "/models/reference/ref-rhynie-brooch.glb",
+  "bytes": 19504,
+  "sourceBytes": 196352,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 4280,
+    "triangles": 4280,
+    "boundsMm": [
+     [
+      -13.767,
+      -22.5,
+      -3.842
+     ],
+     [
+      13.767,
+      22.5,
+      3.842
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -13.767,
+    -22.5,
+    -3.842
+   ],
+   [
+    13.767,
+    22.5,
+    3.842
+   ]
+  ]
+ },
+ "ref-roman-trumpet-brooch": {
+  "glb": "/models/reference/ref-roman-trumpet-brooch.glb",
+  "bytes": 245548,
+  "sourceBytes": 3145768,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 91992,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -21.317,
+      -5.489,
+      -22.5
+     ],
+     [
+      21.328,
+      5.489,
+      22.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -21.317,
+    -5.489,
+    -22.5
+   ],
+   [
+    21.328,
+    5.489,
+    22.5
+   ]
+  ]
+ },
+ "ref-roman-trumpet-brooch-2": {
+  "glb": "/models/reference/ref-roman-trumpet-brooch-2.glb",
+  "bytes": 238248,
+  "sourceBytes": 2860736,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 86536,
+    "triangles": 59998,
+    "boundsMm": [
+     [
+      -22.5,
+      -6.492,
+      -13.068
+     ],
+     [
+      22.5,
+      6.492,
+      13.068
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -6.492,
+    -13.068
+   ],
+   [
+    22.5,
+    6.492,
+    13.068
+   ]
+  ]
+ },
+ "ref-roman-trumpet-brooch-3": {
+  "glb": "/models/reference/ref-roman-trumpet-brooch-3.glb",
+  "bytes": 242508,
+  "sourceBytes": 2612272,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 77952,
+    "triangles": 59998,
+    "boundsMm": [
+     [
+      -22.5,
+      -6.233,
+      -19.828
+     ],
+     [
+      22.5,
+      6.233,
+      19.825
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -6.233,
+    -19.828
+   ],
+   [
+    22.5,
+    6.233,
+    19.825
+   ]
+  ]
+ },
+ "ref-roman-polden-hill-brooch": {
+  "glb": "/models/reference/ref-roman-polden-hill-brooch.glb",
+  "bytes": 244324,
+  "sourceBytes": 3703112,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 110052,
+    "triangles": 59990,
+    "boundsMm": [
+     [
+      -18.751,
+      -7.983,
+      -22.5
+     ],
+     [
+      18.751,
+      7.983,
+      22.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -18.751,
+    -7.983,
+    -22.5
+   ],
+   [
+    18.751,
+    7.983,
+    22.5
+   ]
+  ]
+ },
+ "ref-roman-polden-hill-brooch-2": {
+  "glb": "/models/reference/ref-roman-polden-hill-brooch-2.glb",
+  "bytes": 240320,
+  "sourceBytes": 2254204,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 71644,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -19.754,
+      -8.744,
+      -22.5
+     ],
+     [
+      19.754,
+      8.744,
+      22.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -19.754,
+    -8.744,
+    -22.5
+   ],
+   [
+    19.754,
+    8.744,
+    22.5
+   ]
+  ]
+ },
+ "ref-roman-trumpet-brooch-4": {
+  "glb": "/models/reference/ref-roman-trumpet-brooch-4.glb",
+  "bytes": 133836,
+  "sourceBytes": 1111632,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 32280,
+    "triangles": 32280,
+    "boundsMm": [
+     [
+      -22.5,
+      -7.296,
+      -14.231
+     ],
+     [
+      22.5,
+      7.296,
+      14.231
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -7.296,
+    -14.231
+   ],
+   [
+    22.5,
+    7.296,
+    14.231
+   ]
+  ]
+ },
+ "ref-roman-headstud-brooch": {
+  "glb": "/models/reference/ref-roman-headstud-brooch.glb",
+  "bytes": 246932,
+  "sourceBytes": 3521348,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 101256,
+    "triangles": 59998,
+    "boundsMm": [
+     [
+      -7.851,
+      -17.84,
+      -22.5
+     ],
+     [
+      7.851,
+      17.84,
+      22.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -7.851,
+    -17.84,
+    -22.5
+   ],
+   [
+    7.851,
+    17.84,
+    22.5
+   ]
+  ]
+ },
+ "ref-aland-brooch": {
+  "glb": "/models/reference/ref-aland-brooch.glb",
+  "bytes": 43720,
+  "sourceBytes": 608036,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 9600,
+    "triangles": 9600,
+    "boundsMm": [
+     [
+      -2.746,
+      -22.5,
+      -8.182
+     ],
+     [
+      2.746,
+      22.5,
+      8.182
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -2.746,
+    -22.5,
+    -8.182
+   ],
+   [
+    2.746,
+    22.5,
+    8.182
+   ]
+  ]
+ },
+ "ref-roman-polden-hill-brooch-3": {
+  "glb": "/models/reference/ref-roman-polden-hill-brooch-3.glb",
+  "bytes": 241180,
+  "sourceBytes": 2619300,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 69852,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -22.5,
+      -7.021,
+      -10.788
+     ],
+     [
+      22.5,
+      7.021,
+      10.788
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -7.021,
+    -10.788
+   ],
+   [
+    22.5,
+    7.021,
+    10.788
+   ]
+  ]
+ },
+ "ref-cruciform-brooch-reconstruction": {
+  "glb": "/models/reference/ref-cruciform-brooch-reconstruction.glb",
+  "bytes": 231052,
+  "sourceBytes": 7170848,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 62856,
+    "triangles": 62856,
+    "boundsMm": [
+     [
+      -8.795,
+      -4.457,
+      -22.5
+     ],
+     [
+      8.795,
+      4.457,
+      22.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -8.795,
+    -4.457,
+    -22.5
+   ],
+   [
+    8.795,
+    4.457,
+    22.5
+   ]
+  ]
+ },
+ "ref-roman-polden-hill-brooch-4": {
+  "glb": "/models/reference/ref-roman-polden-hill-brooch-4.glb",
+  "bytes": 242040,
+  "sourceBytes": 4158440,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 87576,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -20.629,
+      -7.238,
+      -22.5
+     ],
+     [
+      20.629,
+      7.238,
+      22.493
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -20.629,
+    -7.238,
+    -22.5
+   ],
+   [
+    20.629,
+    7.238,
+    22.493
+   ]
+  ]
+ },
+ "ref-roman-trumpet-brooch-5": {
+  "glb": "/models/reference/ref-roman-trumpet-brooch-5.glb",
+  "bytes": 240348,
+  "sourceBytes": 2223784,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 65892,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -15.517,
+      -7.643,
+      -22.5
+     ],
+     [
+      15.517,
+      7.643,
+      22.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -15.517,
+    -7.643,
+    -22.5
+   ],
+   [
+    15.517,
+    7.643,
+    22.5
+   ]
+  ]
+ },
+ "ref-roman-polden-hill-brooch-5": {
+  "glb": "/models/reference/ref-roman-polden-hill-brooch-5.glb",
+  "bytes": 243892,
+  "sourceBytes": 4129468,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 115084,
+    "triangles": 59996,
+    "boundsMm": [
+     [
+      -14.498,
+      -8.548,
+      -22.5
+     ],
+     [
+      14.5,
+      8.548,
+      22.497
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -14.498,
+    -8.548,
+    -22.5
+   ],
+   [
+    14.5,
+    8.548,
+    22.497
+   ]
+  ]
+ },
+ "ref-roman-polden-hill-brooch-6": {
+  "glb": "/models/reference/ref-roman-polden-hill-brooch-6.glb",
+  "bytes": 251172,
+  "sourceBytes": 2044552,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 62456,
+    "triangles": 62456,
+    "boundsMm": [
+     [
+      -17.555,
+      -7.056,
+      -22.5
+     ],
+     [
+      17.555,
+      7.056,
+      22.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -17.555,
+    -7.056,
+    -22.5
+   ],
+   [
+    17.555,
+    7.056,
+    22.5
+   ]
+  ]
+ },
+ "ref-ancient-fibula": {
+  "glb": "/models/reference/ref-ancient-fibula.glb",
+  "bytes": 113100,
+  "sourceBytes": 5443896,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 26212,
+    "triangles": 26212,
+    "boundsMm": [
+     [
+      -22.5,
+      -7.11,
+      -22.01
+     ],
+     [
+      22.5,
+      7.11,
+      22.01
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -7.11,
+    -22.01
+   ],
+   [
+    22.5,
+    7.11,
+    22.01
+   ]
+  ]
+ },
+ "ref-bird-brooch": {
+  "glb": "/models/reference/ref-bird-brooch.glb",
+  "bytes": 253340,
+  "sourceBytes": 6912028,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 150000,
+    "triangles": 59998,
+    "boundsMm": [
+     [
+      -9.381,
+      -11.251,
+      -22.5
+     ],
+     [
+      9.381,
+      11.251,
+      22.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.381,
+    -11.251,
+    -22.5
+   ],
+   [
+    9.381,
+    11.251,
+    22.5
+   ]
+  ]
+ },
+ "ref-spectacle-brooch": {
+  "glb": "/models/reference/ref-spectacle-brooch.glb",
+  "bytes": 252460,
+  "sourceBytes": 15261400,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 400000,
+    "triangles": 59872,
+    "boundsMm": [
+     [
+      -22.5,
+      -6.139,
+      -4.47
+     ],
+     [
+      22.499,
+      6.132,
+      4.47
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -6.139,
+    -4.47
+   ],
+   [
+    22.499,
+    6.132,
+    4.47
+   ]
+  ]
+ },
+ "ref-roman-polden-hill-brooch-7": {
+  "glb": "/models/reference/ref-roman-polden-hill-brooch-7.glb",
+  "bytes": 203836,
+  "sourceBytes": 1663048,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 50700,
+    "triangles": 50700,
+    "boundsMm": [
+     [
+      -22.5,
+      -11.96,
+      -20.581
+     ],
+     [
+      22.5,
+      11.96,
+      20.581
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -11.96,
+    -20.581
+   ],
+   [
+    22.5,
+    11.96,
+    20.581
+   ]
+  ]
+ },
+ "ref-anglo-saxon-brooch": {
+  "glb": "/models/reference/ref-anglo-saxon-brooch.glb",
+  "bytes": 249772,
+  "sourceBytes": 11612252,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 369572,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -22.5,
+      -8.227,
+      -6.579
+     ],
+     [
+      22.5,
+      8.226,
+      6.581
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -8.227,
+    -6.579
+   ],
+   [
+    22.5,
+    8.226,
+    6.581
+   ]
+  ]
+ },
+ "ref-roman-polden-hill-brooch-8": {
+  "glb": "/models/reference/ref-roman-polden-hill-brooch-8.glb",
+  "bytes": 241324,
+  "sourceBytes": 3254216,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 93280,
+    "triangles": 59996,
+    "boundsMm": [
+     [
+      -22.5,
+      -7.532,
+      -10.044
+     ],
+     [
+      22.5,
+      7.532,
+      10.044
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -7.532,
+    -10.044
+   ],
+   [
+    22.5,
+    7.532,
+    10.044
+   ]
+  ]
+ },
+ "ref-roman-polden-hill-brooch-9": {
+  "glb": "/models/reference/ref-roman-polden-hill-brooch-9.glb",
+  "bytes": 182516,
+  "sourceBytes": 1450020,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 45168,
+    "triangles": 45168,
+    "boundsMm": [
+     [
+      -22.5,
+      -9.911,
+      -19.992
+     ],
+     [
+      22.5,
+      9.911,
+      19.992
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -9.911,
+    -19.992
+   ],
+   [
+    22.5,
+    9.911,
+    19.992
+   ]
+  ]
+ },
+ "ref-roman-polden-hill-brooch-10": {
+  "glb": "/models/reference/ref-roman-polden-hill-brooch-10.glb",
+  "bytes": 236584,
+  "sourceBytes": 2782280,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 74992,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -9.343,
+      -6.282,
+      -22.5
+     ],
+     [
+      9.343,
+      6.282,
+      22.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.343,
+    -6.282,
+    -22.5
+   ],
+   [
+    9.343,
+    6.282,
+    22.5
+   ]
+  ]
+ },
+ "ref-bronze-fibula": {
+  "glb": "/models/reference/ref-bronze-fibula.glb",
+  "bytes": 12472,
+  "sourceBytes": 625656,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 2274,
+    "triangles": 2274,
+    "boundsMm": [
+     [
+      -22.5,
+      -10.647,
+      -17.988
+     ],
+     [
+      22.5,
+      10.647,
+      17.988
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -10.647,
+    -17.988
+   ],
+   [
+    22.5,
+    10.647,
+    17.988
+   ]
+  ]
+ },
+ "ref-patriotic-brooch": {
+  "glb": "/models/reference/ref-patriotic-brooch.glb",
+  "bytes": 121972,
+  "sourceBytes": 383872,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 27426,
+    "triangles": 27426,
+    "boundsMm": [
+     [
+      -22.5,
+      -4.96,
+      -13.464
+     ],
+     [
+      22.5,
+      4.96,
+      13.464
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -4.96,
+    -13.464
+   ],
+   [
+    22.5,
+    4.96,
+    13.464
+   ]
+  ]
+ },
+ "ref-anglo-saxon-brooch-2": {
+  "glb": "/models/reference/ref-anglo-saxon-brooch-2.glb",
+  "bytes": 248712,
+  "sourceBytes": 13088732,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 390288,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -22.499,
+      -8.753,
+      -6.339
+     ],
+     [
+      22.5,
+      8.753,
+      6.339
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.499,
+    -8.753,
+    -6.339
+   ],
+   [
+    22.5,
+    8.753,
+    6.339
+   ]
+  ]
+ },
+ "ref-ruby-and-emerald-brooch": {
+  "glb": "/models/reference/ref-ruby-and-emerald-brooch.glb",
+  "bytes": 181868,
+  "sourceBytes": 4631232,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 31568,
+    "triangles": 31568,
+    "boundsMm": [
+     [
+      -22.5,
+      -22.406,
+      -3.5
+     ],
+     [
+      22.5,
+      22.406,
+      2.964
+     ]
+    ]
+   },
+   "gems_ruby": {
+    "trianglesBefore": 558,
+    "triangles": 558,
+    "boundsMm": [
+     [
+      -9.153,
+      -8.999,
+      0.838
+     ],
+     [
+      8.928,
+      8.943,
+      3.5
+     ]
+    ]
+   },
+   "gems_emerald": {
+    "trianglesBefore": 2012,
+    "triangles": 2012,
+    "boundsMm": [
+     [
+      -16.29,
+      -16.157,
+      -1.788
+     ],
+     [
+      16.26,
+      16.392,
+      1.954
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -22.406,
+    -3.5
+   ],
+   [
+    22.5,
+    22.406,
+    3.5
+   ]
+  ]
+ },
+ "ref-antique-ring": {
+  "glb": "/models/reference/ref-antique-ring.glb",
+  "bytes": 126584,
+  "sourceBytes": 481444,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 29252,
+    "triangles": 29252,
+    "boundsMm": [
+     [
+      -5.268,
+      -11.5,
+      -10.307
+     ],
+     [
+      5.268,
+      11.5,
+      10.307
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -5.268,
+    -11.5,
+    -10.307
+   ],
+   [
+    5.268,
+    11.5,
+    10.307
+   ]
+  ]
+ },
+ "ref-ornamental-ring": {
+  "glb": "/models/reference/ref-ornamental-ring.glb",
+  "bytes": 265996,
+  "sourceBytes": 13895788,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 308816,
+    "triangles": 59998,
+    "boundsMm": [
+     [
+      -2.518,
+      -11.5,
+      -9.918
+     ],
+     [
+      2.518,
+      11.5,
+      9.918
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -2.518,
+    -11.5,
+    -9.918
+   ],
+   [
+    2.518,
+    11.5,
+    9.918
+   ]
+  ]
+ },
+ "ref-bone-ring": {
+  "glb": "/models/reference/ref-bone-ring.glb",
+  "bytes": 262228,
+  "sourceBytes": 11879396,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 60000,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -11.397,
+      -4.637,
+      -11.5
+     ],
+     [
+      11.397,
+      4.637,
+      11.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -11.397,
+    -4.637,
+    -11.5
+   ],
+   [
+    11.397,
+    4.637,
+    11.5
+   ]
+  ]
+ },
+ "ref-four-lips-ring": {
+  "glb": "/models/reference/ref-four-lips-ring.glb",
+  "bytes": 247056,
+  "sourceBytes": 1842944,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 56254,
+    "triangles": 56254,
+    "boundsMm": [
+     [
+      -5.618,
+      -9.49,
+      -11.5
+     ],
+     [
+      5.618,
+      9.49,
+      11.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -5.618,
+    -9.49,
+    -11.5
+   ],
+   [
+    5.618,
+    9.49,
+    11.5
+   ]
+  ]
+ },
+ "ref-diamond-wedding-ring": {
+  "glb": "/models/reference/ref-diamond-wedding-ring.glb",
+  "bytes": 124928,
+  "sourceBytes": 943680,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 31488,
+    "triangles": 31488,
+    "boundsMm": [
+     [
+      -9.393,
+      -11.5,
+      -3.125
+     ],
+     [
+      9.393,
+      10.356,
+      3.125
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 110,
+    "triangles": 110,
+    "boundsMm": [
+     [
+      -3.053,
+      6.839,
+      -3.053
+     ],
+     [
+      3.053,
+      11.5,
+      3.053
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.393,
+    -11.5,
+    -3.125
+   ],
+   [
+    9.393,
+    11.5,
+    3.125
+   ]
+  ]
+ },
+ "ref-mossi-ring": {
+  "glb": "/models/reference/ref-mossi-ring.glb",
+  "bytes": 117184,
+  "sourceBytes": 4129384,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 26576,
+    "triangles": 26576,
+    "boundsMm": [
+     [
+      -5.502,
+      -11.5,
+      -11.351
+     ],
+     [
+      5.502,
+      11.5,
+      11.351
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -5.502,
+    -11.5,
+    -11.351
+   ],
+   [
+    5.502,
+    11.5,
+    11.351
+   ]
+  ]
+ },
+ "ref-four-bead-earring": {
+  "glb": "/models/reference/ref-four-bead-earring.glb",
+  "bytes": 121448,
+  "sourceBytes": 608852,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 27218,
+    "triangles": 27218,
+    "boundsMm": [
+     [
+      -9.232,
+      -15,
+      -2.747
+     ],
+     [
+      9.232,
+      15,
+      2.747
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.232,
+    -15,
+    -2.747
+   ],
+   [
+    9.232,
+    15,
+    2.747
+   ]
+  ]
+ },
+ "ref-anglo-saxon-cruciform-brooch": {
+  "glb": "/models/reference/ref-anglo-saxon-cruciform-brooch.glb",
+  "bytes": 252392,
+  "sourceBytes": 14849192,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 461988,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -22.5,
+      -17.313,
+      -6.571
+     ],
+     [
+      22.499,
+      17.313,
+      6.571
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -22.5,
+    -17.313,
+    -6.571
+   ],
+   [
+    22.499,
+    17.313,
+    6.571
+   ]
+  ]
+ },
+ "ref-antique-bracelet": {
+  "glb": "/models/reference/ref-antique-bracelet.glb",
+  "bytes": 23092,
+  "sourceBytes": 173876,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 4776,
+    "triangles": 4776,
+    "boundsMm": [
+     [
+      -35,
+      -28.379,
+      -4.499
+     ],
+     [
+      35,
+      28.379,
+      4.499
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -28.379,
+    -4.499
+   ],
+   [
+    35,
+    28.379,
+    4.499
+   ]
+  ]
+ },
+ "ref-glass-bracelet": {
+  "glb": "/models/reference/ref-glass-bracelet.glb",
+  "bytes": 285700,
+  "sourceBytes": 1022252,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 163022,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -21.046,
+      -35,
+      -14.264
+     ],
+     [
+      21.052,
+      34.994,
+      14.264
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -21.046,
+    -35,
+    -14.264
+   ],
+   [
+    21.052,
+    34.994,
+    14.264
+   ]
+  ]
+ },
+ "ref-bronze-bracelet": {
+  "glb": "/models/reference/ref-bronze-bracelet.glb",
+  "bytes": 235892,
+  "sourceBytes": 3037052,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 91568,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -35,
+      -11.797,
+      -32.793
+     ],
+     [
+      35,
+      11.797,
+      32.793
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -11.797,
+    -32.793
+   ],
+   [
+    35,
+    11.797,
+    32.793
+   ]
+  ]
+ },
+ "ref-bracelet-no-2": {
+  "glb": "/models/reference/ref-bracelet-no-2.glb",
+  "bytes": 63088,
+  "sourceBytes": 473856,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 14590,
+    "triangles": 14590,
+    "boundsMm": [
+     [
+      -35,
+      -9.069,
+      -33.863
+     ],
+     [
+      35,
+      9.069,
+      33.863
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -9.069,
+    -33.863
+   ],
+   [
+    35,
+    9.069,
+    33.863
+   ]
+  ]
+ },
+ "ref-carved-bracelet": {
+  "glb": "/models/reference/ref-carved-bracelet.glb",
+  "bytes": 211096,
+  "sourceBytes": 2967624,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 51572,
+    "triangles": 51572,
+    "boundsMm": [
+     [
+      -35,
+      -17.236,
+      -32.353
+     ],
+     [
+      35,
+      17.236,
+      32.353
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -17.236,
+    -32.353
+   ],
+   [
+    35,
+    17.236,
+    32.353
+   ]
+  ]
+ },
+ "ref-twisted-bracelet": {
+  "glb": "/models/reference/ref-twisted-bracelet.glb",
+  "bytes": 248964,
+  "sourceBytes": 2782404,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 80136,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -27.972,
+      -33.423,
+      -35
+     ],
+     [
+      27.971,
+      33.423,
+      35
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -27.972,
+    -33.423,
+    -35
+   ],
+   [
+    27.971,
+    33.423,
+    35
+   ]
+  ]
+ },
+ "ref-bracelet-no-1": {
+  "glb": "/models/reference/ref-bracelet-no-1.glb",
+  "bytes": 45912,
+  "sourceBytes": 835960,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 9999,
+    "triangles": 9999,
+    "boundsMm": [
+     [
+      -35,
+      -7.941,
+      -33.088
+     ],
+     [
+      35,
+      7.941,
+      33.088
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -7.941,
+    -33.088
+   ],
+   [
+    35,
+    7.941,
+    33.088
+   ]
+  ]
+ },
+ "ref-swirl-bracelet": {
+  "glb": "/models/reference/ref-swirl-bracelet.glb",
+  "bytes": 256596,
+  "sourceBytes": 4181068,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 113770,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -34.997,
+      -14.926,
+      -33.731
+     ],
+     [
+      34.993,
+      14.915,
+      33.728
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -34.997,
+    -14.926,
+    -33.731
+   ],
+   [
+    34.993,
+    14.915,
+    33.728
+   ]
+  ]
+ },
+ "ref-oval-bracelet": {
+  "glb": "/models/reference/ref-oval-bracelet.glb",
+  "bytes": 246640,
+  "sourceBytes": 2468940,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 75874,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -35,
+      -7.131,
+      -31.623
+     ],
+     [
+      35,
+      7.129,
+      31.623
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -7.131,
+    -31.623
+   ],
+   [
+    35,
+    7.129,
+    31.623
+   ]
+  ]
+ },
+ "ref-roman-numeral-bracelet": {
+  "glb": "/models/reference/ref-roman-numeral-bracelet.glb",
+  "bytes": 188336,
+  "sourceBytes": 1479860,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 43726,
+    "triangles": 43726,
+    "boundsMm": [
+     [
+      -34.998,
+      -9.595,
+      -35
+     ],
+     [
+      34.998,
+      9.595,
+      35
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -34.998,
+    -9.595,
+    -35
+   ],
+   [
+    34.998,
+    9.595,
+    35
+   ]
+  ]
+ },
+ "ref-rannerengas-arm-ring": {
+  "glb": "/models/reference/ref-rannerengas-arm-ring.glb",
+  "bytes": 249352,
+  "sourceBytes": 13407336,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 401688,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -35,
+      -3.211,
+      -28.486
+     ],
+     [
+      34.996,
+      3.209,
+      28.489
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -35,
+    -3.211,
+    -28.486
+   ],
+   [
+    34.996,
+    3.209,
+    28.489
+   ]
+  ]
+ },
+ "ref-engraved-bracelet": {
+  "glb": "/models/reference/ref-engraved-bracelet.glb",
+  "bytes": 249872,
+  "sourceBytes": 3626476,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 83584,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -34.171,
+      -13.179,
+      -35
+     ],
+     [
+      34.171,
+      13.179,
+      35
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -34.171,
+    -13.179,
+    -35
+   ],
+   [
+    34.171,
+    13.179,
+    35
+   ]
+  ]
+ },
+ "ref-contemporary-necklace-no-4": {
+  "glb": "/models/reference/ref-contemporary-necklace-no-4.glb",
+  "bytes": 4692,
+  "sourceBytes": 37720,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 468,
+    "triangles": 468,
+    "boundsMm": [
+     [
+      -69.254,
+      -39.465,
+      -80
+     ],
+     [
+      69.254,
+      39.465,
+      80
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -69.254,
+    -39.465,
+    -80
+   ],
+   [
+    69.254,
+    39.465,
+    80
+   ]
+  ]
+ },
+ "ref-contemporary-necklace-no-1": {
+  "glb": "/models/reference/ref-contemporary-necklace-no-1.glb",
+  "bytes": 10688,
+  "sourceBytes": 89440,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 1824,
+    "triangles": 1824,
+    "boundsMm": [
+     [
+      -80,
+      -79.375,
+      -79.814
+     ],
+     [
+      80,
+      79.375,
+      79.814
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -80,
+    -79.375,
+    -79.814
+   ],
+   [
+    80,
+    79.375,
+    79.814
+   ]
+  ]
+ },
+ "ref-contemporary-necklace-no-5": {
+  "glb": "/models/reference/ref-contemporary-necklace-no-5.glb",
+  "bytes": 4840,
+  "sourceBytes": 41640,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 520,
+    "triangles": 520,
+    "boundsMm": [
+     [
+      -80,
+      -54.631,
+      -78.51
+     ],
+     [
+      80,
+      54.631,
+      78.51
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -80,
+    -54.631,
+    -78.51
+   ],
+   [
+    80,
+    54.631,
+    78.51
+   ]
+  ]
+ },
+ "ref-contemporary-necklace-no-2": {
+  "glb": "/models/reference/ref-contemporary-necklace-no-2.glb",
+  "bytes": 14652,
+  "sourceBytes": 106300,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 2800,
+    "triangles": 2800,
+    "boundsMm": [
+     [
+      -78.937,
+      -52.593,
+      -80
+     ],
+     [
+      78.937,
+      52.593,
+      80
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -78.937,
+    -52.593,
+    -80
+   ],
+   [
+    78.937,
+    52.593,
+    80
+   ]
+  ]
+ },
+ "ref-millennium-ring": {
+  "glb": "/models/reference/ref-millennium-ring.glb",
+  "bytes": 239012,
+  "sourceBytes": 13812696,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 555750,
+    "triangles": 59994,
+    "boundsMm": [
+     [
+      -11.5,
+      -1.304,
+      -9.561
+     ],
+     [
+      11.5,
+      1.306,
+      9.562
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -11.5,
+    -1.304,
+    -9.561
+   ],
+   [
+    11.5,
+    1.306,
+    9.562
+   ]
+  ]
+ },
+ "ref-collar-necklace": {
+  "glb": "/models/reference/ref-collar-necklace.glb",
+  "bytes": 5596,
+  "sourceBytes": 1090996,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 788,
+    "triangles": 788,
+    "boundsMm": [
+     [
+      -66.105,
+      -80,
+      -17.327
+     ],
+     [
+      66.105,
+      80,
+      17.327
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -66.105,
+    -80,
+    -17.327
+   ],
+   [
+    66.105,
+    80,
+    17.327
+   ]
+  ]
+ },
+ "ref-scarab-necklace": {
+  "glb": "/models/reference/ref-scarab-necklace.glb",
+  "bytes": 250404,
+  "sourceBytes": 11835488,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 347733,
+    "triangles": 59984,
+    "boundsMm": [
+     [
+      -76.583,
+      -80,
+      -17.525
+     ],
+     [
+      76.571,
+      79.999,
+      17.519
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -76.583,
+    -80,
+    -17.525
+   ],
+   [
+    76.571,
+    79.999,
+    17.519
+   ]
+  ]
+ },
+ "ref-contemporary-necklace-no-6": {
+  "glb": "/models/reference/ref-contemporary-necklace-no-6.glb",
+  "bytes": 7716,
+  "sourceBytes": 78192,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 988,
+    "triangles": 988,
+    "boundsMm": [
+     [
+      -80,
+      -54.286,
+      -79.06
+     ],
+     [
+      80,
+      54.286,
+      79.06
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -80,
+    -54.286,
+    -79.06
+   ],
+   [
+    80,
+    54.286,
+    79.06
+   ]
+  ]
+ },
+ "ref-beadwork-medallion": {
+  "glb": "/models/reference/ref-beadwork-medallion.glb",
+  "bytes": 106676,
+  "sourceBytes": 361404,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 25270,
+    "triangles": 25270,
+    "boundsMm": [
+     [
+      -17.118,
+      -10.362,
+      -17.5
+     ],
+     [
+      17.118,
+      10.362,
+      17.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -17.118,
+    -10.362,
+    -17.5
+   ],
+   [
+    17.118,
+    10.362,
+    17.5
+   ]
+  ]
+ },
+ "ref-contemporary-necklace-no-3": {
+  "glb": "/models/reference/ref-contemporary-necklace-no-3.glb",
+  "bytes": 28908,
+  "sourceBytes": 651160,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 6000,
+    "triangles": 6000,
+    "boundsMm": [
+     [
+      -78.937,
+      -52.593,
+      -80
+     ],
+     [
+      78.937,
+      52.593,
+      80
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -78.937,
+    -52.593,
+    -80
+   ],
+   [
+    78.937,
+    52.593,
+    80
+   ]
+  ]
+ },
+ "ref-bronze-age-necklace": {
+  "glb": "/models/reference/ref-bronze-age-necklace.glb",
+  "bytes": 258176,
+  "sourceBytes": 10004588,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 235103,
+    "triangles": 59995,
+    "boundsMm": [
+     [
+      -80,
+      -43.302,
+      -70.017
+     ],
+     [
+      80,
+      43.307,
+      70.029
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -80,
+    -43.302,
+    -70.017
+   ],
+   [
+    80,
+    43.307,
+    70.029
+   ]
+  ]
+ },
+ "ref-effigy-pendant": {
+  "glb": "/models/reference/ref-effigy-pendant.glb",
+  "bytes": 253212,
+  "sourceBytes": 7653936,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 226203,
+    "triangles": 59999,
+    "boundsMm": [
+     [
+      -12.443,
+      -17.497,
+      -6.096
+     ],
+     [
+      12.445,
+      17.497,
+      6.098
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -12.443,
+    -17.497,
+    -6.096
+   ],
+   [
+    12.445,
+    17.497,
+    6.098
+   ]
+  ]
+ },
+ "ref-taurus-pendant": {
+  "glb": "/models/reference/ref-taurus-pendant.glb",
+  "bytes": 59012,
+  "sourceBytes": 336516,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 13824,
+    "triangles": 13824,
+    "boundsMm": [
+     [
+      -17.5,
+      -2.119,
+      -13.943
+     ],
+     [
+      17.5,
+      2.119,
+      13.943
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -17.5,
+    -2.119,
+    -13.943
+   ],
+   [
+    17.5,
+    2.119,
+    13.943
+   ]
+  ]
+ },
+ "ref-ancient-pendant": {
+  "glb": "/models/reference/ref-ancient-pendant.glb",
+  "bytes": 245136,
+  "sourceBytes": 13480232,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 289428,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -11.85,
+      -2.614,
+      -17.498
+     ],
+     [
+      11.85,
+      2.615,
+      17.499
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -11.85,
+    -2.614,
+    -17.498
+   ],
+   [
+    11.85,
+    2.615,
+    17.499
+   ]
+  ]
+ },
+ "ref-figure-pendant": {
+  "glb": "/models/reference/ref-figure-pendant.glb",
+  "bytes": 252380,
+  "sourceBytes": 5067844,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 152264,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -7.846,
+      -7.848,
+      -17.5
+     ],
+     [
+      7.846,
+      7.848,
+      17.496
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -7.846,
+    -7.848,
+    -17.5
+   ],
+   [
+    7.846,
+    7.848,
+    17.496
+   ]
+  ]
+ },
+ "ref-patriotic-ring": {
+  "glb": "/models/reference/ref-patriotic-ring.glb",
+  "bytes": 12264,
+  "sourceBytes": 159508,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 2212,
+    "triangles": 2212,
+    "boundsMm": [
+     [
+      -9.032,
+      -11.5,
+      -3.534
+     ],
+     [
+      9.032,
+      11.5,
+      3.534
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.032,
+    -11.5,
+    -3.534
+   ],
+   [
+    9.032,
+    11.5,
+    3.534
+   ]
+  ]
+ },
+ "ref-kluger-cufflinks": {
+  "glb": "/models/reference/ref-kluger-cufflinks.glb",
+  "bytes": 253744,
+  "sourceBytes": 1751784,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 730508,
+    "triangles": 59993,
+    "boundsMm": [
+     [
+      -10,
+      -2.369,
+      -7.835
+     ],
+     [
+      10,
+      2.368,
+      7.835
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10,
+    -2.369,
+    -7.835
+   ],
+   [
+    10,
+    2.368,
+    7.835
+   ]
+  ]
+ },
+ "ref-archaeological-ring": {
+  "glb": "/models/reference/ref-archaeological-ring.glb",
+  "bytes": 243888,
+  "sourceBytes": 8605716,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 299996,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -10.552,
+      -11.5,
+      -11.42
+     ],
+     [
+      10.552,
+      11.499,
+      11.419
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.552,
+    -11.5,
+    -11.42
+   ],
+   [
+    10.552,
+    11.499,
+    11.419
+   ]
+  ]
+ },
+ "ref-archaeological-ring-2": {
+  "glb": "/models/reference/ref-archaeological-ring-2.glb",
+  "bytes": 243404,
+  "sourceBytes": 14950208,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 499996,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -11.5,
+      -3.786,
+      -10.105
+     ],
+     [
+      11.5,
+      3.785,
+      10.102
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -11.5,
+    -3.786,
+    -10.105
+   ],
+   [
+    11.5,
+    3.785,
+    10.102
+   ]
+  ]
+ },
+ "ref-bague-solitaire-4g-cathedrale-1ct": {
+  "glb": "/models/reference/ref-bague-solitaire-4g-cathedrale-1ct.glb",
+  "bytes": 59248,
+  "sourceBytes": 321932,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 11732,
+    "triangles": 11732,
+    "boundsMm": [
+     [
+      -9.968,
+      -12.405,
+      -3.708
+     ],
+     [
+      9.968,
+      12.255,
+      3.708
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -3.214,
+      8.494,
+      -3.214
+     ],
+     [
+      3.214,
+      12.405,
+      3.214
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.968,
+    -12.405,
+    -3.708
+   ],
+   [
+    9.968,
+    12.405,
+    3.708
+   ]
+  ]
+ },
+ "ref-bague-solitaire-4g-profil-bas-050ct": {
+  "glb": "/models/reference/ref-bague-solitaire-4g-profil-bas-050ct.glb",
+  "bytes": 44448,
+  "sourceBytes": 240140,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 8308,
+    "triangles": 8308,
+    "boundsMm": [
+     [
+      -9.934,
+      -11.625,
+      -2.95
+     ],
+     [
+      9.934,
+      11.511,
+      2.95
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -2.554,
+      8.518,
+      -2.554
+     ],
+     [
+      2.554,
+      11.625,
+      2.554
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.934,
+    -11.625,
+    -2.95
+   ],
+   [
+    9.934,
+    11.625,
+    2.95
+   ]
+  ]
+ },
+ "ref-bague-solitaire-6g-cathedrale-1ct": {
+  "glb": "/models/reference/ref-bague-solitaire-6g-cathedrale-1ct.glb",
+  "bytes": 72428,
+  "sourceBytes": 396284,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 14842,
+    "triangles": 14842,
+    "boundsMm": [
+     [
+      -9.969,
+      -12.405,
+      -3.708
+     ],
+     [
+      9.969,
+      12.255,
+      3.708
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -3.214,
+      8.494,
+      -3.214
+     ],
+     [
+      3.214,
+      12.405,
+      3.214
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.969,
+    -12.405,
+    -3.708
+   ],
+   [
+    9.969,
+    12.405,
+    3.708
+   ]
+  ]
+ },
+ "ref-bague-solitaire-6g-profil-bas-070ct": {
+  "glb": "/models/reference/ref-bague-solitaire-6g-profil-bas-070ct.glb",
+  "bytes": 58340,
+  "sourceBytes": 318912,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 11594,
+    "triangles": 11594,
+    "boundsMm": [
+     [
+      -9.934,
+      -11.81,
+      -3.253
+     ],
+     [
+      9.934,
+      11.607,
+      3.253
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -2.855,
+      8.334,
+      -2.856
+     ],
+     [
+      2.858,
+      11.81,
+      2.856
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.934,
+    -11.81,
+    -3.253
+   ],
+   [
+    9.934,
+    11.81,
+    3.253
+   ]
+  ]
+ },
+ "ref-bague-solitaire-halo-cache-1ct": {
+  "glb": "/models/reference/ref-bague-solitaire-halo-cache-1ct.glb",
+  "bytes": 166980,
+  "sourceBytes": 1065132,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 26808,
+    "triangles": 26808,
+    "boundsMm": [
+     [
+      -9.968,
+      -12.405,
+      -3.74
+     ],
+     [
+      9.968,
+      12.255,
+      3.74
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 4994,
+    "triangles": 4994,
+    "boundsMm": [
+     [
+      -3.477,
+      8.494,
+      -3.481
+     ],
+     [
+      3.477,
+      12.405,
+      3.481
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.968,
+    -12.405,
+    -3.74
+   ],
+   [
+    9.968,
+    12.405,
+    3.74
+   ]
+  ]
+ },
+ "ref-bague-halo-rond-070ct": {
+  "glb": "/models/reference/ref-bague-halo-rond-070ct.glb",
+  "bytes": 271356,
+  "sourceBytes": 1777188,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 42198,
+    "triangles": 42198,
+    "boundsMm": [
+     [
+      -9.957,
+      -11.885,
+      -4.835
+     ],
+     [
+      9.957,
+      11.682,
+      4.835
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 9080,
+    "triangles": 9080,
+    "boundsMm": [
+     [
+      -4.514,
+      8.413,
+      -4.555
+     ],
+     [
+      4.569,
+      11.885,
+      4.555
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.957,
+    -11.885,
+    -4.835
+   ],
+   [
+    9.957,
+    11.885,
+    4.835
+   ]
+  ]
+ },
+ "ref-bague-solitaire-ovale-150ct": {
+  "glb": "/models/reference/ref-bague-solitaire-ovale-150ct.glb",
+  "bytes": 60404,
+  "sourceBytes": 330216,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 12010,
+    "triangles": 12010,
+    "boundsMm": [
+     [
+      -9.964,
+      -12.405,
+      -3.705
+     ],
+     [
+      9.964,
+      12.256,
+      3.705
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 472,
+    "triangles": 472,
+    "boundsMm": [
+     [
+      -4.495,
+      8.498,
+      -3.21
+     ],
+     [
+      4.495,
+      12.405,
+      3.21
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.964,
+    -12.405,
+    -3.705
+   ],
+   [
+    9.964,
+    12.405,
+    3.705
+   ]
+  ]
+ },
+ "ref-bague-solitaire-taille-emeraude-150ct": {
+  "glb": "/models/reference/ref-bague-solitaire-taille-emeraude-150ct.glb",
+  "bytes": 55784,
+  "sourceBytes": 296084,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 11848,
+    "triangles": 11848,
+    "boundsMm": [
+     [
+      -9.961,
+      -12.245,
+      -3.302
+     ],
+     [
+      9.961,
+      12.183,
+      3.302
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 112,
+    "triangles": 112,
+    "boundsMm": [
+     [
+      -3.93,
+      8.653,
+      -2.807
+     ],
+     [
+      3.93,
+      12.245,
+      2.807
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.961,
+    -12.245,
+    -3.302
+   ],
+   [
+    9.961,
+    12.245,
+    3.302
+   ]
+  ]
+ },
+ "ref-bague-trilogie-070-030ct": {
+  "glb": "/models/reference/ref-bague-trilogie-070-030ct.glb",
+  "bytes": 101416,
+  "sourceBytes": 586896,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 19594,
+    "triangles": 19594,
+    "boundsMm": [
+     [
+      -9.986,
+      -11.935,
+      -3.253
+     ],
+     [
+      9.986,
+      11.732,
+      3.253
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 1362,
+    "triangles": 1362,
+    "boundsMm": [
+     [
+      -7.509,
+      7.178,
+      -2.856
+     ],
+     [
+      7.509,
+      11.935,
+      2.856
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.986,
+    -11.935,
+    -3.253
+   ],
+   [
+    9.986,
+    11.935,
+    3.253
+   ]
+  ]
+ },
+ "ref-bague-solitaire-epaules-pave-070ct": {
+  "glb": "/models/reference/ref-bague-solitaire-epaules-pave-070ct.glb",
+  "bytes": 241900,
+  "sourceBytes": 1587804,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 42214,
+    "triangles": 42214,
+    "boundsMm": [
+     [
+      -10.333,
+      -11.96,
+      -3.249
+     ],
+     [
+      10.333,
+      11.757,
+      3.249
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 6810,
+    "triangles": 6810,
+    "boundsMm": [
+     [
+      -9.962,
+      0.011,
+      -2.853
+     ],
+     [
+      9.962,
+      11.96,
+      2.853
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.333,
+    -11.96,
+    -3.249
+   ],
+   [
+    10.333,
+    11.96,
+    3.249
+   ]
+  ]
+ },
+ "ref-bague-solitaire-clos-070ct": {
+  "glb": "/models/reference/ref-bague-solitaire-clos-070ct.glb",
+  "bytes": 30368,
+  "sourceBytes": 153696,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 4710,
+    "triangles": 4710,
+    "boundsMm": [
+     [
+      -9.984,
+      -11.885,
+      -3.477
+     ],
+     [
+      9.984,
+      11.221,
+      3.477
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -2.855,
+      8.409,
+      -2.856
+     ],
+     [
+      2.858,
+      11.885,
+      2.856
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.984,
+    -11.885,
+    -3.477
+   ],
+   [
+    9.984,
+    11.885,
+    3.477
+   ]
+  ]
+ },
+ "ref-bague-toi-et-moi-rond-poire": {
+  "glb": "/models/reference/ref-bague-toi-et-moi-rond-poire.glb",
+  "bytes": 87480,
+  "sourceBytes": 485884,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 17178,
+    "triangles": 17178,
+    "boundsMm": [
+     [
+      -9.966,
+      -11.65,
+      -3.652
+     ],
+     [
+      9.966,
+      11.65,
+      3.652
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 848,
+    "triangles": 848,
+    "boundsMm": [
+     [
+      -6.013,
+      8.238,
+      -3.257
+     ],
+     [
+      6.894,
+      11.626,
+      3.256
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.966,
+    -11.65,
+    -3.652
+   ],
+   [
+    9.966,
+    11.65,
+    3.652
+   ]
+  ]
+ },
+ "ref-alliance-demi-eternite-2-2mm": {
+  "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm.glb",
+  "bytes": 192072,
+  "sourceBytes": 1245280,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 34290,
+    "triangles": 34290,
+    "boundsMm": [
+     [
+      -10.31,
+      -10.299,
+      -1.3
+     ],
+     [
+      10.31,
+      10.299,
+      1.3
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 4994,
+    "triangles": 4994,
+    "boundsMm": [
+     [
+      -10.002,
+      2.29,
+      -1.1
+     ],
+     [
+      10.002,
+      10.224,
+      1.1
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.31,
+    -10.299,
+    -1.3
+   ],
+   [
+    10.31,
+    10.299,
+    1.3
+   ]
+  ]
+ },
+ "ref-alliance-eternite-1-8mm": {
+  "glb": "/models/reference/ref-alliance-eternite-1-8mm.glb",
+  "bytes": 386316,
+  "sourceBytes": 3088816,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 79324,
+    "triangles": 60000,
+    "boundsMm": [
+     [
+      -10.585,
+      -10.572,
+      -1.15
+     ],
+     [
+      10.585,
+      10.572,
+      1.15
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 14074,
+    "triangles": 14074,
+    "boundsMm": [
+     [
+      -10.402,
+      -10.362,
+      -0.9
+     ],
+     [
+      10.402,
+      10.416,
+      0.9
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.585,
+    -10.572,
+    -1.15
+   ],
+   [
+    10.585,
+    10.572,
+    1.15
+   ]
+  ]
+ },
+ "ref-bague-empilable-7-diamants": {
+  "glb": "/models/reference/ref-bague-empilable-7-diamants.glb",
+  "bytes": 110756,
+  "sourceBytes": 702052,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 18012,
+    "triangles": 18012,
+    "boundsMm": [
+     [
+      -9.888,
+      -10.12,
+      -0.991
+     ],
+     [
+      9.888,
+      10.12,
+      0.991
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 3178,
+    "triangles": 3178,
+    "boundsMm": [
+     [
+      -5.745,
+      7.712,
+      -0.751
+     ],
+     [
+      5.746,
+      9.932,
+      0.751
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.888,
+    -10.12,
+    -0.991
+   ],
+   [
+    9.888,
+    10.12,
+    0.991
+   ]
+  ]
+ },
+ "ref-alliance-confort-4mm": {
+  "glb": "/models/reference/ref-alliance-confort-4mm.glb",
+  "bytes": 8224,
+  "sourceBytes": 34240,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 1350,
+    "triangles": 1350,
+    "boundsMm": [
+     [
+      -10.07,
+      -10.042,
+      -2
+     ],
+     [
+      10.07,
+      10.042,
+      2
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.07,
+    -10.042,
+    -2
+   ],
+   [
+    10.07,
+    10.042,
+    2
+   ]
+  ]
+ },
+ "ref-alliance-plate-3mm": {
+  "glb": "/models/reference/ref-alliance-plate-3mm.glb",
+  "bytes": 19796,
+  "sourceBytes": 98616,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 4032,
+    "triangles": 4032,
+    "boundsMm": [
+     [
+      -9.975,
+      -9.947,
+      -1.5
+     ],
+     [
+      9.975,
+      9.947,
+      1.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.975,
+    -9.947,
+    -1.5
+   ],
+   [
+    9.975,
+    9.947,
+    1.5
+   ]
+  ]
+ },
+ "ref-alliance-lame-2-5mm": {
+  "glb": "/models/reference/ref-alliance-lame-2-5mm.glb",
+  "bytes": 20164,
+  "sourceBytes": 100632,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 4116,
+    "triangles": 4116,
+    "boundsMm": [
+     [
+      -10.275,
+      -10.246,
+      -1.25
+     ],
+     [
+      10.275,
+      10.246,
+      1.25
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.275,
+    -10.246,
+    -1.25
+   ],
+   [
+    10.275,
+    10.246,
+    1.25
+   ]
+  ]
+ },
+ "ref-alliance-confort-2mm": {
+  "glb": "/models/reference/ref-alliance-confort-2mm.glb",
+  "bytes": 13308,
+  "sourceBytes": 62328,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 2520,
+    "triangles": 2520,
+    "boundsMm": [
+     [
+      -9.87,
+      -9.842,
+      -0.999
+     ],
+     [
+      9.87,
+      9.842,
+      0.999
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.87,
+    -9.842,
+    -0.999
+   ],
+   [
+    9.87,
+    9.842,
+    0.999
+   ]
+  ]
+ },
+ "ref-puces-4g-025ct": {
+  "glb": "/models/reference/ref-puces-4g-025ct.glb",
+  "bytes": 59172,
+  "sourceBytes": 331440,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 12114,
+    "triangles": 12114,
+    "boundsMm": [
+     [
+      -2.501,
+      -6.98,
+      -2.421
+     ],
+     [
+      2.501,
+      6.98,
+      2.421
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -2.025,
+      4.474,
+      -2.025
+     ],
+     [
+      2.025,
+      6.938,
+      2.025
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -2.501,
+    -6.98,
+    -2.421
+   ],
+   [
+    2.501,
+    6.98,
+    2.421
+   ]
+  ]
+ },
+ "ref-puces-4g-050ct": {
+  "glb": "/models/reference/ref-puces-4g-050ct.glb",
+  "bytes": 59284,
+  "sourceBytes": 328464,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 11990,
+    "triangles": 11990,
+    "boundsMm": [
+     [
+      -2.946,
+      -7.275,
+      -2.946
+     ],
+     [
+      2.946,
+      7.161,
+      2.946
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -2.55,
+      4.172,
+      -2.55
+     ],
+     [
+      2.55,
+      7.275,
+      2.55
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -2.946,
+    -7.275,
+    -2.946
+   ],
+   [
+    2.946,
+    7.275,
+    2.946
+   ]
+  ]
+ },
+ "ref-puces-serti-clos-030ct": {
+  "glb": "/models/reference/ref-puces-serti-clos-030ct.glb",
+  "bytes": 37056,
+  "sourceBytes": 201116,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 6676,
+    "triangles": 6676,
+    "boundsMm": [
+     [
+      -2.732,
+      -6.935,
+      -2.724
+     ],
+     [
+      2.732,
+      6.549,
+      2.724
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -2.152,
+      4.316,
+      -2.152
+     ],
+     [
+      2.152,
+      6.935,
+      2.152
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -2.732,
+    -6.935,
+    -2.724
+   ],
+   [
+    2.732,
+    6.935,
+    2.724
+   ]
+  ]
+ },
+ "ref-puces-halo-020ct": {
+  "glb": "/models/reference/ref-puces-halo-020ct.glb",
+  "bytes": 250548,
+  "sourceBytes": 1512136,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 37512,
+    "triangles": 37512,
+    "boundsMm": [
+     [
+      -3.775,
+      -6.935,
+      -3.764
+     ],
+     [
+      3.775,
+      6.935,
+      3.764
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 7264,
+    "triangles": 7264,
+    "boundsMm": [
+     [
+      -3.43,
+      4.563,
+      -3.479
+     ],
+     [
+      3.495,
+      6.85,
+      3.479
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -3.775,
+    -6.935,
+    -3.764
+   ],
+   [
+    3.775,
+    6.935,
+    3.764
+   ]
+  ]
+ },
+ "ref-puces-perle-6mm": {
+  "glb": "/models/reference/ref-puces-perle-6mm.glb",
+  "bytes": 54000,
+  "sourceBytes": 2787600,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 6130,
+    "triangles": 6130,
+    "boundsMm": [
+     [
+      -2.5,
+      -8.65,
+      -2.25
+     ],
+     [
+      2.5,
+      5.65,
+      2.25
+     ]
+    ]
+   },
+   "pearls": {
+    "trianglesBefore": 31398,
+    "triangles": 6000,
+    "boundsMm": [
+     [
+      -2.998,
+      2.692,
+      -3
+     ],
+     [
+      2.998,
+      8.65,
+      2.998
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -2.998,
+    -8.65,
+    -3
+   ],
+   [
+    2.998,
+    8.65,
+    2.998
+   ]
+  ]
+ },
+ "ref-puces-perle-7mm": {
+  "glb": "/models/reference/ref-puces-perle-7mm.glb",
+  "bytes": 53980,
+  "sourceBytes": 2818008,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 6130,
+    "triangles": 6130,
+    "boundsMm": [
+     [
+      -2.5,
+      -9.15,
+      -2.25
+     ],
+     [
+      2.5,
+      5.7,
+      2.25
+     ]
+    ]
+   },
+   "pearls": {
+    "trianglesBefore": 31760,
+    "triangles": 6000,
+    "boundsMm": [
+     [
+      -3.498,
+      2.186,
+      -3.496
+     ],
+     [
+      3.499,
+      9.15,
+      3.496
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -3.498,
+    -9.15,
+    -3.496
+   ],
+   [
+    3.499,
+    9.15,
+    3.496
+   ]
+  ]
+ },
+ "ref-puces-perle-8mm": {
+  "glb": "/models/reference/ref-puces-perle-8mm.glb",
+  "bytes": 53524,
+  "sourceBytes": 2847236,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 6088,
+    "triangles": 6088,
+    "boundsMm": [
+     [
+      -2.5,
+      -9.65,
+      -2.25
+     ],
+     [
+      2.5,
+      5.75,
+      2.25
+     ]
+    ]
+   },
+   "pearls": {
+    "trianglesBefore": 32120,
+    "triangles": 6000,
+    "boundsMm": [
+     [
+      -4,
+      1.681,
+      -3.997
+     ],
+     [
+      3.998,
+      9.65,
+      3.997
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -4,
+    -9.65,
+    -3.997
+   ],
+   [
+    3.998,
+    9.65,
+    3.997
+   ]
+  ]
+ },
+ "ref-creoles-pave-14mm": {
+  "glb": "/models/reference/ref-creoles-pave-14mm.glb",
+  "bytes": 215276,
+  "sourceBytes": 1406392,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 36234,
+    "triangles": 36234,
+    "boundsMm": [
+     [
+      -7.19,
+      -6.976,
+      -1
+     ],
+     [
+      7.19,
+      6.976,
+      1
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 6356,
+    "triangles": 6356,
+    "boundsMm": [
+     [
+      -3.392,
+      -6.714,
+      -0.65
+     ],
+     [
+      6.949,
+      6.179,
+      0.65
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -7.19,
+    -6.976,
+    -1
+   ],
+   [
+    7.19,
+    6.976,
+    1
+   ]
+  ]
+ },
+ "ref-creoles-pave-12mm": {
+  "glb": "/models/reference/ref-creoles-pave-12mm.glb",
+  "bytes": 213476,
+  "sourceBytes": 1391028,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 35594,
+    "triangles": 35594,
+    "boundsMm": [
+     [
+      -6.195,
+      -5.993,
+      -0.9
+     ],
+     [
+      6.195,
+      5.993,
+      0.9
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 6356,
+    "triangles": 6356,
+    "boundsMm": [
+     [
+      -3.129,
+      -5.712,
+      -0.55
+     ],
+     [
+      5.917,
+      5.314,
+      0.55
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -6.195,
+    -5.993,
+    -0.9
+   ],
+   [
+    6.195,
+    5.993,
+    0.9
+   ]
+  ]
+ },
+ "ref-pendentif-solitaire-050ct": {
+  "glb": "/models/reference/ref-pendentif-solitaire-050ct.glb",
+  "bytes": 51732,
+  "sourceBytes": 279072,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 9934,
+    "triangles": 9934,
+    "boundsMm": [
+     [
+      -2.947,
+      -2.078,
+      -4.395
+     ],
+     [
+      2.947,
+      2.078,
+      4.395
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -2.551,
+      -1.269,
+      -1.103
+     ],
+     [
+      2.551,
+      1.835,
+      3.999
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -2.947,
+    -2.078,
+    -4.395
+   ],
+   [
+    2.947,
+    2.078,
+    4.395
+   ]
+  ]
+ },
+ "ref-pendentif-serti-clos-030ct": {
+  "glb": "/models/reference/ref-pendentif-serti-clos-030ct.glb",
+  "bytes": 29364,
+  "sourceBytes": 153888,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 4708,
+    "triangles": 4708,
+    "boundsMm": [
+     [
+      -2.731,
+      -1.699,
+      -4.155
+     ],
+     [
+      2.731,
+      1.699,
+      4.155
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -2.153,
+      -1.255,
+      -0.726
+     ],
+     [
+      2.151,
+      1.364,
+      3.579
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -2.731,
+    -1.699,
+    -4.155
+   ],
+   [
+    2.731,
+    1.699,
+    4.155
+   ]
+  ]
+ },
+ "ref-pendentif-halo-030ct": {
+  "glb": "/models/reference/ref-pendentif-halo-030ct.glb",
+  "bytes": 252120,
+  "sourceBytes": 1597816,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 37912,
+    "triangles": 37912,
+    "boundsMm": [
+     [
+      -4.049,
+      -1.971,
+      -5.445
+     ],
+     [
+      4.049,
+      1.971,
+      5.445
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 8172,
+    "triangles": 8172,
+    "boundsMm": [
+     [
+      -3.715,
+      -1.114,
+      -2.354
+     ],
+     [
+      3.769,
+      1.506,
+      5.158
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -4.049,
+    -1.971,
+    -5.445
+   ],
+   [
+    4.049,
+    1.971,
+    5.445
+   ]
+  ]
+ },
+ "ref-pendentif-perle-8mm": {
+  "glb": "/models/reference/ref-pendentif-perle-8mm.glb",
+  "bytes": 48972,
+  "sourceBytes": 2812056,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 4624,
+    "triangles": 4624,
+    "boundsMm": [
+     [
+      -1.845,
+      -1.835,
+      -6.25
+     ],
+     [
+      1.845,
+      1.835,
+      2.35
+     ]
+    ]
+   },
+   "pearls": {
+    "trianglesBefore": 32120,
+    "triangles": 6000,
+    "boundsMm": [
+     [
+      -3.997,
+      -4,
+      -1.719
+     ],
+     [
+      3.999,
+      4,
+      6.25
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -3.997,
+    -4,
+    -6.25
+   ],
+   [
+    3.999,
+    4,
+    6.25
+   ]
+  ]
+ },
+ "ref-pendentif-perle-7mm": {
+  "glb": "/models/reference/ref-pendentif-perle-7mm.glb",
+  "bytes": 49360,
+  "sourceBytes": 2781820,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 4624,
+    "triangles": 4624,
+    "boundsMm": [
+     [
+      -1.845,
+      -1.635,
+      -5.75
+     ],
+     [
+      1.845,
+      1.635,
+      2.3
+     ]
+    ]
+   },
+   "pearls": {
+    "trianglesBefore": 31760,
+    "triangles": 6000,
+    "boundsMm": [
+     [
+      -3.498,
+      -3.498,
+      -1.214
+     ],
+     [
+      3.5,
+      3.499,
+      5.75
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -3.498,
+    -3.498,
+    -5.75
+   ],
+   [
+    3.5,
+    3.499,
+    5.75
+   ]
+  ]
+ },
+ "ref-bracelet-tennis-17cm": {
+  "glb": "/models/reference/ref-bracelet-tennis-17cm.glb",
+  "bytes": 396480,
+  "sourceBytes": 4552336,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 111902,
+    "triangles": 40000,
+    "boundsMm": [
+     [
+      -29.942,
+      -29.941,
+      -2.058
+     ],
+     [
+      29.96,
+      29.945,
+      2.075
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 22246,
+    "triangles": 22246,
+    "boundsMm": [
+     [
+      -29.705,
+      -29.699,
+      -0.625
+     ],
+     [
+      29.699,
+      29.692,
+      1.875
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -29.942,
+    -29.941,
+    -2.058
+   ],
+   [
+    29.96,
+    29.945,
+    2.075
+   ]
+  ]
+ },
+ "ref-pendentif-maguen-david-contour": {
+  "glb": "/models/reference/ref-pendentif-maguen-david-contour.glb",
+  "bytes": 75580,
+  "sourceBytes": 411004,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 17062,
+    "triangles": 17062,
+    "boundsMm": [
+     [
+      -5.22,
+      -1.65,
+      -7.325
+     ],
+     [
+      5.22,
+      1.65,
+      7.325
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -5.22,
+    -1.65,
+    -7.325
+   ],
+   [
+    5.22,
+    1.65,
+    7.325
+   ]
+  ]
+ },
+ "ref-pendentif-maguen-david-pave": {
+  "glb": "/models/reference/ref-pendentif-maguen-david-pave.glb",
+  "bytes": 371664,
+  "sourceBytes": 2816148,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 69614,
+    "triangles": 50000,
+    "boundsMm": [
+     [
+      -5.65,
+      -1.65,
+      -7.824
+     ],
+     [
+      5.65,
+      1.65,
+      7.823
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 13620,
+    "triangles": 13620,
+    "boundsMm": [
+     [
+      -4.925,
+      0.083,
+      -4.278
+     ],
+     [
+      4.925,
+      0.752,
+      6.925
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -5.65,
+    -1.65,
+    -7.824
+   ],
+   [
+    5.65,
+    1.65,
+    7.823
+   ]
+  ]
+ },
+ "ref-pendentif-maguen-david-diamant-central": {
+  "glb": "/models/reference/ref-pendentif-maguen-david-diamant-central.glb",
+  "bytes": 99732,
+  "sourceBytes": 570724,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 22088,
+    "triangles": 22088,
+    "boundsMm": [
+     [
+      -6.082,
+      -1.784,
+      -8.325
+     ],
+     [
+      6.082,
+      1.784,
+      8.325
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -1.88,
+      -0.588,
+      -0.555
+     ],
+     [
+      1.88,
+      1.7,
+      3.204
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -6.082,
+    -1.784,
+    -8.325
+   ],
+   [
+    6.082,
+    1.784,
+    8.325
+   ]
+  ]
+ },
+ "ref-pendentif-maguen-david-plein-mini": {
+  "glb": "/models/reference/ref-pendentif-maguen-david-plein-mini.glb",
+  "bytes": 43944,
+  "sourceBytes": 245932,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 10170,
+    "triangles": 10170,
+    "boundsMm": [
+     [
+      -3.485,
+      -1.52,
+      -5.22
+     ],
+     [
+      3.485,
+      1.52,
+      5.22
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -3.485,
+    -1.52,
+    -5.22
+   ],
+   [
+    3.485,
+    1.52,
+    5.22
+   ]
+  ]
+ },
+ "ref-puces-maguen-david": {
+  "glb": "/models/reference/ref-puces-maguen-david.glb",
+  "bytes": 77024,
+  "sourceBytes": 440884,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 16662,
+    "triangles": 16662,
+    "boundsMm": [
+     [
+      -3.052,
+      -6.445,
+      -3.501
+     ],
+     [
+      3.052,
+      6.445,
+      3.501
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -1.184,
+      4.884,
+      -1.184
+     ],
+     [
+      1.184,
+      6.325,
+      1.184
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -3.052,
+    -6.445,
+    -3.501
+   ],
+   [
+    3.052,
+    6.445,
+    3.501
+   ]
+  ]
+ },
+ "ref-bague-maguen-david": {
+  "glb": "/models/reference/ref-bague-maguen-david.glb",
+  "bytes": 63832,
+  "sourceBytes": 351404,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 12938,
+    "triangles": 12938,
+    "boundsMm": [
+     [
+      -9.753,
+      -10.005,
+      -3.997
+     ],
+     [
+      9.753,
+      10.005,
+      3.997
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -1.324,
+      8.316,
+      -1.324
+     ],
+     [
+      1.324,
+      9.926,
+      1.324
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.753,
+    -10.005,
+    -3.997
+   ],
+   [
+    9.753,
+    10.005,
+    3.997
+   ]
+  ]
+ },
+ "ref-pendentif-hai-or": {
+  "glb": "/models/reference/ref-pendentif-hai-or.glb",
+  "bytes": 45940,
+  "sourceBytes": 255004,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 10548,
+    "triangles": 10548,
+    "boundsMm": [
+     [
+      -6.005,
+      -1.651,
+      -6.75
+     ],
+     [
+      6.005,
+      1.651,
+      6.75
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -6.005,
+    -1.651,
+    -6.75
+   ],
+   [
+    6.005,
+    1.651,
+    6.75
+   ]
+  ]
+ },
+ "ref-pendentif-hai-pave": {
+  "glb": "/models/reference/ref-pendentif-hai-pave.glb",
+  "bytes": 382904,
+  "sourceBytes": 2394164,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 59964,
+    "triangles": 59964,
+    "boundsMm": [
+     [
+      -6.449,
+      -1.648,
+      -7.425
+     ],
+     [
+      6.449,
+      1.648,
+      7.425
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 11350,
+    "triangles": 11350,
+    "boundsMm": [
+     [
+      -6.019,
+      0.181,
+      -4.286
+     ],
+     [
+      6.039,
+      0.851,
+      6.705
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -6.449,
+    -1.648,
+    -7.425
+   ],
+   [
+    6.449,
+    1.648,
+    7.425
+   ]
+  ]
+ },
+ "ref-pendentif-hai-medaille": {
+  "glb": "/models/reference/ref-pendentif-hai-medaille.glb",
+  "bytes": 70456,
+  "sourceBytes": 389424,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 14526,
+    "triangles": 14526,
+    "boundsMm": [
+     [
+      -6.496,
+      -1.649,
+      -7.75
+     ],
+     [
+      6.496,
+      1.649,
+      7.75
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -1.004,
+      -0.382,
+      4.725
+     ],
+     [
+      0.993,
+      0.834,
+      6.722
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -6.496,
+    -1.649,
+    -7.75
+   ],
+   [
+    6.496,
+    1.649,
+    7.75
+   ]
+  ]
+ },
+ "ref-puces-hai": {
+  "glb": "/models/reference/ref-puces-hai.glb",
+  "bytes": 51892,
+  "sourceBytes": 294556,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 12194,
+    "triangles": 12194,
+    "boundsMm": [
+     [
+      -4.236,
+      -5.95,
+      -4.302
+     ],
+     [
+      4.236,
+      5.95,
+      4.302
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -4.236,
+    -5.95,
+    -4.302
+   ],
+   [
+    4.236,
+    5.95,
+    4.302
+   ]
+  ]
+ },
+ "ref-bague-hai": {
+  "glb": "/models/reference/ref-bague-hai.glb",
+  "bytes": 49764,
+  "sourceBytes": 274204,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 11352,
+    "triangles": 11352,
+    "boundsMm": [
+     [
+      -9.765,
+      -9.85,
+      -3.5
+     ],
+     [
+      9.765,
+      9.85,
+      3.5
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.765,
+    -9.85,
+    -3.5
+   ],
+   [
+    9.765,
+    9.85,
+    3.5
+   ]
+  ]
+ },
+ "ref-pendentif-haesh-sheli-flamme": {
+  "glb": "/models/reference/ref-pendentif-haesh-sheli-flamme.glb",
+  "bytes": 101144,
+  "sourceBytes": 569192,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 22014,
+    "triangles": 22014,
+    "boundsMm": [
+     [
+      -6.801,
+      -1.65,
+      -9.9
+     ],
+     [
+      6.801,
+      1.65,
+      9.9
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -2.127,
+      -0.53,
+      3.212
+     ],
+     [
+      0.241,
+      0.911,
+      5.581
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -6.801,
+    -1.65,
+    -9.9
+   ],
+   [
+    6.801,
+    1.65,
+    9.9
+   ]
+  ]
+ },
+ "ref-pendentif-haesh-sheli-barrette": {
+  "glb": "/models/reference/ref-pendentif-haesh-sheli-barrette.glb",
+  "bytes": 70896,
+  "sourceBytes": 403112,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 15094,
+    "triangles": 15094,
+    "boundsMm": [
+     [
+      -13.95,
+      -0.616,
+      -2.5
+     ],
+     [
+      13.95,
+      0.595,
+      2.5
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 454,
+    "triangles": 454,
+    "boundsMm": [
+     [
+      -8.92,
+      -0.296,
+      -0.578
+     ],
+     [
+      -7.42,
+      0.616,
+      0.922
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -13.95,
+    -0.616,
+    -2.5
+   ],
+   [
+    13.95,
+    0.616,
+    2.5
+   ]
+  ]
+ },
+ "ref-pendentif-haesh-sheli-medaille": {
+  "glb": "/models/reference/ref-pendentif-haesh-sheli-medaille.glb",
+  "bytes": 82760,
+  "sourceBytes": 467692,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 19412,
+    "triangles": 19412,
+    "boundsMm": [
+     [
+      -7.495,
+      -1.649,
+      -8.75
+     ],
+     [
+      7.495,
+      1.649,
+      8.75
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -7.495,
+    -1.649,
+    -8.75
+   ],
+   [
+    7.495,
+    1.649,
+    8.75
+   ]
+  ]
+ },
+ "ref-bague-haesh-sheli": {
+  "glb": "/models/reference/ref-bague-haesh-sheli.glb",
+  "bytes": 68616,
+  "sourceBytes": 367948,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 15254,
+    "triangles": 15254,
+    "boundsMm": [
+     [
+      -9.775,
+      -9.761,
+      -2
+     ],
+     [
+      9.775,
+      9.761,
+      2
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.775,
+    -9.761,
+    -2
+   ],
+   [
+    9.775,
+    9.761,
+    2
+   ]
+  ]
+ },
+ "ref-alliance-demi-eternite-2-2mm-03d": {
+  "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-03d.glb",
+  "bytes": 72512,
+  "sourceBytes": 429264,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 13002,
+    "triangles": 13002,
+    "boundsMm": [
+     [
+      -10.085,
+      -10.3,
+      -1.301
+     ],
+     [
+      10.085,
+      10.3,
+      1.301
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 1362,
+    "triangles": 1362,
+    "boundsMm": [
+     [
+      -3.5,
+      8.619,
+      -1.101
+     ],
+     [
+      3.499,
+      10.225,
+      1.101
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.085,
+    -10.3,
+    -1.301
+   ],
+   [
+    10.085,
+    10.3,
+    1.301
+   ]
+  ]
+ },
+ "ref-alliance-demi-eternite-2-2mm-05d": {
+  "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-05d.glb",
+  "bytes": 107244,
+  "sourceBytes": 659136,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 19402,
+    "triangles": 19402,
+    "boundsMm": [
+     [
+      -10.076,
+      -10.3,
+      -1.3
+     ],
+     [
+      10.076,
+      10.3,
+      1.3
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 2270,
+    "triangles": 2270,
+    "boundsMm": [
+     [
+      -5.689,
+      7.838,
+      -1.1
+     ],
+     [
+      5.687,
+      10.225,
+      1.1
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.076,
+    -10.3,
+    -1.3
+   ],
+   [
+    10.076,
+    10.3,
+    1.3
+   ]
+  ]
+ },
+ "ref-alliance-demi-eternite-2-2mm-07d": {
+  "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-07d.glb",
+  "bytes": 134920,
+  "sourceBytes": 851620,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 24244,
+    "triangles": 24244,
+    "boundsMm": [
+     [
+      -10.081,
+      -10.3,
+      -1.301
+     ],
+     [
+      10.081,
+      10.3,
+      1.301
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 3178,
+    "triangles": 3178,
+    "boundsMm": [
+     [
+      -7.552,
+      6.563,
+      -1.101
+     ],
+     [
+      7.55,
+      10.225,
+      1.101
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.081,
+    -10.3,
+    -1.301
+   ],
+   [
+    10.081,
+    10.3,
+    1.301
+   ]
+  ]
+ },
+ "ref-alliance-demi-eternite-2-2mm-09d": {
+  "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-09d.glb",
+  "bytes": 160504,
+  "sourceBytes": 1029560,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 28480,
+    "triangles": 28480,
+    "boundsMm": [
+     [
+      -10.089,
+      -10.3,
+      -1.302
+     ],
+     [
+      10.089,
+      10.3,
+      1.302
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 4086,
+    "triangles": 4086,
+    "boundsMm": [
+     [
+      -8.979,
+      4.56,
+      -1.102
+     ],
+     [
+      8.979,
+      10.225,
+      1.102
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.089,
+    -10.3,
+    -1.302
+   ],
+   [
+    10.089,
+    10.3,
+    1.302
+   ]
+  ]
+ },
+ "ref-alliance-demi-eternite-2-2mm-13d": {
+  "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-13d.glb",
+  "bytes": 220016,
+  "sourceBytes": 1438192,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 39150,
+    "triangles": 39150,
+    "boundsMm": [
+     [
+      -10.6,
+      -10.287,
+      -1.3
+     ],
+     [
+      10.6,
+      10.287,
+      1.3
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 5902,
+    "triangles": 5902,
+    "boundsMm": [
+     [
+      -10.451,
+      -0.144,
+      -1.1
+     ],
+     [
+      10.451,
+      10.212,
+      1.1
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.6,
+    -10.287,
+    -1.3
+   ],
+   [
+    10.6,
+    10.287,
+    1.3
+   ]
+  ]
+ },
+ "ref-alliance-demi-eternite-2-2mm-15d": {
+  "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-15d.glb",
+  "bytes": 249476,
+  "sourceBytes": 1637680,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 44284,
+    "triangles": 44284,
+    "boundsMm": [
+     [
+      -10.6,
+      -10.3,
+      -1.3
+     ],
+     [
+      10.6,
+      10.3,
+      1.3
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 6810,
+    "triangles": 6810,
+    "boundsMm": [
+     [
+      -10.451,
+      -2.568,
+      -1.1
+     ],
+     [
+      10.451,
+      10.225,
+      1.1
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.6,
+    -10.3,
+    -1.3
+   ],
+   [
+    10.6,
+    10.3,
+    1.3
+   ]
+  ]
+ },
+ "ref-bague-empilable-03d": {
+  "glb": "/models/reference/ref-bague-empilable-03d.glb",
+  "bytes": 60880,
+  "sourceBytes": 361248,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 10168,
+    "triangles": 10168,
+    "boundsMm": [
+     [
+      -9.888,
+      -10.12,
+      -0.991
+     ],
+     [
+      9.888,
+      10.12,
+      0.991
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 1362,
+    "triangles": 1362,
+    "boundsMm": [
+     [
+      -2.513,
+      8.87,
+      -0.751
+     ],
+     [
+      2.515,
+      9.932,
+      0.751
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.888,
+    -10.12,
+    -0.991
+   ],
+   [
+    9.888,
+    10.12,
+    0.991
+   ]
+  ]
+ },
+ "ref-bague-empilable-05d": {
+  "glb": "/models/reference/ref-bague-empilable-05d.glb",
+  "bytes": 85708,
+  "sourceBytes": 532320,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 14118,
+    "triangles": 14118,
+    "boundsMm": [
+     [
+      -9.888,
+      -10.12,
+      -0.991
+     ],
+     [
+      9.888,
+      10.12,
+      0.991
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 2270,
+    "triangles": 2270,
+    "boundsMm": [
+     [
+      -4.196,
+      8.43,
+      -0.751
+     ],
+     [
+      4.198,
+      9.932,
+      0.751
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.888,
+    -10.12,
+    -0.991
+   ],
+   [
+    9.888,
+    10.12,
+    0.991
+   ]
+  ]
+ },
+ "ref-bague-empilable-09d": {
+  "glb": "/models/reference/ref-bague-empilable-09d.glb",
+  "bytes": 134944,
+  "sourceBytes": 873896,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 21994,
+    "triangles": 21994,
+    "boundsMm": [
+     [
+      -9.888,
+      -10.12,
+      -0.991
+     ],
+     [
+      9.888,
+      10.12,
+      0.991
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 4086,
+    "triangles": 4086,
+    "boundsMm": [
+     [
+      -7.109,
+      6.735,
+      -0.751
+     ],
+     [
+      7.111,
+      9.932,
+      0.751
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.888,
+    -10.12,
+    -0.991
+   ],
+   [
+    9.888,
+    10.12,
+    0.991
+   ]
+  ]
+ },
+ "ref-bague-empilable-11d": {
+  "glb": "/models/reference/ref-bague-empilable-11d.glb",
+  "bytes": 159568,
+  "sourceBytes": 1045020,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 25946,
+    "triangles": 25946,
+    "boundsMm": [
+     [
+      -9.888,
+      -10.12,
+      -0.991
+     ],
+     [
+      9.888,
+      10.12,
+      0.991
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 4994,
+    "triangles": 4994,
+    "boundsMm": [
+     [
+      -8.247,
+      5.362,
+      -0.751
+     ],
+     [
+      8.249,
+      9.932,
+      0.751
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.888,
+    -10.12,
+    -0.991
+   ],
+   [
+    9.888,
+    10.12,
+    0.991
+   ]
+  ]
+ },
+ "ref-bague-empilable-13d": {
+  "glb": "/models/reference/ref-bague-empilable-13d.glb",
+  "bytes": 184140,
+  "sourceBytes": 1214700,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 29838,
+    "triangles": 29838,
+    "boundsMm": [
+     [
+      -9.888,
+      -10.12,
+      -0.991
+     ],
+     [
+      9.888,
+      10.12,
+      0.991
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 5902,
+    "triangles": 5902,
+    "boundsMm": [
+     [
+      -9.162,
+      3.81,
+      -0.751
+     ],
+     [
+      9.164,
+      9.932,
+      0.751
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -9.888,
+    -10.12,
+    -0.991
+   ],
+   [
+    9.888,
+    10.12,
+    0.991
+   ]
+  ]
+ },
+ "ref-bague-empilable-15d": {
+  "glb": "/models/reference/ref-bague-empilable-15d.glb",
+  "bytes": 209608,
+  "sourceBytes": 1389564,
+  "nodes": {
+   "metal": {
+    "trianglesBefore": 33946,
+    "triangles": 33946,
+    "boundsMm": [
+     [
+      -10.145,
+      -10.107,
+      -0.99
+     ],
+     [
+      10.145,
+      10.107,
+      0.99
+     ]
+    ]
+   },
+   "gems": {
+    "trianglesBefore": 6810,
+    "triangles": 6810,
+    "boundsMm": [
+     [
+      -9.802,
+      2.125,
+      -0.75
+     ],
+     [
+      9.802,
+      9.919,
+      0.75
+     ]
+    ]
+   }
+  },
+  "boundsMm": [
+   [
+    -10.145,
+    -10.107,
+    -0.99
+   ],
+   [
+    10.145,
+    10.107,
+    0.99
+   ]
+  ]
+ }
+}

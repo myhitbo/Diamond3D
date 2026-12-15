@@ -6,7 +6,7 @@ import { FAQ, allFaqItems } from '@/content/faq';
 import { DICTIONARIES } from '@/i18n/dictionaries';
 import { LOCALES, type Locale } from '@/lib/configurator/schema';
 import { notFoundMetadata, pageMetadata } from '@/lib/metadata';
-import { configuratorPath, languageAlternates, localizedPath, termsPath } from '@/lib/routes';
+import { configuratorPath, languageAlternates, localizedPath } from '@/lib/routes';
 import styles from './faq.module.css';
 
 type Params = Promise<{ locale: string }>;
@@ -50,16 +50,6 @@ export default async function FaqPage({ params }: { params: Params }) {
       <SiteHeader locale={locale} path="/faq" />
       <main id={MAIN_ID} className={styles.page}>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd(locale)).replace(/</g, '\\u003c') }} />
-        {/* Conditions générales de vente au-dessus des questions fréquentes (remarque d'Alex, 5/12) : la FAQ résume, les CGV
-            font règle. Pas de titre ici, pour que le h1 reste le premier titre de la page. */}
-        <aside className={styles.terms} aria-label={t.navTerms}>
-          <p className={styles.termsTitle}>{t.navTerms}</p>
-          <p className={styles.termsNote}>{t.faqTermsNote}</p>
-          <Link href={termsPath(locale)} className={styles.termsLink}>
-            {t.faqTermsLink}
-          </Link>
-        </aside>
-
         <header className={styles.intro}>
           <h1 className={styles.title}>{t.faqTitle}</h1>
           <p className={styles.lede}>{t.faqLede}</p>

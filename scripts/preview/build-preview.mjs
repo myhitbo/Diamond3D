@@ -44,6 +44,7 @@ await build({
     'process.env.NODE_ENV': '"production"',
     'process.env.NEXT_PUBLIC_WHATSAPP_NUMBER': 'undefined',
     'process.env.NEXT_PUBLIC_LIBRARY_MODELS': 'undefined',
+    'process.env.NEXT_PUBLIC_REFERENCE_SCANS': 'undefined',
   },
   tsconfig: 'tsconfig.json',
   logLevel: 'warning',

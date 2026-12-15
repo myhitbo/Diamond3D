@@ -45,6 +45,14 @@
 - **En pause** (demande du propriétaire le 6/12 : « Mets en pause relance mardi à midi ») : restent à refaire les 7 images fixes de `lib-solitaire` (build avec l'interrupteur ouvert ; elles ne servent pas en production), à fusionner `main` dans la branche (PR #6 de l'autre session), à remesurer la première peinture, à lancer l'intégration continue sur la branche et à donner le lien de prévisualisation. Accord du propriétaire donné le même jour (« Oui ») : mise en ligne sur `main` dès que les tests sont verts, à la reprise, après ces étapes.
 - **Vérifications** (6/12, sur `e1be293` plus ces changements) : contrôle des types et ESLint sans erreur ; 304 tests unitaires ; `models:validate` sans erreur ; les 8 tests du pipeline qui relisent les modèles publiés (`test_web_retouch*.py`) passent ; Chromium 434 (431 passés, 3 ignorés) en 13,9 min, dont les tests « la première image 3D est déjà la bonne » et « rien ne fuit » ; WebKit iPhone, iPad et Firefox : 593 (534 passés, 59 ignorés) en 19,6 min ; build « bagues assemblées » : Chromium 64 (60 passés, 4 ignorés), audit d'accessibilité de ses pages 22 passés, iPhone 32 (30 passés, 2 ignorés). Un test de la fiche d'aperçu attendait encore le dossier `v1` : corrigé, puis rejoué (18 passés). Les trois fichiers 3D réécrits sont identiques, octet pour octet, à ceux des planches.
 
+## 2026-12-06 — Dessous de l'ensemble marquise rendu conforme au STL de départ
+
+- Retour de Yonathan (« le dessous pas comme ça », puis « c'est ça, le STL de départ ») : les plaques basses des paniers de l'alliance (les « 8 »), retirées pour le web le 3/11, sont remises. Seule la retouche des griffes reste. `ring-001.glb` régénéré (27 720 triangles, 197 Ko), 7 affiches et 21 images d'aperçu de ring-001 refaites.
+## 2026-12-06 — Étude de concurrence : capture de VRAI, cookies refusés
+
+- **VRAI retrouve sa capture dans le PDF de l'étude.** Son refus des cookies (« Only required cookies ») est lié par le site à l'acceptation de ses conditions : il n'avait pas été cliqué le 26/11. Accord du propriétaire le 6/12 (« refuse cookies ») : cookies refusés par « Cookie Settings » puis « Only required cookies », fiche photographiée ce jour-là. Règle : un tel refus ne se clique qu'avec son accord.
+- Le PDF reste daté du 26/11 pour tout le reste : ce qu'il dit de notre site (conditions de vente, garantie, délais) précède les CGV et les réponses de l'atelier du 29/11.
+
 ## 2026-12-05 et 06 — Chargement du configurateur : les causes du ralentissement, l'image fixe dès l'ouverture de la page, la première image 3D
 
 - **Demande du propriétaire** (« Oui », 1/12) : chercher ce qui a coûté « deux secondes » de chargement depuis le 15/11, et montrer l'image fixe de la bague dès l'ouverture de la page. Dossier : `docs/perf/2026-12-05_chargement.md` ; résumé dans `docs/PROTOTYPE_REPORT.md` ; fichiers bruts `docs/perf/2026-12-05_*.json`.

@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type FormEvent } from 'react';
 import { ErrorSummary, FieldMessages, collectErrors, commonFieldError, fieldAria, photoFiles, scrollBehavior, useFieldErrors } from '@/components/site/FormFeedback';
 import type { Dict } from '@/i18n/dictionaries';
 import type { Locale } from '@/lib/configurator/schema';
-import { getAnyModel } from '@/models';
+import { getQuotableModel } from '@/models';
 import { shareLink, type AnyConfig } from '@/lib/configurator/share';
 import { checkPhotos, PHOTO_LIMITS, type QuoteError } from '@/lib/quote/request';
 import { buildWhatsAppLink, buildWhatsAppMessage, isWhatsAppOnly, normalizeWhatsAppNumber } from '@/lib/quote/whatsapp';
@@ -117,7 +117,7 @@ export default function QuoteForm({
 
   /** Ouvre WhatsApp avec la configuration et les champs déjà saisis ; l'envoi reste à la main de la personne. */
   function openWhatsApp(form: HTMLFormElement) {
-    const model = getAnyModel(modelId);
+    const model = getQuotableModel(modelId);
     if (!WHATSAPP || !model) return;
     const data = new FormData(form);
     const get = (k: string) => String(data.get(k) ?? '');

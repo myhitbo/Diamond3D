@@ -788,6 +788,21 @@
       "note": "avis de cookies resté affiché (rien accepté) : image cadrée hors de l'avis"
     },
     {
+      "id": "th_vrai",
+      "site": "VRAI",
+      "pays": "États-Unis",
+      "url": "https://www.vrai.com/configure/setting-to-diamond/signature-prong/oval-yellow-gold-41178852851805",
+      "date": "2026-12-06",
+      "src": "fresh/us_vrai_refus_d.png",
+      "crop": [
+        0,
+        0,
+        2560,
+        1359
+      ],
+      "note": "cookies refusés avant la capture : « Cookie Settings », « Only required cookies » ; le site lie ce clic à l'acceptation de sa notice et de ses conditions (accord du propriétaire du 6/12)"
+    },
+    {
       "id": "th_cleanorigin",
       "site": "Clean Origin",
       "pays": "États-Unis",

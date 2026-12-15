@@ -19,6 +19,9 @@ export type DebugProbe = {
   /** Compteurs de mémoire du moteur (ET-09, ET-10) : géométries et textures du moteur de rendu, géométries de pierres gardées. */
   memory: () => { geometries: number; textures: number; gemCache: number };
   metalColor: () => string;
+  /** Position à l'écran (pixels CSS du canevas) du centre d'une pierre. */
+  stonePoint: (key: string, stone: number) => { x: number; y: number } | null;
+  stoneFacing: (key: string, stone: number) => number;
   orbit: (azimuthDeg: number) => void;
   cameraDistance: () => number;
   /** Angles de la caméra, en radians : azimut (autour du bijou) et angle polaire (0 : vue de dessus). */
@@ -48,6 +51,8 @@ export function initProbe() {
     pieces: () => [],
     memory: () => ({ geometries: 0, textures: 0, gemCache: 0 }),
     metalColor: () => '',
+    stonePoint: () => null,
+    stoneFacing: () => NaN,
     orbit: () => undefined,
     cameraDistance: () => NaN,
     cameraAngles: () => ({ azimuth: NaN, polar: NaN }),

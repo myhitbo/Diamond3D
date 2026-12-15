@@ -163,7 +163,7 @@ export const GUIDES_FR: Guide[] = [
       {
         id: 'atelier',
         title: 'Ce que fait l’atelier',
-        paragraphs: ['L’atelier, installé à la Bourse du diamant de Ramat Gan, fabrique déjà des alliances de kiddouchin.'],
+        paragraphs: ['L’atelier, installé dans le quartier de la Bourse du diamant de Ramat Gan, fabrique déjà des alliances de kiddouchin.'],
         list: [
           'Des alliances unies en or 14 ou 18 carats (jaune, blanc ou rose) et en platine. L’atelier ne travaille pas l’argent.',
           'La gravure au laser, avec une vingtaine de polices, en hébreu comme en français ou en anglais.',

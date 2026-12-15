@@ -106,6 +106,9 @@ const UI = {
   he: { quote: 'בקשת הצעת מחיר', send: 'שליחת הבקשה', canvas: 'תצוגה תלת־ממדית של התכשיט', composition: 'הרכב', metal: 'מתכת' },
 } as const;
 
+const PICKER: Record<Locale, string> = { fr: 'Changer une pierre', en: 'Change a stone', he: 'החלפת אבן' };
+const NEXT: Record<Locale, string> = { fr: 'Pierre suivante', en: 'Next stone', he: 'האבן הבאה' };
+
 const ALL_PAGES = PAGES.flatMap((p) => (Object.entries(p.urls) as [Locale, string][]).map(([locale, url]) => ({ ...p, locale, url })));
 
 /**
@@ -159,9 +162,19 @@ test.describe('axe-core, WCAG 2.0 à 2.2, niveaux A et AA', () => {
       await expectNoViolations(page, `${locale} configurateur, devis avec erreurs`);
     });
 
+    test(`configurateur : choix pierre par pierre ouvert (${locale})`, async ({ page, browserName }) => {
+      needsWebGL(browserName);
+      await openConfigurator(page, locale, 'ring-003');
+      await page.getByRole('button', { name: PICKER[locale] }).click();
+      await expect(page.getByTestId('stone-picker')).toBeVisible();
+      await page.getByRole('button', { name: NEXT[locale] }).click();
+      await expectNoViolations(page, `${locale} configurateur, choix pierre par pierre`);
+    });
+
     // Autres modèles : des solitaires, sans choix de composition, avec le choix du modèle en tête du panneau. Bague assemblée
-    // (lib-solitaire) : avec l'interrupteur ouvert seulement (IMG-20, ACC-07).
-    for (const modelId of ['ring-002', 'ring-003', ...(process.env.E2E_LIBRARY ? ['lib-solitaire'] : [])]) {
+    // (lib-solitaire) : avec l'interrupteur ouvert seulement (IMG-20, ACC-07). Modèle de référence d'un tiers (avec une pierre),
+    // bibliothèque dépliée par `openAllDetails`.
+    for (const modelId of ['ring-002', 'ring-003', 'ref-engagement-ring', ...(process.env.E2E_LIBRARY ? ['lib-solitaire'] : [])]) {
       test(`configurateur du solitaire (${modelId}) : 3D chargée, devis ouvert (${locale})`, async ({ page }) => {
         await openConfigurator(page, locale, modelId);
         await openAllDetails(page);

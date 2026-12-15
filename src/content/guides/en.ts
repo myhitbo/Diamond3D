@@ -156,7 +156,7 @@ export const GUIDES_EN: Guide[] = [
       {
         id: 'atelier',
         title: 'What the workshop does',
-        paragraphs: ['The workshop, at the Diamond Exchange in Ramat Gan, already makes kiddushin rings.'],
+        paragraphs: ['The workshop, in the Diamond Exchange district of Ramat Gan, already makes kiddushin rings.'],
         list: [
           'Plain bands in 14 or 18 karat gold (yellow, white or rose) and in platinum. The workshop does not work with silver.',
           'Laser engraving, with some twenty fonts, in Hebrew as well as in French or English.',

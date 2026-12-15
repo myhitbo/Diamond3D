@@ -9,7 +9,7 @@ import { isGuideLocale } from '@/content/guides/types';
 import { HOME, type HomeCard } from '@/content/home';
 import { LOCALES, type Locale, type MetalId } from '@/lib/configurator/schema';
 import { notFoundMetadata, pageMetadata } from '@/lib/metadata';
-import { configuratorPath, homePath, languageAlternates, localizedPath } from '@/lib/routes';
+import { configuratorPath, homePath, languageAlternates, localizedPath, termsPath } from '@/lib/routes';
 import styles from './home.module.css';
 
 type Params = Promise<{ locale: string }>;
@@ -19,11 +19,26 @@ type Params = Promise<{ locale: string }>;
  * par l'atelier, sur fond transparent. Pas des photos : les légendes le disent. À refaire si le modèle change :
  * `scripts/render/render_ring.py` puis `scripts/render/to-webp.mjs`.
  */
-const HERO = { src: '/images/rendus/ring-001-hero-cycles.webp', width: 1600, height: 1280 };
+const HERO = { src: '/images/rendus/ring-001-hero-cycles-v3.webp', width: 1600, height: 1280 };
 const DETAIL = { src: '/images/rendus/ring-001-marquise-detail-cycles.webp', width: 1440, height: 1040 };
 const SOLITAIRE = { src: '/images/rendus/ring-001-solitaire-cycles.webp', width: 1200, height: 1200 };
+/**
+ * Éclats des diamants du premier écran : centre des pierres de `HERO`, en % de l'image (points les plus clairs et sans couleur
+ * de chaque pierre, relevés sur le rendu). À relever de nouveau si le rendu change.
+ */
+const HERO_SPARKS = [
+  { x: 57.1, y: 7.0 },
+  { x: 48.4, y: 7.5 },
+  { x: 58.1, y: 12.3 },
+  { x: 51.0, y: 21.7 },
+  { x: 55.2, y: 26.2 },
+  { x: 61.0, y: 34.1 },
+  { x: 62.3, y: 41.0 },
+  { x: 65.2, y: 50.4 },
+];
+
 const METAL_RENDERS: { metal: MetalId; src: string }[] = [
-  { metal: 'yellow-gold-18k', src: '/images/rendus/ring-001-or-jaune-cycles.webp' },
+  { metal: 'yellow-gold-18k', src: '/images/rendus/ring-001-or-jaune-cycles-v3.webp' },
   { metal: 'white-gold-18k', src: '/images/rendus/ring-001-or-blanc-cycles.webp' },
   { metal: 'rose-gold-18k', src: '/images/rendus/ring-001-or-rose-cycles.webp' },
   { metal: 'platinum-950', src: '/images/rendus/ring-001-platine-cycles.webp' },
@@ -64,8 +79,8 @@ function Card({ href, card, index }: { href: string; card: HomeCard; index: numb
 function SectionTitle({ id, children, align = 'center' }: { id: string; children: React.ReactNode; align?: 'center' | 'start' }) {
   return (
     <div className={align === 'start' ? `${styles.sectionHead} ${styles.sectionHeadStart}` : styles.sectionHead}>
-      <span className={styles.ornament} aria-hidden="true" />
-      <h2 id={id} className={styles.h2}>
+      <span className={styles.ornament} aria-hidden="true" data-reveal="line" />
+      <h2 id={id} className={styles.h2} data-reveal="up">
         {children}
       </h2>
     </div>
@@ -81,12 +96,14 @@ export default async function HomePage({ params }: { params: Params }) {
     { href: localizedPath(locale, '/transformation'), card: c.more.transformation },
     // Les guides n'existent qu'en français et en anglais.
     ...(isGuideLocale(locale) && c.more.guides ? [{ href: localizedPath(locale, '/guides'), card: c.more.guides }] : []),
+    // Conditions générales de vente juste avant les questions fréquentes (remarque d'Alex, 6/12).
+    { href: termsPath(locale), card: c.more.terms },
     { href: localizedPath(locale, '/faq'), card: c.more.faq },
   ];
   return (
     <>
       <SiteHeader locale={locale} path="/" />
-      <main id={MAIN_ID} className={styles.home}>
+      <main id={MAIN_ID} className={`${styles.home} vitrine`}>
         {/* ---------- Premier écran ---------- */}
         <section className={`${styles.hero} on-noir`} aria-labelledby="home-title">
           <div className={styles.heroText}>
@@ -111,10 +128,22 @@ export default async function HomePage({ params }: { params: Params }) {
             </div>
             <p className={styles.badge}>{c.draft}</p>
           </div>
-          <figure className={styles.heroFigure}>
+          <figure className={styles.heroFigure} data-reveal="light">
             <span className={styles.halo} aria-hidden="true" />
-            <Image src={HERO.src} width={HERO.width} height={HERO.height} alt={c.image.alt} sizes="(max-width: 900px) 100vw, 55vw" priority />
-            <figcaption>{c.image.caption}</figcaption>
+            {/* Profondeur : la bague glisse moins vite que la page et s'incline vers la souris ; un éclat de lumière la traverse une
+                fois à l'arrivée, puis à chaque survol. */}
+            <span className={styles.ringDepth} data-parallax="-0.08">
+              <span className={styles.ringTilt} data-tilt>
+                <Image src={HERO.src} width={HERO.width} height={HERO.height} alt={c.image.alt} sizes="(max-width: 900px) 100vw, 55vw" priority />
+                <span className={styles.sparks} aria-hidden="true">
+                  {HERO_SPARKS.map((p, i) => (
+                    <span key={i} style={{ left: `${p.x}%`, top: `${p.y}%`, '--k': i } as React.CSSProperties} />
+                  ))}
+                </span>
+              </span>
+            </span>
+            {/* L'éclat est hors des calques transformés : sa fusion doit voir le fond du premier écran, pas un calque transparent. */}
+            <span className={styles.glint} aria-hidden="true" />
           </figure>
           <ul className={styles.facts}>
             {c.heroFacts.map((f) => (
@@ -125,15 +154,14 @@ export default async function HomePage({ params }: { params: Params }) {
 
         {/* ---------- Comment nous travaillons : gros plan à gauche, étapes à droite ---------- */}
         <section className={styles.method} aria-labelledby="home-points">
-          <figure className={`${styles.detail} on-noir`}>
+          <figure className={`${styles.detail} on-noir`} data-reveal="frame">
             <Image src={DETAIL.src} width={DETAIL.width} height={DETAIL.height} alt={c.detail.alt} sizes="(max-width: 1000px) 100vw, 50vw" />
-            <figcaption>{c.detail.caption}</figcaption>
           </figure>
           <div className={styles.methodText}>
             <SectionTitle id="home-points" align="start">
               {c.pointsTitle}
             </SectionTitle>
-            <ol className={styles.points}>
+            <ol className={styles.points} data-stagger>
               {c.points.map((p, i) => (
                 <li key={p.title}>
                   <span className={styles.num} aria-hidden="true">
@@ -152,14 +180,19 @@ export default async function HomePage({ params }: { params: Params }) {
         {/* ---------- Un modèle, quatre métaux ---------- */}
         <section className={`${styles.metals} on-noir`} aria-labelledby="home-metals">
           <SectionTitle id="home-metals">{c.metalsTitle}</SectionTitle>
-          <p className={styles.metalsText}>{c.metalsText}</p>
-          <ul className={styles.gallery}>
+          <p className={styles.metalsText}>
+            {c.metalsText}
+          </p>
+          <ul className={styles.gallery} data-stagger>
             {METAL_RENDERS.map(({ metal, src }) => {
               const name = METALS[metal].name[locale];
               return (
                 <li key={metal}>
                   <figure>
-                    <Image src={src} width={900} height={1125} alt={`${c.setName}, ${name}`} sizes="(max-width: 820px) 50vw, 25vw" />
+                    <span className={styles.galleryRing}>
+                      <Image src={src} width={900} height={1125} alt={`${c.setName}, ${name}`} sizes="(max-width: 820px) 50vw, 25vw" />
+                      <span className={styles.glint} aria-hidden="true" />
+                    </span>
                     <figcaption>{name}</figcaption>
                   </figure>
                 </li>
@@ -183,16 +216,19 @@ export default async function HomePage({ params }: { params: Params }) {
               ))}
             </dl>
           </div>
-          <figure className={`${styles.solitaire} on-noir`}>
+          {/* Le solitaire s'allume quand il arrive à l'écran, comme la bague du premier écran. */}
+          <figure className={`${styles.solitaire} on-noir`} data-reveal="light">
             <Image src={SOLITAIRE.src} width={SOLITAIRE.width} height={SOLITAIRE.height} alt={c.solitaire.alt} sizes="(max-width: 1000px) 100vw, 50vw" />
-            <figcaption>{c.solitaire.caption}</figcaption>
+            <span className={styles.glint} aria-hidden="true" />
           </figure>
         </section>
 
         {/* ---------- Fabrication en images : une intention, pas un engagement ---------- */}
         <div className={`${styles.quote} on-noir`}>
-          <span className={styles.ornament} aria-hidden="true" />
-          <p className="foil">{c.making}</p>
+          <span className={styles.ornament} aria-hidden="true" data-reveal="line" />
+          <p className="foil" data-reveal="up">
+            {c.making}
+          </p>
         </div>
 
         {/* ---------- Aussi sur le site ---------- */}
@@ -207,7 +243,7 @@ export default async function HomePage({ params }: { params: Params }) {
 
         {/* ---------- Appel final ---------- */}
         <section className={`${styles.final} on-noir`} aria-labelledby="home-final">
-          <h2 id="home-final" className={`${styles.finalTitle} foil`}>
+          <h2 id="home-final" className={`${styles.finalTitle} foil`} data-reveal="up">
             {c.finalTitle}
           </h2>
           <Link href={configuratorPath(locale)} className={styles.cta}>

@@ -2,7 +2,7 @@ import type { NextConfig } from 'next';
 import { TRANSLATED_REDIRECTS_PERMANENT } from './src/config/site';
 import { earlyPosterHeaderRules } from './src/lib/configurator/earlyPoster';
 import { LOCALES } from './src/lib/configurator/schema';
-import { configuratorPath, translatedRouteRules } from './src/lib/routes';
+import { CONFIGURATOR_SEGMENT, configuratorPath, translatedRouteRules } from './src/lib/routes';
 import { ring001 } from './src/models/ring-001/definition';
 import { ring002 } from './src/models/ring-002/definition';
 import { ring003 } from './src/models/ring-003/definition';
@@ -21,6 +21,15 @@ const nextConfig: NextConfig = {
     return [
       // La racine mène à l'accueil français. Temporaire : la langue par défaut pourra changer au lancement en Israël.
       { source: '/', destination: '/fr', permanent: false },
+      // Configurateur sans modèle (/fr/configurateur, adresse tapée à la main, 404 jusqu'au 6/12) : vers la bague par défaut.
+      // Temporaire, comme la racine : le modèle par défaut peut changer. Les paramètres de l'adresse sont gardés.
+      ...LOCALES.flatMap((l) =>
+        [...new Set([CONFIGURATOR_SEGMENT[l], CONFIGURATOR_SEGMENT.fr])].map((seg) => ({
+          source: `/${l}/${seg}`,
+          destination: configuratorPath(l),
+          permanent: false,
+        })),
+      ),
       // Anciennes adresses françaises sous /en et /he : vers l'adresse traduite.
       ...routes.redirects,
     ];

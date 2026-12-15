@@ -6,6 +6,7 @@ import { PREVIEW_TEMPLATE } from '../../config/previews';
 import { assembleLibrary, assembleWorkshop, type ScenePiece } from '../configurator/assembly';
 import { PREVIEW_DIR, PREVIEW_VERSION, isLibrary, visualKey, type AnyConfig, type AnyModel } from '../configurator/share';
 import type { ConfigState, ModelDefinition } from '../configurator/schema';
+import { METAL_STUDIO_URL } from '../configurator/studio';
 
 /*
  * Manifeste des images d'aperçu (IMG-06, IMG-07) : pour chaque image, l'empreinte de ce qui la produit. Lu par le script
@@ -35,12 +36,12 @@ export const scenePieces = (m: AnyModel, c: AnyConfig): ScenePiece[] =>
   isLibrary(m) ? assembleLibrary(m, c as Parameters<typeof assembleLibrary>[1]) : assembleWorkshop(m as ModelDefinition, c as ConfigState);
 
 /**
- * Empreinte d'une image : version du rendu, gabarit, pièces (fichier, contenu, nœud, matrice) et rendu du métal. Tout ce qui
+ * Empreinte d'une image : version du rendu, gabarit, pièces (fichier, contenu, nœud, matrice), rendu du métal et studio du métal. Tout ce qui
  * change l'image change l'empreinte ; l'origine, qui ne change pas l'image, n'y entre pas.
  */
 export function imageHash(m: AnyModel, c: AnyConfig): string {
   const pieces = scenePieces(m, c).map((p) => ({ file: fileHash(p.url), node: p.node, kind: p.kind, matrix: p.matrix.map((v) => +v.toFixed(6)) }));
-  const input = { version: PREVIEW_VERSION, template: PREVIEW_TEMPLATE, model: m.id, pieces, metal: METALS[c.metal].render };
+  const input = { version: PREVIEW_VERSION, template: PREVIEW_TEMPLATE, model: m.id, pieces, metal: METALS[c.metal].render, studio: fileHash(METAL_STUDIO_URL) };
   return createHash('sha256').update(JSON.stringify(input)).digest('hex').slice(0, 32);
 }
 

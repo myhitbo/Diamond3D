@@ -129,7 +129,7 @@ function parseWorkshopKey(m: ModelDefinition, parts: string[]): ParsedKey<Config
 
 /* ---------- Chemins et adresses ---------- */
 
-/** Image d'aperçu (IMG-02) : `/images/apercus/v1/{modèle}/{clé visuelle}.jpg`. */
+/** Image d'aperçu (IMG-02) : `/images/apercus/v2/{modèle}/{clé visuelle}.jpg`. */
 export const previewImagePath = (m: AnyModel, c: AnyConfig) => `${PREVIEW_DIR}/${m.id}/${visualKey(m, c)}.jpg`;
 
 /** Fiche d'aperçu : `/fr/apercu/{modèle}/{clé}`, `/en/preview/…`, `/he/preview/…`. */

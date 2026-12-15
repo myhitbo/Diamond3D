@@ -226,7 +226,7 @@ test('sans WebGL : l’image d’aperçu de la configuration choisie remplace la
   await page.goto(`${PAGE}?band=band-pave-18&head=head-oval-4&stone-size=900x700&metal=rose-gold-18k`);
   await expect(page.getByText('WebGL indisponible', { exact: false })).toBeVisible();
   const poster = page.getByTestId('poster');
-  await expect(poster).toHaveAttribute('src', '/images/apercus/v1/lib-solitaire/band-pave-18_head-oval-4_900x700_rose-gold-18k.jpg');
+  await expect(poster).toHaveAttribute('src', '/images/apercus/v2/lib-solitaire/band-pave-18_head-oval-4_900x700_rose-gold-18k.jpg');
   await expect(poster).toHaveAttribute('alt', /^Solitaire à composer : /);
 });
 

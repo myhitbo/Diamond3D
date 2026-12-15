@@ -1,4 +1,4 @@
-// Chaîne complète pour un modèle : .3dm -> GLB brut -> GLB web optimisé -> rapport.
+// Chaîne complète pour un modèle : .3dm -> GLB brut -> GLB web optimisé (retouché, puis ouverture des creux écrite) -> rapport.
 // Usage : npm run models:extract -- ring-001
 import { execFileSync } from 'node:child_process';
 import { readFileSync, writeFileSync, mkdirSync, statSync } from 'node:fs';
@@ -45,6 +45,10 @@ if (recipe.webRetouch) {
   };
 }
 
+// 3. Ouverture des creux du métal (attribut COLOR_0), lue par le matériau du métal : en dernier, sur le fichier publié, après la
+//    retouche (elle déplace des sommets).
+const occlusion = { appliedTo: 'modèle web, dernière étape', ...JSON.parse(run('node', ['scripts/models/bake-occlusion.mjs', out, out]).trim().split('\n').at(-1)) };
+
 const report = {
   $comment: 'Fichier généré par scripts/models/build-model.mjs. Ne pas modifier à la main.',
   modelId: id,
@@ -57,6 +61,7 @@ const report = {
   trianglesWeb: Object.values(deviation).reduce((s, n) => s + n.trianglesWeb, 0),
   maxDeviationMm: Math.max(...Object.values(deviation).map((n) => n.maxDeviationMm)),
   ...(retouch ? { webRetouch: retouch } : {}),
+  occlusion,
 };
 writeFileSync(`src/models/${id}/asset.json`, JSON.stringify(report, null, 2) + '\n');
 console.log(`${out} : ${report.glbBytes} octets, ${report.trianglesWeb} triangles, écart max ${report.maxDeviationMm} mm`);

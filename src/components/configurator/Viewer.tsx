@@ -185,12 +185,11 @@ const matrixKey = (m: number[]) => m.map((v) => +v.toFixed(6)).join(',');
  * rosée et verte des couches de nacre (`iridescence`, épaisseur de film de 250 à 650 nm) ; une couleur de corps crème, avec un
  * reflet rosé sur les bords (`sheen`). Éclairée par le studio photographié, comme le métal.
  */
-function createPearlMaterial(studio: THREE.Texture) {
+function createPearlMaterial(studio: THREE.Texture, rotation: THREE.Euler) {
   const m = new THREE.MeshPhysicalMaterial({
     // Studio photographié posé sur le matériau : son intensité se règle alors ici (celle de la scène vaut pour le métal).
     envMap: studio,
     envMapIntensity: 1.1,
-    envMapRotation: new THREE.Euler(...METAL_STUDIO_ROTATION),
     color: '#c8baa6',
     roughness: 0.16,
     metalness: 0,
@@ -203,6 +202,8 @@ function createPearlMaterial(studio: THREE.Texture) {
     sheenColor: new THREE.Color('#f0c4cc'),
     sheenRoughness: 0.35,
   });
+  // Le studio de la perle tourne avec celui du métal : même objet que `scene.environmentRotation`, réglé à chaque image par `Rig`.
+  m.envMapRotation = rotation;
   // Profondeur de la nacre : le centre, vu de face, garde une lueur chaude et rosée ; les bords tournent au gris argenté, plus
   // sombre (une sphère uniformément claire se lit comme de la porcelaine).
   m.onBeforeCompile = (shader) => {
@@ -254,7 +255,8 @@ function Model({
   const metalMat = useMemo(() => createMetalMaterial(), []);
   // Perles : nacre éclairée par le studio photographié (pas de réfraction).
   const metalStudio = useMetalStudio();
-  const pearl = useMemo(() => createPearlMaterial(metalStudio), [metalStudio]);
+  const scene = useThree((s) => s.scene);
+  const pearl = useMemo(() => createPearlMaterial(metalStudio, scene.environmentRotation), [metalStudio, scene]);
   useEffect(() => () => pearl.dispose(), [pearl]);
   /** Aspect de chaque pierre d'une pièce : teinte du nœud (modèle de référence), choix pierre par pierre, ou pierre centrale. */
   const looksOf = (m: { key: string; gem?: string; tint?: StoneTint }, count: number): readonly StoneLook[] => {

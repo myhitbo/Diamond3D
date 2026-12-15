@@ -3,7 +3,7 @@
  *
  * Proposition d'Avraham (L-08, 03/12/2026), à valider sur les six images d'essai : fond sombre de la scène du configurateur,
  * bague sur environ 70 % de la largeur, aucun monogramme. Tout changement ici (ou de l'éclairage, ou de la caméra) fait passer
- * les images en v2 (`PREVIEW_VERSION`, src/lib/configurator/share.ts, IMG-09).
+ * les images à la version suivante (`PREVIEW_VERSION`, src/lib/configurator/share.ts, IMG-09).
  */
 export const PREVIEW_TEMPLATE = {
   /** IMG-02 : JPEG carré de 1080 px, 200 Ko au plus. */

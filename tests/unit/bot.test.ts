@@ -25,7 +25,7 @@ describe('GET /api/apercu', () => {
     expect(b.adjusted).toEqual({ field: 'carat', requested: 1, stoneSize: '650' });
     expect(b.key).toBe('band-classic-18_head-round-4_650_white-gold-18k_lab-grown');
     expect(b.pageUrl).toBe(`${ORIGIN}/fr/apercu/lib-solitaire/${b.key}`);
-    expect(b.imageUrl).toBe(`${ORIGIN}/images/apercus/v1/lib-solitaire/band-classic-18_head-round-4_650_white-gold-18k.jpg`);
+    expect(b.imageUrl).toBe(`${ORIGIN}/images/apercus/v2/lib-solitaire/band-classic-18_head-round-4_650_white-gold-18k.jpg`);
     expect(b.configuratorUrl).toMatch(new RegExp(`^${ORIGIN}/fr/configurateur/lib-solitaire\\?band=band-classic-18&head=head-round-4&stone-size=650`));
     expect(b.title).toBe('Solitaire à composer');
     expect(b.lines[0]).toMatch(/^Anneau : /);
@@ -81,7 +81,7 @@ describe('/catalogue/v1.json', () => {
     expect(lib.keyOrder).toEqual(['band', 'head', 'stone-size', 'metal', 'origin']);
     expect(lib.defaults.key).toBe('band-classic-18_head-round-4_650_yellow-gold-14k_natural');
     expect(cat.urlTemplates.page).toEqual({ fr: '/fr/apercu/{model}/{key}', en: '/en/preview/{model}/{key}', he: '/he/preview/{model}/{key}' });
-    expect(cat.urlTemplates.image).toBe('/images/apercus/v1/{model}/{visualKey}.jpg');
+    expect(cat.urlTemplates.image).toBe('/images/apercus/v2/{model}/{visualKey}.jpg');
     expect(cat.stoneSizes.find((s) => s.id === '650')!.nominalCarat).toMatchObject({ value: 1, provisional: false, confirmedByWorkshop: true });
     expect(cat.stoneSizes.find((s) => s.id === '800x600')!.nominalCarat).toMatchObject({ value: 1.25, confirmedByWorkshop: true });
     expect(cat.mentions.assembled.en).toMatch(/^Illustrative 3D preview/);

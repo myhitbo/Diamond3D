@@ -25,7 +25,7 @@ export type AnyConfig = ConfigState | LibraryConfig;
 export const isLibrary = (m: AnyModel): m is LibraryModelDefinition => m.source === 'library';
 
 /** Version du rendu des images (IMG-09) : tout changement d'éclairage, de caméra ou de gabarit passe à v2. */
-export const PREVIEW_VERSION = 'v1';
+export const PREVIEW_VERSION = 'v2';
 export const PREVIEW_DIR = `/images/apercus/${PREVIEW_VERSION}`;
 
 /** Segment public de la fiche d'aperçu, par langue (une ligne dans `TRANSLATED_SEGMENTS`). */

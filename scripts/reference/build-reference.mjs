@@ -5,9 +5,13 @@
 // famille : `gems_ruby`, `gems_emerald`, `gems_sapphire` pour une pierre de couleur, `pearls` pour des perles), retire textures et couleurs (le métal est choisi dans
 // le configurateur), met le bijou à sa taille réelle approximative (`sizeMm` : plus grande dimension), le centre, simplifie
 // au plus `MAX_TRIANGLES`, puis compresse comme les bagues d'atelier (quantification + meshopt).
-// Écrit `public/models/reference/<id>.glb` et `src/models/reference/facts.json` (bornes, triangles, poids des fichiers).
+// Dernière étape : l'ouverture des creux du métal (`scripts/models/bake-occlusion.mjs`, attribut COLOR_0), comme pour les bagues
+// de l'atelier.
+// Écrit `public/models/reference/<id>.glb` et `src/models/reference/facts.json` (bornes, triangles, poids des fichiers, réglages
+// du calcul des creux).
 //
 // Usage : node scripts/reference/build-reference.mjs <dossier ajouts-pc> [id…]
+import { execFileSync } from 'node:child_process';
 import { readFile, writeFile, mkdir, stat } from 'node:fs/promises';
 import path from 'node:path';
 import { Document, NodeIO, Logger } from '@gltf-transform/core';
@@ -159,11 +163,13 @@ for (const item of catalog.models) {
   await out.transform(prune(), reorder({ encoder: MeshoptEncoder }), quantize({ quantizePosition: 14, quantizeNormal: 10 }), meshopt({ encoder: MeshoptEncoder, level: 'high' }));
   const file = path.join(outDir, `${item.id}.glb`);
   await writeFile(file, await io.writeBinary(out));
+  const bake = execFileSync('node', [path.join(root, 'scripts/models/bake-occlusion.mjs'), file, file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
+  const occlusion = JSON.parse(bake.trim().split('\n').at(-1));
   const bytes = (await stat(file)).size;
   const nodes = Object.values(report.nodes);
   const blo = [0, 1, 2].map((a) => Math.min(...nodes.map((n) => n.boundsMm[0][a])));
   const bhi = [0, 1, 2].map((a) => Math.max(...nodes.map((n) => n.boundsMm[1][a])));
-  facts[item.id] = { glb: `/models/reference/${item.id}.glb`, bytes, sourceBytes: (await stat(src)).size, nodes: report.nodes, boundsMm: [blo, bhi] };
+  facts[item.id] = { glb: `/models/reference/${item.id}.glb`, bytes, sourceBytes: (await stat(src)).size, nodes: report.nodes, boundsMm: [blo, bhi], occlusion };
   console.log(`${item.id} : ${(bytes / 1024).toFixed(0)} Ko, ${nodes.map((n) => n.triangles).join(' + ')} triangles`);
 }
 await writeFile(factsPath, JSON.stringify(facts, null, 1) + '\n');

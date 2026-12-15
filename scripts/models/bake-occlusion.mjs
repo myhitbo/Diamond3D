@@ -41,7 +41,8 @@ doc.setLogger(new Logger(Logger.Verbosity.WARN));
 
 /** Pièce d'un nœud : préfixe avant « __ » (A, B) ; un fichier d'élément n'a qu'une pièce. */
 const pieceOf = (name) => (name.includes('__') ? name.split('__')[0] : '');
-const kindOf = (name) => (name.includes('gem') ? 'gem' : 'metal');
+// Pierres et perles (`gems…`, `pearls` des modèles de référence) : elles masquent le studio pour moitié et ne reçoivent pas de creux.
+const kindOf = (name) => (/gem|pearl/.test(name) ? 'gem' : 'metal');
 
 // Maillages en millimètres, repère du fichier.
 const parts = [];

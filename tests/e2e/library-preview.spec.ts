@@ -9,7 +9,7 @@ test.skip(!process.env.E2E_LIBRARY, 'Build ordinaire : la fiche d’aperçu dema
 
 const KEY = 'band-pave-18_head-oval-4_800x600_white-gold-18k_lab-grown';
 const FICHE = `/fr/apercu/lib-solitaire/${KEY}`;
-const IMAGE = '/images/apercus/v1/lib-solitaire/band-pave-18_head-oval-4_800x600_white-gold-18k.jpg';
+const IMAGE = '/images/apercus/v2/lib-solitaire/band-pave-18_head-oval-4_800x600_white-gold-18k.jpg';
 
 test('contenu dans l’ordre, image chargée, aucun fichier 3D, aucune requête vers un autre domaine', async ({ page, baseURL }) => {
   const requests: string[] = [];

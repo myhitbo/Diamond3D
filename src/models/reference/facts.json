@@ -5749,7 +5749,7 @@
  },
  "ref-bracelet-tennis-17cm": {
   "glb": "/models/reference/ref-bracelet-tennis-17cm.glb",
-  "bytes": 415284,
+  "bytes": 396480,
   "sourceBytes": 4552336,
   "nodes": {
    "metal": {
@@ -5798,11 +5798,7 @@
    ]
   ],
   "occlusion": {
-   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
-   "rays": 192,
-   "reachMm": 3.5,
-   "levels": 64,
-   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+   "skipped": "fichier déjà à 396 Ko ; avec les creux, 405 à 415 Ko, au-delà du plafond de 400 Ko (tests/unit/reference-models.test.ts) : le métal reçoit « aucun creux »"
   }
  },
  "ref-pendentif-maguen-david-contour": {

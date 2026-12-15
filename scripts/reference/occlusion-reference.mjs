@@ -25,8 +25,14 @@ async function worker() {
     const id = todo[next++];
     const file = path.join(root, 'public', facts[id].glb);
     const before = facts[id].bytes;
+    const plain = await readFile(file);
     const { stdout } = await run('node', [path.join(root, 'scripts/models/bake-occlusion.mjs'), file, file], { maxBuffer: 1 << 24 });
     facts[id].occlusion = JSON.parse(stdout.trim().split('\n').at(-1));
+    // Plafond de 400 Ko par fichier (tests/unit/reference-models.test.ts) : au-delà, le fichier reste sans creux.
+    if ((await stat(file)).size >= 400 * 1024) {
+      await writeFile(file, plain);
+      facts[id].occlusion = { skipped: 'plus de 400 Ko avec les creux : le métal reçoit « aucun creux »' };
+    }
     facts[id].bytes = (await stat(file)).size;
     await save();
     console.log(`${id} : ${before} -> ${facts[id].bytes} octets`);

@@ -23,6 +23,7 @@ import * as THREE from 'three';
 import { STLLoader } from 'three/examples/jsm/loaders/STLLoader.js';
 
 const MAX_TRIANGLES = 60000;
+const MAX_BYTES = 400 * 1024;
 const MAX_PEARL_TRIANGLES = 6000;
 const GEM_MATERIAL = /diamond|gem|crystal|ruby|emerald|sapphire|zircon|brilliant|jewel|stone|glass/i;
 
@@ -162,9 +163,15 @@ for (const item of catalog.models) {
   }
   await out.transform(prune(), reorder({ encoder: MeshoptEncoder }), quantize({ quantizePosition: 14, quantizeNormal: 10 }), meshopt({ encoder: MeshoptEncoder, level: 'high' }));
   const file = path.join(outDir, `${item.id}.glb`);
-  await writeFile(file, await io.writeBinary(out));
+  const plain = await io.writeBinary(out);
+  await writeFile(file, plain);
   const bake = execFileSync('node', [path.join(root, 'scripts/models/bake-occlusion.mjs'), file, file], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] });
-  const occlusion = JSON.parse(bake.trim().split('\n').at(-1));
+  let occlusion = JSON.parse(bake.trim().split('\n').at(-1));
+  // Plafond de 400 Ko par fichier (tests/unit/reference-models.test.ts) : au-delà, le fichier reste sans creux (« aucun creux »).
+  if ((await stat(file)).size >= MAX_BYTES) {
+    await writeFile(file, plain);
+    occlusion = { skipped: `plus de ${MAX_BYTES / 1024} Ko avec les creux : le métal reçoit « aucun creux »` };
+  }
   const bytes = (await stat(file)).size;
   const nodes = Object.values(report.nodes);
   const blo = [0, 1, 2].map((a) => Math.min(...nodes.map((n) => n.boundsMm[0][a])));

@@ -84,7 +84,7 @@ test('bague d’atelier : fiche avec la mention TXT-01', async ({ page }) => {
   await page.goto('/fr/apercu/ring-001/set_yellow-gold-14k_natural');
   await expect(page).toHaveURL(/\/fr\/apercu\/ring-001\/set_yellow-gold-14k_natural_.+/);
   await expect(page.getByTestId('family-mention')).toHaveText(/^Modèle tiré du fichier de fabrication de l’atelier\./);
-  await expect(page.locator('main img')).toHaveAttribute('src', /^\/images\/apercus\/v1\/ring-001\/set_yellow-gold-14k_/);
+  await expect(page.locator('main img')).toHaveAttribute('src', /^\/images\/apercus\/v2\/ring-001\/set_yellow-gold-14k_/);
 });
 
 test('adresses traduites : /en/preview et /he/preview ; /en/apercu redirige', async ({ page }) => {

@@ -1163,7 +1163,7 @@
  },
  "ref-roman-trumpet-brooch-2": {
   "glb": "/models/reference/ref-roman-trumpet-brooch-2.glb",
-  "bytes": 238248,
+  "bytes": 248520,
   "sourceBytes": 2860736,
   "nodes": {
    "metal": {
@@ -1194,11 +1194,18 @@
     6.492,
     13.068
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-trumpet-brooch-3": {
   "glb": "/models/reference/ref-roman-trumpet-brooch-3.glb",
-  "bytes": 242508,
+  "bytes": 251944,
   "sourceBytes": 2612272,
   "nodes": {
    "metal": {
@@ -1229,11 +1236,18 @@
     6.233,
     19.825
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-polden-hill-brooch": {
   "glb": "/models/reference/ref-roman-polden-hill-brooch.glb",
-  "bytes": 244324,
+  "bytes": 254084,
   "sourceBytes": 3703112,
   "nodes": {
    "metal": {
@@ -1264,11 +1278,18 @@
     7.983,
     22.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-polden-hill-brooch-2": {
   "glb": "/models/reference/ref-roman-polden-hill-brooch-2.glb",
-  "bytes": 240320,
+  "bytes": 247832,
   "sourceBytes": 2254204,
   "nodes": {
    "metal": {
@@ -1299,11 +1320,18 @@
     8.744,
     22.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-trumpet-brooch-4": {
   "glb": "/models/reference/ref-roman-trumpet-brooch-4.glb",
-  "bytes": 133836,
+  "bytes": 139376,
   "sourceBytes": 1111632,
   "nodes": {
    "metal": {
@@ -1334,11 +1362,18 @@
     7.296,
     14.231
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-headstud-brooch": {
   "glb": "/models/reference/ref-roman-headstud-brooch.glb",
-  "bytes": 246932,
+  "bytes": 260228,
   "sourceBytes": 3521348,
   "nodes": {
    "metal": {
@@ -1369,11 +1404,18 @@
     17.84,
     22.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-aland-brooch": {
   "glb": "/models/reference/ref-aland-brooch.glb",
-  "bytes": 43720,
+  "bytes": 46348,
   "sourceBytes": 608036,
   "nodes": {
    "metal": {
@@ -1404,11 +1446,18 @@
     22.5,
     8.182
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-polden-hill-brooch-3": {
   "glb": "/models/reference/ref-roman-polden-hill-brooch-3.glb",
-  "bytes": 241180,
+  "bytes": 254544,
   "sourceBytes": 2619300,
   "nodes": {
    "metal": {
@@ -1439,11 +1488,18 @@
     7.021,
     10.788
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-cruciform-brooch-reconstruction": {
   "glb": "/models/reference/ref-cruciform-brooch-reconstruction.glb",
-  "bytes": 231052,
+  "bytes": 248356,
   "sourceBytes": 7170848,
   "nodes": {
    "metal": {
@@ -1474,11 +1530,18 @@
     4.457,
     22.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-polden-hill-brooch-4": {
   "glb": "/models/reference/ref-roman-polden-hill-brooch-4.glb",
-  "bytes": 242040,
+  "bytes": 251296,
   "sourceBytes": 4158440,
   "nodes": {
    "metal": {
@@ -1509,11 +1572,18 @@
     7.238,
     22.493
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-trumpet-brooch-5": {
   "glb": "/models/reference/ref-roman-trumpet-brooch-5.glb",
-  "bytes": 240348,
+  "bytes": 251676,
   "sourceBytes": 2223784,
   "nodes": {
    "metal": {
@@ -1544,11 +1614,18 @@
     7.643,
     22.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-polden-hill-brooch-5": {
   "glb": "/models/reference/ref-roman-polden-hill-brooch-5.glb",
-  "bytes": 243892,
+  "bytes": 257112,
   "sourceBytes": 4129468,
   "nodes": {
    "metal": {
@@ -1579,11 +1656,18 @@
     8.548,
     22.497
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-polden-hill-brooch-6": {
   "glb": "/models/reference/ref-roman-polden-hill-brooch-6.glb",
-  "bytes": 251172,
+  "bytes": 260176,
   "sourceBytes": 2044552,
   "nodes": {
    "metal": {
@@ -1614,11 +1698,18 @@
     7.056,
     22.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-ancient-fibula": {
   "glb": "/models/reference/ref-ancient-fibula.glb",
-  "bytes": 113100,
+  "bytes": 119560,
   "sourceBytes": 5443896,
   "nodes": {
    "metal": {
@@ -1649,11 +1740,18 @@
     7.11,
     22.01
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bird-brooch": {
   "glb": "/models/reference/ref-bird-brooch.glb",
-  "bytes": 253340,
+  "bytes": 269688,
   "sourceBytes": 6912028,
   "nodes": {
    "metal": {
@@ -1684,11 +1782,18 @@
     11.251,
     22.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-spectacle-brooch": {
   "glb": "/models/reference/ref-spectacle-brooch.glb",
-  "bytes": 252460,
+  "bytes": 274644,
   "sourceBytes": 15261400,
   "nodes": {
    "metal": {
@@ -1719,11 +1824,18 @@
     6.132,
     4.47
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-polden-hill-brooch-7": {
   "glb": "/models/reference/ref-roman-polden-hill-brooch-7.glb",
-  "bytes": 203836,
+  "bytes": 210860,
   "sourceBytes": 1663048,
   "nodes": {
    "metal": {
@@ -1754,11 +1866,18 @@
     11.96,
     20.581
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-anglo-saxon-brooch": {
   "glb": "/models/reference/ref-anglo-saxon-brooch.glb",
-  "bytes": 249772,
+  "bytes": 264012,
   "sourceBytes": 11612252,
   "nodes": {
    "metal": {
@@ -1789,11 +1908,18 @@
     8.226,
     6.581
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-polden-hill-brooch-8": {
   "glb": "/models/reference/ref-roman-polden-hill-brooch-8.glb",
-  "bytes": 241324,
+  "bytes": 252316,
   "sourceBytes": 3254216,
   "nodes": {
    "metal": {
@@ -1824,11 +1950,18 @@
     7.532,
     10.044
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-polden-hill-brooch-9": {
   "glb": "/models/reference/ref-roman-polden-hill-brooch-9.glb",
-  "bytes": 182516,
+  "bytes": 189348,
   "sourceBytes": 1450020,
   "nodes": {
    "metal": {
@@ -1859,11 +1992,18 @@
     9.911,
     19.992
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-roman-polden-hill-brooch-10": {
   "glb": "/models/reference/ref-roman-polden-hill-brooch-10.glb",
-  "bytes": 236584,
+  "bytes": 248252,
   "sourceBytes": 2782280,
   "nodes": {
    "metal": {
@@ -1894,11 +2034,18 @@
     6.282,
     22.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bronze-fibula": {
   "glb": "/models/reference/ref-bronze-fibula.glb",
-  "bytes": 12472,
+  "bytes": 13740,
   "sourceBytes": 625656,
   "nodes": {
    "metal": {
@@ -1929,11 +2076,18 @@
     10.647,
     17.988
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-patriotic-brooch": {
   "glb": "/models/reference/ref-patriotic-brooch.glb",
-  "bytes": 121972,
+  "bytes": 130424,
   "sourceBytes": 383872,
   "nodes": {
    "metal": {
@@ -1964,11 +2118,18 @@
     4.96,
     13.464
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-anglo-saxon-brooch-2": {
   "glb": "/models/reference/ref-anglo-saxon-brooch-2.glb",
-  "bytes": 248712,
+  "bytes": 261136,
   "sourceBytes": 13088732,
   "nodes": {
    "metal": {
@@ -1999,11 +2160,18 @@
     8.753,
     6.339
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-ruby-and-emerald-brooch": {
   "glb": "/models/reference/ref-ruby-and-emerald-brooch.glb",
-  "bytes": 181868,
+  "bytes": 190384,
   "sourceBytes": 4631232,
   "nodes": {
    "metal": {
@@ -2066,11 +2234,18 @@
     22.406,
     3.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-antique-ring": {
   "glb": "/models/reference/ref-antique-ring.glb",
-  "bytes": 126584,
+  "bytes": 132396,
   "sourceBytes": 481444,
   "nodes": {
    "metal": {
@@ -2101,7 +2276,14 @@
     11.5,
     10.307
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-ornamental-ring": {
   "glb": "/models/reference/ref-ornamental-ring.glb",

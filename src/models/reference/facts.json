@@ -3773,7 +3773,7 @@
  },
  "ref-kluger-cufflinks": {
   "glb": "/models/reference/ref-kluger-cufflinks.glb",
-  "bytes": 253744,
+  "bytes": 273232,
   "sourceBytes": 1751784,
   "nodes": {
    "metal": {
@@ -3804,7 +3804,14 @@
     2.368,
     7.835
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-archaeological-ring": {
   "glb": "/models/reference/ref-archaeological-ring.glb",
@@ -4182,7 +4189,7 @@
  },
  "ref-bague-halo-rond-070ct": {
   "glb": "/models/reference/ref-bague-halo-rond-070ct.glb",
-  "bytes": 271356,
+  "bytes": 285724,
   "sourceBytes": 1777188,
   "nodes": {
    "metal": {
@@ -4229,11 +4236,18 @@
     11.885,
     4.835
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-solitaire-ovale-150ct": {
   "glb": "/models/reference/ref-bague-solitaire-ovale-150ct.glb",
-  "bytes": 60404,
+  "bytes": 63708,
   "sourceBytes": 330216,
   "nodes": {
    "metal": {
@@ -4280,11 +4294,18 @@
     12.405,
     3.705
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-solitaire-taille-emeraude-150ct": {
   "glb": "/models/reference/ref-bague-solitaire-taille-emeraude-150ct.glb",
-  "bytes": 55784,
+  "bytes": 58632,
   "sourceBytes": 296084,
   "nodes": {
    "metal": {
@@ -4331,11 +4352,18 @@
     12.245,
     3.302
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-trilogie-070-030ct": {
   "glb": "/models/reference/ref-bague-trilogie-070-030ct.glb",
-  "bytes": 101416,
+  "bytes": 107600,
   "sourceBytes": 586896,
   "nodes": {
    "metal": {
@@ -4382,11 +4410,18 @@
     11.935,
     3.253
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-solitaire-epaules-pave-070ct": {
   "glb": "/models/reference/ref-bague-solitaire-epaules-pave-070ct.glb",
-  "bytes": 241900,
+  "bytes": 253920,
   "sourceBytes": 1587804,
   "nodes": {
    "metal": {
@@ -4433,11 +4468,18 @@
     11.96,
     3.249
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-solitaire-clos-070ct": {
   "glb": "/models/reference/ref-bague-solitaire-clos-070ct.glb",
-  "bytes": 30368,
+  "bytes": 31960,
   "sourceBytes": 153696,
   "nodes": {
    "metal": {
@@ -4484,11 +4526,18 @@
     11.885,
     3.477
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-toi-et-moi-rond-poire": {
   "glb": "/models/reference/ref-bague-toi-et-moi-rond-poire.glb",
-  "bytes": 87480,
+  "bytes": 92300,
   "sourceBytes": 485884,
   "nodes": {
    "metal": {
@@ -4535,11 +4584,18 @@
     11.65,
     3.652
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-demi-eternite-2-2mm": {
   "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm.glb",
-  "bytes": 192072,
+  "bytes": 201476,
   "sourceBytes": 1245280,
   "nodes": {
    "metal": {
@@ -4586,11 +4642,18 @@
     10.299,
     1.3
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-eternite-1-8mm": {
   "glb": "/models/reference/ref-alliance-eternite-1-8mm.glb",
-  "bytes": 386316,
+  "bytes": 404948,
   "sourceBytes": 3088816,
   "nodes": {
    "metal": {
@@ -4637,11 +4700,18 @@
     10.572,
     1.15
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-empilable-7-diamants": {
   "glb": "/models/reference/ref-bague-empilable-7-diamants.glb",
-  "bytes": 110756,
+  "bytes": 116268,
   "sourceBytes": 702052,
   "nodes": {
    "metal": {
@@ -4688,11 +4758,18 @@
     10.12,
     0.991
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-confort-4mm": {
   "glb": "/models/reference/ref-alliance-confort-4mm.glb",
-  "bytes": 8224,
+  "bytes": 8952,
   "sourceBytes": 34240,
   "nodes": {
    "metal": {
@@ -4723,11 +4800,18 @@
     10.042,
     2
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-plate-3mm": {
   "glb": "/models/reference/ref-alliance-plate-3mm.glb",
-  "bytes": 19796,
+  "bytes": 20324,
   "sourceBytes": 98616,
   "nodes": {
    "metal": {
@@ -4758,11 +4842,18 @@
     9.947,
     1.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-lame-2-5mm": {
   "glb": "/models/reference/ref-alliance-lame-2-5mm.glb",
-  "bytes": 20164,
+  "bytes": 20704,
   "sourceBytes": 100632,
   "nodes": {
    "metal": {
@@ -4793,11 +4884,18 @@
     10.246,
     1.25
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-confort-2mm": {
   "glb": "/models/reference/ref-alliance-confort-2mm.glb",
-  "bytes": 13308,
+  "bytes": 14148,
   "sourceBytes": 62328,
   "nodes": {
    "metal": {
@@ -4828,11 +4926,18 @@
     9.842,
     0.999
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-puces-4g-025ct": {
   "glb": "/models/reference/ref-puces-4g-025ct.glb",
-  "bytes": 59172,
+  "bytes": 64204,
   "sourceBytes": 331440,
   "nodes": {
    "metal": {
@@ -4879,11 +4984,18 @@
     6.98,
     2.421
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-puces-4g-050ct": {
   "glb": "/models/reference/ref-puces-4g-050ct.glb",
-  "bytes": 59284,
+  "bytes": 63500,
   "sourceBytes": 328464,
   "nodes": {
    "metal": {
@@ -4930,11 +5042,18 @@
     7.275,
     2.946
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-puces-serti-clos-030ct": {
   "glb": "/models/reference/ref-puces-serti-clos-030ct.glb",
-  "bytes": 37056,
+  "bytes": 39696,
   "sourceBytes": 201116,
   "nodes": {
    "metal": {
@@ -4981,11 +5100,18 @@
     6.935,
     2.724
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-puces-halo-020ct": {
   "glb": "/models/reference/ref-puces-halo-020ct.glb",
-  "bytes": 250548,
+  "bytes": 264796,
   "sourceBytes": 1512136,
   "nodes": {
    "metal": {
@@ -5032,11 +5158,18 @@
     6.935,
     3.764
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-puces-perle-6mm": {
   "glb": "/models/reference/ref-puces-perle-6mm.glb",
-  "bytes": 54000,
+  "bytes": 56640,
   "sourceBytes": 2787600,
   "nodes": {
    "metal": {
@@ -5083,11 +5216,18 @@
     8.65,
     2.998
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-puces-perle-7mm": {
   "glb": "/models/reference/ref-puces-perle-7mm.glb",
-  "bytes": 53980,
+  "bytes": 55964,
   "sourceBytes": 2818008,
   "nodes": {
    "metal": {
@@ -5134,11 +5274,18 @@
     9.15,
     3.496
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-puces-perle-8mm": {
   "glb": "/models/reference/ref-puces-perle-8mm.glb",
-  "bytes": 53524,
+  "bytes": 55800,
   "sourceBytes": 2847236,
   "nodes": {
    "metal": {
@@ -5185,11 +5332,18 @@
     9.65,
     3.997
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-creoles-pave-14mm": {
   "glb": "/models/reference/ref-creoles-pave-14mm.glb",
-  "bytes": 215276,
+  "bytes": 226228,
   "sourceBytes": 1406392,
   "nodes": {
    "metal": {
@@ -5236,11 +5390,18 @@
     6.976,
     1
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-creoles-pave-12mm": {
   "glb": "/models/reference/ref-creoles-pave-12mm.glb",
-  "bytes": 213476,
+  "bytes": 224448,
   "sourceBytes": 1391028,
   "nodes": {
    "metal": {
@@ -5287,11 +5448,18 @@
     5.993,
     0.9
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-solitaire-050ct": {
   "glb": "/models/reference/ref-pendentif-solitaire-050ct.glb",
-  "bytes": 51732,
+  "bytes": 55084,
   "sourceBytes": 279072,
   "nodes": {
    "metal": {
@@ -5338,11 +5506,18 @@
     2.078,
     4.395
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-serti-clos-030ct": {
   "glb": "/models/reference/ref-pendentif-serti-clos-030ct.glb",
-  "bytes": 29364,
+  "bytes": 30880,
   "sourceBytes": 153888,
   "nodes": {
    "metal": {
@@ -5389,11 +5564,18 @@
     1.699,
     4.155
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-halo-030ct": {
   "glb": "/models/reference/ref-pendentif-halo-030ct.glb",
-  "bytes": 252120,
+  "bytes": 265016,
   "sourceBytes": 1597816,
   "nodes": {
    "metal": {
@@ -5440,11 +5622,18 @@
     1.971,
     5.445
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-perle-8mm": {
   "glb": "/models/reference/ref-pendentif-perle-8mm.glb",
-  "bytes": 48972,
+  "bytes": 50708,
   "sourceBytes": 2812056,
   "nodes": {
    "metal": {
@@ -5491,11 +5680,18 @@
     4,
     6.25
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-perle-7mm": {
   "glb": "/models/reference/ref-pendentif-perle-7mm.glb",
-  "bytes": 49360,
+  "bytes": 51024,
   "sourceBytes": 2781820,
   "nodes": {
    "metal": {
@@ -5542,11 +5738,18 @@
     3.499,
     5.75
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bracelet-tennis-17cm": {
   "glb": "/models/reference/ref-bracelet-tennis-17cm.glb",
-  "bytes": 396480,
+  "bytes": 415284,
   "sourceBytes": 4552336,
   "nodes": {
    "metal": {
@@ -5593,11 +5796,18 @@
     29.945,
     2.075
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-maguen-david-contour": {
   "glb": "/models/reference/ref-pendentif-maguen-david-contour.glb",
-  "bytes": 75580,
+  "bytes": 80956,
   "sourceBytes": 411004,
   "nodes": {
    "metal": {
@@ -5628,11 +5838,18 @@
     1.65,
     7.325
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-maguen-david-pave": {
   "glb": "/models/reference/ref-pendentif-maguen-david-pave.glb",
-  "bytes": 371664,
+  "bytes": 389688,
   "sourceBytes": 2816148,
   "nodes": {
    "metal": {
@@ -5679,11 +5896,18 @@
     1.65,
     7.823
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-maguen-david-diamant-central": {
   "glb": "/models/reference/ref-pendentif-maguen-david-diamant-central.glb",
-  "bytes": 99732,
+  "bytes": 105888,
   "sourceBytes": 570724,
   "nodes": {
    "metal": {
@@ -5730,11 +5954,18 @@
     1.784,
     8.325
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-maguen-david-plein-mini": {
   "glb": "/models/reference/ref-pendentif-maguen-david-plein-mini.glb",
-  "bytes": 43944,
+  "bytes": 45740,
   "sourceBytes": 245932,
   "nodes": {
    "metal": {
@@ -5765,11 +5996,18 @@
     1.52,
     5.22
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-puces-maguen-david": {
   "glb": "/models/reference/ref-puces-maguen-david.glb",
-  "bytes": 77024,
+  "bytes": 81688,
   "sourceBytes": 440884,
   "nodes": {
    "metal": {
@@ -5816,11 +6054,18 @@
     6.445,
     3.501
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-maguen-david": {
   "glb": "/models/reference/ref-bague-maguen-david.glb",
-  "bytes": 63832,
+  "bytes": 67536,
   "sourceBytes": 351404,
   "nodes": {
    "metal": {
@@ -5867,11 +6112,18 @@
     10.005,
     3.997
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-hai-or": {
   "glb": "/models/reference/ref-pendentif-hai-or.glb",
-  "bytes": 45940,
+  "bytes": 47680,
   "sourceBytes": 255004,
   "nodes": {
    "metal": {
@@ -5902,11 +6154,18 @@
     1.651,
     6.75
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-hai-pave": {
   "glb": "/models/reference/ref-pendentif-hai-pave.glb",
-  "bytes": 382904,
+  "bytes": 404144,
   "sourceBytes": 2394164,
   "nodes": {
    "metal": {
@@ -5953,11 +6212,18 @@
     1.648,
     7.425
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-hai-medaille": {
   "glb": "/models/reference/ref-pendentif-hai-medaille.glb",
-  "bytes": 70456,
+  "bytes": 74840,
   "sourceBytes": 389424,
   "nodes": {
    "metal": {
@@ -6004,11 +6270,18 @@
     1.649,
     7.75
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-puces-hai": {
   "glb": "/models/reference/ref-puces-hai.glb",
-  "bytes": 51892,
+  "bytes": 54796,
   "sourceBytes": 294556,
   "nodes": {
    "metal": {
@@ -6039,11 +6312,18 @@
     5.95,
     4.302
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-hai": {
   "glb": "/models/reference/ref-bague-hai.glb",
-  "bytes": 49764,
+  "bytes": 52312,
   "sourceBytes": 274204,
   "nodes": {
    "metal": {
@@ -6074,11 +6354,18 @@
     9.85,
     3.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-haesh-sheli-flamme": {
   "glb": "/models/reference/ref-pendentif-haesh-sheli-flamme.glb",
-  "bytes": 101144,
+  "bytes": 107012,
   "sourceBytes": 569192,
   "nodes": {
    "metal": {
@@ -6125,11 +6412,18 @@
     1.65,
     9.9
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-haesh-sheli-barrette": {
   "glb": "/models/reference/ref-pendentif-haesh-sheli-barrette.glb",
-  "bytes": 70896,
+  "bytes": 74840,
   "sourceBytes": 403112,
   "nodes": {
    "metal": {
@@ -6176,11 +6470,18 @@
     0.616,
     2.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-pendentif-haesh-sheli-medaille": {
   "glb": "/models/reference/ref-pendentif-haesh-sheli-medaille.glb",
-  "bytes": 82760,
+  "bytes": 88916,
   "sourceBytes": 467692,
   "nodes": {
    "metal": {
@@ -6211,11 +6512,18 @@
     1.649,
     8.75
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-haesh-sheli": {
   "glb": "/models/reference/ref-bague-haesh-sheli.glb",
-  "bytes": 68616,
+  "bytes": 73260,
   "sourceBytes": 367948,
   "nodes": {
    "metal": {
@@ -6246,11 +6554,18 @@
     9.761,
     2
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-demi-eternite-2-2mm-03d": {
   "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-03d.glb",
-  "bytes": 72512,
+  "bytes": 76328,
   "sourceBytes": 429264,
   "nodes": {
    "metal": {
@@ -6297,11 +6612,18 @@
     10.3,
     1.301
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-demi-eternite-2-2mm-05d": {
   "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-05d.glb",
-  "bytes": 107244,
+  "bytes": 112160,
   "sourceBytes": 659136,
   "nodes": {
    "metal": {
@@ -6348,11 +6670,18 @@
     10.3,
     1.3
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-demi-eternite-2-2mm-07d": {
   "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-07d.glb",
-  "bytes": 134920,
+  "bytes": 141748,
   "sourceBytes": 851620,
   "nodes": {
    "metal": {
@@ -6399,11 +6728,18 @@
     10.3,
     1.301
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-demi-eternite-2-2mm-09d": {
   "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-09d.glb",
-  "bytes": 160504,
+  "bytes": 168172,
   "sourceBytes": 1029560,
   "nodes": {
    "metal": {
@@ -6450,11 +6786,18 @@
     10.3,
     1.302
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-demi-eternite-2-2mm-13d": {
   "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-13d.glb",
-  "bytes": 220016,
+  "bytes": 231136,
   "sourceBytes": 1438192,
   "nodes": {
    "metal": {
@@ -6501,11 +6844,18 @@
     10.287,
     1.3
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-alliance-demi-eternite-2-2mm-15d": {
   "glb": "/models/reference/ref-alliance-demi-eternite-2-2mm-15d.glb",
-  "bytes": 249476,
+  "bytes": 262476,
   "sourceBytes": 1637680,
   "nodes": {
    "metal": {
@@ -6552,11 +6902,18 @@
     10.3,
     1.3
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-empilable-03d": {
   "glb": "/models/reference/ref-bague-empilable-03d.glb",
-  "bytes": 60880,
+  "bytes": 63976,
   "sourceBytes": 361248,
   "nodes": {
    "metal": {
@@ -6603,11 +6960,18 @@
     10.12,
     0.991
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-empilable-05d": {
   "glb": "/models/reference/ref-bague-empilable-05d.glb",
-  "bytes": 85708,
+  "bytes": 90716,
   "sourceBytes": 532320,
   "nodes": {
    "metal": {
@@ -6654,11 +7018,18 @@
     10.12,
     0.991
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-empilable-09d": {
   "glb": "/models/reference/ref-bague-empilable-09d.glb",
-  "bytes": 134944,
+  "bytes": 142592,
   "sourceBytes": 873896,
   "nodes": {
    "metal": {
@@ -6705,11 +7076,18 @@
     10.12,
     0.991
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-empilable-11d": {
   "glb": "/models/reference/ref-bague-empilable-11d.glb",
-  "bytes": 159568,
+  "bytes": 168296,
   "sourceBytes": 1045020,
   "nodes": {
    "metal": {
@@ -6756,11 +7134,18 @@
     10.12,
     0.991
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-empilable-13d": {
   "glb": "/models/reference/ref-bague-empilable-13d.glb",
-  "bytes": 184140,
+  "bytes": 193460,
   "sourceBytes": 1214700,
   "nodes": {
    "metal": {
@@ -6807,11 +7192,18 @@
     10.12,
     0.991
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-empilable-15d": {
   "glb": "/models/reference/ref-bague-empilable-15d.glb",
-  "bytes": 209608,
+  "bytes": 219928,
   "sourceBytes": 1389564,
   "nodes": {
    "metal": {
@@ -6858,6 +7250,13 @@
     10.107,
     0.99
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  }
 }

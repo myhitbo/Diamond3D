@@ -1,5 +1,13 @@
 # Historique
 
+## 2026-12-15 — Rendu des métaux : creux, reflets sombres teintés et éclairage qui tourne, sur le studio photographié
+
+- **Choix du propriétaire** (15/12, question reposée à la reprise programmée) : « Les trois (recommandé) ». Avant de reposer la question, vérifié que `main` n'avait pas changé le rendu du métal depuis le 8/12 (accueil animé, palettes, rendus fixes) et que le correctif du 8/12 s'appliquait sans conflit.
+- **Code** : `main` fusionné dans la branche en gardant tout son code (la version du 6/12 de la branche est abandonnée) ; correctif `docs/rendu-metal/2026-12-08_en-ligne-plus-creux.patch` appliqué (sans l'interrupteur d'essai `?fx`) ; la perle suit la rotation de l'éclairage (`envMapRotation` partagé avec `scene.environmentRotation`) ; script `models:occlusion` et étape finale de `models:extract`. Nouveau test `tests/unit/metal-material.test.ts` : points d'accroche du shader présents une seule fois dans three.js, effets écrits, uniformes branchés, « aucun creux » pour un maillage sans attribut.
+- **Fichiers 3D** : creux écrits dans ring-001 (211 Ko), ring-002 et ring-003, et dans 149 des 150 fichiers des collections (`scripts/reference/occlusion-reference.mjs`, 3 calculs en parallèle ; +5,3 % avant compression sur l'ensemble). Les perles comptent comme des pierres (masquent pour moitié, sans creux). Bracelet tennis : 396 Ko sans creux, 412 Ko avec 32 niveaux, 410 Ko avec 16 : au-delà du plafond de 400 Ko du test, gardé sans creux ; le plafond est appliqué par les deux scripts.
+- **Images** : 21 images fixes des bagues de l'atelier et 7 de `lib-solitaire` refaites ; aperçus passés en `v2` (161 images en 222 s, 1,4 s par image), `v1` retirée.
+- **Vérifications** (local) : types et ESLint sans erreur ; 318 tests unitaires ; build ; Chromium 486 (483 passés, 3 ignorés) en 16,5 min ; aucun échec. Intégration continue lancée sur la branche (neuf tâches).
+
 ## 2026-12-08 (soir) — Rendu des métaux : ce que chaque effet de « en ligne + creux » change sur le site (analyse demandée par le propriétaire)
 
 - **Demande** : réponse du propriétaire à la question du choix : « Analyse les changement que mes effets sur le site ». Les trois effets (creux, reflets sombres teintés, éclairage qui tourne) ont été rendus séparables dans le prototype par un interrupteur d'essai (`?fx=` et `window.__fx`, jamais livré), sur un seul build de `main` `0984ecf`.

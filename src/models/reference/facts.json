@@ -3269,7 +3269,7 @@
  },
  "ref-millennium-ring": {
   "glb": "/models/reference/ref-millennium-ring.glb",
-  "bytes": 239012,
+  "bytes": 257128,
   "sourceBytes": 13812696,
   "nodes": {
    "metal": {
@@ -3300,7 +3300,14 @@
     1.306,
     9.562
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-collar-necklace": {
   "glb": "/models/reference/ref-collar-necklace.glb",
@@ -3346,7 +3353,7 @@
  },
  "ref-scarab-necklace": {
   "glb": "/models/reference/ref-scarab-necklace.glb",
-  "bytes": 250404,
+  "bytes": 269764,
   "sourceBytes": 11835488,
   "nodes": {
    "metal": {
@@ -3377,7 +3384,14 @@
     79.999,
     17.519
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-contemporary-necklace-no-6": {
   "glb": "/models/reference/ref-contemporary-necklace-no-6.glb",
@@ -3423,7 +3437,7 @@
  },
  "ref-beadwork-medallion": {
   "glb": "/models/reference/ref-beadwork-medallion.glb",
-  "bytes": 106676,
+  "bytes": 109872,
   "sourceBytes": 361404,
   "nodes": {
    "metal": {
@@ -3454,11 +3468,18 @@
     10.362,
     17.5
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-contemporary-necklace-no-3": {
   "glb": "/models/reference/ref-contemporary-necklace-no-3.glb",
-  "bytes": 28908,
+  "bytes": 32120,
   "sourceBytes": 651160,
   "nodes": {
    "metal": {
@@ -3489,11 +3510,18 @@
     52.593,
     80
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bronze-age-necklace": {
   "glb": "/models/reference/ref-bronze-age-necklace.glb",
-  "bytes": 258176,
+  "bytes": 275684,
   "sourceBytes": 10004588,
   "nodes": {
    "metal": {
@@ -3524,11 +3552,18 @@
     43.307,
     70.029
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-effigy-pendant": {
   "glb": "/models/reference/ref-effigy-pendant.glb",
-  "bytes": 253212,
+  "bytes": 267520,
   "sourceBytes": 7653936,
   "nodes": {
    "metal": {
@@ -3559,11 +3594,18 @@
     17.497,
     6.098
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-taurus-pendant": {
   "glb": "/models/reference/ref-taurus-pendant.glb",
-  "bytes": 59012,
+  "bytes": 58656,
   "sourceBytes": 336516,
   "nodes": {
    "metal": {
@@ -3594,11 +3636,18 @@
     2.119,
     13.943
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-ancient-pendant": {
   "glb": "/models/reference/ref-ancient-pendant.glb",
-  "bytes": 245136,
+  "bytes": 259492,
   "sourceBytes": 13480232,
   "nodes": {
    "metal": {
@@ -3629,11 +3678,18 @@
     2.615,
     17.499
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-figure-pendant": {
   "glb": "/models/reference/ref-figure-pendant.glb",
-  "bytes": 252380,
+  "bytes": 263004,
   "sourceBytes": 5067844,
   "nodes": {
    "metal": {
@@ -3664,11 +3720,18 @@
     7.848,
     17.496
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-patriotic-ring": {
   "glb": "/models/reference/ref-patriotic-ring.glb",
-  "bytes": 12264,
+  "bytes": 13380,
   "sourceBytes": 159508,
   "nodes": {
    "metal": {
@@ -3699,7 +3762,14 @@
     11.5,
     3.534
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-kluger-cufflinks": {
   "glb": "/models/reference/ref-kluger-cufflinks.glb",
@@ -3738,7 +3808,7 @@
  },
  "ref-archaeological-ring": {
   "glb": "/models/reference/ref-archaeological-ring.glb",
-  "bytes": 243888,
+  "bytes": 247412,
   "sourceBytes": 8605716,
   "nodes": {
    "metal": {
@@ -3769,11 +3839,18 @@
     11.499,
     11.419
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-archaeological-ring-2": {
   "glb": "/models/reference/ref-archaeological-ring-2.glb",
-  "bytes": 243404,
+  "bytes": 250516,
   "sourceBytes": 14950208,
   "nodes": {
    "metal": {
@@ -3804,11 +3881,18 @@
     3.785,
     10.102
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-solitaire-4g-cathedrale-1ct": {
   "glb": "/models/reference/ref-bague-solitaire-4g-cathedrale-1ct.glb",
-  "bytes": 59248,
+  "bytes": 62632,
   "sourceBytes": 321932,
   "nodes": {
    "metal": {
@@ -3855,11 +3939,18 @@
     12.405,
     3.708
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-solitaire-4g-profil-bas-050ct": {
   "glb": "/models/reference/ref-bague-solitaire-4g-profil-bas-050ct.glb",
-  "bytes": 44448,
+  "bytes": 47236,
   "sourceBytes": 240140,
   "nodes": {
    "metal": {
@@ -3906,11 +3997,18 @@
     11.625,
     2.95
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-solitaire-6g-cathedrale-1ct": {
   "glb": "/models/reference/ref-bague-solitaire-6g-cathedrale-1ct.glb",
-  "bytes": 72428,
+  "bytes": 76344,
   "sourceBytes": 396284,
   "nodes": {
    "metal": {
@@ -3957,11 +4055,18 @@
     12.405,
     3.708
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-solitaire-6g-profil-bas-070ct": {
   "glb": "/models/reference/ref-bague-solitaire-6g-profil-bas-070ct.glb",
-  "bytes": 58340,
+  "bytes": 61864,
   "sourceBytes": 318912,
   "nodes": {
    "metal": {
@@ -4008,11 +4113,18 @@
     11.81,
     3.253
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-solitaire-halo-cache-1ct": {
   "glb": "/models/reference/ref-bague-solitaire-halo-cache-1ct.glb",
-  "bytes": 166980,
+  "bytes": 174856,
   "sourceBytes": 1065132,
   "nodes": {
    "metal": {
@@ -4059,7 +4171,14 @@
     12.405,
     3.74
    ]
-  ]
+  ],
+  "occlusion": {
+   "attribute": "COLOR_0 des pièces de métal : rouge = ouverture de la pièce seule, vert = part masquée en plus par les autres pièces",
+   "rays": 192,
+   "reachMm": 3.5,
+   "levels": 64,
+   "readBy": "src/components/configurator/metalMaterial.ts (creux plus sombres, plus teintés et moins nets)"
+  }
  },
  "ref-bague-halo-rond-070ct": {
   "glb": "/models/reference/ref-bague-halo-rond-070ct.glb",

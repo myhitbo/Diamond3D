@@ -24,8 +24,8 @@ export type AnyModel = ModelDefinition | LibraryModelDefinition;
 export type AnyConfig = ConfigState | LibraryConfig;
 export const isLibrary = (m: AnyModel): m is LibraryModelDefinition => m.source === 'library';
 
-/** Version du rendu des images (IMG-09) : tout changement d'éclairage, de caméra ou de gabarit passe à v2. */
-export const PREVIEW_VERSION = 'v2';
+/** Version du rendu des images (IMG-09) : tout changement d'éclairage, de caméra ou de gabarit passe à la version suivante (v3 le 16/12 : or jaune et or rose). */
+export const PREVIEW_VERSION = 'v3';
 export const PREVIEW_DIR = `/images/apercus/${PREVIEW_VERSION}`;
 
 /** Segment public de la fiche d'aperçu, par langue (une ligne dans `TRANSLATED_SEGMENTS`). */
@@ -129,7 +129,7 @@ function parseWorkshopKey(m: ModelDefinition, parts: string[]): ParsedKey<Config
 
 /* ---------- Chemins et adresses ---------- */
 
-/** Image d'aperçu (IMG-02) : `/images/apercus/v2/{modèle}/{clé visuelle}.jpg`. */
+/** Image d'aperçu (IMG-02) : `/images/apercus/v3/{modèle}/{clé visuelle}.jpg`. */
 export const previewImagePath = (m: AnyModel, c: AnyConfig) => `${PREVIEW_DIR}/${m.id}/${visualKey(m, c)}.jpg`;
 
 /** Fiche d'aperçu : `/fr/apercu/{modèle}/{clé}`, `/en/preview/…`, `/he/preview/…`. */

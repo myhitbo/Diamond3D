@@ -40,6 +40,14 @@ export type MetalUniforms = {
   uJrCavity: { value: THREE.Vector3 };
   /** Reflets sombres : nombre de reflets ajoutés dans le noir (0 : aucun), luminance au-delà de laquelle rien n'est ajouté. */
   uJrDeep: { value: THREE.Vector2 };
+  /**
+   * Reflets sombres éclaircis : part de la couleur du métal ajoutée là où le studio reflété est sombre (0 : aucune). Sur les
+   * photos de bagues en or (fond clair, 16/12), les parties sombres d'un or jaune ou rose restent claires (luminance OKLCH 0,6
+   * au dixième percentile, contre 0,35 dans notre studio sombre) : le métal reflète une pièce claire et lui-même.
+   */
+  uJrLift: { value: number };
+  /** Force des reflets du métal (1 : le studio tel quel) ; au-delà, les reflets les plus clairs passent au blanc (rendu tonal). */
+  uJrGain: { value: number };
 };
 
 export type MetalMaterial = THREE.MeshPhysicalMaterial & { jr: MetalUniforms };
@@ -74,12 +82,21 @@ export function countNeighbours(material: MetalMaterial, all: boolean) {
 /** Reflets du studio sur le métal : au-dessus de 1, le métal est plus lumineux que le studio n'est peint. */
 export const METAL_ENV_INTENSITY = 1.5;
 
+/** Réglages d'un métal propres à ce matériau (`render.lift`, `render.deep` du catalogue des métaux) ; absents : valeurs de base. */
+export function setMetalLook(material: MetalMaterial, look: { lift?: number; deep?: number; gain?: number }) {
+  material.jr.uJrGain.value = look.gain ?? 1;
+  material.jr.uJrLift.value = look.lift ?? 0;
+  material.jr.uJrDeep.value.x = look.deep ?? DEEP_REFLECTIONS;
+}
+
 export function createMetalMaterial(): MetalMaterial {
   const material = new THREE.MeshPhysicalMaterial({ metalness: 1, roughness: 0.08, envMapIntensity: METAL_ENV_INTENSITY }) as MetalMaterial;
   const uniforms: MetalUniforms = {
     uJrAll: { value: 1 },
     uJrCavity: { value: new THREE.Vector3(1, 0.22, CAVITY_KEEP) },
     uJrDeep: { value: new THREE.Vector2(DEEP_REFLECTIONS, DEEP_BELOW) },
+    uJrLift: { value: 0 },
+    uJrGain: { value: 1 },
   };
   material.jr = uniforms;
   material.onBeforeCompile = (shader) => {
@@ -89,7 +106,7 @@ export function createMetalMaterial(): MetalMaterial {
       .replace('#include <common>', '#include <common>\nattribute vec4 color;\nvarying vec2 vJrOpen;')
       .replace('#include <begin_vertex>', `#include <begin_vertex>\nvJrOpen = color.rg * ${(255 / (OCCLUSION_LEVELS - 1)).toFixed(6)};`);
     shader.fragmentShader = shader.fragmentShader
-      .replace('#include <common>', '#include <common>\nuniform float uJrAll;\nuniform vec3 uJrCavity;\nuniform vec2 uJrDeep;\nvarying vec2 vJrOpen;\nfloat jrOpen = 1.0;')
+      .replace('#include <common>', '#include <common>\nuniform float uJrAll;\nuniform vec3 uJrCavity;\nuniform vec2 uJrDeep;\nuniform float uJrLift;\nuniform float uJrGain;\nvarying vec2 vJrOpen;\nfloat jrOpen = 1.0;')
       .replace(
         '#include <color_fragment>',
         /* glsl */ `#include <color_fragment>
@@ -108,12 +125,14 @@ roughnessFactor = mix( roughnessFactor, max( roughnessFactor, uJrCavity.y ), 1.0
         /* glsl */ `#include <aomap_fragment>
 // Reflets sombres : pour partie la bague qui se reflète elle-même, donc un reflet de plus sur le métal. Seule la teinte du
 // métal est appliquée (réflectance rapportée à sa plus forte composante) : un métal blanc n'est pas assombri.
+reflectedLight.indirectSpecular *= uJrGain;
 float jrLum = dot( reflectedLight.indirectSpecular, vec3( 0.2126, 0.7152, 0.0722 ) );
 vec3 jrHue = max( diffuseColor.rgb, vec3( 0.001 ) ) / max( max( diffuseColor.r, diffuseColor.g ), max( diffuseColor.b, 0.001 ) );
-reflectedLight.indirectSpecular *= pow( jrHue, vec3( uJrDeep.x * ( 1.0 - smoothstep( 0.0, uJrDeep.y, jrLum ) ) ) );`,
+reflectedLight.indirectSpecular *= pow( jrHue, vec3( uJrDeep.x * ( 1.0 - smoothstep( 0.0, uJrDeep.y, jrLum ) ) ) );
+reflectedLight.indirectSpecular += diffuseColor.rgb * uJrLift * ( 1.0 - smoothstep( 0.0, uJrDeep.y, jrLum ) );`,
       );
   };
   // Un seul programme pour ce matériau, distinct de celui d'un MeshPhysicalMaterial ordinaire.
-  material.customProgramCacheKey = () => 'jr-metal-8';
+  material.customProgramCacheKey = () => 'jr-metal-9';
   return material;
 }

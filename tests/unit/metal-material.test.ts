@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as THREE from 'three';
-import { OCCLUSION_LEVELS, createMetalMaterial, ensureOcclusion } from '@/components/configurator/metalMaterial';
+import { OCCLUSION_LEVELS, createMetalMaterial, ensureOcclusion, setMetalLook } from '@/components/configurator/metalMaterial';
 
 /*
  * Le matériau du métal modifie le shader de three.js en remplaçant des lignes `#include <…>` (`metalMaterial.ts`). Si une mise
@@ -38,6 +38,7 @@ describe('matériau du métal', () => {
     expect(shader.fragmentShader).toContain('jrOpen = mix(');
     expect(shader.fragmentShader).toContain('roughnessFactor = mix( roughnessFactor');
     expect(shader.fragmentShader).toContain('reflectedLight.indirectSpecular *= pow( jrHue');
+    expect(shader.fragmentShader).toContain('reflectedLight.indirectSpecular += diffuseColor.rgb * uJrLift');
     // Les creux sont lus après la couleur du métal, les reflets sombres après le calcul de la lumière réfléchie.
     expect(shader.fragmentShader.indexOf('jrOpen = mix(')).toBeGreaterThan(shader.fragmentShader.indexOf('#include <color_fragment>'));
     expect(shader.fragmentShader.indexOf('jrHue')).toBeGreaterThan(shader.fragmentShader.indexOf('#include <lights_fragment_end>'));
@@ -50,6 +51,21 @@ describe('matériau du métal', () => {
     expect(shader.uniforms.uJrAll).toBe(material.jr.uJrAll);
     expect(material.jr.uJrCavity.value.x).toBe(1);
     expect(material.jr.uJrDeep.value.x).toBeGreaterThan(0);
+    expect(shader.uniforms.uJrLift).toBe(material.jr.uJrLift);
+    expect(shader.uniforms.uJrGain).toBe(material.jr.uJrGain);
+  });
+
+  it('les réglages propres à un métal reviennent aux valeurs de base quand il n’en a pas', () => {
+    const material = createMetalMaterial();
+    const base = material.jr.uJrDeep.value.x;
+    setMetalLook(material, { lift: 0.15, deep: 0.3, gain: 1.5 });
+    expect(material.jr.uJrLift.value).toBe(0.15);
+    expect(material.jr.uJrGain.value).toBe(1.5);
+    expect(material.jr.uJrDeep.value.x).toBe(0.3);
+    setMetalLook(material, {});
+    expect(material.jr.uJrLift.value).toBe(0);
+    expect(material.jr.uJrGain.value).toBe(1);
+    expect(material.jr.uJrDeep.value.x).toBe(base);
   });
 
   it('un maillage sans creux calculés reçoit « aucun creux », jamais du noir', () => {

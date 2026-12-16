@@ -83,7 +83,16 @@ export const Metal = z.object({
   family: MetalFamily,
   titre: MetalTitre,
   /** Rendu uniquement : approximation visuelle à calibrer sur photographies réelles. */
-  render: z.object({ color: z.string().regex(/^#[0-9a-f]{6}$/i), roughness: z.number().min(0).max(1) }),
+  render: z.object({
+    color: z.string().regex(/^#[0-9a-f]{6}$/i),
+    roughness: z.number().min(0).max(1),
+    /** Reflets sombres éclaircis par la couleur du métal (`uJrLift`, `metalMaterial.ts`) ; absent : aucun. */
+    lift: z.number().min(0).max(1).optional(),
+    /** Teinte ajoutée aux reflets sombres (`uJrDeep.x`) ; absent : `DEEP_REFLECTIONS`. */
+    deep: z.number().min(0).max(1).optional(),
+    /** Force des reflets (`uJrGain`) ; absent : 1. */
+    gain: z.number().min(0.5).max(3).optional(),
+  }),
   /**
    * Densité nominale publiée (g/cm³), pour une estimation de poids seulement.
    * `corroborated` : la valeur est recoupée par au moins une seconde source indépendante.

@@ -1,5 +1,12 @@
 # Historique
 
+## 2026-12-16 — Or jaune et or rose recalés sur des photos réelles
+
+- **Demande** : « l'or jaune semble trop fake inspire toi de ces reels photos », puis la même chose pour l'or rose (photos de bijoux du commerce envoyées par le propriétaire, non versionnées : images de tiers), « analyse pixel par pixel », « fais un fond blanc pour mieux comparer ». Choix : or jaune « B, plus jaune », or rose « validé ».
+- **Mesure** (OKLCH, pixels de métal : chroma > 0,025, teinte 60–110° pour le jaune, 20–80° pour le rose, rangés par tranche de clarté) : sur les photos, 75 % des pixels de l'or jaune ont une clarté supérieure à 0,7 (27 % dans notre rendu), la saturation est de 0,04 à 0,05 (0,08 à 0,10 chez nous), les tons sombres sont grisés et les reflets les plus clairs tirent vers le blanc ; même constat pour l'or rose (0,05 contre 0,08). Teinte identique (82° le jaune, 45 à 50° le rose).
+- **Correction** (`metalMaterial.ts`, `src/config/metals.ts`) : couleurs plus claires et moins vives ; deux nouveaux réglages par métal, `gain` (force des reflets, 1,5 pour le jaune, 1,6 pour le rose : les reflets les plus clairs passent au blanc par le rendu tonal) et `lift` (0,1 : reflets sombres éclaircis par la couleur du métal), et `deep` ramené de 0,6 à 0,3 pour ces deux métaux. Or blanc et platine inchangés (aucun réglage : valeurs de base). Après réglage, saturation 0,046 à 0,083 selon la tranche (jaune, choisi un peu au-dessus de la mesure : à 0,05 il tirait vers le beige sur fond blanc) et 0,044 à 0,055 (rose).
+- **Images** : 16 images fixes refaites (or jaune et or rose des trois bagues et de `lib-solitaire`), aperçus passés en `v3` (161 images en 285 s), `v2` retirée.
+
 ## 2026-12-15 — Rendu des métaux : creux, reflets sombres teintés et éclairage qui tourne, sur le studio photographié
 
 - **Choix du propriétaire** (15/12, question reposée à la reprise programmée) : « Les trois (recommandé) ». Avant de reposer la question, vérifié que `main` n'avait pas changé le rendu du métal depuis le 8/12 (accueil animé, palettes, rendus fixes) et que le correctif du 8/12 s'appliquait sans conflit.

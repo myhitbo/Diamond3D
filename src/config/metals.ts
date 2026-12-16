@@ -5,6 +5,12 @@ import type { Metal, MetalId } from '@/lib/configurator/schema';
  *
  * - `render` : approximation visuelle (réflectance des métaux), à calibrer sur des
  *   photographies réelles des bijoux JR Diamond. Ce n'est pas une donnée de fabrication.
+ *   Or jaune et or rose réglés le 16/12 sur des photos de bagues du commerce envoyées par le propriétaire (« trop fake ») :
+ *   mesurées en OKLCH, l'or y est plus pâle (chroma ≈ 0,05 contre 0,09) et plus clair (luminance médiane 0,79 contre 0,60)
+ *   que notre rendu, à teinte égale (82° le jaune, 45 à 50° le rose) ; d'où des couleurs plus claires et moins vives, des
+ *   reflets plus forts (`gain` : les plus clairs passent au blanc, comme sur les photos), des reflets sombres éclaircis
+ *   (`lift`) et moins teintés (`deep`). Or jaune comparé sur fond blanc et choisi par le propriétaire un peu plus jaune que la
+ *   mesure (chroma 0,068 contre 0,045) : sur la mesure seule, il tirait vers le beige.
  * - `density` : valeur nominale publiée (tableau « Metal Density Reference Table » de la source),
  *   utilisée seulement pour une estimation de poids. La densité exacte dépend de l'alliage
  *   du fondeur et doit être confirmée par l'atelier.
@@ -20,7 +26,7 @@ export const METALS: Record<MetalId, Metal> = {
     family: 'yellow',
     titre: '14k',
     name: { fr: 'Or jaune 14 carats', en: '14k yellow gold', he: 'זהב צהוב 14 קראט' },
-    render: { color: '#e9c98e', roughness: 0.08 },
+    render: { color: '#f6daa8', roughness: 0.08, lift: 0.1, deep: 0.3, gain: 1.5 },
     density: { nominalGcm3: 13.05, source: DENSITY_SOURCE, corroborated: true },
   },
   'white-gold-14k': {
@@ -36,7 +42,7 @@ export const METALS: Record<MetalId, Metal> = {
     family: 'rose',
     titre: '14k',
     name: { fr: 'Or rose 14 carats', en: '14k rose gold', he: 'זהב אדום 14 קראט' },
-    render: { color: '#eab39a', roughness: 0.08 },
+    render: { color: '#fed4c0', roughness: 0.08, lift: 0.1, deep: 0.3, gain: 1.6 },
     density: { nominalGcm3: 13.1, source: DENSITY_SOURCE, corroborated: false },
   },
   'yellow-gold-18k': {
@@ -44,7 +50,7 @@ export const METALS: Record<MetalId, Metal> = {
     family: 'yellow',
     titre: '18k',
     name: { fr: 'Or jaune 18 carats', en: '18k yellow gold', he: 'זהב צהוב 18 קראט' },
-    render: { color: '#f0cc86', roughness: 0.08 },
+    render: { color: '#f8d69a', roughness: 0.08, lift: 0.1, deep: 0.3, gain: 1.5 },
     density: { nominalGcm3: 15.45, source: DENSITY_SOURCE, corroborated: true },
   },
   'white-gold-18k': {
@@ -60,7 +66,7 @@ export const METALS: Record<MetalId, Metal> = {
     family: 'rose',
     titre: '18k',
     name: { fr: 'Or rose 18 carats', en: '18k rose gold', he: 'זהב אדום 18 קראט' },
-    render: { color: '#eebba0', roughness: 0.08 },
+    render: { color: '#fbd5bf', roughness: 0.08, lift: 0.1, deep: 0.3, gain: 1.6 },
     density: { nominalGcm3: 15.15, source: DENSITY_SOURCE, corroborated: false },
   },
   'platinum-950': {

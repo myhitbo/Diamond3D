@@ -1,4 +1,4 @@
-import manifest from '../../../public/images/apercus/v2/manifest.json';
+import manifest from '../../../public/images/apercus/v3/manifest.json';
 import type { AnyConfig, AnyModel } from '../configurator/share';
 import { visualKey } from '../configurator/share';
 

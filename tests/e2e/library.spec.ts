@@ -99,7 +99,7 @@ test('chaque groupe change les pièces affichées (sonde)', async ({ page }) => 
   // Métal : seule la couleur change (T-3).
   const nodes = await pieces(page);
   await page.getByRole('radio', { name: 'Or rose', exact: true }).click();
-  await expect.poll(() => page.evaluate(() => window.__jr!.metalColor())).toBe('#eab39a');
+  await expect.poll(() => page.evaluate(() => window.__jr!.metalColor())).toBe('#fed4c0');
   expect(await pieces(page)).toEqual(nodes);
 
   // L'adresse porte toute la configuration (EF-09).
@@ -226,7 +226,7 @@ test('sans WebGL : l’image d’aperçu de la configuration choisie remplace la
   await page.goto(`${PAGE}?band=band-pave-18&head=head-oval-4&stone-size=900x700&metal=rose-gold-18k`);
   await expect(page.getByText('WebGL indisponible', { exact: false })).toBeVisible();
   const poster = page.getByTestId('poster');
-  await expect(poster).toHaveAttribute('src', '/images/apercus/v2/lib-solitaire/band-pave-18_head-oval-4_900x700_rose-gold-18k.jpg');
+  await expect(poster).toHaveAttribute('src', '/images/apercus/v3/lib-solitaire/band-pave-18_head-oval-4_900x700_rose-gold-18k.jpg');
   await expect(poster).toHaveAttribute('alt', /^Solitaire à composer : /);
 });
 

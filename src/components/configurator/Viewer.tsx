@@ -12,7 +12,7 @@ import type { ColorStone, StoneLook } from '@/config/colorStones';
 import { stoneIslands } from '@/lib/configurator/stoneIslands';
 import { StoneMesh } from './StoneMesh';
 import { instrumentRenderer, markReady, setProbe } from './debugProbe';
-import { countNeighbours, createMetalMaterial, ensureOcclusion } from './metalMaterial';
+import { countNeighbours, createMetalMaterial, ensureOcclusion, setMetalLook } from './metalMaterial';
 
 export type ViewName = 'hero' | 'top' | 'side' | 'front';
 export type Quality = 'high' | 'low';
@@ -60,7 +60,7 @@ export type ViewerProps = {
    * d'atelier : le centre de son fichier unique, comme avant.
    */
   centerMm?: number[];
-  metal: { color: string; roughness: number };
+  metal: { color: string; roughness: number; lift?: number; deep?: number; gain?: number };
   /** Pierre centrale montrée en pierre de couleur (aperçu d'une pierre sur demande) ; absente : un diamant. */
   centerGem?: ColorStone;
   /** Aspect de chaque pierre, par pièce (clé de `ScenePiece`) puis par numéro de pierre ; une pierre absente reste un diamant. */
@@ -271,8 +271,9 @@ function Model({
   // montage de la bague occupe le fil principal : la bague s'ouvrait alors en métal blanc, puis prenait sa couleur (vu le 6/12).
   useLayoutEffect(() => {
     metalMat.setValues({ color: new THREE.Color(metal.color), roughness: metal.roughness });
+    setMetalLook(metalMat, { lift: metal.lift, deep: metal.deep, gain: metal.gain });
     invalidate();
-  }, [metal.color, metal.roughness, metalMat, invalidate]);
+  }, [metal.color, metal.roughness, metal.lift, metal.deep, metal.gain, metalMat, invalidate]);
 
   // Centre l'ensemble à l'origine une fois pour toutes : la caméra tourne autour du bijou. Bague d'atelier : le centre de son
   // fichier (toutes ses pièces, visibles ou non) ; bague assemblée : celui de toutes ses combinaisons (EF-07).

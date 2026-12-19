@@ -19,9 +19,9 @@ type Params = Promise<{ locale: string }>;
  * par l'atelier, sur fond transparent. Pas des photos : les légendes le disent. À refaire si le modèle change :
  * `scripts/render/render_ring.py` puis `scripts/render/to-webp.mjs`.
  */
-const HERO = { src: '/images/rendus/ring-001-hero-cycles-v3.webp', width: 1600, height: 1280 };
-const DETAIL = { src: '/images/rendus/ring-001-marquise-detail-cycles.webp', width: 1440, height: 1040 };
-const SOLITAIRE = { src: '/images/rendus/ring-001-solitaire-cycles.webp', width: 1200, height: 1200 };
+const HERO = { src: '/images/rendus/ring-001-hero-cycles-v4.webp', width: 1600, height: 1280 };
+const DETAIL = { src: '/images/rendus/ring-001-marquise-detail-cycles-v2.webp', width: 1440, height: 1040 };
+const SOLITAIRE = { src: '/images/rendus/ring-001-solitaire-cycles-v2.webp', width: 1200, height: 1200 };
 /**
  * Éclats des diamants du premier écran : centre des pierres de `HERO`, en % de l'image (points les plus clairs et sans couleur
  * de chaque pierre, relevés sur le rendu). À relever de nouveau si le rendu change.
@@ -38,9 +38,9 @@ const HERO_SPARKS = [
 ];
 
 const METAL_RENDERS: { metal: MetalId; src: string }[] = [
-  { metal: 'yellow-gold-18k', src: '/images/rendus/ring-001-or-jaune-cycles-v3.webp' },
+  { metal: 'yellow-gold-18k', src: '/images/rendus/ring-001-or-jaune-cycles-v4.webp' },
   { metal: 'white-gold-18k', src: '/images/rendus/ring-001-or-blanc-cycles.webp' },
-  { metal: 'rose-gold-18k', src: '/images/rendus/ring-001-or-rose-cycles.webp' },
+  { metal: 'rose-gold-18k', src: '/images/rendus/ring-001-or-rose-cycles-v2.webp' },
   { metal: 'platinum-950', src: '/images/rendus/ring-001-platine-cycles.webp' },
 ];
 

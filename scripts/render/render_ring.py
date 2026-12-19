@@ -16,7 +16,8 @@ Usage :
   node scripts/render/to-webp.mjs <dossier des PNG>
 Vues : voir SHOTS. Sortie : PNG RVBA (fond transparent, ombre portée conservée par un « attrapeur d'ombre »). Réglages du
 site : --samples 128, --scale 0,8 (premier écran, gros plan, solitaire) et 0,75 (les quatre métaux) ; 4 à 9 min par image
-sur 4 cœurs.
+sur 4 cœurs. Or jaune : passer ensuite le PNG par deorange.py (reflets pêche de la galerie). Or rose : jamais (deorange.py
+ramène toute teinte sous 35° vers le jaune). Calage d'une couleur : --f0 métal=r,g,b, --gain métal=g, --bounce métal=s.
 """
 
 import math
@@ -26,13 +27,26 @@ import time
 import bpy
 from mathutils import Matrix, Vector
 
-# Couleurs de réflectance (F0) en linéaire, d'après les mesures publiées pour l'or, le rhodium (or blanc rhodié) et le platine.
+# Couleurs de réflectance (F0) en linéaire. Or blanc et platine : mesures publiées du rhodium (or blanc rhodié) et du platine.
+# Or jaune et or rose : calés le 19/12 sur le configurateur (couleurs réglées le 16/12 sur des photos de bagues réelles et
+# validées par le propriétaire). Cible : teinte et chroma médianes OKLCH des pixels de métal des images fixes de ring-001
+# en 18 carats (`public/images/affiches/`), or jaune 81–82° et 0,08, or rose 52° et 0,05 ; mesure des aperçus et réglages
+# essayés dans CHANGELOG.md (19/12). Avant : or jaune (1,0, 0,70, 0,30), or rose (0,98, 0,60, 0,45), sans gain ni rebond.
 METALS = {
-    'yellow-18k': (1.0, 0.70, 0.30),
+    'yellow-18k': (1.0, 0.64, 0.11),
     'white-18k': (0.80, 0.80, 0.80),
-    'rose-18k': (0.98, 0.60, 0.45),
+    'rose-18k': (1.0, 0.50, 0.29),
     'platinum': (0.70, 0.68, 0.64),
 }
+
+# Force des reflets du métal (1 : physique). Comme `gain` dans `render` de src/config/metals.ts (configurateur) : au-dessus
+# de 1, les reflets les plus clairs passent au blanc par le rendu tonal, comme sur les photos de bagues réelles.
+GAIN = {'yellow-18k': 1.5, 'rose-18k': 1.6}
+
+# Couleur des reflets de la bague sur elle-même (rayons déjà réfléchis par le métal) : 1 = la couleur F0 à chaque rebond
+# (physique : l'or s'y sature vers l'orangé, l'or rose vers le rouge) ; s < 1 = F0 ramenée vers le gris de même luminance,
+# comme les tons sombres « grisés » des photos de bagues réelles et comme `deep` dans le configurateur.
+BOUNCE = {'yellow-18k': 0.3, 'rose-18k': 0.3}
 
 # Vues : composition, métal, direction de la caméra (repère glTF du configurateur, Y vers le haut), focale, format.
 SHOTS = {
@@ -104,6 +118,18 @@ def args():
             i = a.index(f'--{k}')
             opts[k] = float(a[i + 1])
             del a[i : i + 2]
+    # --f0 métal=r,g,b (répétable) : essaie une autre couleur de réflectance sans toucher à METALS (calage sur une cible).
+    while '--f0' in a:
+        i = a.index('--f0')
+        metal, rgb = a[i + 1].split('=')
+        METALS[metal] = tuple(float(x) for x in rgb.split(','))
+        del a[i : i + 2]
+    for flag, table in (('--gain', GAIN), ('--bounce', BOUNCE)):
+        while flag in a:
+            i = a.index(flag)
+            metal, v = a[i + 1].split('=')
+            table[metal] = float(v)
+            del a[i : i + 2]
     return a[0], a[1], a[2:] or list(SHOTS), opts
 
 
@@ -116,19 +142,63 @@ def node_tree(mat):
     return nt, out
 
 
-def metal_material(name, f0, roughness=0.045, bevel=0.035):
+def metal_material(name, f0, roughness=0.045, bevel=0.035, gain=1.0, bounce=1.0):
     mat = bpy.data.materials.new(name)
     nt, out = node_tree(mat)
-    bsdf = nt.nodes.new('ShaderNodeBsdfPrincipled')
-    bsdf.inputs['Base Color'].default_value = (*f0, 1)
-    bsdf.inputs['Metallic'].default_value = 1.0
-    bsdf.inputs['Roughness'].default_value = roughness
     # Arêtes adoucies au rendu (comme les « rounded edges » de KeyShot) : rayon en millimètres.
     bev = nt.nodes.new('ShaderNodeBevel')
     bev.samples = 6
     bev.inputs['Radius'].default_value = bevel
-    nt.links.new(bev.outputs['Normal'], bsdf.inputs['Normal'])
-    nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+
+    # Couleur F0 : telle quelle pour un rayon venu de la caméra, adoucie (`bounce`) pour un rayon déjà réfléchi.
+    color = nt.nodes.new('ShaderNodeRGB')
+    color.outputs[0].default_value = (*f0, 1)
+    if bounce != 1.0:
+        y = 0.2126 * f0[0] + 0.7152 * f0[1] + 0.0722 * f0[2]
+        soft = nt.nodes.new('ShaderNodeRGB')
+        soft.outputs[0].default_value = (*(y + bounce * (c - y) for c in f0), 1)
+        lp = nt.nodes.new('ShaderNodeLightPath')
+        gt = nt.nodes.new('ShaderNodeMath')
+        gt.operation = 'GREATER_THAN'
+        gt.inputs[1].default_value = 0.5
+        mix = nt.nodes.new('ShaderNodeMix')
+        mix.data_type = 'RGBA'
+        nt.links.new(lp.outputs['Glossy Depth'], gt.inputs[0])
+        nt.links.new(gt.outputs['Value'], mix.inputs['Factor'])
+        nt.links.new(color.outputs[0], mix.inputs['A'])
+        nt.links.new(soft.outputs[0], mix.inputs['B'])
+        color_out = mix.outputs['Result']
+    else:
+        color_out = color.outputs[0]
+
+    def principled(scale):
+        bsdf = nt.nodes.new('ShaderNodeBsdfPrincipled')
+        bsdf.inputs['Metallic'].default_value = 1.0
+        bsdf.inputs['Roughness'].default_value = roughness
+        nt.links.new(bev.outputs['Normal'], bsdf.inputs['Normal'])
+        if scale == 1.0:
+            nt.links.new(color_out, bsdf.inputs['Base Color'])
+        else:
+            mul = nt.nodes.new('ShaderNodeMix')
+            mul.data_type = 'RGBA'
+            mul.blend_type = 'MULTIPLY'
+            mul.inputs['Factor'].default_value = 1.0
+            nt.links.new(color_out, mul.inputs['A'])
+            mul.inputs['B'].default_value = (scale, scale, scale, 1)
+            nt.links.new(mul.outputs['Result'], bsdf.inputs['Base Color'])
+        return bsdf
+
+    bsdf = principled(1.0)
+    if gain == 1.0:
+        nt.links.new(bsdf.outputs['BSDF'], out.inputs['Surface'])
+        return mat
+    # Gain g : le même métal ajouté avec la couleur × (g − 1), soit une réflectance g × F0 sous tous les angles (le bord
+    # de Fresnel, blanc pour les deux, est multiplié d'autant).
+    extra = principled(gain - 1)
+    add = nt.nodes.new('ShaderNodeAddShader')
+    nt.links.new(bsdf.outputs['BSDF'], add.inputs[0])
+    nt.links.new(extra.outputs['BSDF'], add.inputs[1])
+    nt.links.new(add.outputs['Shader'], out.inputs['Surface'])
     return mat
 
 
@@ -222,7 +292,13 @@ def main():
         for o in meshes:
             o.matrix_world = Matrix.Scale(1000, 4) @ o.matrix_world
         keep = PIECES[shot['composition']]
-        gold = metal_material('metal', METALS[shot['metal']], roughness=STUDIOS[opts['studio']]['roughness'])
+        gold = metal_material(
+            'metal',
+            METALS[shot['metal']],
+            roughness=STUDIOS[opts['studio']]['roughness'],
+            gain=GAIN.get(shot['metal'], 1.0),
+            bounce=BOUNCE.get(shot['metal'], 1.0),
+        )
         gem = diamond_material()
         shown = []
         for o in meshes:

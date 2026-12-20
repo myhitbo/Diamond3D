@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Diamond3D : aperçus 3D en or jaune et or rose</title>
+<meta name="claude:search" content="Galerie des bijoux Diamond3D avec un aperçu 3D que l'on fait tourner à la souris ou au doigt. Chaque bague, alliance, boucle, pendentif et bracelet se voit en or jaune ou en or rose. Fond clair, vignettes en grille, visionneuse 3D en grand. Catalogue de joaillerie, visionneuse de modèles 3D.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root { --fond:#faf9f7; --encre:#282624; --doux:#7a756e; --trait:#e6e2dc; --or:#b8893a; --rose:#c98a7a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--fond); color:var(--encre); font:16px/1.45 Georgia, "Times New Roman", serif; }
+  header { padding:28px 24px 8px; max-width:1280px; margin:auto; }
+  h1 { font-weight:400; font-size:clamp(26px,4vw,40px); margin:0 0 6px; letter-spacing:.01em; }
+  header p { margin:0; color:var(--doux); font-family:system-ui,sans-serif; font-size:15px; }
+  .barre { position:sticky; top:0; z-index:5; background:rgba(250,249,247,.94); backdrop-filter:blur(6px); border-bottom:1px solid var(--trait); }
+  .barre div { max-width:1280px; margin:auto; padding:10px 24px; display:flex; gap:8px; flex-wrap:wrap; align-items:center; font-family:system-ui,sans-serif; }
+  button { font:inherit; font-family:system-ui,sans-serif; font-size:14px; cursor:pointer; border:1px solid var(--trait); background:#fff; color:var(--encre); padding:7px 14px; border-radius:999px; }
+  button[aria-pressed="true"] { background:var(--encre); color:#fff; border-color:var(--encre); }
+  .pastille { display:inline-block; width:11px; height:11px; border-radius:50%; margin-right:6px; vertical-align:-1px; }
+  .sep { flex:1; }
+  main { max-width:1280px; margin:auto; padding:8px 24px 60px; }
+  h2 { font-weight:400; font-size:24px; margin:34px 0 12px; border-bottom:1px solid var(--trait); padding-bottom:6px; }
+  .grille { display:grid; grid-template-columns:repeat(auto-fill,minmax(190px,1fr)); gap:14px; }
+  .carte { background:#fff; border:1px solid var(--trait); border-radius:10px; padding:0; text-align:left; overflow:hidden; display:block; width:100%; }
+  .carte:hover, .carte:focus-visible { border-color:var(--or); outline:none; box-shadow:0 2px 14px rgba(0,0,0,.07); }
+  .carte img { width:100%; aspect-ratio:1; display:block; background:#f1efec; }
+  .carte span { display:block; padding:8px 10px 10px; font-size:13.5px; line-height:1.3; }
+  .carte small { display:block; color:var(--doux); font-size:12px; margin-top:2px; }
+  #vue { position:fixed; inset:0; z-index:20; background:var(--fond); display:none; flex-direction:column; }
+  #vue.ouvert { display:flex; }
+  #vue .tete { display:flex; gap:10px; align-items:center; padding:12px 16px; border-bottom:1px solid var(--trait); flex-wrap:wrap; font-family:system-ui,sans-serif; }
+  #vue h3 { margin:0; font:400 20px Georgia,serif; flex:1; min-width:180px; }
+  #vue h3 small { display:block; font:13px system-ui,sans-serif; color:var(--doux); }
+  #scene { flex:1; min-height:0; position:relative; background:radial-gradient(circle at 50% 40%, #ffffff, #ecebe8); }
+  #scene canvas { width:100%; height:100%; display:block; touch-action:none; }
+  #etat { position:absolute; inset:auto 0 14px 0; text-align:center; color:var(--doux); font:13px system-ui,sans-serif; pointer-events:none; }
+</style>
+<script type="importmap">
+{ "imports": {
+  "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+  "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+} }
+</script>
+</head>
+<body>
+<header>
+  <h1>Diamond3D : aperçus 3D</h1>
+  <p>Touchez un bijou pour l'ouvrir en 3D, puis faites-le tourner à la souris ou au doigt. Chaque pièce se voit en or jaune ou en or rose.</p>
+</header>
+<div class="barre"><div>
+  <button id="b-jaune" aria-pressed="true"><i class="pastille" style="background:var(--or)"></i>Or jaune</button>
+  <button id="b-rose" aria-pressed="false"><i class="pastille" style="background:var(--rose)"></i>Or rose</button>
+  <span class="sep"></span><span id="compte" style="color:var(--doux);font-size:14px"></span>
+</div></div>
+<main id="liste"></main>
+
+<div id="vue" role="dialog" aria-modal="true" aria-labelledby="v-nom">
+  <div class="tete">
+    <h3 id="v-nom"></h3>
+    <button id="v-jaune"><i class="pastille" style="background:var(--or)"></i>Or jaune</button>
+    <button id="v-rose"><i class="pastille" style="background:var(--rose)"></i>Or rose</button>
+    <button id="v-tourne" aria-pressed="true">Rotation</button>
+    <button id="v-prec" aria-label="Bijou précédent">‹</button>
+    <button id="v-suiv" aria-label="Bijou suivant">›</button>
+    <button id="v-ferme">Fermer</button>
+  </div>
+  <div id="scene"><div id="etat"></div></div>
+</div>
+
+<script type="module">
+import * as THREE from 'three';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { toCreasedNormals } from 'three/addons/utils/BufferGeometryUtils.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const $ = id => document.getElementById(id);
+let BVH = null;
+try { BVH = await import('https://cdn.jsdelivr.net/npm/three-mesh-bvh@0.7.3/build/index.module.js'); } catch (e) { BVH = null; }
+const pieces = await (await fetch('pieces.json')).json();
+let metal = 'or-jaune', courant = -1;
+
+// ---------- galerie
+const ordre = ["Bagues de fiançailles", "Alliances", "Nombre de diamants", "Boucles d'oreilles", "Pendentifs", "Bracelets", "Maguen David", "Haï et Breslev", "Bagues de l'atelier"];
+const liste = $('liste');
+for (const f of ordre) {
+  const gr = pieces.map((p, i) => [p, i]).filter(([p]) => p.famille === f);
+  if (!gr.length) continue;
+  const h = document.createElement('h2'); h.textContent = f; liste.append(h);
+  const g = document.createElement('div'); g.className = 'grille'; liste.append(g);
+  for (const [p, i] of gr) {
+    const b = document.createElement('button'); b.className = 'carte'; b.dataset.i = i;
+    const im = document.createElement('img'); im.loading = 'lazy'; im.alt = p.nom; im.dataset.slug = p.slug;
+    const s = document.createElement('span'); s.textContent = p.nom;
+    if (p.info) { const sm = document.createElement('small'); sm.textContent = p.info; s.append(sm); }
+    b.append(im, s); b.addEventListener('click', () => ouvrir(i)); g.append(b);
+  }
+}
+$('compte').textContent = pieces.length + ' bijoux';
+function vignettes() {
+  document.querySelectorAll('.carte img').forEach(im => im.src = `thumbs/${im.dataset.slug}__${metal}.webp`);
+  for (const [id, m] of [['b-jaune', 'or-jaune'], ['b-rose', 'or-rose'], ['v-jaune', 'or-jaune'], ['v-rose', 'or-rose']])
+    $(id).setAttribute('aria-pressed', String(metal === m));
+}
+function choisir(m) { metal = m; vignettes(); teinter(); }
+$('b-jaune').onclick = $('v-jaune').onclick = () => choisir('or-jaune');
+$('b-rose').onclick = $('v-rose').onclick = () => choisir('or-rose');
+vignettes();
+addEventListener('claude:export', e => e.detail.setRows('#liste', pieces.map(p => ({ Famille: p.famille, Bijou: p.nom, Détail: p.info }))));
+
+// ---------- visionneuse 3D
+let renderer, scene, camera, controls, modele, envTex, envEclat;
+function matDiamant(geo) {
+  // lancer de rayons dans la pierre : refraction a l'entree, reflexions internes sur les facettes, sortie vers l'environnement
+  const bvh = new BVH.MeshBVHUniformStruct(); bvh.updateFrom(new BVH.MeshBVH(geo));
+  geo.computeBoundingSphere();
+  return new THREE.ShaderMaterial({
+    uniforms: { envMap: { value: envEclat }, bvh: { value: bvh }, eps: { value: geo.boundingSphere.radius * 2e-4 } },
+    vertexShader: `varying vec3 vLocal; void main() { vLocal = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: `
+      precision highp isampler2D; precision highp usampler2D;
+      ${BVH.shaderStructs}
+      ${BVH.shaderIntersectFunction}
+      varying vec3 vLocal;
+      uniform samplerCube envMap; uniform BVH bvh; uniform float eps; uniform mat4 modelMatrix;
+      vec3 trajet(vec3 ro, vec3 rd, vec3 n, float ior) {
+        rd = refract(rd, n, 1.0 / ior); ro += rd * eps;
+        for (int i = 0; i < 4; i++) {
+          uvec4 fi; vec3 fn; vec3 bc; float cote; float dist;
+          if (!bvhIntersectFirstHit(bvh, ro, rd, fi, fn, bc, cote, dist)) break;
+          if (dot(fn, rd) > 0.0) fn = -fn;
+          vec3 hp = ro + rd * dist;
+          vec3 t = refract(rd, fn, ior);
+          if (dot(t, t) > 0.0) { rd = t; break; }
+          rd = reflect(rd, fn); ro = hp + rd * eps;
+        }
+        return rd;
+      }
+      void main() {
+        mat3 m = mat3(modelMatrix);
+        vec3 ro = (inverse(modelMatrix) * vec4(cameraPosition, 1.0)).xyz;
+        vec3 rd = normalize(vLocal - ro);
+        vec3 n = normalize(cross(dFdx(vLocal), dFdy(vLocal))); if (dot(n, rd) > 0.0) n = -n;
+        vec3 col = vec3(
+          textureCube(envMap, normalize(m * trajet(vLocal, rd, n, 2.39))).r,
+          textureCube(envMap, normalize(m * trajet(vLocal, rd, n, 2.42))).g,
+          textureCube(envMap, normalize(m * trajet(vLocal, rd, n, 2.45))).b);
+        vec3 refl = textureCube(envMap, normalize(m * reflect(rd, n))).rgb;
+        float f = 0.17 + 0.83 * pow(1.0 - max(dot(-rd, n), 0.0), 5.0);
+        gl_FragColor = vec4(mix(col, refl, f) * 0.75, 1.0);
+        #include <tonemapping_fragment>
+        #include <colorspace_fragment>
+      }`
+  });
+}
+function geoPierre(g) {
+  g = g.toNonIndexed(); const p = g.attributes.position, a = new Float32Array(p.count * 3);
+  for (let i = 0; i < p.count; i++) { a[3 * i] = p.getX(i); a[3 * i + 1] = p.getY(i); a[3 * i + 2] = p.getZ(i); }
+  const r = new THREE.BufferGeometry(); r.setAttribute('position', new THREE.BufferAttribute(a, 3)); r.computeVertexNormals(); return r;
+}
+const OR = { 'or-jaune': 0xf2d892, 'or-rose': 0xf4c0ab };
+const matMetal = new THREE.MeshStandardMaterial({ color: OR[metal], metalness: 1, roughness: 0.14, envMapIntensity: 1.25 });
+const matPierre = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0, envMapIntensity: 1.3, emissive: 0x1c1e22, flatShading: true });
+const matPerle = new THREE.MeshPhysicalMaterial({ color: 0xfbefe6, metalness: 0, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05, sheen: 1, sheenColor: 0xffc8d8, sheenRoughness: 0.4 });
+function teinter() { matMetal.color.setHex(OR[metal]); }
+
+function initialiser() {
+  renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;
+  $('scene').prepend(renderer.domElement);
+  scene = new THREE.Scene();
+  const studio = new THREE.Scene();
+  studio.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: 0x8c8983, side: THREE.BackSide })));
+  const panneau = (x, y, z, w, h, v) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(v, v, v), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); studio.add(m); };
+  panneau(0, 14, 0, 16, 16, 7); panneau(12, 5, 8, 8, 10, 5); panneau(-12, 4, 6, 8, 10, 4); panneau(0, 3, -14, 14, 6, 3);
+  panneau(0, -14, 0, 18, 18, 0.25); panneau(11, -1, -9, 9, 20, 0.015); panneau(-11, -1, -9, 9, 20, 0.015); panneau(10, -3, 10, 7, 16, 0.015); panneau(-10, -3, 10, 7, 16, 0.015); panneau(0, -6, 14, 8, 8, 0.015);
+  envTex = new THREE.PMREMGenerator(renderer).fromScene(studio, 0.02).texture;
+  scene.environment = envTex;
+  const eclat = new THREE.Scene();
+  eclat.add(new THREE.Mesh(new THREE.SphereGeometry(20, 32, 16), new THREE.MeshBasicMaterial({ color: 0xaab0b8, side: THREE.BackSide })));
+  let gr = 7; const alea = () => (gr = (gr * 16807) % 2147483647) / 2147483647;
+  const teintes = [[1, 1, 1], [1, 1, 1], [1, 1, 1], [0.75, 0.86, 1], [1, 0.92, 0.72], [1, 0.8, 0.86]];
+  for (let i = 0; i < 90; i++) {
+    const u = alea() * 2 - 1, a = alea() * Math.PI * 2, r = Math.sqrt(1 - u * u), t = teintes[i % 6];
+    const v = i % 3 === 2 ? 0.02 : 4 + alea() * 9, c = 1.2 + alea() * 3.2;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(c, c * (0.5 + alea())), new THREE.MeshBasicMaterial({ color: new THREE.Color(t[0] * v, t[1] * v, t[2] * v), side: THREE.DoubleSide }));
+    m.position.set(r * Math.cos(a) * 15, u * 15, r * Math.sin(a) * 15); m.lookAt(0, 0, 0); eclat.add(m);
+  }
+  matPierre.envMap = new THREE.PMREMGenerator(renderer).fromScene(eclat, 0).texture;
+  const cible = new THREE.WebGLCubeRenderTarget(512, { type: THREE.HalfFloatType });
+  new THREE.CubeCamera(0.1, 60, cible).update(renderer, eclat);
+  envEclat = cible.texture;
+  const l = new THREE.DirectionalLight(0xffffff, 1.2); l.position.set(2, 4, 3); scene.add(l);
+  camera = new THREE.PerspectiveCamera(32, 1, 0.01, 100);
+  controls = new OrbitControls(camera, renderer.domElement);
+  controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.6; controls.enablePan = false;
+  new ResizeObserver(taille).observe($('scene'));
+  renderer.setAnimationLoop(() => { if ($('vue').classList.contains('ouvert')) { controls.update(); renderer.render(scene, camera); } });
+}
+function taille() {
+  const r = $('scene').getBoundingClientRect(); if (!r.width || !r.height) return;
+  renderer.setSize(r.width, r.height, false); camera.aspect = r.width / r.height; camera.updateProjectionMatrix();
+}
+const chargeur = new GLTFLoader();
+async function ouvrir(i) {
+  courant = (i + pieces.length) % pieces.length; const p = pieces[courant];
+  $('vue').classList.add('ouvert'); document.body.style.overflow = 'hidden';
+  $('v-nom').textContent = p.nom;
+  if (p.info) { const sm = document.createElement('small'); sm.textContent = p.info; $('v-nom').append(sm); }
+  if (!renderer) { try { initialiser(); } catch (e) { $('etat').textContent = "La 3D n'est pas disponible sur cet appareil."; return; } }
+  taille(); $('etat').textContent = 'Chargement du modèle…';
+  if (modele) { scene.remove(modele); modele.traverse(o => o.geometry && o.geometry.dispose()); modele = null; }
+  const demande = courant;
+  try {
+    const j = await (await fetch(`modeles/${p.slug}.json`)).json();
+    const b64 = j.buffers[0].uri.split(',')[1]; delete j.buffers[0].uri;
+    const bin = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+    let txt = new TextEncoder().encode(JSON.stringify(j));
+    const pj = (4 - txt.length % 4) % 4, pb = (4 - bin.length % 4) % 4;
+    const tot = 12 + 8 + txt.length + pj + 8 + bin.length + pb;
+    const ab = new ArrayBuffer(tot), dv = new DataView(ab), u8 = new Uint8Array(ab);
+    dv.setUint32(0, 0x46546C67, true); dv.setUint32(4, 2, true); dv.setUint32(8, tot, true);
+    dv.setUint32(12, txt.length + pj, true); dv.setUint32(16, 0x4E4F534A, true);
+    u8.set(txt, 20); u8.fill(0x20, 20 + txt.length, 20 + txt.length + pj);
+    const o2 = 20 + txt.length + pj;
+    dv.setUint32(o2, bin.length + pb, true); dv.setUint32(o2 + 4, 0x004E4942, true);
+    u8.set(bin, o2 + 8);
+    const g = await chargeur.parseAsync(ab, '');
+    if (demande !== courant) return;
+    modele = g.scene;
+    modele.traverse(o => {
+      if (!o.isMesh) return;
+      const n = (o.name + ' ' + (o.parent?.name || '')).toLowerCase();
+      if (n.includes('metal')) { if (/^ring-/.test(p.slug)) o.geometry = toCreasedNormals(o.geometry, 0.7); o.material = matMetal; }
+      else if (n.includes('perle')) { o.geometry.computeVertexNormals(); o.material = matPerle; }
+      else { o.geometry = geoPierre(o.geometry); o.material = matPierre; if (BVH) { try { o.material = matDiamant(o.geometry); } catch (e) { o.material = matPierre; } } }
+    });
+    const bo = new THREE.Box3().setFromObject(modele), c = bo.getCenter(new THREE.Vector3()), t = bo.getSize(new THREE.Vector3()).length();
+    modele.position.sub(c); modele.scale.setScalar(1 / t); modele.position.multiplyScalar(1 / t);
+    scene.add(modele);
+    camera.position.set(1.15, 0.75, 1.55); controls.target.set(0, 0, 0); controls.minDistance = 0.5; controls.maxDistance = 5; controls.update();
+    $('etat').textContent = 'Glissez pour tourner, pincez ou faites défiler pour zoomer.';
+  } catch (e) { $('etat').textContent = "Ce modèle n'a pas pu être chargé."; }
+}
+function fermer() { $('vue').classList.remove('ouvert'); document.body.style.overflow = ''; }
+$('v-ferme').onclick = fermer;
+$('v-prec').onclick = () => ouvrir(courant - 1);
+$('v-suiv').onclick = () => ouvrir(courant + 1);
+$('v-tourne').onclick = e => { controls.autoRotate = !controls.autoRotate; e.currentTarget.setAttribute('aria-pressed', String(controls.autoRotate)); };
+addEventListener('keydown', e => {
+  if (!$('vue').classList.contains('ouvert')) return;
+  if (e.key === 'Escape') fermer(); if (e.key === 'ArrowLeft') ouvrir(courant - 1); if (e.key === 'ArrowRight') ouvrir(courant + 1);
+});
+</script>
+</body>
+</html>

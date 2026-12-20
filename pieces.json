@@ -1,0 +1,554 @@
+[
+{
+"slug": "ring-001",
+"nom": "Ensemble marquise",
+"famille": "Bagues de l'atelier",
+"info": "",
+"echelle": 1000,
+"yup": true
+},
+{
+"slug": "ring-002",
+"nom": "Solitaire marquise pavé",
+"famille": "Bagues de l'atelier",
+"info": "",
+"echelle": 1000,
+"yup": true
+},
+{
+"slug": "ring-003",
+"nom": "Solitaire cœur pavé",
+"famille": "Bagues de l'atelier",
+"info": "",
+"echelle": 1000,
+"yup": true
+},
+{
+"slug": "bague-solitaire-4g-cathedrale-1ct",
+"nom": "Solitaire 4 griffes cathédrale 1 ct",
+"famille": "Bagues de fiançailles",
+"info": "3,49 g d'or 18 k · 1 pierre · 1,00 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-solitaire-4g-profil-bas-050ct",
+"nom": "Solitaire 4 griffes profil bas 0,50 ct",
+"famille": "Bagues de fiançailles",
+"info": "2,45 g d'or 18 k · 1 pierre · 0,50 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-solitaire-6g-cathedrale-1ct",
+"nom": "Solitaire 6 griffes cathédrale 1 ct",
+"famille": "Bagues de fiançailles",
+"info": "3,57 g d'or 18 k · 1 pierre · 1,00 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-solitaire-6g-profil-bas-070ct",
+"nom": "Solitaire 6 griffes profil bas 0,70 ct",
+"famille": "Bagues de fiançailles",
+"info": "2,53 g d'or 18 k · 1 pierre · 0,70 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-solitaire-halo-cache-1ct",
+"nom": "Solitaire halo caché 1 ct",
+"famille": "Bagues de fiançailles",
+"info": "3,76 g d'or 18 k · 11 pierres · 1,04 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-halo-rond-070ct",
+"nom": "Bague halo rond 0,70 ct",
+"famille": "Bagues de fiançailles",
+"info": "3,67 g d'or 18 k · 20 pierres · 0,79 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-solitaire-ovale-150ct",
+"nom": "Solitaire ovale 1,50 ct",
+"famille": "Bagues de fiançailles",
+"info": "3,53 g d'or 18 k · 1 pierre · 1,50 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-solitaire-taille-emeraude-150ct",
+"nom": "Solitaire taille émeraude 1,50 ct",
+"famille": "Bagues de fiançailles",
+"info": "3,53 g d'or 18 k · 1 pierre · 1,50 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-trilogie-070-030ct",
+"nom": "Trilogie 0,70 + 2 x 0,30 ct",
+"famille": "Bagues de fiançailles",
+"info": "3,11 g d'or 18 k · 3 pierres · 1,30 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-solitaire-epaules-pave-070ct",
+"nom": "Solitaire épaules pavées 0,70 ct",
+"famille": "Bagues de fiançailles",
+"info": "3,49 g d'or 18 k · 15 pierres · 0,80 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-solitaire-clos-070ct",
+"nom": "Solitaire serti clos moderne 0,70 ct",
+"famille": "Bagues de fiançailles",
+"info": "2,97 g d'or 18 k · 1 pierre · 0,70 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-toi-et-moi-rond-poire",
+"nom": "Toi et moi rond + poire 2 x 0,50 ct",
+"famille": "Bagues de fiançailles",
+"info": "3,49 g d'or 18 k · 2 pierres · 1,00 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-demi-eternite-2-2mm",
+"nom": "Alliance demi-éternité 2,2 mm",
+"famille": "Alliances",
+"info": "3,91 g d'or 18 k · 11 pierres · 0,44 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-eternite-1-8mm",
+"nom": "Alliance éternité 1,8 mm",
+"famille": "Alliances",
+"info": "3,34 g d'or 18 k · 31 pierres · 0,68 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-empilable-7-diamants",
+"nom": "Bague empilable 7 diamants",
+"famille": "Alliances",
+"info": "2,18 g d'or 18 k · 7 pierres · 0,09 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-confort-4mm",
+"nom": "Alliance confort 4 mm",
+"famille": "Alliances",
+"info": "4,99 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-plate-3mm",
+"nom": "Alliance plate 3 mm",
+"famille": "Alliances",
+"info": "4,50 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-lame-2-5mm",
+"nom": "Alliance lame (knife edge) 2,5 mm",
+"famille": "Alliances",
+"info": "2,96 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-confort-2mm",
+"nom": "Alliance fine confort 2 mm",
+"famille": "Alliances",
+"info": "2,27 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "puces-4g-025ct",
+"nom": "Puces 4 griffes 2 x 0,25 ct",
+"famille": "Boucles d'oreilles",
+"info": "0,28 g d'or 18 k · 1 pierre · 0,25 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "puces-4g-050ct",
+"nom": "Puces 4 griffes 2 x 0,50 ct",
+"famille": "Boucles d'oreilles",
+"info": "0,33 g d'or 18 k · 1 pierre · 0,50 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "puces-serti-clos-030ct",
+"nom": "Puces serti clos 2 x 0,30 ct",
+"famille": "Boucles d'oreilles",
+"info": "0,56 g d'or 18 k · 1 pierre · 0,30 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "puces-halo-020ct",
+"nom": "Puces halo 2 x 0,20 ct",
+"famille": "Boucles d'oreilles",
+"info": "0,62 g d'or 18 k · 16 pierres · 0,26 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "puces-perle-6mm",
+"nom": "Puces perle 6 mm",
+"famille": "Boucles d'oreilles",
+"info": "0,17 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "puces-perle-7mm",
+"nom": "Puces perle 7 mm",
+"famille": "Boucles d'oreilles",
+"info": "0,20 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "puces-perle-8mm",
+"nom": "Puces perle 8 mm",
+"famille": "Boucles d'oreilles",
+"info": "0,23 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "creoles-pave-14mm",
+"nom": "Créoles pavées 14 mm",
+"famille": "Boucles d'oreilles",
+"info": "1,68 g d'or 18 k · 14 pierres · 0,11 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "creoles-pave-12mm",
+"nom": "Créoles pavées 12 mm",
+"famille": "Boucles d'oreilles",
+"info": "1,22 g d'or 18 k · 14 pierres · 0,07 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-solitaire-050ct",
+"nom": "Pendentif solitaire 0,50 ct",
+"famille": "Pendentifs",
+"info": "0,34 g d'or 18 k · 1 pierre · 0,50 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-serti-clos-030ct",
+"nom": "Pendentif serti clos 0,30 ct",
+"famille": "Pendentifs",
+"info": "0,52 g d'or 18 k · 1 pierre · 0,30 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-halo-030ct",
+"nom": "Pendentif halo 0,30 ct",
+"famille": "Pendentifs",
+"info": "0,50 g d'or 18 k · 18 pierres · 0,37 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-perle-8mm",
+"nom": "Pendentif perle 8 mm",
+"famille": "Pendentifs",
+"info": "0,23 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-perle-7mm",
+"nom": "Pendentif perle 7 mm",
+"famille": "Pendentifs",
+"info": "0,20 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bracelet-tennis-segment-5",
+"nom": "Bracelet tennis - segment 5 maillons",
+"famille": "Bracelets",
+"info": "1,15 g d'or 18 k · 5 pierres · 0,29 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bracelet-tennis-17cm",
+"nom": "Bracelet tennis 17 cm (49 maillons + fermoir boîte)",
+"famille": "Bracelets",
+"info": "12,31 g d'or 18 k · 49 pierres · 2,89 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bracelet-tennis-fermoir",
+"nom": "Bracelet tennis - fermoir boîte (2 + 2 maillons)",
+"famille": "Bracelets",
+"info": "1,87 g d'or 18 k · 4 pierres · 0,24 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-maguen-david-contour",
+"nom": "Pendentif Maguen David entrelacé 12 mm",
+"famille": "Maguen David",
+"info": "0,98 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-maguen-david-pave",
+"nom": "Pendentif Maguen David pavé 13 mm",
+"famille": "Maguen David",
+"info": "1,27 g d'or 18 k · 30 pierres · 0,15 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-maguen-david-diamant-central",
+"nom": "Pendentif Maguen David diamant central 0,20 ct",
+"famille": "Maguen David",
+"info": "0,96 g d'or 18 k · 1 pierre · 0,20 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-maguen-david-plein-mini",
+"nom": "Pendentif Maguen David plein mini 8 mm",
+"famille": "Maguen David",
+"info": "0,48 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "puces-maguen-david",
+"nom": "Puces Maguen David 7 mm, diamants 2 x 0,05 ct",
+"famille": "Maguen David",
+"info": "0,43 g d'or 18 k · 1 pierre · 0,05 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-maguen-david",
+"nom": "Bague Maguen David 8 mm",
+"famille": "Maguen David",
+"info": "2,43 g d'or 18 k · 1 pierre · 0,07 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bracelet-maguen-david-motif",
+"nom": "Motif de bracelet Maguen David 9 mm",
+"famille": "Maguen David",
+"info": "0,51 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-hai-or",
+"nom": "Pendentif Haï or poli 11 mm",
+"famille": "Haï et Breslev",
+"info": "1,13 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-hai-pave",
+"nom": "Pendentif Haï pavé 12 mm",
+"famille": "Haï et Breslev",
+"info": "1,33 g d'or 18 k · 25 pierres · 0,12 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-hai-medaille",
+"nom": "Médaille Haï ajourée 13 mm, diamant 0,03 ct",
+"famille": "Haï et Breslev",
+"info": "1,80 g d'or 18 k · 1 pierre · 0,03 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "puces-hai",
+"nom": "Puces Haï 7 mm",
+"famille": "Haï et Breslev",
+"info": "0,57 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-hai",
+"nom": "Bague Haï 7 mm",
+"famille": "Haï et Breslev",
+"info": "2,57 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-haesh-sheli-flamme",
+"nom": "Pendentif Ha'esh sheli flamme, diamant 0,05 ct",
+"famille": "Haï et Breslev",
+"info": "1,97 g d'or 18 k · 1 pierre · 0,05 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-haesh-sheli-barrette",
+"nom": "Pendentif Ha'esh sheli barrette 22 x 5 mm",
+"famille": "Haï et Breslev",
+"info": "1,72 g d'or 18 k · 1 pierre · 0,01 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "pendentif-haesh-sheli-medaille",
+"nom": "Médaille Ha'esh sheli 15 mm, phrase en cercle",
+"famille": "Haï et Breslev",
+"info": "2,77 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-haesh-sheli",
+"nom": "Jonc Ha'esh sheli 4 mm gravé",
+"famille": "Haï et Breslev",
+"info": "5,07 g d'or 18 k",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-demi-eternite-2-2mm-03d",
+"nom": "Alliance demi-éternité 2,2 mm - 3 diamants",
+"famille": "Nombre de diamants",
+"info": "4,09 g d'or 18 k · 3 pierres · 0,12 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-demi-eternite-2-2mm-05d",
+"nom": "Alliance demi-éternité 2,2 mm - 5 diamants",
+"famille": "Nombre de diamants",
+"info": "4,04 g d'or 18 k · 5 pierres · 0,20 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-demi-eternite-2-2mm-07d",
+"nom": "Alliance demi-éternité 2,2 mm - 7 diamants",
+"famille": "Nombre de diamants",
+"info": "4,00 g d'or 18 k · 7 pierres · 0,28 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-demi-eternite-2-2mm-09d",
+"nom": "Alliance demi-éternité 2,2 mm - 9 diamants",
+"famille": "Nombre de diamants",
+"info": "3,96 g d'or 18 k · 9 pierres · 0,36 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-demi-eternite-2-2mm-11d",
+"nom": "Alliance demi-éternité 2,2 mm - 11 diamants",
+"famille": "Nombre de diamants",
+"info": "3,91 g d'or 18 k · 11 pierres · 0,44 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-demi-eternite-2-2mm-13d",
+"nom": "Alliance demi-éternité 2,2 mm - 13 diamants",
+"famille": "Nombre de diamants",
+"info": "3,87 g d'or 18 k · 13 pierres · 0,52 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "alliance-demi-eternite-2-2mm-15d",
+"nom": "Alliance demi-éternité 2,2 mm - 15 diamants",
+"famille": "Nombre de diamants",
+"info": "3,82 g d'or 18 k · 15 pierres · 0,60 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-empilable-03d",
+"nom": "Bague empilable - 3 diamants",
+"famille": "Nombre de diamants",
+"info": "2,18 g d'or 18 k · 3 pierres · 0,04 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-empilable-05d",
+"nom": "Bague empilable - 5 diamants",
+"famille": "Nombre de diamants",
+"info": "2,18 g d'or 18 k · 5 pierres · 0,07 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-empilable-07d",
+"nom": "Bague empilable - 7 diamants",
+"famille": "Nombre de diamants",
+"info": "2,18 g d'or 18 k · 7 pierres · 0,09 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-empilable-09d",
+"nom": "Bague empilable - 9 diamants",
+"famille": "Nombre de diamants",
+"info": "2,18 g d'or 18 k · 9 pierres · 0,12 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-empilable-11d",
+"nom": "Bague empilable - 11 diamants",
+"famille": "Nombre de diamants",
+"info": "2,18 g d'or 18 k · 11 pierres · 0,14 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-empilable-13d",
+"nom": "Bague empilable - 13 diamants",
+"famille": "Nombre de diamants",
+"info": "2,18 g d'or 18 k · 13 pierres · 0,17 ct",
+"echelle": 1,
+"yup": false
+},
+{
+"slug": "bague-empilable-15d",
+"nom": "Bague empilable - 15 diamants",
+"famille": "Nombre de diamants",
+"info": "2,18 g d'or 18 k · 15 pierres · 0,19 ct",
+"echelle": 1,
+"yup": false
+}
+]

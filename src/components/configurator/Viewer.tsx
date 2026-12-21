@@ -59,6 +59,14 @@ const KEY_DOLLY = 0.15;
  * Essayage sur photo : caméra placée dans la direction `view` (repère du modèle, calculée sur la main par `ringView`), le bout
  * du doigt en haut de l'image (`ringViewUp`) ; la page tourne ensuite le dessin dans l'axe du doigt de la photo.
  */
+/**
+ * Essayage : champ de la caméra presque nul, comme une photo de main prise à 25 cm environ. Avec le champ du configurateur (28°),
+ * la caméra était à 4 rayons de la bague : le chaton, plus près d'elle que le centre de l'anneau, était grossi d'un quart et la
+ * bague débordait sur les doigts voisins (capture du propriétaire, 21/12).
+ */
+export const TRYON_FOV = 6;
+const fitDistance = (radius: number, fov: number) => radius / Math.sin(((fov / 2) * Math.PI) / 180);
+
 function tryOnCamera(view: Vec3, distance: number) {
   const d = new THREE.Vector3(...view).normalize();
   return { position: d.clone().multiplyScalar(distance), up: new THREE.Vector3(...ringViewUp(view)), dir: d };
@@ -177,8 +185,8 @@ function Capture({
     metricsRef.current = () => {
       const { size } = get();
       if (!size.width || !size.height) return null;
-      const distance = radius / Math.sin(((FOV / 2) * Math.PI) / 180);
-      const cam = new THREE.PerspectiveCamera(FOV, size.width / size.height, 2, 1000);
+      const distance = fitDistance(radius, TRYON_FOV);
+      const cam = new THREE.PerspectiveCamera(TRYON_FOV, size.width / size.height, 2, 1000);
       const t = tryOnCamera(v3, distance);
       cam.position.copy(t.position);
       cam.up.copy(t.up);
@@ -186,7 +194,7 @@ function Capture({
       cam.updateMatrixWorld();
       const v = ringCenter.clone().project(cam);
       const depth = cam.position.distanceTo(ringCenter);
-      const pxPerMm = size.height / (2 * depth * Math.tan((FOV * Math.PI) / 360));
+      const pxPerMm = size.height / (2 * depth * Math.tan((TRYON_FOV * Math.PI) / 360));
       return { x: ((v.x + 1) / 2) * size.width, y: ((1 - v.y) / 2) * size.height, pxPerMm };
     };
     return () => {
@@ -703,7 +711,7 @@ function Rig({
 }) {
   const ref = useRef<CameraControls>(null);
   const invalidate = useThree((s) => s.invalidate);
-  const distance = radius / Math.sin(((FOV / 2) * Math.PI) / 180);
+  const distance = fitDistance(radius, FOV);
   // Réduction des animations demandée par le système : changements de vue instantanés, sans inertie après un glisser.
   const reduced = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
 
@@ -714,14 +722,22 @@ function Rig({
     const c = ref.current;
     if (!c) return;
     // Essayage : le haut de l'image suit le doigt (`ringViewUp`) ; hors de l'essayage, le haut de la scène.
-    const t = tx !== undefined && ty !== undefined && tz !== undefined ? tryOnCamera([tx, ty, tz], distance) : null;
+    const t = tx !== undefined && ty !== undefined && tz !== undefined ? tryOnCamera([tx, ty, tz], fitDistance(radius, TRYON_FOV)) : null;
+    const cam = c.camera as THREE.PerspectiveCamera;
+    const fov = t ? TRYON_FOV : FOV;
+    const far = t ? Math.max(1000, fitDistance(radius, TRYON_FOV) * 2) : 1000;
+    if (cam.fov !== fov || cam.far !== far) {
+      cam.fov = fov;
+      cam.far = far;
+      cam.updateProjectionMatrix();
+    }
     c.camera.up.copy(t ? t.up : new THREE.Vector3(0, 1, 0));
     c.updateCameraUp();
     const d = t ? t.position : new THREE.Vector3(...VIEWS[view.name]).normalize().multiplyScalar(distance);
     // L'essayage s'ouvre sans animation : la pose sur la main est calculée sur la vue d'arrivée.
     void c.setLookAt(d.x, d.y, d.z, 0, 0, 0, !t && view.nonce > 0 && !reduced);
     invalidate();
-  }, [view, distance, reduced, tx, ty, tz, invalidate]);
+  }, [view, distance, radius, reduced, tx, ty, tz, invalidate]);
 
   // Zoom libre (propriétaire, 7/12 : « je veux qu'on puisse zoomer sur un diamant et le cliquer ») : la caméra s'approche jusqu'à
   // 12 % de la distance de départ, vers l'endroit pincé ou pointé (`dollyToCursor`), et deux doigts déplacent la vue. Le point
@@ -813,7 +829,7 @@ function Rig({
       makeDefault
       minDistance={distance * ZOOM_MIN}
       dollyToCursor
-      maxDistance={distance * 2}
+      maxDistance={tryOn ? fitDistance(radius, TRYON_FOV) * 1.01 : distance * 2}
       enabled={!tryOn}
       minPolarAngle={0.05}
       maxPolarAngle={Math.PI - 0.05}

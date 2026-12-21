@@ -28,7 +28,12 @@ const JOINTS: Record<Finger, { base: number; next: number; neighbours: number[] 
  * Une bague se porte au milieu de la première phalange, juste au-dessus de la palmure. Le point de la base (MediaPipe) est au
  * centre de l'articulation, sous la palmure : réglé sur les photos d'essai, à 0,4 l'anneau mordait sur le dos de la main.
  */
-export const ALONG_PHALANX = 0.47;
+export const ALONG_PHALANX = 0.52;
+/**
+ * Paume vers l'objectif : le doigt ne commence qu'au pli de sa base, plus haut que la palmure vue de dos ; à 0,47 l'anneau
+ * touchait le pli de la paume (capture du propriétaire, 21/12).
+ */
+export const ALONG_PHALANX_PALM = 0.58;
 /**
  * Largeur du doigt rapportée à l'écart entre sa base et celle d'un doigt voisin. Les points de MediaPipe sont au milieu des
  * articulations : l'écart entre deux bases vaut à peu près la largeur d'une articulation, plus large que la phalange (environ
@@ -37,7 +42,7 @@ export const ALONG_PHALANX = 0.47;
 const WIDTH_RATIO: Record<Finger, number> = { index: 0.78, middle: 0.78, ring: 0.76, pinky: 0.68 };
 
 /** Pose de la bague sur un doigt, dans le repère des points donnés (pixels de l'image ou du cadre). */
-export function ringOnFinger(landmarks: Point[], finger: Finger): Placement | null {
+export function ringOnFinger(landmarks: Point[], finger: Finger, side: 'back' | 'palm' = 'back'): Placement | null {
   const j = JOINTS[finger];
   const base = landmarks[j.base];
   const next = landmarks[j.next];
@@ -51,9 +56,10 @@ export function ringOnFinger(landmarks: Point[], finger: Finger): Placement | nu
     .map((p) => Math.hypot(p.x - base.x, p.y - base.y));
   if (gaps.length === 0) return null;
   const gap = gaps.reduce((a, b) => a + b, 0) / gaps.length;
+  const along = side === 'palm' ? ALONG_PHALANX_PALM : ALONG_PHALANX;
   return {
-    x: base.x + dx * ALONG_PHALANX,
-    y: base.y + dy * ALONG_PHALANX,
+    x: base.x + dx * along,
+    y: base.y + dy * along,
     width: gap * WIDTH_RATIO[finger],
     angle: (Math.atan2(dy, dx) * 180) / Math.PI,
   };
@@ -83,6 +89,14 @@ export function fitToFingerEdges(sample: Sampler, p: Placement): Placement {
   const ref = [0, 1, 2].map((k) => refs.reduce((sum, c) => sum + c[k], 0) / refs.length);
   const away = (c: [number, number, number]) => Math.hypot(c[0] - ref[0], c[1] - ref[1], c[2] - ref[2]);
   const step = Math.max(0.5, w / 80);
+  // Peau comme celle du centre : même teinte (couleur ramenée à sa luminosité) et luminosité voisine. Distingue un doigt voisin
+  // d'un fond.
+  const refLum = ref[0] + ref[1] + ref[2];
+  const skinLike = (c: [number, number, number]) => {
+    const lum = c[0] + c[1] + c[2];
+    if (lum < refLum * 0.6 || lum > refLum * 1.6 || refLum <= 0) return false;
+    return Math.hypot(c[0] / lum - ref[0] / refLum, c[1] / lum - ref[1] / refLum) < 0.1;
+  };
   const edge = (along: number, side: 1 | -1) => {
     const ts: number[] = [];
     const cs: [number, number, number][] = [];
@@ -110,7 +124,25 @@ export function fitToFingerEdges(sample: Sampler, p: Placement): Placement {
         best = t;
       }
     }
-    return best < 0 ? null : best;
+    if (best < 0) return null;
+    // Entre deux doigts, le bord est le creux sombre de leur jointure : le plus fort saut est souvent de l'autre côté du creux (vers
+    // la peau claire du doigt voisin), une dizaine de pixels trop loin (relevé au pixel le 21/12, bague décalée vers l'auriculaire).
+    // Quand de la peau suit le saut (doigt voisin), le bord est donc ramené au point le plus sombre, un peu en deçà ; contre un fond,
+    // le saut est le bord du doigt même (l'ombre du flanc, plus en dedans, n'est pas un bord).
+    const beyond = at(along, side * (best + 0.1 * w));
+    if (!beyond || !skinLike(beyond)) return best;
+    let edgeT = best;
+    let dark = Infinity;
+    for (let i = 0; i < cs.length; i++) {
+      const t = ts[i];
+      if (t < Math.max(0.25 * w, best - 0.2 * w) || t > best + 0.05 * w) continue;
+      const lum = cs[i][0] + cs[i][1] + cs[i][2];
+      if (lum < dark) {
+        dark = lum;
+        edgeT = t;
+      }
+    }
+    return edgeT;
   };
   const median = (v: number[]) => {
     const s = [...v].sort((x, y) => x - y);
@@ -214,13 +246,30 @@ export function ringView(world: Point3[], finger: Finger, side: HandSide, mirror
 }
 
 /**
+ * Doigt pointé vers l'objectif (ou à l'opposé) : sa première phalange fait plus de 50° avec le plan de la photo. La bague se voit
+ * alors presque de face et sa pose, faite pour un doigt vu de dessus, n'est qu'approchée (doigt replié, main qui en tient une
+ * autre : captures du propriétaire, 21/12). Le visiteur en est averti.
+ */
+export const FORESHORTENED = Math.sin((50 * Math.PI) / 180);
+export function fingerTowardCamera(world: Point3[], finger: Finger): boolean {
+  const j = JOINTS[finger];
+  const [a, b] = [world[j.base], world[j.next]];
+  const tip = a && b ? norm3(sub3(b, a)) : null;
+  return !!tip && Math.abs(tip[2]) > FORESHORTENED;
+}
+
+/**
  * Part gardée de la rotation du doigt sur lui-même (axe x du modèle). Aucune : la profondeur estimée la donne mal, et la moindre
  * rotation fait passer la pierre à côté du milieu du doigt (relevé au pixel le 21/12 : pierre décalée vers un bord sur les mains à
  * plat). La pierre reste sur l'axe du doigt ; seule l'inclinaison le long du doigt est gardée.
  */
 const ROLL_KEPT = 0;
-/** Inclinaison la plus forte depuis la vue du dessus (ou du dessous) : au-delà, la profondeur estimée se trompe plus souvent qu'elle n'aide. */
-const MAX_TILT = (45 * Math.PI) / 180;
+/**
+ * Inclinaison la plus forte depuis la vue du dessus (ou du dessous) : au-delà, la profondeur estimée se trompe plus souvent qu'elle
+ * n'aide. 45° jusqu'au 21/12 : sur un doigt tendu dans le plan de la photo, une profondeur mal estimée montrait l'anneau en « U »,
+ * bien trop grand (capture du propriétaire).
+ */
+const MAX_TILT = (25 * Math.PI) / 180;
 
 /** Atténue la rotation du doigt sur lui-même et borne l'inclinaison (voir `ROLL_KEPT`, `MAX_TILT`). */
 function tame(v: Vec3): Vec3 {

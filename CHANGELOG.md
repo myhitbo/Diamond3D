@@ -1,5 +1,21 @@
 # Historique
 
+## 2026-12-21 (nuit, suite) — Essayage : bague à la largeur du doigt, sans déborder
+
+Captures du propriétaire (« la bague n'est pas au bon endroit ») : sur la photo du dos de la main, la bague débordait sur
+l'auriculaire et le majeur. Relevé au pixel sur la photo d'essai (`femme-dos-1.jpg`, doigt de 328 à 418 px le long de la
+normale au doigt, milieu 373) :
+- **Perspective** : la caméra de l'essayage gardait le champ du configurateur (28°), à quatre rayons de la bague ; le chaton,
+  plus près de l'objectif que le centre de l'anneau, était grossi d'un quart et la bague dessinée faisait 1,4 fois la largeur du
+  doigt. Champ de 6° pendant l'essayage (`TRYON_FOV`, `Viewer.tsx`), comme une photo de main prise à 25 cm.
+- **Bords du doigt** : entre deux doigts, le plus fort saut de couleur était de l'autre côté du creux de la jointure, sur la
+  peau claire du voisin ; centre trouvé 6 px trop à gauche. Le bord est ramené au point le plus sombre quand de la peau suit
+  le saut (`fitToFingerEdges`) : 374 et 90 px trouvés.
+- **Hauteur** : bague à 0,52 de la première phalange (0,47), et à 0,58 paume vers l'objectif (elle touchait le pli de la paume).
+- **Doigt tourné vers l'objectif** (doigt replié, main qui en tient une autre) : inclinaison bornée à 25° (45°), qui montrait
+  l'anneau en « U » bien trop grand quand la profondeur était mal estimée, et message « la pose n'est qu'approchée »
+  (`fingerTowardCamera`, `foundTilted` dans les trois langues). Reste faux : le côté vu (dos ou paume) d'un doigt replié.
+
 ## 2026-12-21 (nuit) — Essayage : pierre sur l'axe du doigt
 
 Retour du propriétaire : « toujours pas, revois bien pixel par pixel ». Relevé au pixel (téléphone Android simulé, bague seule obtenue par différence de deux captures) : l'anneau était bien centré sur le doigt (moins d'un pixel d'écart), mais la pierre passait à côté du milieu du doigt, parce que la vue 3D gardait 40 % de la rotation du doigt sur lui-même, estimée par la profondeur de MediaPipe, qui se trompe sur une main à plat. `ROLL_KEPT` passe à 0 : la pierre reste sur l'axe du doigt, seule l'inclinaison le long du doigt est gardée. Planche agrandie : `/mnt/project-files/essayage-photo/essayage-centrage-pixel.jpg` (bords du doigt mesurés en vert, bague posée à côté).

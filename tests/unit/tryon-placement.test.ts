@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import {
   ALONG_PHALANX,
+  ALONG_PHALANX_PALM,
+  fingerTowardCamera,
   adjusted,
   defaultPlacement,
   dragBy,
@@ -41,6 +43,18 @@ describe('essayage : pose de la bague sur la main', () => {
     expect(p.width).toBeGreaterThan(12);
     expect(p.width).toBeLessThan(20);
     expect(ringOnFinger(flatHand(), 'pinky')!.width).toBeLessThan(p.width);
+    // Paume vers l'objectif : plus haut sur la phalange, au-dessus du pli de la paume.
+    expect(ringOnFinger(flatHand(), 'ring', 'palm')!.y).toBeCloseTo(200 - 30 * ALONG_PHALANX_PALM);
+    expect(ALONG_PHALANX_PALM).toBeGreaterThan(ALONG_PHALANX);
+  });
+
+  it('signale un doigt pointé vers l’objectif', () => {
+    const world = (dz: number): Point3[] =>
+      Array.from({ length: 21 }, (_, i) => ({ x: 0, y: i === 14 ? -0.02 * Math.cos(dz) : 0, z: i === 14 ? -0.02 * Math.sin(dz) : 0 }));
+    expect(fingerTowardCamera(world(0), 'ring')).toBe(false);
+    expect(fingerTowardCamera(world((30 * Math.PI) / 180), 'ring')).toBe(false);
+    expect(fingerTowardCamera(world((70 * Math.PI) / 180), 'ring')).toBe(true);
+    expect(fingerTowardCamera([], 'ring')).toBe(false);
   });
 
   it('place les points d’une image montrée entière ou rognée, en miroir pour la caméra de face', () => {
@@ -132,6 +146,20 @@ describe('essayage : pose de la bague sur la main', () => {
     expect(p.width).toBeGreaterThan(28);
     expect(p.width).toBeLessThan(32);
     expect(p.angle).toBe(-90);
+    // Doigt entre deux doigts (dos de la main) : le bord est le creux sombre de la jointure, pas le saut vers la peau claire du
+    // voisin, plus loin (relevé au pixel le 21/12). Doigt de x = 50 à 80, creux de 3 px à chaque bord, voisins plus clairs.
+    const between = (x: number, y: number): [number, number, number] | null => {
+      if (y < 0 || y > 200) return null;
+      if (Math.abs(x - 50) < 1.5 || Math.abs(x - 80) < 1.5) return [130, 45, 20];
+      const d = x < 50 ? 50 - x : x > 80 ? x - 80 : Math.min(x - 50, 80 - x);
+      // Flanc ombré qui s'assombrit vers le creux, voisin clair au-delà.
+      return x < 50 || x > 80 ? [245, 180, 115] : [220 - 60 / (1 + d), 140 - 60 / (1 + d), 70 - 30 / (1 + d)];
+    };
+    const q = fitToFingerEdges(between, { x: 62, y: 100, width: 26, angle: -90 });
+    expect(Math.abs(q.x - 65)).toBeLessThan(1.5);
+    // Chaque bord dans son creux (à 2,5 px au plus du milieu du creux), jamais sur le doigt voisin.
+    expect(q.width).toBeGreaterThan(25);
+    expect(q.width).toBeLessThan(33);
     // Rien de net (doigts collés de même teinte) : la pose des points reste.
     const flat = { x: 61, y: 100, width: 22, angle: -90 };
     expect(fitToFingerEdges(() => [200, 160, 140], flat)).toEqual(flat);

@@ -10,6 +10,7 @@ import {
   dragBy,
   FINGERS,
   handSide,
+  fingerTowardCamera,
   ringView,
   roundView,
   sideOfView,
@@ -163,6 +164,8 @@ export function useTryOn({
   const [exposure, setExposure] = useState(1);
   const [cameraError, setCameraError] = useState(false);
   const [finger, setFingerState] = useState<Finger>('ring');
+  /** Le doigt choisi pointe vers l'objectif : pose approchée, le message le dit (`fingerTowardCamera`). */
+  const [tilted, setTilted] = useState(false);
   const [status, setStatus] = useState<DetectStatus>('idle');
   const [adjust, setAdjustState] = useState<Adjust>(NO_ADJUST);
   /**
@@ -193,7 +196,7 @@ export function useTryOn({
       if (!frame || !frame.w || !frame.h) return null;
       if (hand) {
         const pts = hand.points.map((p) => imageToFrame(p, hand.image, frame, hand.mirror, hand.fit));
-        const p = ringOnFinger(pts, f);
+        const p = ringOnFinger(pts, f, handSide(hand.points, hand.handedness));
         if (p) return hand.pixels ? fitToFingerEdges(frameSampler(hand.pixels, hand.image, frame, hand.mirror, hand.fit), p) : p;
       }
       return defaultPlacement(frame);
@@ -259,6 +262,7 @@ export function useTryOn({
       const st = live.current;
       st.hand = hand;
       if (hand) setView(viewOf(hand, st.finger));
+      setTilted(!!hand && hand.world.length >= 21 && fingerTowardCamera(hand.world, st.finger));
       const next = baseOf(hand, st.finger);
       st.base = next && smoothK < 1 ? smooth(st.base, next, smoothK) : next;
       apply();
@@ -465,6 +469,7 @@ export function useTryOn({
     finger,
     setFinger,
     status,
+    tilted,
     side,
     view,
     adjust,
@@ -624,6 +629,7 @@ export function TryOnBar({
     finger,
     setFinger,
     status,
+    tilted,
     adjust,
     setAdjust,
     replace,
@@ -695,7 +701,9 @@ export function TryOnBar({
       : status === 'searching'
         ? t.searching
         : status === 'found'
-          ? t.found
+          ? tilted
+            ? t.foundTilted
+            : t.found
           : status === 'error'
             ? t.detectError
             : t.notFound;

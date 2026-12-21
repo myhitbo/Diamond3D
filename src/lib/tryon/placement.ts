@@ -213,8 +213,12 @@ export function ringView(world: Point3[], finger: Finger, side: HandSide, mirror
   return tame([dot3(c, x), dot3(c, y), dot3(c, z)]);
 }
 
-/** Part gardée de la rotation du doigt sur lui-même (axe x du modèle) : la profondeur estimée la donne mal (main à plat vue de biais). */
-const ROLL_KEPT = 0.4;
+/**
+ * Part gardée de la rotation du doigt sur lui-même (axe x du modèle). Aucune : la profondeur estimée la donne mal, et la moindre
+ * rotation fait passer la pierre à côté du milieu du doigt (relevé au pixel le 21/12 : pierre décalée vers un bord sur les mains à
+ * plat). La pierre reste sur l'axe du doigt ; seule l'inclinaison le long du doigt est gardée.
+ */
+const ROLL_KEPT = 0;
 /** Inclinaison la plus forte depuis la vue du dessus (ou du dessous) : au-delà, la profondeur estimée se trompe plus souvent qu'elle n'aide. */
 const MAX_TILT = (45 * Math.PI) / 180;
 

@@ -1,5 +1,9 @@
 # Historique
 
+## 2026-12-21 (nuit) — Essayage : pierre sur l'axe du doigt
+
+Retour du propriétaire : « toujours pas, revois bien pixel par pixel ». Relevé au pixel (téléphone Android simulé, bague seule obtenue par différence de deux captures) : l'anneau était bien centré sur le doigt (moins d'un pixel d'écart), mais la pierre passait à côté du milieu du doigt, parce que la vue 3D gardait 40 % de la rotation du doigt sur lui-même, estimée par la profondeur de MediaPipe, qui se trompe sur une main à plat. `ROLL_KEPT` passe à 0 : la pierre reste sur l'axe du doigt, seule l'inclinaison le long du doigt est gardée. Planche agrandie : `/mnt/project-files/essayage-photo/essayage-centrage-pixel.jpg` (bords du doigt mesurés en vert, bague posée à côté).
+
 ## 2026-12-21 (soir, suite) — Essayage : bague centrée sur le doigt
 
 Retour du propriétaire : « ce n'est pas centré ». Mesure sur les photos d'essai : la bague était posée sur les points de MediaPipe, qui sont au milieu de l'articulation, pas au milieu du doigt vu, et dont la largeur se trompait de 20 à 30 % (bague décalée, trop étroite, qui ne touchait pas les bords du doigt).

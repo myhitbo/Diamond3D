@@ -175,6 +175,18 @@ test('vraies mains de femme : la bague se pose sur l’annulaire de chaque photo
       .toBe(true);
     await expect.poll(() => detected(page), { timeout: 90_000 }).toBe('found');
     if (hand.side) await expect(page.getByTestId('tryon-jewel')).toHaveAttribute('data-side', hand.side);
+    // Pose stable : un message plus long (doigt tourné vers l'objectif) agrandit la barre, le cadre rapetisse et la pose est
+    // recalculée une image plus tard ; lue avant, elle vaut pour l'ancien cadre (échec iPhone du 21/12 sur `femme-soin`).
+    await expect
+      .poll(
+        async () => {
+          const a = await page.getByTestId('tryon-jewel').getAttribute('data-placement');
+          await page.waitForTimeout(400);
+          return a !== null && a === (await page.getByTestId('tryon-jewel').getAttribute('data-placement'));
+        },
+        { timeout: 15_000 },
+      )
+      .toBe(true);
     // Écart au point attendu, en largeurs de doigt, et largeur posée comparée à celle attendue (image affichée en contain).
     const m = await page.evaluate((rings) => {
       const jewel = document.querySelector<HTMLElement>('[data-testid=tryon-jewel]');

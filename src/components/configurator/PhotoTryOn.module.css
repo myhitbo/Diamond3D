@@ -1,5 +1,12 @@
 /* Essayage sur photo (21/12/2026) : photo sous la 3D, calque des gestes au-dessus, barre en bas de la scène. */
 
+/* Couche du bijou : enveloppe du canevas 3D, à la taille du cadre. L'essayage la déplace, la tourne et la met à l'échelle
+   (transformation écrite par `PhotoTryOn.tsx`) ; hors essayage, elle n'a aucun effet. */
+.jewel {
+  position: absolute;
+  inset: 0;
+}
+
 .backdrop {
   position: absolute;
   inset: 0;
@@ -16,6 +23,10 @@
   object-fit: cover;
   transform-origin: 50% 50%;
   user-select: none;
+}
+
+.contain {
+  object-fit: contain;
 }
 
 .gestures {
@@ -166,6 +177,10 @@
   color: var(--on-noir-muted);
 }
 
+.help {
+  color: var(--ivory);
+}
+
 .privacy {
   font-size: 10.5px;
 }
@@ -177,8 +192,8 @@
     border-radius: 14px;
   }
 
-  .help {
-    display: none;
+  .segment {
+    padding: 4px 9px;
   }
 
   .slider input {

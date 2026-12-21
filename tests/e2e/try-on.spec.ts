@@ -1,12 +1,33 @@
 import { expect, test, type Page } from '@playwright/test';
 import { deflateSync } from 'node:zlib';
+import { fileURLToPath } from 'node:url';
 
-/** Essayage sur photo (21/12/2026) : photo du visiteur sous le bijou 3D, réglages, image enregistrée, rien n'est envoyé. */
+/**
+ * Essayage sur photo (21/12/2026, deuxième version) : la main est détectée sur l'appareil, la bague se pose seule sur
+ * l'annulaire ; le visiteur la corrige au doigt ; l'image s'enregistre ; rien n'est envoyé, aucune requête vers un autre domaine.
+ */
+const fixture = (name: string) => fileURLToPath(new URL(`../fixtures/essayage/${name}`, import.meta.url));
+
 async function ready(page: Page) {
   await page.waitForFunction(() => window.__jr?.ready === true, null, { timeout: 60_000 });
 }
 
-/** PNG uni de 320 × 240 (couleur de peau), fabriqué dans le test : aucune photo de personne dans le dépôt. */
+/** Pose écrite par la page sur la couche du bijou : centre (x, y), largeur du doigt et angle, en pixels CSS du cadre. */
+async function placement(page: Page) {
+  const v = await page.getByTestId('tryon-jewel').getAttribute('data-placement');
+  if (!v) return null;
+  const [x, y, width, angle] = v.split(',').map(Number);
+  return { x, y, width, angle };
+}
+
+/** Attend la fin de la détection (le modèle se charge à la première photo ; lent en rendu logiciel). */
+async function detected(page: Page) {
+  const status = page.getByTestId('tryon-status');
+  await expect(status).toHaveAttribute('data-status', /^(found|none|error)$/, { timeout: 90_000 });
+  return status.getAttribute('data-status');
+}
+
+/** PNG uni de 320 × 240 (couleur de peau), fabriqué dans le test : aucune main dessus. */
 function skinPng() {
   const w = 320;
   const h = 240;
@@ -38,59 +59,87 @@ function skinPng() {
   return Buffer.concat([Buffer.from([137, 80, 78, 71, 13, 10, 26, 10]), chunk('IHDR', ihdr), chunk('IDAT', deflateSync(raw)), chunk('IEND', Buffer.alloc(0))]);
 }
 
-test('choisir une photo, la placer, enregistrer l’image ; aucune requête ne part avec la photo', async ({ page }) => {
-  test.setTimeout(120_000);
+test('la bague se pose seule sur l’annulaire, se règle au doigt, s’enregistre ; rien ne part du navigateur', async ({ page }) => {
+  test.setTimeout(180_000);
   const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
-  const posts: string[] = [];
+  const sent: string[] = [];
+  const hosts = new Set<string>();
   page.on('request', (r) => {
-    if (r.method() !== 'GET') posts.push(r.url());
+    if (r.method() !== 'GET') sent.push(r.url());
+    // Les adresses blob: et data: (photo locale, image enregistrée) n'ont pas d'hôte : seules les requêtes réseau comptent.
+    const u = new URL(r.url());
+    if (u.protocol === 'http:' || u.protocol === 'https:') hosts.add(u.host);
   });
   await page.goto('/fr/configurateur/ring-003?debug=1');
   await ready(page);
+  const base = new URL(page.url()).host;
   await page.getByTestId('tryon-open').click();
   const bar = page.getByTestId('tryon-bar');
-  await expect(bar).toBeVisible();
   await expect(bar).toContainText('Votre photo reste sur votre appareil');
-  await page.getByTestId('tryon-file').setInputFiles({ name: 'main.png', mimeType: 'image/png', buffer: skinPng() });
-  const photo = page.getByTestId('tryon-backdrop').locator('img');
-  await expect(photo).toBeVisible();
-  await expect(photo).toHaveJSProperty('complete', true);
 
-  // Mode « Photo » : un glisser déplace la photo, le curseur l'agrandit.
-  await bar.getByRole('button', { name: 'Photo', exact: true }).click();
+  await page.getByTestId('tryon-file').setInputFiles(fixture('mains-dos.jpg'));
+  expect(await detected(page)).toBe('found');
+  const jewel = page.getByTestId('tryon-jewel');
+  await expect(jewel).toHaveAttribute('data-side', 'back');
+  const frame = (await page.getByTestId('tryon-backdrop').boundingBox())!;
+  const p = (await placement(page))!;
+  // Photo de deux mains, montrée entière : la bague est sur la main de gauche, à la largeur d'un doigt, doigt vers le haut.
+  expect(p.x).toBeGreaterThan(0);
+  expect(p.x).toBeLessThan(frame.width / 2);
+  expect(p.width).toBeGreaterThan(frame.width * 0.015);
+  expect(p.width).toBeLessThan(frame.width * 0.12);
+  expect(Math.abs(p.angle + 90)).toBeLessThan(30);
+
+  // Autre doigt : la bague change de place.
+  await bar.getByRole('button', { name: 'Majeur', exact: true }).click();
+  await expect.poll(async () => (await placement(page))!.x).not.toBe(p.x);
+  await bar.getByRole('button', { name: 'Annulaire', exact: true }).click();
+  await expect.poll(async () => (await placement(page))!.x).toBe(p.x);
+
+  // Glisser déplace la bague ; « Replacer sur le doigt » la remet.
   const gestures = page.getByTestId('tryon-gestures');
-  const box = (await gestures.boundingBox())!;
-  await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  const g = (await gestures.boundingBox())!;
+  await page.mouse.move(g.x + g.width / 2, g.y + g.height / 2);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width / 2 + 40, box.y + box.height / 2 + 20, { steps: 4 });
+  await page.mouse.move(g.x + g.width / 2 + 30, g.y + g.height / 2 + 10, { steps: 4 });
   await page.mouse.up();
-  await expect(photo).toHaveAttribute('style', /translate\(40px, 20px\)/);
-  await bar.getByLabel('Taille de la photo').fill('2');
-  await expect(photo).toHaveAttribute('style', /scale\(2\)/);
-  // Au clavier : 0 remet la photo en place.
+  await expect.poll(async () => Math.round((await placement(page))!.x - p.x)).toBe(30);
+  await page.getByTestId('tryon-replace').click();
+  await expect.poll(async () => (await placement(page))!.x).toBe(p.x);
+  // Au clavier : + agrandit, 0 replace.
   await gestures.focus();
+  await page.keyboard.press('+');
+  await expect.poll(async () => (await placement(page))!.width).toBeGreaterThan(p.width);
   await page.keyboard.press('0');
-  // WebKit écrit `translate(0px)` pour `translate(0px, 0px)`.
-  await expect(photo).toHaveAttribute('style', /translate\(0px(, 0px)?\) rotate\(0deg\) scale\(1\)/);
-
-  // Retour au bijou : le calque des gestes disparaît, la 3D reprend la main.
-  await bar.getByRole('button', { name: 'Bijou', exact: true }).click();
-  await expect(gestures).toHaveCount(0);
+  await expect.poll(async () => (await placement(page))!.width).toBe(p.width);
 
   const download = page.waitForEvent('download');
   await page.getByTestId('tryon-save').click();
   const file = await download;
   expect(file.suggestedFilename()).toBe('essayage-jr-diamond-ring-003.jpg');
-  const bytes = await (await file.createReadStream()).toArray();
-  const jpeg = Buffer.concat(bytes);
+  const jpeg = Buffer.concat(await (await file.createReadStream()).toArray());
   expect(jpeg.subarray(0, 2).toString('hex')).toBe('ffd8');
   expect(jpeg.length).toBeGreaterThan(10_000);
   await expect(page.getByRole('status').filter({ hasText: 'Image enregistrée' })).toBeAttached();
 
+  // Paume vers l'objectif : la 3D montre le dessous de l'anneau.
+  await page.getByTestId('tryon-file').setInputFiles(fixture('main-paume.jpg'));
+  await expect(page.getByTestId('tryon-status')).toHaveAttribute('data-status', 'found', { timeout: 60_000 });
+  await expect(jewel).toHaveAttribute('data-side', 'palm');
+
+  // Sans main sur la photo : la bague attend au centre, le message dit quoi faire.
+  await page.getByTestId('tryon-file').setInputFiles({ name: 'mur.png', mimeType: 'image/png', buffer: skinPng() });
+  expect(await detected(page)).toBe('none');
+  await expect(page.getByTestId('tryon-status')).toContainText('Aucune main trouvée');
+  const c = (await placement(page))!;
+  expect(Math.abs(c.x - frame.width / 2)).toBeLessThan(2);
+
   await bar.getByRole('button', { name: 'Quitter l’essayage' }).click();
   await expect(page.getByTestId('tryon-backdrop')).toHaveCount(0);
+  await expect(jewel).not.toHaveAttribute('data-placement');
   await expect(page.getByTestId('tryon-open')).toBeVisible();
-  expect(posts.filter((u) => !u.includes('/_vercel/'))).toEqual([]);
+  expect(sent.filter((u) => !u.includes('/_vercel/'))).toEqual([]);
+  expect([...hosts].filter((h) => h !== base)).toEqual([]);
   expect(errors).toEqual([]);
 });

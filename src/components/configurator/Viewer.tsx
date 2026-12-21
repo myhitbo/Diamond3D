@@ -10,7 +10,7 @@ import { METAL_STUDIO_URL } from '@/lib/configurator/studio';
 import type { ScenePiece, StoneTint } from '@/lib/configurator/assembly';
 import type { ColorStone, StoneLook } from '@/config/colorStones';
 import { stoneIslands } from '@/lib/configurator/stoneIslands';
-import { StoneMesh } from './StoneMesh';
+import { STONE_CLIP_Y, StoneMesh } from './StoneMesh';
 import { instrumentRenderer, markReady, setProbe } from './debugProbe';
 import { countNeighbours, createMetalMaterial, ensureOcclusion, setMetalLook } from './metalMaterial';
 
@@ -42,9 +42,15 @@ const ZOOM_STEP = 0.25;
 /** Pas du clavier : 15° par flèche, 15 % de la distance de départ par appui sur + ou −. */
 const KEY_ANGLE = (15 * Math.PI) / 180;
 const KEY_DOLLY = 0.15;
-/** Essayage sur photo : recul maximal (× la distance de départ) et étendue du déplacement (× le rayon du bijou). */
-const FREE_MAX_DISTANCE = 5;
-const FREE_BOUNDARY = 6;
+/**
+ * Essayage sur photo : la bague est vue du dessus, comme sur une main posée à plat (pierre vers l'objectif, axe du doigt
+ * vertical à l'écran), légèrement inclinée vers le bout du doigt. Plus inclinée, le dessous de l'anneau passerait devant le
+ * doigt, que la 3D ne connaît pas.
+ */
+const TRYON_VIEW: Record<'back' | 'palm', [number, number, number]> = { back: [0, 1, 0.12], palm: [0, -1, 0.12] };
+
+/** Essayage sur photo : où la 3D dessine le centre de l'anneau (pixels CSS du canevas) et combien de pixels fait un millimètre à sa profondeur. */
+export type RingMetrics = { x: number; y: number; pxPerMm: number };
 
 /** Touche du clavier sur la vue 3D ; renvoie vrai si elle a été traitée (le défilement de la page est alors empêché). */
 type KeyHandler = (key: string) => boolean;
@@ -101,13 +107,68 @@ export type ViewerProps = {
   captureRef?: MutableRefObject<(() => HTMLCanvasElement | null) | null>;
   /** Exposition du rendu (réglage « Lumière du bijou » de l'essayage sur photo) ; 1 par défaut. */
   exposure?: number;
-  /** Essayage sur photo : le bijou peut s'éloigner (rapetisser) et se déplacer bien plus loin, pour se poser sur la photo. */
-  free?: boolean;
+  /**
+   * Essayage sur photo : vue fixe, sans gestes (`TRYON_VIEW`) : du dessus sur le dos de la main, du dessous sur la paume ; la page
+   * déplace et met à l'échelle le canevas.
+   */
+  tryOn?: 'back' | 'palm' | false;
+  /** Essayage sur photo : reçoit une fonction qui donne la position de l'anneau dans le dessin (`RingMetrics`). */
+  metricsRef?: MutableRefObject<(() => RingMetrics | null) | null>;
 };
 
 /** Expose le rendu à la demande (essayage sur photo) et applique l'exposition. */
-function Capture({ captureRef, exposure = 1 }: { captureRef?: ViewerProps['captureRef']; exposure?: number }) {
+function Capture({
+  captureRef,
+  metricsRef,
+  ringCenter,
+  radius,
+  side,
+  exposure = 1,
+}: {
+  captureRef?: ViewerProps['captureRef'];
+  metricsRef?: ViewerProps['metricsRef'];
+  /** Centre de l'anneau dans la scène : l'origine du modèle (axe du doigt), décalée comme le modèle (`centerMm`). */
+  ringCenter: THREE.Vector3;
+  radius: number;
+  side: 'back' | 'palm';
+  exposure?: number;
+}) {
   const get = useThree((s) => s.get);
+  // Paume vers l'objectif : le doigt cache tout ce qui est au-dessus du centre de l'anneau (pierre, haut de l'anneau). Coupé
+  // dans le rendu : plan de coupe de three.js pour le métal et les perles, `STONE_CLIP_Y` pour les pierres.
+  useLayoutEffect(() => {
+    const { gl, invalidate } = get();
+    if (side !== 'palm' || !metricsRef) return;
+    gl.clippingPlanes = [new THREE.Plane(new THREE.Vector3(0, -1, 0), ringCenter.y)];
+    STONE_CLIP_Y.value = ringCenter.y;
+    invalidate();
+    return () => {
+      gl.clippingPlanes = [];
+      STONE_CLIP_Y.value = 1e9;
+      invalidate();
+    };
+  }, [get, side, ringCenter, metricsRef]);
+  useEffect(() => {
+    if (!metricsRef) return;
+    // Calculé sur la caméra de l'essayage (vue `TRYON_VIEW`, distance de départ), pas sur la caméra en cours : celle-ci n'arrive
+    // à la vue de l'essayage qu'à l'image suivante, et la pose de la bague doit être juste dès la première image.
+    metricsRef.current = () => {
+      const { size } = get();
+      if (!size.width || !size.height) return null;
+      const distance = radius / Math.sin(((FOV / 2) * Math.PI) / 180);
+      const cam = new THREE.PerspectiveCamera(FOV, size.width / size.height, 2, 1000);
+      cam.position.copy(new THREE.Vector3(...TRYON_VIEW[side]).normalize().multiplyScalar(distance));
+      cam.lookAt(0, 0, 0);
+      cam.updateMatrixWorld();
+      const v = ringCenter.clone().project(cam);
+      const depth = cam.position.distanceTo(ringCenter);
+      const pxPerMm = size.height / (2 * depth * Math.tan((FOV * Math.PI) / 360));
+      return { x: ((v.x + 1) / 2) * size.width, y: ((1 - v.y) / 2) * size.height, pxPerMm };
+    };
+    return () => {
+      metricsRef.current = null;
+    };
+  }, [metricsRef, get, ringCenter, radius, side]);
   useLayoutEffect(() => {
     const { gl, invalidate } = get();
     if (gl.toneMappingExposure === exposure) return;
@@ -596,12 +657,12 @@ function Rig({
   radius,
   keysRef,
   focusRef,
-  free,
+  tryOn,
 }: {
   view: ViewerProps['view'];
   zoom?: ViewerProps['zoom'];
   debug?: boolean;
-  free?: boolean;
+  tryOn?: 'back' | 'palm' | false;
   radius: number;
   keysRef: MutableRefObject<KeyHandler | null>;
   focusRef: MutableRefObject<FocusHandler | null>;
@@ -615,18 +676,18 @@ function Rig({
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
-    const d = new THREE.Vector3(...VIEWS[view.name]).normalize().multiplyScalar(distance);
-    void c.setLookAt(d.x, d.y, d.z, 0, 0, 0, view.nonce > 0 && !reduced);
-  }, [view, distance, reduced]);
+    const d = new THREE.Vector3(...(tryOn ? TRYON_VIEW[tryOn] : VIEWS[view.name])).normalize().multiplyScalar(distance);
+    // L'essayage s'ouvre sans animation : la pose sur la main est calculée sur la vue d'arrivée.
+    void c.setLookAt(d.x, d.y, d.z, 0, 0, 0, !tryOn && view.nonce > 0 && !reduced);
+    invalidate();
+  }, [view, distance, reduced, tryOn, invalidate]);
 
   // Zoom libre (propriétaire, 7/12 : « je veux qu'on puisse zoomer sur un diamant et le cliquer ») : la caméra s'approche jusqu'à
   // 12 % de la distance de départ, vers l'endroit pincé ou pointé (`dollyToCursor`), et deux doigts déplacent la vue. Le point
   // visé reste dans la bague (`setBoundary`) : elle ne sort jamais du cadre pour de bon ; un bouton de vue ou la touche 0 recentre.
-  // Essayage sur photo (`free`) : la bague peut rapetisser jusqu'au cinquième de sa taille de départ et se poser n'importe où sur la photo.
   useEffect(() => {
-    const r = free ? radius * FREE_BOUNDARY : radius;
-    ref.current?.setBoundary(new THREE.Box3(new THREE.Vector3(-r, -r, -r), new THREE.Vector3(r, r, r)));
-  }, [radius, free]);
+    ref.current?.setBoundary(new THREE.Box3(new THREE.Vector3(-radius, -radius, -radius), new THREE.Vector3(radius, radius, radius)));
+  }, [radius]);
   useEffect(() => {
     const c = ref.current;
     if (!c || !zoom?.nonce) return;
@@ -712,7 +773,8 @@ function Rig({
       makeDefault
       minDistance={distance * ZOOM_MIN}
       dollyToCursor
-      maxDistance={distance * (free ? FREE_MAX_DISTANCE : 2)}
+      maxDistance={distance * 2}
+      enabled={!tryOn}
       minPolarAngle={0.05}
       maxPolarAngle={Math.PI - 0.05}
       smoothTime={reduced ? 0 : 0.3}
@@ -792,6 +854,11 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
   const wanted = props.pieces;
   const wantedUrls = [...new Set(wanted.map((p) => p.url))].join(' ');
   const gemCache = useMemo<GemCache>(() => new Map(), []);
+  const centerKey = props.centerMm?.join(',') ?? '';
+  const ringCenter = useMemo(() => {
+    const c = centerKey ? centerKey.split(',').map(Number) : [0, 0, 0];
+    return new THREE.Vector3(-c[0], -c[1], -c[2]);
+  }, [centerKey]);
   useEffect(() => () => gemCache.forEach((g) => g.dispose()), [gemCache]);
 
   const { onPending, onElementError, onShown } = props;
@@ -822,6 +889,9 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
   return (
     <Canvas
       frameloop="demand"
+      // Taille mesurée sans les transformations CSS : l'essayage sur photo met à l'échelle la couche du canevas ; mesurée avec
+      // (getBoundingClientRect), la 3D rapetissait son propre dessin à chaque pose, jusqu'à disparaître.
+      resize={{ offsetSize: true }}
       dpr={props.quality === 'high' ? [1, 2] : [1, 1.25]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: THREE.NeutralToneMapping, preserveDrawingBuffer: !!props.debug }}
       camera={{ fov: FOV, near: 2, far: 1000, position: [50, 40, 50] }}
@@ -872,9 +942,9 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
           )}
         </Suspense>
       )}
-      <Rig view={props.view} zoom={props.zoom} free={props.free} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} focusRef={focusRef} />
+      <Rig view={props.view} zoom={props.zoom} tryOn={props.tryOn} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} focusRef={focusRef} />
       <DebugInfo debug={props.debug} />
-      <Capture captureRef={props.captureRef} exposure={props.exposure} />
+      <Capture captureRef={props.captureRef} metricsRef={props.metricsRef} ringCenter={ringCenter} radius={props.radiusMm} side={props.tryOn || 'back'} exposure={props.exposure} />
     </Canvas>
   );
 }

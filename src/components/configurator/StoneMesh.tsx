@@ -20,6 +20,12 @@ import { COLOR_STONES, STONE_LOOKS, type StoneLook } from '@/config/colorStones'
  * La pierre choisie (`selected`) est cerclée d'or, pour qu'on voie laquelle on change.
  */
 const MAX_STONES = 128;
+/**
+ * Essayage sur photo, paume vers l'objectif : ce qui est au-dessus de ce plan (hauteur dans la scène) est derrière le doigt et
+ * n'est pas dessiné (pierre centrale, haut de l'anneau). Partagé par toutes les pierres ; le métal suit `gl.clippingPlanes`, que
+ * ce shader ignore. Très haut par défaut : rien n'est coupé.
+ */
+export const STONE_CLIP_Y = { value: 1e9 };
 
 const vertexShader = /* glsl */ `
   attribute float stone;
@@ -56,6 +62,7 @@ const fragmentShader = /* glsl */ `
   uniform float sizeInv;
   uniform vec4 looks[${MAX_STONES / 4}];
   uniform float selected;
+  uniform float clipY;
   // Aspects : 0 diamant, puis les pierres de couleur dans l'ordre de STONE_LOOKS.
   uniform float lookIor[${STONE_LOOKS.length}];
   uniform vec3 lookThin[${STONE_LOOKS.length}];
@@ -104,6 +111,7 @@ const fragmentShader = /* glsl */ `
   }
 
   void main() {
+    if (vWorldPosition.y > clipY) discard;
     int s = int(vStone + 0.5);
     int look = int(looks[s / 4][s - (s / 4) * 4] + 0.5);
     vec2 uv = gl_FragCoord.xy / resolution;
@@ -225,6 +233,7 @@ export function StoneMesh({
         sizeInv: { value: 1 / Math.max((geometry.userData.stoneDiameter as number | undefined) ?? geometry.boundingSphere!.radius * 2, 1e-3) },
         looks: { value: Array.from({ length: MAX_STONES / 4 }, () => new THREE.Vector4()) },
         selected: { value: -1 },
+        clipY: STONE_CLIP_Y,
         ...lookUniforms(),
       },
     });

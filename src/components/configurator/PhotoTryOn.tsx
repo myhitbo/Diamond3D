@@ -2,50 +2,70 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent, type MutableRefObject, type PointerEvent, type WheelEvent } from 'react';
 import type { Dict } from '@/i18n/dictionaries';
+import {
+  adjusted,
+  fitScale,
+  imageToFrame,
+  defaultPlacement,
+  dragBy,
+  FINGERS,
+  handSide,
+  jewelTransform,
+  NO_ADJUST,
+  pinchBy,
+  ringOnFinger,
+  smooth,
+  type Adjust,
+  type Finger,
+  type Fit,
+  type HandSide,
+  type Placement,
+  type Point,
+} from '@/lib/tryon/placement';
+import { detectHandsInImage, detectHandsInVideo, preloadHandDetector, type Hand } from './handDetector';
+import type { RingMetrics } from './Viewer';
 import styles from './PhotoTryOn.module.css';
 
 /**
- * Essayage sur photo (21/12/2026, demande du propriétaire : « créer des rendus 3D sur personne réelle […] ou sur image de main,
- * cou ou autre fournie par le client »). Le bijou 3D du configurateur, dont le fond est transparent, est posé sur une photo
- * choisie par le visiteur ou sur l'image de sa caméra. Tout se passe dans le navigateur : la photo et l'image de la caméra ne
- * sont jamais envoyées au site (politique de confidentialité, section « essayage »). L'image composée s'enregistre sur
- * l'appareil (`compose`).
+ * Essayage sur photo (21/12/2026, demande du propriétaire : « créer des rendus 3D sur personne réelle […] ou sur image de main
+ * […] fournie par le client »). Deuxième version, le même jour, après « la bague n'est pas au bon endroit, rien ne marche » :
+ * la première laissait le visiteur poser lui-même une bague vue de trois quarts, à sa taille d'écran.
  *
- * Deux modes de gestes : « Bijou » (les gestes de la 3D : tourner, pincer pour la taille, deux doigts ou clic droit pour le
- * déplacer) et « Photo » (un calque au-dessus de la 3D capte les gestes : glisser pour déplacer la photo, pincer ou molette
- * pour l'agrandir, deux doigts pour la tourner ; curseurs et clavier pour les mêmes réglages).
+ * La main est détectée sur l'appareil (`handDetector.ts`, MediaPipe) ; la bague, vue du dessus comme sur une main à plat
+ * (`tryOn` de `Viewer`), est posée sur la première phalange du doigt choisi, à la largeur du doigt et dans son axe
+ * (`src/lib/tryon/placement.ts`). Le canevas 3D garde la taille du cadre : la page le déplace, le tourne et le met à l'échelle
+ * (transformation CSS), et l'image enregistrée reproduit la même transformation (`compose`). Le visiteur corrige la pose
+ * (glisser, pincer, tourner à deux doigts, clavier) ; sa correction est gardée à part et suit la main à la caméra.
+ *
+ * Rien n'est envoyé : la photo et l'image de la caméra restent dans le navigateur (politique de confidentialité, « essayage »).
  */
 
 export type TryOnTexts = Dict['tryOn'];
 type Source = { kind: 'photo'; url: string } | { kind: 'camera'; facing: 'user' | 'environment' } | null;
-export type PhotoTransform = { x: number; y: number; scale: number; rotate: number };
-const IDENTITY: PhotoTransform = { x: 0, y: 0, scale: 1, rotate: 0 };
-const SCALE_MIN = 0.5;
-const SCALE_MAX = 4;
-const clampScale = (s: number) => Math.min(SCALE_MAX, Math.max(SCALE_MIN, s));
-/** Rotation ramenée entre −180° et 180°. */
-const wrapDeg = (d: number) => ((((d + 180) % 360) + 360) % 360) - 180;
+export type DetectStatus = 'idle' | 'searching' | 'found' | 'none' | 'error';
+/** Main détectée, points en coordonnées normalisées de l'image, avec la taille de l'image et le miroir de l'affichage. */
+type FoundHand = { points: Point[]; image: { w: number; h: number }; mirror: boolean; fit: Fit; handedness: 'Left' | 'Right' | null };
 
 /** Rendu du bijou à la demande, sur le canevas WebGL (fond transparent) : fourni par l'afficheur (`captureRef` de `Viewer`). */
 export type CaptureFn = () => HTMLCanvasElement | null;
+export type MetricsFn = () => RingMetrics | null;
 
-/** Transformation CSS de la photo, la même que celle reproduite par `compose`. */
-export function photoTransformCss(t: PhotoTransform, mirror: boolean) {
-  return `translate(${t.x}px, ${t.y}px) rotate(${t.rotate}deg) scale(${t.scale})${mirror ? ' scaleX(-1)' : ''}`;
-}
+/** Diamètre intérieur d'une bague de taille 54 (France), si le modèle n'en donne pas : 54 ÷ π. */
+const DEFAULT_INNER_MM = 17.19;
 
 /**
- * Dessine la photo (couvrant le cadre, comme `object-fit: cover`, puis transformée) et, par-dessus, l'image du bijou. `width`
- * et `height` sont la taille du cadre en pixels CSS ; l'image produite a la définition du canevas 3D.
+ * Dessine la photo (entière, `contain`) ou l'image de la caméra (rognée, `cover`) puis, par-dessus, le dessin du bijou avec la transformation
+ * de sa couche (`jewelTransform`). `frame` : taille du cadre en pixels CSS ; l'image produite a la définition du canevas 3D.
  */
 export function compose(
   out: HTMLCanvasElement,
-  media: CanvasImageSource & { width?: number; height?: number },
+  media: CanvasImageSource,
   mediaSize: { w: number; h: number },
   frame: { width: number; height: number },
-  t: PhotoTransform,
   mirror: boolean,
+  fit: Fit,
   jewel: HTMLCanvasElement | null,
+  layer: { origin: Point; dx: number; dy: number; rotate: number; scale: number } | null,
 ) {
   const ratio = jewel && jewel.width > 0 ? jewel.width / frame.width : 2;
   out.width = Math.round(frame.width * ratio);
@@ -56,42 +76,173 @@ export function compose(
   ctx.fillRect(0, 0, out.width, out.height);
   ctx.save();
   ctx.scale(ratio, ratio);
-  const cover = Math.max(frame.width / mediaSize.w, frame.height / mediaSize.h);
-  const dw = mediaSize.w * cover;
-  const dh = mediaSize.h * cover;
-  ctx.translate(frame.width / 2 + t.x, frame.height / 2 + t.y);
-  ctx.rotate((t.rotate * Math.PI) / 180);
-  ctx.scale(t.scale * (mirror ? -1 : 1), t.scale);
+  const k = fitScale(mediaSize, { w: frame.width, h: frame.height }, fit);
+  const dw = mediaSize.w * k;
+  const dh = mediaSize.h * k;
+  ctx.save();
+  ctx.translate(frame.width / 2, frame.height / 2);
+  if (mirror) ctx.scale(-1, 1);
   ctx.drawImage(media, -dw / 2, -dh / 2, dw, dh);
   ctx.restore();
-  if (jewel) ctx.drawImage(jewel, 0, 0, out.width, out.height);
+  if (jewel) {
+    ctx.imageSmoothingQuality = 'high';
+    if (layer) {
+      // Même ordre que la transformation CSS : origine, translation, rotation, échelle, retour de l'origine.
+      ctx.translate(layer.origin.x + layer.dx, layer.origin.y + layer.dy);
+      ctx.rotate((layer.rotate * Math.PI) / 180);
+      ctx.scale(layer.scale, layer.scale);
+      ctx.translate(-layer.origin.x, -layer.origin.y);
+    }
+    ctx.drawImage(jewel, 0, 0, frame.width, frame.height);
+  }
+  ctx.restore();
 }
 
-export function useTryOn() {
-  const [active, setActive] = useState(false);
+export function useTryOn({
+  innerDiameterMm,
+  frameRef,
+  jewelRef,
+  metricsRef,
+}: {
+  innerDiameterMm?: number;
+  /** Cadre de la scène, couche du bijou (enveloppe du canevas 3D) et position de l'anneau dans le dessin 3D (`Viewer`). */
+  frameRef: MutableRefObject<HTMLDivElement | null>;
+  jewelRef: MutableRefObject<HTMLDivElement | null>;
+  metricsRef: MutableRefObject<MetricsFn | null>;
+}) {
+  const [active, setActiveState] = useState(false);
   const [source, setSource] = useState<Source>(null);
-  const [mode, setMode] = useState<'jewel' | 'photo'>('jewel');
-  const [transform, setTransform] = useState<PhotoTransform>(IDENTITY);
   const [exposure, setExposure] = useState(1);
   const [cameraError, setCameraError] = useState(false);
+  const [finger, setFingerState] = useState<Finger>('ring');
+  const [status, setStatus] = useState<DetectStatus>('idle');
+  const [adjust, setAdjustState] = useState<Adjust>(NO_ADJUST);
+  /** Dos ou paume de la main vers l'objectif : la 3D montre la pierre, ou le dessous de l'anneau. */
+  const [side, setSide] = useState<HandSide>('back');
   const mediaRef = useRef<HTMLImageElement | HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  /** Valeurs lues à chaque image (caméra) : gardées hors de l'état React, pour ne pas redessiner la page 30 fois par seconde. */
+  const live = useRef({ hand: null as FoundHand | null, base: null as Placement | null, adjust: NO_ADJUST, finger: 'ring' as Finger, layer: null as ReturnType<typeof layerOf> });
+  const innerMm = innerDiameterMm ?? DEFAULT_INNER_MM;
+
+  /** Pose de base : la main trouvée, sinon le centre du cadre. */
+  const baseOf = useCallback((hand: FoundHand | null, f: Finger): Placement | null => {
+    const el = frameRef.current;
+    const frame = el ? { w: el.clientWidth, h: el.clientHeight } : null;
+    if (!frame || !frame.w || !frame.h) return null;
+    if (hand) {
+      const pts = hand.points.map((p) => imageToFrame(p, hand.image, frame, hand.mirror, hand.fit));
+      const p = ringOnFinger(pts, f);
+      if (p) return p;
+    }
+    return defaultPlacement(frame);
+  }, [frameRef]);
+
+  /**
+   * La main à garder : celle dont le doigt choisi est dans le cadre (la photo est rognée pour le remplir), puis la plus grande
+   * (en général la plus proche, celle qu'on montre).
+   */
+  const pickHand = useCallback(
+    (list: Hand[], image: { w: number; h: number }, mirror: boolean, fit: Fit): FoundHand | null => {
+      const el = frameRef.current;
+      if (!el || list.length === 0) return null;
+      const frame = { w: el.clientWidth, h: el.clientHeight };
+      let best: FoundHand | null = null;
+      let bestScore = -Infinity;
+      for (const h of list) {
+        const found = { points: h.points, image, mirror, fit, handedness: h.handedness };
+        const pts = h.points.map((p) => imageToFrame(p, image, frame, mirror, fit));
+        const p = ringOnFinger(pts, live.current.finger);
+        if (!p) continue;
+        const inside = p.x >= 0 && p.y >= 0 && p.x <= frame.w && p.y <= frame.h;
+        const score = (inside ? 1e6 : 0) + Math.hypot(pts[0].x - pts[9].x, pts[0].y - pts[9].y);
+        if (score > bestScore) {
+          bestScore = score;
+          best = found;
+        }
+      }
+      return best;
+    },
+    [frameRef],
+  );
+
+  function layerOf(p: Placement | null) {
+    const m = metricsRef.current?.();
+    if (!p || !m) return null;
+    const t = jewelTransform(p, m, innerMm * m.pxPerMm);
+    return { ...t, origin: { x: m.x, y: m.y }, dx: p.x - m.x, dy: p.y - m.y, placement: p };
+  }
+
+  /** Écrit la transformation de la couche du bijou (sans passer par React). */
+  const apply = useCallback(() => {
+    const el = jewelRef.current;
+    const st = live.current;
+    if (!el) return;
+    const shown = st.base ? adjusted(st.base, st.adjust) : null;
+    const layer = layerOf(shown);
+    st.layer = layer;
+    el.style.transformOrigin = layer ? layer.transformOrigin : '';
+    el.style.transform = layer ? layer.transform : '';
+    if (layer) el.dataset.placement = `${Math.round(layer.placement.x)},${Math.round(layer.placement.y)},${Math.round(layer.placement.width)},${Math.round(layer.placement.angle)}`;
+    else delete el.dataset.placement;
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `layerOf` ne lit que des références et `innerMm`
+  }, [innerMm]);
+
+  const setBase = useCallback(
+    (hand: FoundHand | null, smoothK = 1) => {
+      const st = live.current;
+      st.hand = hand;
+      if (hand) setSide(handSide(hand.points, hand.handedness));
+      const next = baseOf(hand, st.finger);
+      st.base = next && smoothK < 1 ? smooth(st.base, next, smoothK) : next;
+      apply();
+    },
+    [baseOf, apply],
+  );
+
+  const setAdjust = useCallback(
+    (f: (a: Adjust) => Adjust) => {
+      const a = f(live.current.adjust);
+      live.current.adjust = a;
+      setAdjustState(a);
+      apply();
+    },
+    [apply],
+  );
+  const setFinger = useCallback(
+    (f: Finger) => {
+      live.current.finger = f;
+      live.current.adjust = NO_ADJUST;
+      setAdjustState(NO_ADJUST);
+      setFingerState(f);
+      setBase(live.current.hand);
+    },
+    [setBase],
+  );
+  const replace = useCallback(() => setAdjust(() => NO_ADJUST), [setAdjust]);
 
   const stopCamera = useCallback(() => {
     streamRef.current?.getTracks().forEach((tr) => tr.stop());
     streamRef.current = null;
   }, []);
-  // Libère l'adresse de la photo précédente et la caméra quand la source change ou que l'essayage se ferme.
   useEffect(() => () => {
     if (source?.kind === 'photo') URL.revokeObjectURL(source.url);
   }, [source]);
   useEffect(() => stopCamera, [stopCamera]);
 
+  const resetPose = () => {
+    live.current.adjust = NO_ADJUST;
+    live.current.hand = null;
+    live.current.base = null;
+    setAdjustState(NO_ADJUST);
+    setSide('back');
+  };
   const choosePhoto = useCallback(
     (file: File) => {
       stopCamera();
       setCameraError(false);
-      setTransform(IDENTITY);
+      resetPose();
+      setStatus('searching');
       setSource({ kind: 'photo', url: URL.createObjectURL(file) });
     },
     [stopCamera],
@@ -101,9 +252,10 @@ export function useTryOn() {
       stopCamera();
       setCameraError(false);
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false });
+        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
         streamRef.current = stream;
-        setTransform(IDENTITY);
+        resetPose();
+        setStatus('searching');
         setSource({ kind: 'camera', facing });
       } catch {
         setCameraError(true);
@@ -111,22 +263,148 @@ export function useTryOn() {
     },
     [stopCamera],
   );
+  const setActive = useCallback((on: boolean) => {
+    setActiveState(on);
+    // Téléchargement du modèle de la main pendant que le visiteur choisit sa photo.
+    if (on) preloadHandDetector();
+  }, []);
   const close = useCallback(() => {
     stopCamera();
     setSource(null);
-    setActive(false);
-    setMode('jewel');
+    setActiveState(false);
     setExposure(1);
-    setTransform(IDENTITY);
-  }, [stopCamera]);
+    setStatus('idle');
+    resetPose();
+    const el = jewelRef.current;
+    if (el) {
+      el.style.transform = '';
+      el.style.transformOrigin = '';
+      delete el.dataset.placement;
+    }
+  }, [stopCamera, jewelRef]);
 
-  return { active, setActive, source, mode, setMode, transform, setTransform, exposure, setExposure, cameraError, choosePhoto, startCamera, close, mediaRef, streamRef };
+  // Avant toute photo, et sur une nouvelle source : la bague au centre, à la taille d'un doigt.
+  useEffect(() => {
+    if (active) setBase(live.current.hand);
+  }, [active, source, setBase]);
+
+  // Photo : une détection quand l'image est chargée.
+  const detectPhoto = useCallback(
+    async (img: HTMLImageElement) => {
+      setStatus('searching');
+      try {
+        const hand = pickHand(await detectHandsInImage(img), { w: img.naturalWidth, h: img.naturalHeight }, false, 'contain');
+        if (mediaRef.current !== img) return;
+        setBase(hand);
+        setStatus(hand ? 'found' : 'none');
+      } catch {
+        if (mediaRef.current === img) setStatus('error');
+      }
+    },
+    [setBase, pickHand],
+  );
+
+  // Caméra : une détection par image de la vidéo, lissée ; arrêtée avec la caméra.
+  useEffect(() => {
+    if (!active || source?.kind !== 'camera') return;
+    let stop = false;
+    let raf = 0;
+    let lastTime = -1;
+    let misses = 0;
+    let current: DetectStatus = 'searching';
+    const report = (s: DetectStatus) => {
+      if (s !== current) {
+        current = s;
+        setStatus(s);
+      }
+    };
+    const tick = async () => {
+      if (stop) return;
+      const v = mediaRef.current;
+      if (v instanceof HTMLVideoElement && v.readyState >= 2 && v.currentTime !== lastTime && v.videoWidth) {
+        lastTime = v.currentTime;
+        try {
+          const hand = pickHand(await detectHandsInVideo(v, performance.now()), { w: v.videoWidth, h: v.videoHeight }, source.facing === 'user', 'cover');
+          if (stop) return;
+          if (hand) {
+            misses = 0;
+            setBase(hand, 0.5);
+            report('found');
+          } else if (++misses > 15) {
+            // Une demi-seconde sans main : la bague revient au centre, plutôt que de rester en l'air sur l'image.
+            setBase(null);
+            report('none');
+          }
+        } catch {
+          report('error');
+          return;
+        }
+      }
+      raf = requestAnimationFrame(() => void tick());
+    };
+    raf = requestAnimationFrame(() => void tick());
+    return () => {
+      stop = true;
+      cancelAnimationFrame(raf);
+    };
+  }, [active, source, setBase, pickHand]);
+
+  // Dos ou paume : la 3D change de vue, et le centre de l'anneau de place dans son dessin ; la pose est réécrite une fois la
+  // scène 3D mise à jour (elle a son propre rendu React, une image plus tard).
+  useEffect(() => {
+    if (!active) return;
+    const id = requestAnimationFrame(() => apply());
+    return () => cancelAnimationFrame(id);
+  }, [side, active, apply]);
+
+  // Le cadre change de taille (rotation du téléphone, barre de l'essayage) : la pose est recalculée.
+  useEffect(() => {
+    const f = frameRef.current;
+    if (!active || !f) return;
+    // À l'image suivante : la hauteur de la barre (`--tryon-bar-h`) change le cadre pendant la même passe d'observation, et
+    // WebKit signale alors une boucle d'observation (« ResizeObserver loop completed with undelivered notifications »).
+    let id = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(id);
+      id = requestAnimationFrame(() => setBase(live.current.hand));
+    });
+    ro.observe(f);
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(id);
+    };
+  }, [active, setBase, frameRef]);
+
+  return {
+    active,
+    setActive,
+    source,
+    exposure,
+    setExposure,
+    cameraError,
+    choosePhoto,
+    startCamera,
+    close,
+    mediaRef,
+    streamRef,
+    frameRef,
+    finger,
+    setFinger,
+    status,
+    side,
+    adjust,
+    setAdjust,
+    replace,
+    detectPhoto,
+    apply,
+    live,
+  };
 }
 export type TryOn = ReturnType<typeof useTryOn>;
 
 /** Photo ou image de la caméra, sous la 3D (dans le cadre de la scène, avant le canevas). */
 export function TryOnBackdrop({ tryOn, alt }: { tryOn: TryOn; alt: string }) {
-  const { source, transform, mediaRef, streamRef } = tryOn;
+  const { source, mediaRef, streamRef, detectPhoto } = tryOn;
   const videoRef = useCallback(
     (v: HTMLVideoElement | null) => {
       mediaRef.current = v;
@@ -149,21 +427,22 @@ export function TryOnBackdrop({ tryOn, alt }: { tryOn: TryOn; alt: string }) {
           }}
           src={source.url}
           alt={alt}
-          className={styles.media}
-          style={{ transform: photoTransformCss(transform, false) }}
+          className={`${styles.media} ${styles.contain}`}
           draggable={false}
+          onLoad={(e) => void detectPhoto(e.currentTarget)}
         />
       ) : (
-        <video key={source.facing} ref={videoRef} className={styles.media} style={{ transform: photoTransformCss(transform, mirror) }} autoPlay muted playsInline aria-label={alt} />
+        <video key={source.facing} ref={videoRef} className={styles.media} style={mirror ? { transform: 'scaleX(-1)' } : undefined} autoPlay muted playsInline aria-label={alt} />
       )}
     </div>
   );
 }
 
-/** Calque des gestes sur la photo (mode « Photo »), au-dessus de la 3D. */
+/** Calque des gestes sur la bague, au-dessus de la 3D : glisser, pincer, tourner à deux doigts, molette, clavier. */
 export function TryOnGestures({ tryOn, label }: { tryOn: TryOn; label: string }) {
-  const { setTransform } = tryOn;
+  const { setAdjust, live, replace } = tryOn;
   const pointers = useRef(new Map<number, { x: number; y: number }>());
+  const base = () => live.current.base;
   const onDown = (e: PointerEvent<HTMLDivElement>) => {
     e.currentTarget.setPointerCapture(e.pointerId);
     pointers.current.set(e.pointerId, { x: e.clientX, y: e.clientY });
@@ -171,51 +450,51 @@ export function TryOnGestures({ tryOn, label }: { tryOn: TryOn; label: string })
   const onMove = (e: PointerEvent<HTMLDivElement>) => {
     const map = pointers.current;
     const prev = map.get(e.pointerId);
-    if (!prev) return;
+    const b = base();
+    if (!prev || !b) return;
     const next = { x: e.clientX, y: e.clientY };
     if (map.size === 1) {
-      setTransform((t) => ({ ...t, x: t.x + next.x - prev.x, y: t.y + next.y - prev.y }));
+      setAdjust((a) => dragBy(a, b, next.x - prev.x, next.y - prev.y));
     } else if (map.size === 2) {
       const other = [...map.entries()].find(([id]) => id !== e.pointerId)![1];
       const d0 = Math.hypot(prev.x - other.x, prev.y - other.y);
       const d1 = Math.hypot(next.x - other.x, next.y - other.y);
       const a0 = Math.atan2(prev.y - other.y, prev.x - other.x);
       const a1 = Math.atan2(next.y - other.y, next.x - other.x);
-      setTransform((t) => ({
-        ...t,
-        // Le milieu des deux doigts suit la moitié du déplacement du doigt qui bouge.
-        x: t.x + (next.x - prev.x) / 2,
-        y: t.y + (next.y - prev.y) / 2,
-        scale: d0 > 0 ? clampScale(t.scale * (d1 / d0)) : t.scale,
-        rotate: wrapDeg(t.rotate + ((a1 - a0) * 180) / Math.PI),
-      }));
+      // Le milieu des deux doigts suit la moitié du déplacement du doigt qui bouge.
+      setAdjust((a) => pinchBy(dragBy(a, b, (next.x - prev.x) / 2, (next.y - prev.y) / 2), d0 > 0 ? d1 / d0 : 1, ((a1 - a0) * 180) / Math.PI));
     }
     map.set(e.pointerId, next);
   };
   const onUp = (e: PointerEvent<HTMLDivElement>) => {
     pointers.current.delete(e.pointerId);
   };
-  const onWheel = (e: WheelEvent<HTMLDivElement>) => {
-    setTransform((t) => ({ ...t, scale: clampScale(t.scale * Math.exp(-e.deltaY * 0.0015)) }));
-  };
+  const onWheel = (e: WheelEvent<HTMLDivElement>) => setAdjust((a) => pinchBy(a, Math.exp(-e.deltaY * 0.0015), 0));
   const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
-    const step = e.shiftKey ? 40 : 10;
-    const moves: Partial<Record<string, (t: PhotoTransform) => PhotoTransform>> = {
-      ArrowLeft: (t) => ({ ...t, x: t.x - step }),
-      ArrowRight: (t) => ({ ...t, x: t.x + step }),
-      ArrowUp: (t) => ({ ...t, y: t.y - step }),
-      ArrowDown: (t) => ({ ...t, y: t.y + step }),
-      '+': (t) => ({ ...t, scale: clampScale(t.scale * 1.1) }),
-      '=': (t) => ({ ...t, scale: clampScale(t.scale * 1.1) }),
-      '-': (t) => ({ ...t, scale: clampScale(t.scale / 1.1) }),
-      '[': (t) => ({ ...t, rotate: wrapDeg(t.rotate - 5) }),
-      ']': (t) => ({ ...t, rotate: wrapDeg(t.rotate + 5) }),
-      '0': () => IDENTITY,
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    const b = base();
+    if (!b) return;
+    const step = e.shiftKey ? 20 : 4;
+    const moves: Partial<Record<string, (a: Adjust) => Adjust>> = {
+      ArrowLeft: (a) => dragBy(a, b, -step, 0),
+      ArrowRight: (a) => dragBy(a, b, step, 0),
+      ArrowUp: (a) => dragBy(a, b, 0, -step),
+      ArrowDown: (a) => dragBy(a, b, 0, step),
+      '+': (a) => pinchBy(a, 1.05, 0),
+      '=': (a) => pinchBy(a, 1.05, 0),
+      '-': (a) => pinchBy(a, 1 / 1.05, 0),
+      '[': (a) => pinchBy(a, 1, -5),
+      ']': (a) => pinchBy(a, 1, 5),
     };
+    if (e.key === '0') {
+      e.preventDefault();
+      replace();
+      return;
+    }
     const f = moves[e.key];
-    if (!f || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (!f) return;
     e.preventDefault();
-    setTransform(f);
+    setAdjust(f);
   };
   return (
     <div
@@ -234,12 +513,11 @@ export function TryOnGestures({ tryOn, label }: { tryOn: TryOn; label: string })
   );
 }
 
-/** Barre de l'essayage (bas de la scène) : source, mode des gestes, réglages, enregistrement, fermeture. */
+/** Barre de l'essayage (bas de la scène) : source, doigt, réglages, enregistrement, fermeture. */
 export function TryOnBar({
   tryOn,
   t,
   captureRef,
-  frameRef,
   fileName,
   onClose,
 }: {
@@ -247,23 +525,27 @@ export function TryOnBar({
   tryOn: TryOn;
   t: TryOnTexts;
   captureRef: MutableRefObject<CaptureFn | null>;
-  frameRef: MutableRefObject<HTMLDivElement | null>;
   fileName: string;
 }) {
-  const { source, mode, setMode, transform, setTransform, exposure, setExposure, cameraError, choosePhoto, startCamera, close, mediaRef } = tryOn;
+  const { source, exposure, setExposure, cameraError, choosePhoto, startCamera, close, mediaRef, frameRef, finger, setFinger, status, adjust, setAdjust, replace, live } = tryOn;
   const fileRef = useRef<HTMLInputElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
-  const [status, setStatus] = useState('');
-  // Le cadre de la photo s'arrête au-dessus de la barre (`--tryon-bar-h` sur la scène) : le bijou, centré dans le cadre, n'est
-  // jamais caché par elle, et l'image enregistrée est exactement ce qui est visible.
+  const [saved, setSaved] = useState('');
+  // Le cadre de la photo s'arrête au-dessus de la barre (`--tryon-bar-h` sur la scène) : la bague n'est jamais cachée par elle,
+  // et l'image enregistrée est exactement ce qui est visible.
   useEffect(() => {
     const zone = barRef.current?.parentElement;
     const stage = barRef.current?.closest('section');
     if (!zone || !stage) return;
-    const ro = new ResizeObserver(() => stage.style.setProperty('--tryon-bar-h', `${zone.offsetHeight}px`));
+    let id = 0;
+    const ro = new ResizeObserver(() => {
+      cancelAnimationFrame(id);
+      id = requestAnimationFrame(() => stage.style.setProperty('--tryon-bar-h', `${zone.offsetHeight}px`));
+    });
     ro.observe(zone);
     return () => {
       ro.disconnect();
+      cancelAnimationFrame(id);
       stage.style.removeProperty('--tryon-bar-h');
     };
   }, []);
@@ -273,12 +555,11 @@ export function TryOnBar({
     const media = mediaRef.current;
     const frame = frameRef.current;
     if (!media || !frame || !source) return;
-    const size =
-      media instanceof HTMLVideoElement ? { w: media.videoWidth, h: media.videoHeight } : { w: media.naturalWidth, h: media.naturalHeight };
+    const size = media instanceof HTMLVideoElement ? { w: media.videoWidth, h: media.videoHeight } : { w: media.naturalWidth, h: media.naturalHeight };
     if (!size.w || !size.h) return;
     const out = document.createElement('canvas');
     const mirror = source.kind === 'camera' && source.facing === 'user';
-    compose(out, media, size, { width: frame.clientWidth, height: frame.clientHeight }, transform, mirror, captureRef.current?.() ?? null);
+    compose(out, media, size, { width: frame.clientWidth, height: frame.clientHeight }, mirror, source.kind === 'photo' ? 'contain' : 'cover', captureRef.current?.() ?? null, live.current.layer);
     out.toBlob(
       (blob) => {
         if (!blob) return;
@@ -290,12 +571,25 @@ export function TryOnBar({
         a.click();
         a.remove();
         setTimeout(() => URL.revokeObjectURL(url), 10_000);
-        setStatus(t.saved);
+        setSaved(t.saved);
       },
       'image/jpeg',
       0.92,
     );
   };
+
+  const message = cameraError
+    ? t.cameraError
+    : !source
+      ? t.intro
+      : status === 'searching'
+        ? t.searching
+        : status === 'found'
+          ? t.found
+          : status === 'error'
+            ? t.detectError
+            : t.notFound;
+  const moved = adjust.u !== 0 || adjust.v !== 0 || adjust.scale !== 1 || adjust.rotate !== 0;
 
   return (
     <div className={styles.bar} data-testid="tryon-bar" ref={barRef}>
@@ -314,7 +608,7 @@ export function TryOnBar({
         }}
       />
       <div className={styles.row}>
-        <button type="button" className={styles.button} onClick={() => fileRef.current?.click()}>
+        <button type="button" className={`${styles.button} ${source ? '' : styles.primary}`} onClick={() => fileRef.current?.click()}>
           {source?.kind === 'photo' ? t.otherPhoto : t.choosePhoto}
         </button>
         {canCamera && (
@@ -326,54 +620,38 @@ export function TryOnBar({
             {source?.kind === 'camera' ? t.switchCamera : t.camera}
           </button>
         )}
-        {source && (
-          <div className={styles.segmented} role="group" aria-label={t.moveLabel}>
-            <button type="button" className={styles.segment} aria-pressed={mode === 'jewel'} onClick={() => setMode('jewel')}>
-              {t.moveJewel}
-            </button>
-            <button type="button" className={styles.segment} aria-pressed={mode === 'photo'} onClick={() => setMode('photo')}>
-              {t.movePhoto}
-            </button>
-          </div>
-        )}
       </div>
+      {/* L'état de la détection est annoncé (lecteurs d'écran) : il dit où est la bague et quoi faire. */}
+      <p className={styles.help} role="status" data-testid="tryon-status" data-status={source ? status : 'idle'}>
+        {message}
+      </p>
       {source && (
-        <div className={styles.row}>
-          {mode === 'photo' ? (
-            <>
-              <label className={styles.slider}>
-                <span>{t.photoSize}</span>
-                <input
-                  type="range"
-                  min={SCALE_MIN}
-                  max={SCALE_MAX}
-                  step={0.05}
-                  value={transform.scale}
-                  onChange={(e) => setTransform((x) => ({ ...x, scale: Number(e.target.value) }))}
-                />
-              </label>
-              <label className={styles.slider}>
-                <span>{t.photoRotation}</span>
-                <input
-                  type="range"
-                  min={-180}
-                  max={180}
-                  step={1}
-                  value={transform.rotate}
-                  onChange={(e) => setTransform((x) => ({ ...x, rotate: Number(e.target.value) }))}
-                />
-              </label>
-            </>
-          ) : (
+        <>
+          <div className={styles.segmented} role="group" aria-label={t.fingerLabel}>
+            {FINGERS.map((f) => (
+              <button key={f} type="button" className={styles.segment} aria-pressed={finger === f} onClick={() => setFinger(f)}>
+                {t.fingers[f]}
+              </button>
+            ))}
+          </div>
+          <div className={styles.row}>
+            <label className={styles.slider}>
+              <span>{t.size}</span>
+              <input type="range" min={0.5} max={2} step={0.02} value={Math.min(2, Math.max(0.5, adjust.scale))} onChange={(e) => setAdjust((a) => ({ ...a, scale: Number(e.target.value) }))} />
+            </label>
             <label className={styles.slider}>
               <span>{t.light}</span>
               <input type="range" min={0.5} max={1.6} step={0.05} value={exposure} onChange={(e) => setExposure(Number(e.target.value))} />
             </label>
-          )}
-        </div>
+          </div>
+        </>
       )}
-      <p className={styles.help}>{cameraError ? t.cameraError : !source ? t.intro : mode === 'photo' ? t.photoHint : t.jewelHint}</p>
       <div className={styles.row}>
+        {source && moved && (
+          <button type="button" className={styles.button} onClick={replace} data-testid="tryon-replace">
+            {t.replace}
+          </button>
+        )}
         {source && (
           <button type="button" className={`${styles.button} ${styles.primary}`} onClick={save} data-testid="tryon-save">
             {t.save}
@@ -391,7 +669,7 @@ export function TryOnBar({
         </button>
       </div>
       <p className="visually-hidden" role="status">
-        {status}
+        {saved}
       </p>
       <p className={styles.privacy}>{t.privacy}</p>
     </div>

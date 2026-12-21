@@ -21,9 +21,12 @@
     "models:occlusion": "node scripts/models/occlusion-published.mjs",
     "preview:build": "node scripts/preview/build-preview.mjs",
     "render:posters": "scripts/perf/serve-and-run.sh node_modules/tsx/dist/cli.mjs scripts/render/posters.ts",
-    "render:previews": "scripts/perf/serve-and-run.sh node_modules/tsx/dist/cli.mjs scripts/render/previews.ts"
+    "render:previews": "scripts/perf/serve-and-run.sh node_modules/tsx/dist/cli.mjs scripts/render/previews.ts",
+    "prebuild": "node scripts/tryon/copy-wasm.mjs",
+    "predev": "node scripts/tryon/copy-wasm.mjs"
   },
   "dependencies": {
+    "@mediapipe/tasks-vision": "1.5.0",
     "@react-three/drei": "10.7.9",
     "@react-three/fiber": "9.8.2",
     "@vercel/speed-insights": "2.1.0",

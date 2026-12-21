@@ -33,6 +33,7 @@ import {
   type Placement,
   type Point,
 } from '@/lib/tryon/placement';
+import { fingerOutline, lookMatrix, photoLook, type PhotoLook } from '@/lib/tryon/look';
 import { detectHandsInImage, detectHandsInVideo, preloadHandDetector, type Hand } from './handDetector';
 import type { RingMetrics } from './Viewer';
 import styles from './PhotoTryOn.module.css';
@@ -99,6 +100,109 @@ function viewOf(hand: FoundHand, finger: Finger): Vec3 {
 /** Diamètre intérieur d'une bague de taille 54 (France), si le modèle n'en donne pas : 54 ÷ π. */
 const DEFAULT_INNER_MM = 17.19;
 
+/** Copie du dessin du bijou passée par la matrice de couleur de `lookMatrix` (comme `feColorMatrix` à l'écran). */
+function gradeCanvas(src: HTMLCanvasElement, matrix: string): HTMLCanvasElement {
+  const m = matrix.split(' ').map(Number);
+  const c = document.createElement('canvas');
+  c.width = src.width;
+  c.height = src.height;
+  const ctx = c.getContext('2d');
+  if (!ctx) return src;
+  ctx.drawImage(src, 0, 0);
+  const img = ctx.getImageData(0, 0, c.width, c.height);
+  const d = img.data;
+  for (let i = 0; i < d.length; i += 4) {
+    const a = d[i + 3];
+    if (a === 0) continue;
+    // Couleurs prémultipliées par l'opacité, comme `feColorMatrix` (espace sRGB, `color-interpolation-filters`).
+    const r = d[i] / 255;
+    const g = d[i + 1] / 255;
+    const b = d[i + 2] / 255;
+    const al = a / 255;
+    for (let k = 0; k < 3; k++) {
+      const row = k * 5;
+      const v = m[row] * r + m[row + 1] * g + m[row + 2] * b + m[row + 4] * al;
+      d[i + k] = Math.max(0, Math.min(255, Math.round(v * 255)));
+    }
+  }
+  ctx.putImageData(img, 0, 0);
+  return c;
+}
+
+/** Silhouette noire du dessin du bijou (fond transparent), source de son ombre sur le doigt. */
+function silhouetteOf(src: HTMLCanvasElement, out: { current: HTMLCanvasElement | null }): HTMLCanvasElement | null {
+  const c = (out.current ??= document.createElement('canvas'));
+  c.width = src.width;
+  c.height = src.height;
+  const ctx = c.getContext('2d');
+  if (!ctx || !src.width) return null;
+  ctx.clearRect(0, 0, c.width, c.height);
+  ctx.drawImage(src, 0, 0);
+  ctx.globalCompositeOperation = 'source-in';
+  ctx.fillStyle = '#000';
+  ctx.fillRect(0, 0, c.width, c.height);
+  ctx.globalCompositeOperation = 'source-over';
+  return c;
+}
+
+/**
+ * Ombre de la bague sur le doigt, dans le canevas `shade` (sous la bague, à la taille du cadre). Deux ombres de la silhouette :
+ * une courte et dense au ras de l'anneau (le métal touche la peau), une plus douce, poussée vers le flanc sombre du doigt (côté
+ * opposé à la lumière de la photo). Elles ne tombent que sur le doigt (`outline`) : à côté, l'anneau est loin du fond.
+ * `shadowBlur` plutôt que `filter` : il est connu de tous les navigateurs et ne suit pas la mise à l'échelle.
+ */
+function drawShade(
+  canvas: HTMLCanvasElement,
+  frame: { w: number; h: number },
+  sil: HTMLCanvasElement | null,
+  layer: { origin: Point; dx: number; dy: number; rotate: number; scale: number } | null,
+  placement: Placement | null,
+  outline: Point[] | null,
+  shadeSide: number,
+) {
+  const dpr = typeof window !== 'undefined' ? Math.min(3, window.devicePixelRatio || 1) : 1;
+  const W = Math.round(frame.w * dpr);
+  const H = Math.round(frame.h * dpr);
+  if (canvas.width !== W) canvas.width = W;
+  if (canvas.height !== H) canvas.height = H;
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  ctx.setTransform(1, 0, 0, 1, 0, 0);
+  ctx.clearRect(0, 0, W, H);
+  if (!sil || !layer || !placement || !outline || outline.length < 3 || !sil.width) return;
+  ctx.save();
+  ctx.scale(dpr, dpr);
+  ctx.beginPath();
+  outline.forEach((q, i) => (i ? ctx.lineTo(q.x, q.y) : ctx.moveTo(q.x, q.y)));
+  ctx.closePath();
+  ctx.clip();
+  const w = placement.width;
+  const a = (placement.angle * Math.PI) / 180;
+  // En travers du doigt (vers le flanc sombre) et un peu vers le poignet, en pixels du cadre.
+  const across = { x: -Math.sin(a), y: Math.cos(a) };
+  const along = { x: Math.cos(a), y: Math.sin(a) };
+  // Hors du cadre visible : seule l'ombre (décalée d'autant) est dessinée dans le cadre.
+  const far = frame.w + frame.h + 100;
+  const layerMatrix = new DOMMatrix()
+    .translate(layer.origin.x + layer.dx, layer.origin.y + layer.dy)
+    .rotate(layer.rotate)
+    .scale(layer.scale)
+    .translate(-layer.origin.x, -layer.origin.y);
+  const pass = (blur: number, alpha: number, off: number) => {
+    ctx.save();
+    ctx.setTransform(new DOMMatrix().scale(dpr).translate(-far, 0).multiply(layerMatrix));
+    ctx.shadowColor = `rgba(45, 22, 12, ${alpha})`;
+    ctx.shadowBlur = blur * dpr;
+    ctx.shadowOffsetX = (far + (across.x * shadeSide + along.x * 0.3) * off) * dpr;
+    ctx.shadowOffsetY = (across.y * shadeSide + along.y * 0.3) * off * dpr;
+    ctx.drawImage(sil, 0, 0, frame.w, frame.h);
+    ctx.restore();
+  };
+  pass(Math.max(1, 0.03 * w), 0.55, 0.01 * w);
+  pass(Math.max(2, 0.09 * w), 0.3, 0.06 * w);
+  ctx.restore();
+}
+
 /**
  * Dessine la photo (entière, `contain`) ou l'image de la caméra (rognée, `cover`) puis, par-dessus, le dessin du bijou avec la transformation
  * de sa couche (`jewelTransform`). `frame` : taille du cadre en pixels CSS ; l'image produite a la définition du canevas 3D.
@@ -112,6 +216,8 @@ export function compose(
   fit: Fit,
   jewel: HTMLCanvasElement | null,
   layer: { origin: Point; dx: number; dy: number; rotate: number; scale: number } | null,
+  shade: HTMLCanvasElement | null = null,
+  finish: { matrix: string; blurPx: number } | null = null,
 ) {
   const ratio = jewel && jewel.width > 0 ? jewel.width / frame.width : 2;
   out.width = Math.round(frame.width * ratio);
@@ -130,8 +236,11 @@ export function compose(
   if (mirror) ctx.scale(-1, 1);
   ctx.drawImage(media, -dw / 2, -dh / 2, dw, dh);
   ctx.restore();
+  // Ombre de la bague sur le doigt, dessinée comme à l'écran (`drawShade`), dans le cadre.
+  if (shade && shade.width > 0) ctx.drawImage(shade, 0, 0, frame.width, frame.height);
   if (jewel) {
     ctx.imageSmoothingQuality = 'high';
+    const graded = finish ? gradeCanvas(jewel, finish.matrix) : jewel;
     if (layer) {
       // Même ordre que la transformation CSS : origine, translation, rotation, échelle, retour de l'origine.
       ctx.translate(layer.origin.x + layer.dx, layer.origin.y + layer.dy);
@@ -139,11 +248,9 @@ export function compose(
       ctx.scale(layer.scale, layer.scale);
       ctx.translate(-layer.origin.x, -layer.origin.y);
     }
-    // Ombre de contact, comme à l'écran (`.jewel[data-side] canvas`) : en pixels de l'image produite, hors transformation.
-    ctx.shadowColor = 'rgb(50 25 15 / 0.5)';
-    ctx.shadowBlur = 2 * ratio;
-    ctx.shadowOffsetY = 0.7 * ratio;
-    ctx.drawImage(jewel, 0, 0, frame.width, frame.height);
+    // Finesse de la photo, comme à l'écran (filtre `#tryon-look`) ; navigateurs sans `filter` de canevas : sans flou.
+    if (finish && finish.blurPx > 0 && 'filter' in ctx) ctx.filter = `blur(${finish.blurPx / (layer?.scale || 1)}px)`;
+    ctx.drawImage(graded, 0, 0, frame.width, frame.height);
   }
   ctx.restore();
 }
@@ -153,8 +260,11 @@ export function useTryOn({
   frameRef,
   jewelRef,
   metricsRef,
+  captureRef,
 }: {
   innerDiameterMm?: number;
+  /** Rendu du bijou à la demande : sa silhouette donne l'ombre sur le doigt. */
+  captureRef?: MutableRefObject<CaptureFn | null>;
   /** Cadre de la scène, couche du bijou (enveloppe du canevas 3D) et position de l'anneau dans le dessin 3D (`Viewer`). */
   frameRef: MutableRefObject<HTMLDivElement | null>;
   jewelRef: MutableRefObject<HTMLDivElement | null>;
@@ -186,7 +296,17 @@ export function useTryOn({
     adjust: NO_ADJUST,
     finger: 'ring' as Finger,
     layer: null as ReturnType<typeof layerOf>,
+    /** Contour du doigt autour de la bague (pixels du cadre) et lumière de la photo (`look.ts`). */
+    outline: null as Point[] | null,
+    look: null as PhotoLook | null,
+    /** Finesse de la photo : flou du bijou, en pixels du cadre. */
+    blurPx: 0,
   });
+  /** Lumière de la photo, pour la matrice de couleur du bijou (`TryOnBackdrop`). */
+  const [look, setLook] = useState<PhotoLook | null>(null);
+  const shadeRef = useRef<HTMLCanvasElement | null>(null);
+  const blurRef = useRef<SVGFEGaussianBlurElement | null>(null);
+  const silhouette = useRef<HTMLCanvasElement | null>(null);
   const innerMm = innerDiameterMm ?? DEFAULT_INNER_MM;
 
   /** Pose de base : la main trouvée, sinon le centre du cadre. */
@@ -255,6 +375,11 @@ export function useTryOn({
     if (layer)
       el.dataset.placement = `${Math.round(layer.placement.x)},${Math.round(layer.placement.y)},${Math.round(layer.placement.width * 10) / 10},${Math.round(layer.placement.angle)}`;
     else delete el.dataset.placement;
+    // Le flou s'applique au dessin avant sa mise à l'échelle : divisé par l'échelle de la couche.
+    blurRef.current?.setAttribute('stdDeviation', String(layer && st.blurPx > 0 ? st.blurPx / layer.scale : 0));
+    const f = frameRef.current;
+    if (shadeRef.current && f)
+      drawShade(shadeRef.current, { w: f.clientWidth, h: f.clientHeight }, silhouette.current, layer, shown, st.outline, st.look?.shade ?? 0);
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `layerOf` ne lit que des références et `innerMm`
   }, [innerMm]);
 
@@ -266,10 +391,32 @@ export function useTryOn({
       setTilted(!!hand && hand.world.length >= 21 && fingerTowardCamera(hand.world, st.finger));
       const next = baseOf(hand, st.finger);
       st.base = next && smoothK < 1 ? smooth(st.base, next, smoothK) : next;
+      const f = frameRef.current;
+      if (hand && hand.pixels && st.base && f) {
+        const frame = { w: f.clientWidth, h: f.clientHeight };
+        const sample = frameSampler(hand.pixels, hand.image, frame, hand.mirror, hand.fit);
+        st.outline = fingerOutline(sample, st.base);
+        st.look = photoLook(sample, st.base, frame);
+        // Un pixel de la photo vaut `k` pixels du cadre : le bijou est adouci d'autant (de 0,25 à 0,6 px : au-delà, la bague devenait une tache).
+        st.blurPx = Math.min(0.6, Math.max(0.25, 0.3 * fitScale(hand.image, frame, hand.fit)));
+        if (smoothK === 1) setLook(st.look);
+      } else {
+        st.outline = null;
+        st.look = null;
+        st.blurPx = 0;
+        if (smoothK === 1) setLook(null);
+      }
       apply();
     },
-    [baseOf, apply, setView],
+    [baseOf, apply, setView, frameRef, setLook],
   );
+
+  /** Relit le dessin du bijou (après un changement de vue ou de modèle) pour la silhouette de son ombre, puis redessine. */
+  const snapJewel = useCallback(() => {
+    const c = captureRef?.current?.();
+    if (c) silhouetteOf(c, silhouette);
+    apply();
+  }, [captureRef, apply]);
 
   const setAdjust = useCallback(
     (f: (a: Adjust) => Adjust) => {
@@ -350,6 +497,9 @@ export function useTryOn({
     setSource(null);
     setActiveState(false);
     setExposure(1);
+    setLook(null);
+    live.current.look = null;
+    live.current.outline = null;
     setStatus('idle');
     resetPose();
     const el = jewelRef.current;
@@ -358,7 +508,7 @@ export function useTryOn({
       el.style.transformOrigin = '';
       delete el.dataset.placement;
     }
-  }, [stopCamera, jewelRef, resetPose]);
+  }, [stopCamera, jewelRef, resetPose, setLook]);
 
   // Avant toute photo, et sur une nouvelle source : la bague au centre, à la taille d'un doigt.
   useEffect(() => {
@@ -374,6 +524,8 @@ export function useTryOn({
         if (mediaRef.current !== img) return;
         const hand = found && { ...found, pixels: readPixels(img, img.naturalWidth, img.naturalHeight, pixelCanvas) };
         setBase(hand);
+        // Exposition du bijou accordée à la photo ; le visiteur la corrige avec « Lumière du bijou ».
+        setExposure(live.current.look?.exposure ?? 1);
         setStatus(hand ? 'found' : 'none');
       } catch {
         if (mediaRef.current === img) setStatus('error');
@@ -430,11 +582,16 @@ export function useTryOn({
 
   // Dos ou paume : la 3D change de vue, et le centre de l'anneau de place dans son dessin ; la pose est réécrite une fois la
   // scène 3D mise à jour (elle a son propre rendu React, une image plus tard).
+  // La silhouette du bijou (ombre) est relue plusieurs fois : la caméra de la 3D rejoint la nouvelle vue en quelques images.
   useEffect(() => {
     if (!active) return;
-    const id = requestAnimationFrame(() => apply());
-    return () => cancelAnimationFrame(id);
-  }, [view, active, apply]);
+    const id = requestAnimationFrame(() => snapJewel());
+    const timers = [250, 700, 1500].map((ms) => setTimeout(snapJewel, ms));
+    return () => {
+      cancelAnimationFrame(id);
+      timers.forEach(clearTimeout);
+    };
+  }, [view, active, status, exposure, snapJewel]);
 
   // Le cadre change de taille (rotation du téléphone, barre de l'essayage) : la pose est recalculée.
   useEffect(() => {
@@ -479,6 +636,9 @@ export function useTryOn({
     detectPhoto,
     apply,
     live,
+    look,
+    shadeRef,
+    blurRef,
   };
 }
 export type TryOn = ReturnType<typeof useTryOn>;
@@ -498,8 +658,17 @@ export function TryOnBackdrop({ tryOn, alt }: { tryOn: TryOn; alt: string }) {
   );
   if (!source) return null;
   const mirror = source.kind === 'camera' && source.facing === 'user';
+  const { look, shadeRef, blurRef } = tryOn;
   return (
     <div className={styles.backdrop} data-testid="tryon-backdrop">
+      {/* Accord du bijou à la photo (`look.ts`) : dominante, contraste et saturation de la photo, puis sa finesse (flou). Appliqué
+          au canevas 3D par `.jewel[data-side] canvas`. */}
+      <svg width="0" height="0" className={styles.defs} aria-hidden="true" focusable="false">
+        <filter id="tryon-look" colorInterpolationFilters="sRGB" x="-5%" y="-5%" width="110%" height="110%">
+          <feColorMatrix type="matrix" values={lookMatrix(look?.gains ?? [1, 1, 1])} />
+          <feGaussianBlur ref={blurRef} stdDeviation="0" />
+        </filter>
+      </svg>
       {source.kind === 'photo' ? (
         // eslint-disable-next-line @next/next/no-img-element -- photo locale du visiteur (adresse blob:), jamais envoyée
         <img
@@ -524,6 +693,7 @@ export function TryOnBackdrop({ tryOn, alt }: { tryOn: TryOn; alt: string }) {
           aria-label={alt}
         />
       )}
+      <canvas ref={shadeRef} className={styles.shade} data-testid="tryon-shade" aria-hidden="true" />
     </div>
   );
 }
@@ -676,6 +846,8 @@ export function TryOnBar({
       source.kind === 'photo' ? 'contain' : 'cover',
       captureRef.current?.() ?? null,
       live.current.layer,
+      tryOn.shadeRef.current,
+      { matrix: lookMatrix(live.current.look?.gains ?? [1, 1, 1]), blurPx: live.current.blurPx },
     );
     out.toBlob(
       (blob) => {

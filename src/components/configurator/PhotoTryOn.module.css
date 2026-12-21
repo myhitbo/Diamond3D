@@ -8,13 +8,24 @@
 }
 
 /*
- * Essayage : ombre de contact. Une bague posée sur la peau y laisse une ombre courte et nette au bord de l'anneau et une ombre
- * plus douce autour ; sans elle, le bijou semble collé sur la photo. L'ombre suit le contour du dessin (fond transparent).
+ * Essayage : le dessin du bijou est accordé à la photo (filtre `#tryon-look`, `TryOnBackdrop` : dominante, contraste, finesse).
+ * Son ombre est dessinée à part, sous lui, et seulement sur le doigt (canevas `.shade`, `drawShade`).
  */
 .jewel[data-side] canvas {
-  /* Le dessin est mis à l'échelle avec sa couche : rayons en pixels de la photo, divisés par l'échelle (`--tryon-scale`). */
-  filter: drop-shadow(0 calc(0.5px / var(--tryon-scale, 1)) calc(0.7px / var(--tryon-scale, 1)) rgb(50 25 15 / 0.6))
-    drop-shadow(0 calc(1px / var(--tryon-scale, 1)) calc(3px / var(--tryon-scale, 1)) rgb(50 25 15 / 0.3));
+  filter: url(#tryon-look);
+}
+
+.defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+}
+
+.shade {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
 }
 
 .backdrop {

@@ -183,7 +183,7 @@ export default function Configurator({
   const frameRef = useRef<HTMLDivElement | null>(null);
   const jewelRef = useRef<HTMLDivElement | null>(null);
   const metricsRef = useRef<MetricsFn | null>(null);
-  const tryOn = useTryOn({ innerDiameterMm: model.geometry.fingerSize?.innerDiameterMm, frameRef, jewelRef, metricsRef });
+  const tryOn = useTryOn({ innerDiameterMm: model.geometry.fingerSize?.innerDiameterMm, frameRef, jewelRef, metricsRef, captureRef });
   /** Nombre de pierres de chaque pièce de pierres à l'écran (connu quand la 3D a lu ses fichiers). */
   const [stoneCounts, setStoneCounts] = useState<Record<string, number>>({});
   /** Nombre de clics sur un bouton « sur demande » : seul ce geste fait défiler la page jusqu'au formulaire déjà ouvert. */

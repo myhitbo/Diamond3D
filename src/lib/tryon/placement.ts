@@ -68,24 +68,16 @@ export function ringOnFinger(landmarks: Point[], finger: Finger, side: 'back' | 
 /** Couleur d'un point du cadre (pixels CSS), `null` hors de l'image. */
 export type Sampler = (x: number, y: number) => [number, number, number] | null;
 
-/**
- * Les points de MediaPipe sont au milieu de l'articulation, pas forcément au milieu du doigt vu, et la largeur des points ne
- * vaut qu'à 20 ou 30 % près : la bague tombait de côté et ne touchait pas les bords du doigt. On cherche donc les deux bords du
- * doigt dans la photo, en travers du doigt, sur cinq lignes autour du point de la bague : chaque bord est le plus fort saut de
- * couleur entre 0,3 et 0,95 largeur du centre (contour, ombre entre deux doigts, fond), un saut proche d'une demi-largeur
- * comptant plus (les plis de la peau sont plus faibles et ailleurs). Centre et largeur viennent des médianes. Une différence
- * à la peau du centre ne suffit pas : un doigt éclairé de côté change de teinte d'un bord à l'autre. Mesure écartée si elle s'éloigne trop de l'estimation (doigts collés de même teinte, flou) : la pose
- * des points reste alors telle quelle.
- */
-export function fitToFingerEdges(sample: Sampler, p: Placement): Placement {
+/** Bords du doigt en travers de la pose : distance au centre (pixels) du bord gauche (`-1`) ou droit (`1`) à `along` pixels le long du doigt (voir `fitToFingerEdges`). */
+export function edgeFinder(sample: Sampler, p: Placement): ((along: number, side: 1 | -1) => number | null) | null {
   const w = p.width;
-  if (!(w > 4)) return p;
+  if (!(w > 4)) return null;
   const a = (p.angle * Math.PI) / 180;
   const u = { x: Math.cos(a), y: Math.sin(a) };
   const n = { x: -u.y, y: u.x };
   const at = (along: number, across: number) => sample(p.x + u.x * along + n.x * across, p.y + u.y * along + n.y * across);
   const refs = [at(0, 0), at(0.15 * w, 0), at(-0.15 * w, 0)].filter((c) => c !== null);
-  if (refs.length === 0) return p;
+  if (refs.length === 0) return null;
   const ref = [0, 1, 2].map((k) => refs.reduce((sum, c) => sum + c[k], 0) / refs.length);
   const away = (c: [number, number, number]) => Math.hypot(c[0] - ref[0], c[1] - ref[1], c[2] - ref[2]);
   const step = Math.max(0.5, w / 80);
@@ -144,6 +136,24 @@ export function fitToFingerEdges(sample: Sampler, p: Placement): Placement {
     }
     return edgeT;
   };
+  return edge;
+}
+
+/**
+ * Les points de MediaPipe sont au milieu de l'articulation, pas forcément au milieu du doigt vu, et la largeur des points ne
+ * vaut qu'à 20 ou 30 % près : la bague tombait de côté et ne touchait pas les bords du doigt. On cherche donc les deux bords du
+ * doigt dans la photo, en travers du doigt, sur cinq lignes autour du point de la bague : chaque bord est le plus fort saut de
+ * couleur entre 0,3 et 0,95 largeur du centre (contour, ombre entre deux doigts, fond), un saut proche d'une demi-largeur
+ * comptant plus (les plis de la peau sont plus faibles et ailleurs). Centre et largeur viennent des médianes. Une différence
+ * à la peau du centre ne suffit pas : un doigt éclairé de côté change de teinte d'un bord à l'autre. Mesure écartée si elle s'éloigne trop de l'estimation (doigts collés de même teinte, flou) : la pose
+ * des points reste alors telle quelle.
+ */
+export function fitToFingerEdges(sample: Sampler, p: Placement): Placement {
+  const w = p.width;
+  const edge = edgeFinder(sample, p);
+  if (!edge) return p;
+  const a = (p.angle * Math.PI) / 180;
+  const n = { x: -Math.sin(a), y: Math.cos(a) };
   const median = (v: number[]) => {
     const s = [...v].sort((x, y) => x - y);
     return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;

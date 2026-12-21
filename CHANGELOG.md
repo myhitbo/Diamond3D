@@ -1,5 +1,18 @@
 # Historique
 
+## 2026-12-22 — Essayage : bague accordée à la photo, ombre sur le doigt
+
+Après « très légèrement mieux » : la bague restait un rendu de studio collé sur la photo. Choix du propriétaire (carte du
+21/12 au soir) : « détourage du doigt + lumière ». `src/lib/tryon/look.ts` : contour du doigt autour de la bague
+(`fingerOutline`, mêmes bords que le centrage, `edgeFinder`), lumière de la photo (`photoLook` : dominante bornée à ± 6 %,
+exposition d'après la peau, côté sombre du doigt). Le canevas 3D passe par le filtre SVG `#tryon-look` (dominante, contraste
+0,93, saturation 0,95, flou de 0,25 à 0,6 px selon la définition de la photo) ; l'ombre est dessinée à part sous la bague
+(canevas `tryon-shade`, `drawShade`), seulement dans le contour du doigt, poussée vers son flanc sombre ; la silhouette est
+relue après chaque changement de vue (la caméra de la 3D rejoint sa vue en quelques images). L'image enregistrée refait le même
+accord (`gradeCanvas`, ombre). Premiers essais écartés : dominante à 60 % (l'or devenait gris sur le fond bleu de
+`main-paume`), flou de 1,2 px (bague en tache). Gain visible mais modeste : reste faux l'anneau sur un doigt plié ou vu de la
+paume (la 3D ne suit pas la forme du doigt).
+
 ## 2026-12-21 (nuit, fin) — Essayage : bague au tour du doigt, pas à sa largeur vue
 
 « Tu n'as aucune idée des proportions » (propriétaire). La bague avait pour diamètre intérieur la largeur du doigt vue sur la

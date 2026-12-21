@@ -1,5 +1,13 @@
 # Historique
 
+## 2026-12-21 (nuit, fin) — Essayage : bague au tour du doigt, pas à sa largeur vue
+
+« Tu n'as aucune idée des proportions » (propriétaire). La bague avait pour diamètre intérieur la largeur du doigt vue sur la
+photo ; un doigt est plus large qu'épais et une bague a le tour du doigt : l'anneau débordait de 12 % de chaque côté (bague
+dessinée 1,23 à 1,39 fois la largeur du doigt sur les six photos d'essai). Diamètre intérieur ramené à 0,9 fois la largeur
+vue (`INNER_OF_VISIBLE`) : 1,10 à 1,20 fois, l'épaisseur de l'anneau seule. Les proportions de la bague elle-même sont celles
+du fichier de l'atelier (cœur de 7,3 mm, anneau de 21,4 mm hors tout pour 17,2 mm intérieur).
+
 ## 2026-12-21 (nuit, suite) — Essayage : bague à la largeur du doigt, sans déborder
 
 Captures du propriétaire (« la bague n'est pas au bon endroit ») : sur la photo du dos de la main, la bague débordait sur

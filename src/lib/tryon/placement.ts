@@ -337,6 +337,15 @@ export function smooth(prev: Placement | null, next: Placement, k: number): Plac
 }
 
 /**
+ * Diamètre intérieur de la bague rapporté à la largeur du doigt vue sur la photo. Un doigt n'est pas rond : vu de dessus, il est
+ * plus large qu'épais, et une bague qui lui va a le tour du doigt, pas sa largeur ; la chair se resserre aussi sous l'anneau.
+ * Bague à la largeur vue (1 jusqu'au 21/12) : l'anneau dépassait du doigt de 12 % de chaque côté (« aucune idée des
+ * proportions », propriétaire). 0,9 : doigt 1,2 fois plus large qu'épais (mesures anatomiques courantes de la première phalange),
+ * diamètre du cercle de même tour ≈ 0,9 fois la largeur.
+ */
+export const INNER_OF_VISIBLE = 0.9;
+
+/**
  * Transformation CSS de la couche du bijou : le centre de l'anneau tel que la 3D le dessine (`ring`, pixels du cadre) va au
  * point de la pose, l'anneau est tourné dans l'axe du doigt et mis à sa largeur. `innerPx` : diamètre intérieur de l'anneau dans
  * le dessin de la 3D. Dans la vue de l'essayage, l'axe du doigt de la bague est vertical à l'écran (angle −90°).

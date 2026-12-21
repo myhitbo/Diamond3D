@@ -21,6 +21,7 @@ import {
   fitToFingerEdges,
   frameSampler,
   jewelTransform,
+  INNER_OF_VISIBLE,
   NO_ADJUST,
   pinchBy,
   ringOnFinger,
@@ -235,7 +236,7 @@ export function useTryOn({
   function layerOf(p: Placement | null) {
     const m = metricsRef.current?.();
     if (!p || !m) return null;
-    const t = jewelTransform(p, m, innerMm * m.pxPerMm);
+    const t = jewelTransform(p, m, (innerMm * m.pxPerMm) / INNER_OF_VISIBLE);
     return { ...t, origin: { x: m.x, y: m.y }, dx: p.x - m.x, dy: p.y - m.y, placement: p };
   }
 

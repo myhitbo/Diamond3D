@@ -1,5 +1,14 @@
 # Historique
 
+## 2026-12-21 (soir, suite) — Essayage : bague centrée sur le doigt
+
+Retour du propriétaire : « ce n'est pas centré ». Mesure sur les photos d'essai : la bague était posée sur les points de MediaPipe, qui sont au milieu de l'articulation, pas au milieu du doigt vu, et dont la largeur se trompait de 20 à 30 % (bague décalée, trop étroite, qui ne touchait pas les bords du doigt).
+
+- `fitToFingerEdges` (`src/lib/tryon/placement.ts`) : en travers du doigt, sur cinq lignes autour du point de la bague, chaque bord est le plus fort saut de couleur qui s'éloigne de la peau du centre, entre 0,3 et 0,95 largeur, un saut proche d'une demi-largeur comptant plus ; centre et largeur viennent des médianes ; mesure écartée hors de 0,6 à 1,7 fois l'estimation ou si le centre bouge de plus de 0,35 largeur. Une simple distance à la couleur du centre ne marche pas (doigt éclairé de côté).
+- Image lue réduite à 640 px dans un canevas (`readPixels`, `PhotoTryOn.tsx`), pour une photo comme pour la caméra ; `frameSampler` passe du cadre à l'image (contain, cover, miroir).
+- Test e2e : largeurs attendues remesurées sur les images (0,098 au lieu de 0,068 pour `femme-dos-1.jpg`, 0,052 au lieu de 0,044 pour la paume ; relevés d'abord à l'œil, trop étroits). Test unitaire du centrage.
+- Planche : `/mnt/project-files/essayage-photo/essayage-centrage-avant-apres.jpg`. Limite restante : doigt plié vers l'objectif (`femme-soin.jpg`), bague trop grande.
+
 ## 2026-12-21 (soir) — Essayage : mains sans bijoux, bague qui épouse le doigt
 
 - Propriétaire : « il y a d'autres bijoux sur les mains et les bijoux ne tiennent pas bien à la main ». Les cinq photos Burst

@@ -59,6 +59,99 @@ export function ringOnFinger(landmarks: Point[], finger: Finger): Placement | nu
   };
 }
 
+/** Couleur d'un point du cadre (pixels CSS), `null` hors de l'image. */
+export type Sampler = (x: number, y: number) => [number, number, number] | null;
+
+/**
+ * Les points de MediaPipe sont au milieu de l'articulation, pas forcément au milieu du doigt vu, et la largeur des points ne
+ * vaut qu'à 20 ou 30 % près : la bague tombait de côté et ne touchait pas les bords du doigt. On cherche donc les deux bords du
+ * doigt dans la photo, en travers du doigt, sur cinq lignes autour du point de la bague : chaque bord est le plus fort saut de
+ * couleur entre 0,3 et 0,95 largeur du centre (contour, ombre entre deux doigts, fond), un saut proche d'une demi-largeur
+ * comptant plus (les plis de la peau sont plus faibles et ailleurs). Centre et largeur viennent des médianes. Une différence
+ * à la peau du centre ne suffit pas : un doigt éclairé de côté change de teinte d'un bord à l'autre. Mesure écartée si elle s'éloigne trop de l'estimation (doigts collés de même teinte, flou) : la pose
+ * des points reste alors telle quelle.
+ */
+export function fitToFingerEdges(sample: Sampler, p: Placement): Placement {
+  const w = p.width;
+  if (!(w > 4)) return p;
+  const a = (p.angle * Math.PI) / 180;
+  const u = { x: Math.cos(a), y: Math.sin(a) };
+  const n = { x: -u.y, y: u.x };
+  const at = (along: number, across: number) => sample(p.x + u.x * along + n.x * across, p.y + u.y * along + n.y * across);
+  const refs = [at(0, 0), at(0.15 * w, 0), at(-0.15 * w, 0)].filter((c) => c !== null);
+  if (refs.length === 0) return p;
+  const ref = [0, 1, 2].map((k) => refs.reduce((sum, c) => sum + c[k], 0) / refs.length);
+  const away = (c: [number, number, number]) => Math.hypot(c[0] - ref[0], c[1] - ref[1], c[2] - ref[2]);
+  const step = Math.max(0.5, w / 80);
+  const edge = (along: number, side: 1 | -1) => {
+    const ts: number[] = [];
+    const cs: [number, number, number][] = [];
+    for (let t = 0.15 * w; t <= 1.05 * w; t += step) {
+      const c = at(along, side * t);
+      if (!c) break;
+      ts.push(t);
+      cs.push(c);
+    }
+    const h = Math.max(1, Math.round(1 / step));
+    let best = -1;
+    let bestScore = 0;
+    for (let i = h; i < cs.length - h; i++) {
+      const t = ts[i];
+      if (t < 0.3 * w || t > 0.95 * w) continue;
+      const [p0, p1] = [cs[i - h], cs[i + h]];
+      // Seul compte un saut qui s'éloigne de la peau du centre : le bord intérieur d'un trait d'ombre, pas son bord extérieur.
+      if (away(p1) <= away(p0)) continue;
+      const g = Math.hypot(p1[0] - p0[0], p1[1] - p0[1], p1[2] - p0[2]);
+      // Le bord attendu est à une demi-largeur : un pli de la peau plus loin ou plus près pèse moins.
+      const prior = 1 - 0.6 * ((t - 0.5 * w) / (0.45 * w)) ** 2;
+      const score = g * prior;
+      if (g >= 18 && score > bestScore) {
+        bestScore = score;
+        best = t;
+      }
+    }
+    return best < 0 ? null : best;
+  };
+  const median = (v: number[]) => {
+    const s = [...v].sort((x, y) => x - y);
+    return s.length % 2 ? s[(s.length - 1) / 2] : (s[s.length / 2 - 1] + s[s.length / 2]) / 2;
+  };
+  const left: number[] = [];
+  const right: number[] = [];
+  for (const k of [-0.24, -0.12, 0, 0.12, 0.24]) {
+    const l = edge(k * w, -1);
+    const r = edge(k * w, 1);
+    if (l !== null) left.push(l);
+    if (r !== null) right.push(r);
+  }
+  if (left.length < 3 || right.length < 3) return p;
+  const l = median(left);
+  const r = median(right);
+  const width = l + r;
+  const shift = (r - l) / 2;
+  if (width < 0.6 * w || width > 1.7 * w || Math.abs(shift) > 0.35 * w) return p;
+  return { x: p.x + n.x * shift, y: p.y + n.y * shift, width, angle: p.angle };
+}
+
+/** Lecture des couleurs d'une image (`ImageData` d'un canevas) pour `fitToFingerEdges`, depuis les pixels du cadre. */
+export function frameSampler(
+  pixels: { width: number; height: number; data: ArrayLike<number> },
+  image: { w: number; h: number },
+  frame: { w: number; h: number },
+  mirror = false,
+  fit: Fit = 'cover',
+): Sampler {
+  const s = fitScale(image, frame, fit);
+  return (x, y) => {
+    let nx = (x - frame.w / 2) / (image.w * s) + 0.5;
+    const ny = (y - frame.h / 2) / (image.h * s) + 0.5;
+    if (mirror) nx = 1 - nx;
+    if (nx < 0 || ny < 0 || nx >= 1 || ny >= 1) return null;
+    const i = (Math.floor(ny * pixels.height) * pixels.width + Math.floor(nx * pixels.width)) * 4;
+    return [pixels.data[i], pixels.data[i + 1], pixels.data[i + 2]];
+  };
+}
+
 /** Côté de la main tourné vers l'objectif : le dos (la pierre se voit) ou la paume (on voit le dessous de l'anneau). */
 export type HandSide = 'back' | 'palm';
 
@@ -110,7 +203,7 @@ export function ringView(world: Point3[], finger: Finger, side: HandSide, mirror
   const n = cross3(sub3(i, w), sub3(l, w));
   if (!tip) return side === 'back' ? DEFAULT_RING_VIEW : PALM_RING_VIEW;
   // Dos de la main : vers l'objectif (z < 0 dans le repère de MediaPipe) si `side` est le dos, à l'opposé sinon.
-  const back: Vec3 = (n[2] < 0) === (side === 'back') ? n : scale3(n, -1);
+  const back: Vec3 = n[2] < 0 === (side === 'back') ? n : scale3(n, -1);
   const z = scale3(tip, -1);
   const y = norm3(minus3(back, scale3(z, dot3(back, z))));
   if (!y) return side === 'back' ? DEFAULT_RING_VIEW : PALM_RING_VIEW;

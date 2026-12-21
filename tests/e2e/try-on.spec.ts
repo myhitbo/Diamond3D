@@ -152,9 +152,10 @@ test('la bague se pose seule sur l’annulaire, se règle au doigt, s’enregist
  * est alors listé.
  */
 const WOMEN_HANDS: { file: string; side?: 'back' | 'palm'; rings: { u: number; v: number; w: number }[] }[] = [
-  { file: 'femme-dos-1.jpg', side: 'back', rings: [{ u: 0.386, v: 0.449, w: 0.068 }] },
+  // Largeurs mesurées en travers du doigt sur l'image le 21/12 au soir (relevés d'abord à l'œil, 0,068 et 0,044 pour la paume, trop étroits).
+  { file: 'femme-dos-1.jpg', side: 'back', rings: [{ u: 0.386, v: 0.449, w: 0.098 }] },
   // Dos et paume côte à côte : la paume, plus grande dans l'image, est retenue.
-  { file: 'femme-dos-paume.jpg', side: 'palm', rings: [{ u: 0.818, v: 0.53, w: 0.044 }] },
+  { file: 'femme-dos-paume.jpg', side: 'palm', rings: [{ u: 0.818, v: 0.53, w: 0.052 }] },
   { file: 'femme-mains.jpg', rings: [{ u: 0.327, v: 0.172, w: 0.054 }] },
   { file: 'femme-soin.jpg', rings: [{ u: 0.419, v: 0.669, w: 0.081 }] },
 ];

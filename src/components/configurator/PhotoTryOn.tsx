@@ -17,6 +17,8 @@ import {
   PALM_RING_VIEW,
   type Vec3,
   type Point3,
+  fitToFingerEdges,
+  frameSampler,
   jewelTransform,
   NO_ADJUST,
   pinchBy,
@@ -51,7 +53,35 @@ export type TryOnTexts = Dict['tryOn'];
 type Source = { kind: 'photo'; url: string } | { kind: 'camera'; facing: 'user' | 'environment' } | null;
 export type DetectStatus = 'idle' | 'searching' | 'found' | 'none' | 'error';
 /** Main détectée, points en coordonnées normalisées de l'image, avec la taille de l'image et le miroir de l'affichage. */
-type FoundHand = { points: Point[]; world: Point3[]; image: { w: number; h: number }; mirror: boolean; fit: Fit; handedness: 'Left' | 'Right' | null };
+type FoundHand = {
+  points: Point[];
+  world: Point3[];
+  image: { w: number; h: number };
+  mirror: boolean;
+  fit: Fit;
+  handedness: 'Left' | 'Right' | null;
+  /** Couleurs de l'image, réduite, pour trouver les bords du doigt (`fitToFingerEdges`). */
+  pixels?: ImageData | null;
+};
+
+/** Image réduite (640 px au plus) lue dans un canevas réutilisé ; `null` si le navigateur refuse. */
+function readPixels(source: CanvasImageSource, w: number, h: number, canvas: { current: HTMLCanvasElement | null }): ImageData | null {
+  if (!w || !h) return null;
+  const k = Math.min(1, 640 / Math.max(w, h));
+  const cw = Math.max(1, Math.round(w * k));
+  const ch = Math.max(1, Math.round(h * k));
+  const c = (canvas.current ??= document.createElement('canvas'));
+  if (c.width !== cw) c.width = cw;
+  if (c.height !== ch) c.height = ch;
+  const ctx = c.getContext('2d', { willReadFrequently: true });
+  if (!ctx) return null;
+  try {
+    ctx.drawImage(source, 0, 0, cw, ch);
+    return ctx.getImageData(0, 0, cw, ch);
+  } catch {
+    return null;
+  }
+}
 
 /** Rendu du bijou à la demande, sur le canevas WebGL (fond transparent) : fourni par l'afficheur (`captureRef` de `Viewer`). */
 export type CaptureFn = () => HTMLCanvasElement | null;
@@ -144,6 +174,7 @@ export function useTryOn({
   const side: HandSide = sideOfView(view);
   const mediaRef = useRef<HTMLImageElement | HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
+  const pixelCanvas = useRef<HTMLCanvasElement | null>(null);
   /** Valeurs lues à chaque image (caméra) : gardées hors de l'état React, pour ne pas redessiner la page 30 fois par seconde. */
   const live = useRef({
     hand: null as FoundHand | null,
@@ -163,7 +194,7 @@ export function useTryOn({
       if (hand) {
         const pts = hand.points.map((p) => imageToFrame(p, hand.image, frame, hand.mirror, hand.fit));
         const p = ringOnFinger(pts, f);
-        if (p) return p;
+        if (p) return hand.pixels ? fitToFingerEdges(frameSampler(hand.pixels, hand.image, frame, hand.mirror, hand.fit), p) : p;
       }
       return defaultPlacement(frame);
     },
@@ -334,8 +365,9 @@ export function useTryOn({
     async (img: HTMLImageElement) => {
       setStatus('searching');
       try {
-        const hand = pickHand(await detectHandsInImage(img), { w: img.naturalWidth, h: img.naturalHeight }, false, 'contain');
+        const found = pickHand(await detectHandsInImage(img), { w: img.naturalWidth, h: img.naturalHeight }, false, 'contain');
         if (mediaRef.current !== img) return;
+        const hand = found && { ...found, pixels: readPixels(img, img.naturalWidth, img.naturalHeight, pixelCanvas) };
         setBase(hand);
         setStatus(hand ? 'found' : 'none');
       } catch {
@@ -365,8 +397,9 @@ export function useTryOn({
       if (v instanceof HTMLVideoElement && v.readyState >= 2 && v.currentTime !== lastTime && v.videoWidth) {
         lastTime = v.currentTime;
         try {
-          const hand = pickHand(await detectHandsInVideo(v, performance.now()), { w: v.videoWidth, h: v.videoHeight }, source.facing === 'user', 'cover');
+          const found = pickHand(await detectHandsInVideo(v, performance.now()), { w: v.videoWidth, h: v.videoHeight }, source.facing === 'user', 'cover');
           if (stop) return;
+          const hand = found && { ...found, pixels: readPixels(v, v.videoWidth, v.videoHeight, pixelCanvas) };
           if (hand) {
             misses = 0;
             setBase(hand, 0.5);

@@ -4,6 +4,8 @@ import {
   adjusted,
   defaultPlacement,
   dragBy,
+  fitToFingerEdges,
+  frameSampler,
   handSide,
   imageToFrame,
   jewelTransform,
@@ -112,5 +114,32 @@ describe('essayage : pose de la bague sur la main', () => {
     const up = ringViewUp(v);
     expect(up[0] * v[0] + up[1] * v[1] + up[2] * v[2]).toBeCloseTo(0, 6);
     expect(up[2]).toBeLessThan(0);
+  });
+
+  it('trouve les bords du doigt dans la photo : centre et largeur', () => {
+    // Doigt vertical de 30 px (x de 52 à 82), éclairé de côté (teinte qui change d'un bord à l'autre), pli de la peau à x = 60,
+    // fond gris ; les points le donnent 6 px trop à gauche et trop étroit.
+    const sample = (x: number, y: number): [number, number, number] | null => {
+      if (y < 0 || y > 200) return null;
+      if (x < 52 || x > 82) return [120, 120, 125];
+      if (Math.abs(x - 60) < 0.5) return [190, 150, 130];
+      const k = (x - 52) / 30;
+      return [230 - 40 * k, 180 - 40 * k, 150 - 30 * k];
+    };
+    const p = fitToFingerEdges(sample, { x: 61, y: 100, width: 22, angle: -90 });
+    expect(Math.abs(p.x - 67)).toBeLessThan(1);
+    expect(p.y).toBeCloseTo(100, 5);
+    expect(p.width).toBeGreaterThan(28);
+    expect(p.width).toBeLessThan(32);
+    expect(p.angle).toBe(-90);
+    // Rien de net (doigts collés de même teinte) : la pose des points reste.
+    const flat = { x: 61, y: 100, width: 22, angle: -90 };
+    expect(fitToFingerEdges(() => [200, 160, 140], flat)).toEqual(flat);
+    // Lecture d'une image placée dans le cadre (contain), en miroir.
+    const px = { width: 2, height: 1, data: [10, 20, 30, 255, 40, 50, 60, 255] };
+    const read = frameSampler(px, { w: 200, h: 100 }, { w: 200, h: 200 }, true, 'contain');
+    expect(read(10, 100)).toEqual([40, 50, 60]);
+    expect(read(190, 100)).toEqual([10, 20, 30]);
+    expect(read(100, 10)).toBeNull();
   });
 });

@@ -249,7 +249,7 @@ export function useTryOn({
     if (layer) el.style.setProperty('--tryon-scale', String(layer.scale));
     else el.style.removeProperty('--tryon-scale');
     if (layer)
-      el.dataset.placement = `${Math.round(layer.placement.x)},${Math.round(layer.placement.y)},${Math.round(layer.placement.width)},${Math.round(layer.placement.angle)}`;
+      el.dataset.placement = `${Math.round(layer.placement.x)},${Math.round(layer.placement.y)},${Math.round(layer.placement.width * 10) / 10},${Math.round(layer.placement.angle)}`;
     else delete el.dataset.placement;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `layerOf` ne lit que des références et `innerMm`
   }, [innerMm]);

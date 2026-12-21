@@ -1,5 +1,17 @@
 # Historique
 
+## 2026-12-21 (fin d'après-midi) — Essayage sur photo : vraies mains de femme
+
+- Demande du propriétaire : « utilise des photos réelles de main de femme ». Cinq photos de Burst (Shopify, usage libre,
+  crédits dans `tests/fixtures/essayage/README.md`) ajoutées aux photos d'essai : dos de la main, ongles vernis, bagues.
+- Détection sur les cinq : la bague se pose sur la première phalange de l'annulaire, aux mêmes endroits sur téléphone
+  (Chromium et WebKit) et sur ordinateur, à 0,01 près de la largeur de l'image. Sur une photo à deux mains de même taille,
+  WebKit retient l'autre main (son annulaire aussi) : le test accepte les deux.
+- Test « vraies mains de femme » (`try-on.spec.ts`) : position attendue relevée sur chaque photo, écart toléré de
+  0,75 largeur de doigt, largeur posée entre 0,75 et 1,3 fois la largeur attendue.
+- Intégration continue : les tests navigateur recopient le moteur de détection (`copy-wasm.mjs`), absent de l'artefact
+  du build (il ne contient que `.next`) ; c'était la cause des échecs « mobile » et « iphone » sur `4784d21`.
+
 ## 2026-12-21 (après-midi) — Essayage sur photo, deuxième version : la bague se pose seule sur le doigt
 
 - **Remarque du propriétaire**, sur Android : « Ton essayage ne marche pas du tout », « la bague n'est pas au bon endroit, rien ne marche ». Reproduit en affichage Pixel 7 : la bague restait vue de trois quarts, à la taille de l'écran, au milieu de la photo ; glisser la faisait tourner au lieu de la déplacer. La planche de la première version utilisait en plus un rendu de main, pas une photo.

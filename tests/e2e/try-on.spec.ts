@@ -143,3 +143,66 @@ test('la bague se pose seule sur l’annulaire, se règle au doigt, s’enregist
   expect([...hosts].filter((h) => h !== base)).toEqual([]);
   expect(errors).toEqual([]);
 });
+
+/**
+ * Vraies mains de femme (photos de Burst, voir `tests/fixtures/essayage/README.md`) : la bague se pose sur la première
+ * phalange de l'annulaire. Position attendue relevée sur chaque photo et contrôlée à l'œil le 21/12 (planche
+ * `/mnt/project-files/essayage-photo/`), en fraction de l'image affichée (u à droite, v vers le bas) ; w = largeur du doigt.
+ * Sur une photo à deux mains de même taille, la main retenue peut changer d'un moteur à l'autre (WebKit prend l'autre main
+ * de « fashion-nails ») : les deux annulaires sont acceptés.
+ */
+const WOMEN_HANDS = [
+  {
+    file: 'femme-fashion-nails.jpg',
+    rings: [
+      { u: 0.399, v: 0.319, w: 0.032 },
+      { u: 0.477, v: 0.591, w: 0.026 },
+    ],
+  },
+  { file: 'femme-nail-polish.jpg', rings: [{ u: 0.192, v: 0.663, w: 0.03 }] },
+  { file: 'femme-silver-nails.jpg', rings: [{ u: 0.621, v: 0.512, w: 0.051 }] },
+  { file: 'femme-stylish-nail-polish.jpg', rings: [{ u: 0.542, v: 0.38, w: 0.027 }] },
+  { file: 'femme-womens-hand-moon-bracelet.jpg', rings: [{ u: 0.667, v: 0.713, w: 0.081 }] },
+];
+
+test('vraies mains de femme : la bague se pose sur l’annulaire de chaque photo', async ({ page }) => {
+  test.setTimeout(240_000);
+  await page.goto('/fr/configurateur/ring-003?debug=1');
+  await ready(page);
+  await page.getByTestId('tryon-open').click();
+  for (const hand of WOMEN_HANDS) {
+    const photo = page.getByTestId('tryon-backdrop').locator('img');
+    const before = (await photo.count()) ? await photo.getAttribute('src') : null;
+    await page.getByTestId('tryon-file').setInputFiles(fixture(hand.file));
+    // La photo précédente reste affichée jusqu'à la nouvelle : attendre que celle-ci soit chargée avant de lire la détection.
+    await expect
+      .poll(() => photo.evaluate((img: HTMLImageElement, prev) => img.src !== prev && img.complete && img.naturalWidth > 0, before), { timeout: 30_000 })
+      .toBe(true);
+    await expect.poll(() => detected(page), { timeout: 90_000 }).toBe('found');
+    await expect(page.getByTestId('tryon-jewel')).toHaveAttribute('data-side', 'back');
+    // Écart au point attendu, en largeurs de doigt, et largeur posée comparée à celle attendue (image affichée en contain).
+    const m = await page.evaluate((rings) => {
+      const jewel = document.querySelector<HTMLElement>('[data-testid=tryon-jewel]');
+      const img = document.querySelector<HTMLImageElement>('[data-testid=tryon-backdrop] img');
+      if (!jewel?.dataset.placement || !img?.naturalWidth || !jewel.parentElement) return null;
+      const [x, y, width] = jewel.dataset.placement.split(',').map(Number);
+      const f = jewel.parentElement.getBoundingClientRect();
+      const b = img.getBoundingClientRect();
+      const s = Math.min(b.width / img.naturalWidth, b.height / img.naturalHeight);
+      const cw = img.naturalWidth * s;
+      const ch = img.naturalHeight * s;
+      const ox = b.x + (b.width - cw) / 2 - f.x;
+      const oy = b.y + (b.height - ch) / 2 - f.y;
+      // L'annulaire attendu le plus proche de la bague posée.
+      const fits = rings.map(({ u, v, w }) => ({
+        offset: Math.round((Math.hypot(x - ox - u * cw, y - oy - v * ch) / (w * cw)) * 100) / 100,
+        width: Math.round((width / (w * cw)) * 100) / 100,
+      }));
+      return fits.sort((a, b) => a.offset - b.offset)[0];
+    }, hand.rings);
+    expect(m, hand.file).not.toBeNull();
+    expect(m!.offset, `${hand.file} : écart au point attendu (largeurs de doigt)`).toBeLessThan(0.75);
+    expect(m!.width, `${hand.file} : largeur posée / attendue`).toBeGreaterThan(0.75);
+    expect(m!.width, `${hand.file} : largeur posée / attendue`).toBeLessThan(1.3);
+  }
+});

@@ -71,7 +71,8 @@ test('choisir une photo, la placer, enregistrer l’image ; aucune requête ne p
   // Au clavier : 0 remet la photo en place.
   await gestures.focus();
   await page.keyboard.press('0');
-  await expect(photo).toHaveAttribute('style', /translate\(0px, 0px\) rotate\(0deg\) scale\(1\)/);
+  // WebKit écrit `translate(0px)` pour `translate(0px, 0px)`.
+  await expect(photo).toHaveAttribute('style', /translate\(0px(, 0px)?\) rotate\(0deg\) scale\(1\)/);
 
   // Retour au bijou : le calque des gestes disparaît, la 3D reprend la main.
   await bar.getByRole('button', { name: 'Bijou', exact: true }).click();

@@ -108,6 +108,9 @@ const UI = {
 
 const PICKER: Record<Locale, string> = { fr: 'Changer une pierre', en: 'Change a stone', he: 'החלפת אבן' };
 const NEXT: Record<Locale, string> = { fr: 'Pierre suivante', en: 'Next stone', he: 'האבן הבאה' };
+const TRY_ON_PHOTO: Record<Locale, string> = { fr: 'Photo', en: 'Photo', he: 'תמונה' };
+/** PNG uni de 1 × 1 pixel : une photo à poser sous le bijou (essayage sur photo). */
+const PIXEL_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGN4sKYHAASIAhkTzbtOAAAAAElFTkSuQmCC', 'base64');
 
 const ALL_PAGES = PAGES.flatMap((p) => (Object.entries(p.urls) as [Locale, string][]).map(([locale, url]) => ({ ...p, locale, url })));
 
@@ -169,6 +172,19 @@ test.describe('axe-core, WCAG 2.0 à 2.2, niveaux A et AA', () => {
       await expect(page.getByTestId('stone-picker')).toBeVisible();
       await page.getByRole('button', { name: NEXT[locale] }).click();
       await expectNoViolations(page, `${locale} configurateur, choix pierre par pierre`);
+    });
+
+    test(`configurateur : essayage sur photo, photo choisie, deux modes (${locale})`, async ({ page, browserName }) => {
+      needsWebGL(browserName);
+      await openConfigurator(page, locale, 'ring-003');
+      await page.getByTestId('tryon-open').click();
+      await expectNoViolations(page, `${locale} configurateur, essayage ouvert`);
+      await page.getByTestId('tryon-file').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: PIXEL_PNG });
+      await expect(page.getByTestId('tryon-backdrop').locator('img')).toBeVisible();
+      await expectNoViolations(page, `${locale} configurateur, essayage, mode bijou`);
+      await page.getByTestId('tryon-bar').getByRole('button', { name: TRY_ON_PHOTO[locale], exact: true }).click();
+      await expect(page.getByTestId('tryon-gestures')).toBeVisible();
+      await expectNoViolations(page, `${locale} configurateur, essayage, mode photo`);
     });
 
     // Autres modèles : des solitaires, sans choix de composition, avec le choix du modèle en tête du panneau. Bague assemblée

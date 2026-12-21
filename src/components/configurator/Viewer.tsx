@@ -42,6 +42,9 @@ const ZOOM_STEP = 0.25;
 /** Pas du clavier : 15° par flèche, 15 % de la distance de départ par appui sur + ou −. */
 const KEY_ANGLE = (15 * Math.PI) / 180;
 const KEY_DOLLY = 0.15;
+/** Essayage sur photo : recul maximal (× la distance de départ) et étendue du déplacement (× le rayon du bijou). */
+const FREE_MAX_DISTANCE = 5;
+const FREE_BOUNDARY = 6;
 
 /** Touche du clavier sur la vue 3D ; renvoie vrai si elle a été traitée (le défilement de la page est alors empêché). */
 type KeyHandler = (key: string) => boolean;
@@ -94,7 +97,37 @@ export type ViewerProps = {
   onElementError?: (retry: () => void) => void;
   /** Lumière au sol et ombre de contact (retirées pour les images fixes, `?affiche=1` : leur dégradé y faisait des bandes). */
   floor?: boolean;
+  /** Essayage sur photo : reçoit une fonction qui dessine le bijou et rend le canevas (fond transparent), pour l'image composée. */
+  captureRef?: MutableRefObject<(() => HTMLCanvasElement | null) | null>;
+  /** Exposition du rendu (réglage « Lumière du bijou » de l'essayage sur photo) ; 1 par défaut. */
+  exposure?: number;
+  /** Essayage sur photo : le bijou peut s'éloigner (rapetisser) et se déplacer bien plus loin, pour se poser sur la photo. */
+  free?: boolean;
 };
+
+/** Expose le rendu à la demande (essayage sur photo) et applique l'exposition. */
+function Capture({ captureRef, exposure = 1 }: { captureRef?: ViewerProps['captureRef']; exposure?: number }) {
+  const get = useThree((s) => s.get);
+  useLayoutEffect(() => {
+    const { gl, invalidate } = get();
+    if (gl.toneMappingExposure === exposure) return;
+    gl.toneMappingExposure = exposure;
+    invalidate();
+  }, [get, exposure]);
+  useEffect(() => {
+    if (!captureRef) return;
+    // Le tampon de dessin n'est pas conservé (`preserveDrawingBuffer`) : l'image est lue dans la même tâche que le rendu.
+    captureRef.current = () => {
+      const { gl, scene, camera } = get();
+      gl.render(scene, camera);
+      return gl.domElement;
+    };
+    return () => {
+      captureRef.current = null;
+    };
+  }, [captureRef, get]);
+  return null;
+}
 
 function bakeToFloat(src: THREE.BufferGeometry, m: THREE.Matrix4): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
@@ -563,10 +596,12 @@ function Rig({
   radius,
   keysRef,
   focusRef,
+  free,
 }: {
   view: ViewerProps['view'];
   zoom?: ViewerProps['zoom'];
   debug?: boolean;
+  free?: boolean;
   radius: number;
   keysRef: MutableRefObject<KeyHandler | null>;
   focusRef: MutableRefObject<FocusHandler | null>;
@@ -587,9 +622,11 @@ function Rig({
   // Zoom libre (propriétaire, 7/12 : « je veux qu'on puisse zoomer sur un diamant et le cliquer ») : la caméra s'approche jusqu'à
   // 12 % de la distance de départ, vers l'endroit pincé ou pointé (`dollyToCursor`), et deux doigts déplacent la vue. Le point
   // visé reste dans la bague (`setBoundary`) : elle ne sort jamais du cadre pour de bon ; un bouton de vue ou la touche 0 recentre.
+  // Essayage sur photo (`free`) : la bague peut rapetisser jusqu'au cinquième de sa taille de départ et se poser n'importe où sur la photo.
   useEffect(() => {
-    ref.current?.setBoundary(new THREE.Box3(new THREE.Vector3(-radius, -radius, -radius), new THREE.Vector3(radius, radius, radius)));
-  }, [radius]);
+    const r = free ? radius * FREE_BOUNDARY : radius;
+    ref.current?.setBoundary(new THREE.Box3(new THREE.Vector3(-r, -r, -r), new THREE.Vector3(r, r, r)));
+  }, [radius, free]);
   useEffect(() => {
     const c = ref.current;
     if (!c || !zoom?.nonce) return;
@@ -675,7 +712,7 @@ function Rig({
       makeDefault
       minDistance={distance * ZOOM_MIN}
       dollyToCursor
-      maxDistance={distance * 2}
+      maxDistance={distance * (free ? FREE_MAX_DISTANCE : 2)}
       minPolarAngle={0.05}
       maxPolarAngle={Math.PI - 0.05}
       smoothTime={reduced ? 0 : 0.3}
@@ -835,8 +872,9 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
           )}
         </Suspense>
       )}
-      <Rig view={props.view} zoom={props.zoom} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} focusRef={focusRef} />
+      <Rig view={props.view} zoom={props.zoom} free={props.free} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} focusRef={focusRef} />
       <DebugInfo debug={props.debug} />
+      <Capture captureRef={props.captureRef} exposure={props.exposure} />
     </Canvas>
   );
 }

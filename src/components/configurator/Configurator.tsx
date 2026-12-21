@@ -36,6 +36,8 @@ import { GemIcon, ShapeIcon } from './ChoiceIcons';
 import DiagnosticPanel from './DiagnosticPanel';
 import QuoteForm from './QuoteForm';
 import StonePicker, { type StoneRef } from './StonePicker';
+import { TryOnBackdrop, TryOnBar, TryOnGestures, useTryOn, type CaptureFn } from './PhotoTryOn';
+import tryOnStyles from './PhotoTryOn.module.css';
 import pickerStyles from './StonePicker.module.css';
 import styles from './Configurator.module.css';
 
@@ -176,6 +178,10 @@ export default function Configurator({
   /** Pierre touchée sur la bague, en cours de changement. */
   const [picked, setPicked] = useState<StoneRef | null>(null);
   const [zoom, setZoom] = useState({ step: 0, nonce: 0 });
+  /** Essayage sur photo : photo ou caméra du visiteur sous la 3D, rien n'est envoyé (`PhotoTryOn.tsx`). */
+  const tryOn = useTryOn();
+  const captureRef = useRef<CaptureFn | null>(null);
+  const frameRef = useRef<HTMLDivElement | null>(null);
   /** Nombre de pierres de chaque pièce de pierres à l'écran (connu quand la 3D a lu ses fichiers). */
   const [stoneCounts, setStoneCounts] = useState<Record<string, number>>({});
   /** Nombre de clics sur un bouton « sur demande » : seul ce geste fait défiler la page jusqu'au formulaire déjà ouvert. */
@@ -347,7 +353,7 @@ export default function Configurator({
 
   return (
     <div className={compare ? `${styles.shell} ${styles.withStyleBar}` : styles.shell} data-buttons={buttons} data-gem={gemAttribute(buttons)}>
-      <section className={styles.stage} aria-label={model.name[locale]}>
+      <section className={styles.stage} aria-label={model.name[locale]} data-tryon={tryOn.active || undefined}>
         {/* Cadre de la 3D et de l'image fixe : sur téléphone, il s'arrête au-dessus des boutons de vue, qui ne cachent plus la bague. */}
         {/* En haut de la scène, avant la 3D dans l'ordre de tabulation, pas dans la barre du bas : là, il remontait les boutons de vue sur le bas de la bague (téléphone). */}
         {webgl && !picked && pickable.length > 0 && (
@@ -366,7 +372,8 @@ export default function Configurator({
             </button>
           </div>
         )}
-        <div className={styles.frame}>
+        <div className={styles.frame} ref={frameRef}>
+        {tryOn.active && <TryOnBackdrop tryOn={tryOn} alt={t.tryOn.photoAlt} />}
         {/* Placée avant la scène 3D, donc dessous : la première image 3D la recouvre exactement (même cadrage, même éclairage),
             puis elle est retirée. Son adresse dépend du métal de l'adresse de la page, que le serveur ne voit pas : la balise
             est servie sans adresse, et le script qui la suit la lui donne pendant la lecture du HTML, avant le JavaScript du
@@ -415,7 +422,10 @@ export default function Configurator({
             shadowYMm={framing.shadowYMm}
             onReady={onReady}
             onQualityDrop={onQualityDrop}
-            floor={!bare}
+            floor={!bare && !tryOn.active}
+            captureRef={captureRef}
+            exposure={tryOn.active ? tryOn.exposure : 1}
+            free={tryOn.active}
             errorFallback={(retry) => (
               <div className={styles.notice} role="alert">
                 <p>{t.loadError}</p>
@@ -426,6 +436,7 @@ export default function Configurator({
             )}
           />
         ) : null}
+        {tryOn.active && tryOn.source && tryOn.mode === 'photo' && <TryOnGestures tryOn={tryOn} label={t.tryOn.gesturesLabel} />}
         </div>
         {webgl && picked && pickable.length > 0 && (
           <StonePicker
@@ -458,6 +469,13 @@ export default function Configurator({
         )}
         {!ready && webgl !== false && <Loader label={t.loading} overPoster={!!poster} />}
         <div className={styles.stageBar}>
+          {tryOn.active ? (
+            <TryOnBar tryOn={tryOn} t={t.tryOn} captureRef={captureRef} frameRef={frameRef} fileName={`${t.tryOn.fileName}-${model.id}.jpg`}
+              // La caméra a pu reculer bien plus loin pendant l'essayage : retour à la vue 3/4.
+              onClose={() => setView((x) => ({ name: 'hero', nonce: x.nonce + 1 }))}
+            />
+          ) : (
+          <>
           {/* Sans WebGL, les vues et l'aide aux gestes ne commanderaient rien : seule l'image fixe est montrée. */}
           {webgl !== false && (
           <div className={styles.views} role="group" aria-label={t.viewsLabel}>
@@ -474,7 +492,15 @@ export default function Configurator({
             ))}
           </div>
           )}
+          {/* Après les vues dans l'ordre de tabulation : depuis la 3D, Tab mène d'abord aux angles de vue. */}
+          {webgl && ready && (
+            <button type="button" className={tryOnStyles.open} onClick={() => tryOn.setActive(true)} data-testid="tryon-open">
+              {t.tryOn.open}
+            </button>
+          )}
           {webgl !== false && <p className={styles.hint}>{t.hint}</p>}
+          </>
+          )}
           {/* Téléphone : la scène reste collée en haut de l'écran ; ce raccourci y reste avec elle et mène au récapitulatif et au devis
               sans recouvrir les choix (une barre collée en bas masquait des boutons, critère 2.5.8). */}
           {quoteEnabled && (

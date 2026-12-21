@@ -2304,3 +2304,27 @@ textarea.input {
   opacity: 0.5;
   cursor: default;
 }
+
+/* ---------- Essayage sur photo (21/12/2026, `PhotoTryOn.tsx`) ---------- */
+
+/* La photo remplace l'écrin : ni image fixe, ni fondu du bas du cadre. */
+.stage[data-tryon] .poster {
+  display: none;
+}
+
+.stage[data-tryon] .frame {
+  /* Au-dessus de la barre de l'essayage (hauteur mesurée par `TryOnBar`) : rien du bijou ni de la photo n'est caché. */
+  bottom: var(--tryon-bar-h, 0px);
+  mask-image: none;
+}
+
+@media (max-width: 900px) {
+  /* Sur téléphone, la scène s'agrandit pendant l'essayage : la photo et la barre de réglages tiennent ensemble. */
+  .stage[data-tryon] {
+    height: 86svh;
+  }
+
+  .stage[data-tryon] .frame {
+    bottom: var(--tryon-bar-h, 0px);
+  }
+}

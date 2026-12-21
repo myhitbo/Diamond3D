@@ -10,6 +10,13 @@ import {
   dragBy,
   FINGERS,
   handSide,
+  ringView,
+  roundView,
+  sideOfView,
+  DEFAULT_RING_VIEW,
+  PALM_RING_VIEW,
+  type Vec3,
+  type Point3,
   jewelTransform,
   NO_ADJUST,
   pinchBy,
@@ -44,11 +51,18 @@ export type TryOnTexts = Dict['tryOn'];
 type Source = { kind: 'photo'; url: string } | { kind: 'camera'; facing: 'user' | 'environment' } | null;
 export type DetectStatus = 'idle' | 'searching' | 'found' | 'none' | 'error';
 /** Main détectée, points en coordonnées normalisées de l'image, avec la taille de l'image et le miroir de l'affichage. */
-type FoundHand = { points: Point[]; image: { w: number; h: number }; mirror: boolean; fit: Fit; handedness: 'Left' | 'Right' | null };
+type FoundHand = { points: Point[]; world: Point3[]; image: { w: number; h: number }; mirror: boolean; fit: Fit; handedness: 'Left' | 'Right' | null };
 
 /** Rendu du bijou à la demande, sur le canevas WebGL (fond transparent) : fourni par l'afficheur (`captureRef` de `Viewer`). */
 export type CaptureFn = () => HTMLCanvasElement | null;
 export type MetricsFn = () => RingMetrics | null;
+
+/** Vue de la 3D pour une main : d'après ses points en 3D ; sans eux, du dessus (dos) ou du dessous (paume). */
+function viewOf(hand: FoundHand, finger: Finger): Vec3 {
+  const side = handSide(hand.points, hand.handedness);
+  if (hand.world.length >= 21) return roundView(ringView(hand.world, finger, side, hand.mirror));
+  return side === 'back' ? DEFAULT_RING_VIEW : PALM_RING_VIEW;
+}
 
 /** Diamètre intérieur d'une bague de taille 54 (France), si le modèle n'en donne pas : 54 ÷ π. */
 const DEFAULT_INNER_MM = 17.19;
@@ -93,6 +107,10 @@ export function compose(
       ctx.scale(layer.scale, layer.scale);
       ctx.translate(-layer.origin.x, -layer.origin.y);
     }
+    // Ombre de contact, comme à l'écran (`.jewel[data-side] canvas`) : en pixels de l'image produite, hors transformation.
+    ctx.shadowColor = 'rgb(50 25 15 / 0.5)';
+    ctx.shadowBlur = 2 * ratio;
+    ctx.shadowOffsetY = 0.7 * ratio;
     ctx.drawImage(jewel, 0, 0, frame.width, frame.height);
   }
   ctx.restore();
@@ -117,26 +135,40 @@ export function useTryOn({
   const [finger, setFingerState] = useState<Finger>('ring');
   const [status, setStatus] = useState<DetectStatus>('idle');
   const [adjust, setAdjustState] = useState<Adjust>(NO_ADJUST);
-  /** Dos ou paume de la main vers l'objectif : la 3D montre la pierre, ou le dessous de l'anneau. */
-  const [side, setSide] = useState<HandSide>('back');
+  /**
+   * D'où l'objectif voit la bague (repère du modèle, `ringView`) : la 3D est dessinée sous le même angle que le doigt (du dessus,
+   * de biais, du dessous sur la paume). Arrondie (`roundView`) : un tremblement de la détection ne redessine pas la 3D.
+   */
+  const [view, setViewState] = useState<Vec3>(DEFAULT_RING_VIEW);
+  const setView = useCallback((v: Vec3) => setViewState((prev) => (prev[0] === v[0] && prev[1] === v[1] && prev[2] === v[2] ? prev : v)), []);
+  const side: HandSide = sideOfView(view);
   const mediaRef = useRef<HTMLImageElement | HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
   /** Valeurs lues à chaque image (caméra) : gardées hors de l'état React, pour ne pas redessiner la page 30 fois par seconde. */
-  const live = useRef({ hand: null as FoundHand | null, base: null as Placement | null, adjust: NO_ADJUST, finger: 'ring' as Finger, layer: null as ReturnType<typeof layerOf> });
+  const live = useRef({
+    hand: null as FoundHand | null,
+    base: null as Placement | null,
+    adjust: NO_ADJUST,
+    finger: 'ring' as Finger,
+    layer: null as ReturnType<typeof layerOf>,
+  });
   const innerMm = innerDiameterMm ?? DEFAULT_INNER_MM;
 
   /** Pose de base : la main trouvée, sinon le centre du cadre. */
-  const baseOf = useCallback((hand: FoundHand | null, f: Finger): Placement | null => {
-    const el = frameRef.current;
-    const frame = el ? { w: el.clientWidth, h: el.clientHeight } : null;
-    if (!frame || !frame.w || !frame.h) return null;
-    if (hand) {
-      const pts = hand.points.map((p) => imageToFrame(p, hand.image, frame, hand.mirror, hand.fit));
-      const p = ringOnFinger(pts, f);
-      if (p) return p;
-    }
-    return defaultPlacement(frame);
-  }, [frameRef]);
+  const baseOf = useCallback(
+    (hand: FoundHand | null, f: Finger): Placement | null => {
+      const el = frameRef.current;
+      const frame = el ? { w: el.clientWidth, h: el.clientHeight } : null;
+      if (!frame || !frame.w || !frame.h) return null;
+      if (hand) {
+        const pts = hand.points.map((p) => imageToFrame(p, hand.image, frame, hand.mirror, hand.fit));
+        const p = ringOnFinger(pts, f);
+        if (p) return p;
+      }
+      return defaultPlacement(frame);
+    },
+    [frameRef],
+  );
 
   /**
    * La main à garder : celle dont le doigt choisi est dans le cadre (la photo est rognée pour le remplir), puis la plus grande
@@ -150,7 +182,7 @@ export function useTryOn({
       let best: FoundHand | null = null;
       let bestScore = -Infinity;
       for (const h of list) {
-        const found = { points: h.points, image, mirror, fit, handedness: h.handedness };
+        const found = { points: h.points, world: h.world, image, mirror, fit, handedness: h.handedness };
         const pts = h.points.map((p) => imageToFrame(p, image, frame, mirror, fit));
         const p = ringOnFinger(pts, live.current.finger);
         if (!p) continue;
@@ -183,7 +215,10 @@ export function useTryOn({
     st.layer = layer;
     el.style.transformOrigin = layer ? layer.transformOrigin : '';
     el.style.transform = layer ? layer.transform : '';
-    if (layer) el.dataset.placement = `${Math.round(layer.placement.x)},${Math.round(layer.placement.y)},${Math.round(layer.placement.width)},${Math.round(layer.placement.angle)}`;
+    if (layer) el.style.setProperty('--tryon-scale', String(layer.scale));
+    else el.style.removeProperty('--tryon-scale');
+    if (layer)
+      el.dataset.placement = `${Math.round(layer.placement.x)},${Math.round(layer.placement.y)},${Math.round(layer.placement.width)},${Math.round(layer.placement.angle)}`;
     else delete el.dataset.placement;
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `layerOf` ne lit que des références et `innerMm`
   }, [innerMm]);
@@ -192,12 +227,12 @@ export function useTryOn({
     (hand: FoundHand | null, smoothK = 1) => {
       const st = live.current;
       st.hand = hand;
-      if (hand) setSide(handSide(hand.points, hand.handedness));
+      if (hand) setView(viewOf(hand, st.finger));
       const next = baseOf(hand, st.finger);
       st.base = next && smoothK < 1 ? smooth(st.base, next, smoothK) : next;
       apply();
     },
-    [baseOf, apply],
+    [baseOf, apply, setView],
   );
 
   const setAdjust = useCallback(
@@ -225,18 +260,21 @@ export function useTryOn({
     streamRef.current?.getTracks().forEach((tr) => tr.stop());
     streamRef.current = null;
   }, []);
-  useEffect(() => () => {
-    if (source?.kind === 'photo') URL.revokeObjectURL(source.url);
-  }, [source]);
+  useEffect(
+    () => () => {
+      if (source?.kind === 'photo') URL.revokeObjectURL(source.url);
+    },
+    [source],
+  );
   useEffect(() => stopCamera, [stopCamera]);
 
-  const resetPose = () => {
+  const resetPose = useCallback(() => {
     live.current.adjust = NO_ADJUST;
     live.current.hand = null;
     live.current.base = null;
     setAdjustState(NO_ADJUST);
-    setSide('back');
-  };
+    setView(DEFAULT_RING_VIEW);
+  }, [setView]);
   const choosePhoto = useCallback(
     (file: File) => {
       stopCamera();
@@ -245,14 +283,17 @@ export function useTryOn({
       setStatus('searching');
       setSource({ kind: 'photo', url: URL.createObjectURL(file) });
     },
-    [stopCamera],
+    [stopCamera, resetPose],
   );
   const startCamera = useCallback(
     async (facing: 'user' | 'environment') => {
       stopCamera();
       setCameraError(false);
       try {
-        const stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false });
+        const stream = await navigator.mediaDevices.getUserMedia({
+          video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 720 } },
+          audio: false,
+        });
         streamRef.current = stream;
         resetPose();
         setStatus('searching');
@@ -261,7 +302,7 @@ export function useTryOn({
         setCameraError(true);
       }
     },
-    [stopCamera],
+    [stopCamera, resetPose],
   );
   const setActive = useCallback((on: boolean) => {
     setActiveState(on);
@@ -281,7 +322,7 @@ export function useTryOn({
       el.style.transformOrigin = '';
       delete el.dataset.placement;
     }
-  }, [stopCamera, jewelRef]);
+  }, [stopCamera, jewelRef, resetPose]);
 
   // Avant toute photo, et sur une nouvelle source : la bague au centre, à la taille d'un doigt.
   useEffect(() => {
@@ -355,7 +396,7 @@ export function useTryOn({
     if (!active) return;
     const id = requestAnimationFrame(() => apply());
     return () => cancelAnimationFrame(id);
-  }, [side, active, apply]);
+  }, [view, active, apply]);
 
   // Le cadre change de taille (rotation du téléphone, barre de l'essayage) : la pose est recalculée.
   useEffect(() => {
@@ -392,6 +433,7 @@ export function useTryOn({
     setFinger,
     status,
     side,
+    view,
     adjust,
     setAdjust,
     replace,
@@ -432,7 +474,16 @@ export function TryOnBackdrop({ tryOn, alt }: { tryOn: TryOn; alt: string }) {
           onLoad={(e) => void detectPhoto(e.currentTarget)}
         />
       ) : (
-        <video key={source.facing} ref={videoRef} className={styles.media} style={mirror ? { transform: 'scaleX(-1)' } : undefined} autoPlay muted playsInline aria-label={alt} />
+        <video
+          key={source.facing}
+          ref={videoRef}
+          className={styles.media}
+          style={mirror ? { transform: 'scaleX(-1)' } : undefined}
+          autoPlay
+          muted
+          playsInline
+          aria-label={alt}
+        />
       )}
     </div>
   );
@@ -527,7 +578,24 @@ export function TryOnBar({
   captureRef: MutableRefObject<CaptureFn | null>;
   fileName: string;
 }) {
-  const { source, exposure, setExposure, cameraError, choosePhoto, startCamera, close, mediaRef, frameRef, finger, setFinger, status, adjust, setAdjust, replace, live } = tryOn;
+  const {
+    source,
+    exposure,
+    setExposure,
+    cameraError,
+    choosePhoto,
+    startCamera,
+    close,
+    mediaRef,
+    frameRef,
+    finger,
+    setFinger,
+    status,
+    adjust,
+    setAdjust,
+    replace,
+    live,
+  } = tryOn;
   const fileRef = useRef<HTMLInputElement | null>(null);
   const barRef = useRef<HTMLDivElement | null>(null);
   const [saved, setSaved] = useState('');
@@ -559,7 +627,16 @@ export function TryOnBar({
     if (!size.w || !size.h) return;
     const out = document.createElement('canvas');
     const mirror = source.kind === 'camera' && source.facing === 'user';
-    compose(out, media, size, { width: frame.clientWidth, height: frame.clientHeight }, mirror, source.kind === 'photo' ? 'contain' : 'cover', captureRef.current?.() ?? null, live.current.layer);
+    compose(
+      out,
+      media,
+      size,
+      { width: frame.clientWidth, height: frame.clientHeight },
+      mirror,
+      source.kind === 'photo' ? 'contain' : 'cover',
+      captureRef.current?.() ?? null,
+      live.current.layer,
+    );
     out.toBlob(
       (blob) => {
         if (!blob) return;
@@ -637,7 +714,14 @@ export function TryOnBar({
           <div className={styles.row}>
             <label className={styles.slider}>
               <span>{t.size}</span>
-              <input type="range" min={0.5} max={2} step={0.02} value={Math.min(2, Math.max(0.5, adjust.scale))} onChange={(e) => setAdjust((a) => ({ ...a, scale: Number(e.target.value) }))} />
+              <input
+                type="range"
+                min={0.5}
+                max={2}
+                step={0.02}
+                value={Math.min(2, Math.max(0.5, adjust.scale))}
+                onChange={(e) => setAdjust((a) => ({ ...a, scale: Number(e.target.value) }))}
+              />
             </label>
             <label className={styles.slider}>
               <span>{t.light}</span>

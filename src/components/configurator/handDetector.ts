@@ -1,7 +1,7 @@
 'use client';
 
 import type { HandLandmarker } from '@mediapipe/tasks-vision';
-import type { Point } from '@/lib/tryon/placement';
+import type { Point, Point3 } from '@/lib/tryon/placement';
 
 /**
  * Détection de la main pour l'essayage sur photo : MediaPipe Hand Landmarker (Google, licence Apache 2.0), exécuté dans le
@@ -64,13 +64,19 @@ async function withMode(m: Mode) {
   return d;
 }
 
-export type Hand = { points: Point[]; handedness: 'Left' | 'Right' | null; score: number };
+/** Main trouvée : points de l'image (0 à 1), points en 3D (`world`, en mètres, voir `Point3`), main droite ou gauche. */
+export type Hand = { points: Point[]; world: Point3[]; handedness: 'Left' | 'Right' | null; score: number };
 
-function hands(result: { landmarks: { x: number; y: number }[][]; handedness?: { categoryName: string; score: number }[][] }): Hand[] {
+function hands(result: {
+  landmarks: { x: number; y: number }[][];
+  worldLandmarks?: { x: number; y: number; z: number }[][];
+  handedness?: { categoryName: string; score: number }[][];
+}): Hand[] {
   return result.landmarks.map((pts, i) => {
     const h = result.handedness?.[i]?.[0];
     return {
       points: pts.map((p) => ({ x: p.x, y: p.y })),
+      world: (result.worldLandmarks?.[i] ?? []).map((p) => ({ x: p.x, y: p.y, z: p.z })),
       handedness: h?.categoryName === 'Left' || h?.categoryName === 'Right' ? h.categoryName : null,
       score: h?.score ?? 0,
     };

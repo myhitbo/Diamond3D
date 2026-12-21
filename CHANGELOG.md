@@ -1,5 +1,22 @@
 # Historique
 
+## 2026-12-21 (soir) — Essayage : mains sans bijoux, bague qui épouse le doigt
+
+- Propriétaire : « il y a d'autres bijoux sur les mains et les bijoux ne tiennent pas bien à la main ». Les cinq photos Burst
+  avec bagues sont retirées ; quatre photos de mains de femme sans aucun bijou les remplacent (Wikimedia Commons, CC BY-SA 4.0
+  et domaine public ; Burst ; crédits dans `tests/fixtures/essayage/README.md`).
+- La 3D est dessinée sous l'angle du doigt : `ringView` (`src/lib/tryon/placement.ts`) tire de la main en 3D de MediaPipe
+  (`worldLandmarks`) l'axe de la première phalange et le dos de la main ; le sens dos ou paume reste celui de `handSide` (la
+  profondeur estimée le donnait faux sur « mains-dos »). Rotation du doigt sur lui-même gardée à 40 %, inclinaison bornée à 45°
+  depuis la vue du dessus ou du dessous : au-delà, l'estimation se trompe plus qu'elle n'aide.
+- Un doigt invisible (`FingerOccluder`, `Viewer.tsx`) : cylindre dans l'axe de l'anneau, 0,97 fois son rayon intérieur, qui
+  n'écrit que la profondeur ; l'arrière de l'anneau ne se dessine plus par-dessus le doigt. Remplace les plans de coupe de la
+  version de l'après-midi (`gl.clippingPlanes`, `STONE_CLIP_Y`, retirés).
+- Ombre de contact : `drop-shadow` sur le canevas de l'essayage, rayons divisés par l'échelle de la couche (`--tryon-scale`) ;
+  la même ombre dans l'image enregistrée (`shadowBlur` du canevas 2D).
+- Limite constatée : sur une main repliée vers l'objectif (« femme-soin »), la bague paraît encore trop grande ; la largeur du
+  doigt vient de l'écart entre les articulations, faussé par le raccourci.
+
 ## 2026-12-21 (fin d'après-midi) — Essayage sur photo : vraies mains de femme
 
 - Demande du propriétaire : « utilise des photos réelles de main de femme ». Cinq photos de Burst (Shopify, usage libre,

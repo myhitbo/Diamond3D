@@ -10,6 +10,10 @@ import {
   NO_ADJUST,
   pinchBy,
   ringOnFinger,
+  ringView,
+  ringViewUp,
+  sideOfView,
+  type Point3,
   smooth,
   type Point,
 } from '@/lib/tryon/placement';
@@ -82,5 +86,31 @@ describe('essayage : pose de la bague sur la main', () => {
     expect(t.transformOrigin).toBe('100px 100px');
     expect(t.transform).toBe('translate(50px, -20px) rotate(0deg) scale(0.25)');
     expect(defaultPlacement({ w: 400, h: 300 })).toEqual({ x: 200, y: 150, width: 48, angle: -90 });
+  });
+
+  it('voit la bague sous l’angle du doigt en 3D : du dessus, du dessous, de biais', () => {
+    const flat: Point3[] = flatHand().map((p) => ({ x: p.x / 1000, y: p.y / 1000, z: 0 }));
+    const close = (a: number[], b: number[]) => a.forEach((v, i) => expect(v).toBeCloseTo(b[i], 5));
+    // Main à plat, dos vers l'objectif : vue du dessus (pierre vers l'objectif).
+    close(ringView(flat, 'ring', 'back'), [0, 1, 0]);
+    expect(sideOfView(ringView(flat, 'ring', 'back'))).toBe('back');
+    // Paume vers l'objectif : vue du dessous.
+    close(ringView(flat, 'ring', 'palm'), [0, -1, 0]);
+    // Image en miroir (caméra de face) : toujours le dos.
+    close(ringView(flat, 'ring', 'back', true), [0, 1, 0]);
+    // Doigt qui se lève vers l'objectif (deuxième articulation plus proche) : la vue passe vers le bout du doigt (−z du modèle).
+    const raised = flat.map((p, i) => (i === 14 ? { ...p, z: -0.03 } : p));
+    const v = ringView(raised, 'ring', 'back');
+    expect(v[1]).toBeGreaterThan(0.5);
+    expect(v[2]).toBeLessThan(-0.3);
+    // Main tournée sur le côté : la rotation du doigt sur lui-même est atténuée et l'inclinaison bornée à 45°.
+    const turned = flat.map((p) => ({ x: 0.13 + (p.x - 0.13) * 0.5, y: p.y, z: -(p.x - 0.13) * 0.87 }));
+    const s3 = ringView(turned, 'ring', 'back');
+    expect(Math.abs(s3[0])).toBeGreaterThan(0.2);
+    expect(Math.acos(s3[1])).toBeLessThanOrEqual(Math.PI / 4 + 1e-9);
+    // Le haut du dessin suit le bout du doigt, perpendiculaire à la vue.
+    const up = ringViewUp(v);
+    expect(up[0] * v[0] + up[1] * v[1] + up[2] * v[2]).toBeCloseTo(0, 6);
+    expect(up[2]).toBeLessThan(0);
   });
 });

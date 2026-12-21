@@ -145,24 +145,18 @@ test('la bague se pose seule sur l’annulaire, se règle au doigt, s’enregist
 });
 
 /**
- * Vraies mains de femme (photos de Burst, voir `tests/fixtures/essayage/README.md`) : la bague se pose sur la première
+ * Vraies mains de femme, sans bijou (Wikimedia Commons et Burst, voir `tests/fixtures/essayage/README.md`) : la bague se pose sur la première
  * phalange de l'annulaire. Position attendue relevée sur chaque photo et contrôlée à l'œil le 21/12 (planche
  * `/mnt/project-files/essayage-photo/`), en fraction de l'image affichée (u à droite, v vers le bas) ; w = largeur du doigt.
- * Sur une photo à deux mains de même taille, la main retenue peut changer d'un moteur à l'autre (WebKit prend l'autre main
- * de « fashion-nails ») : les deux annulaires sont acceptés.
+ * Sur une photo à deux mains de même taille, la main retenue peut changer d'un moteur à l'autre : chaque annulaire possible
+ * est alors listé.
  */
-const WOMEN_HANDS = [
-  {
-    file: 'femme-fashion-nails.jpg',
-    rings: [
-      { u: 0.399, v: 0.319, w: 0.032 },
-      { u: 0.477, v: 0.591, w: 0.026 },
-    ],
-  },
-  { file: 'femme-nail-polish.jpg', rings: [{ u: 0.192, v: 0.663, w: 0.03 }] },
-  { file: 'femme-silver-nails.jpg', rings: [{ u: 0.621, v: 0.512, w: 0.051 }] },
-  { file: 'femme-stylish-nail-polish.jpg', rings: [{ u: 0.542, v: 0.38, w: 0.027 }] },
-  { file: 'femme-womens-hand-moon-bracelet.jpg', rings: [{ u: 0.667, v: 0.713, w: 0.081 }] },
+const WOMEN_HANDS: { file: string; side?: 'back' | 'palm'; rings: { u: number; v: number; w: number }[] }[] = [
+  { file: 'femme-dos-1.jpg', side: 'back', rings: [{ u: 0.386, v: 0.449, w: 0.068 }] },
+  // Dos et paume côte à côte : la paume, plus grande dans l'image, est retenue.
+  { file: 'femme-dos-paume.jpg', side: 'palm', rings: [{ u: 0.818, v: 0.53, w: 0.044 }] },
+  { file: 'femme-mains.jpg', rings: [{ u: 0.327, v: 0.172, w: 0.054 }] },
+  { file: 'femme-soin.jpg', rings: [{ u: 0.419, v: 0.669, w: 0.081 }] },
 ];
 
 test('vraies mains de femme : la bague se pose sur l’annulaire de chaque photo', async ({ page }) => {
@@ -179,7 +173,7 @@ test('vraies mains de femme : la bague se pose sur l’annulaire de chaque photo
       .poll(() => photo.evaluate((img: HTMLImageElement, prev) => img.src !== prev && img.complete && img.naturalWidth > 0, before), { timeout: 30_000 })
       .toBe(true);
     await expect.poll(() => detected(page), { timeout: 90_000 }).toBe('found');
-    await expect(page.getByTestId('tryon-jewel')).toHaveAttribute('data-side', 'back');
+    if (hand.side) await expect(page.getByTestId('tryon-jewel')).toHaveAttribute('data-side', hand.side);
     // Écart au point attendu, en largeurs de doigt, et largeur posée comparée à celle attendue (image affichée en contain).
     const m = await page.evaluate((rings) => {
       const jewel = document.querySelector<HTMLElement>('[data-testid=tryon-jewel]');

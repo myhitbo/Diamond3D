@@ -45,7 +45,10 @@ export function ringOnFinger(landmarks: Point[], finger: Finger): Placement | nu
   const dx = next.x - base.x;
   const dy = next.y - base.y;
   if (Math.hypot(dx, dy) < 1e-6) return null;
-  const gaps = j.neighbours.map((n) => landmarks[n]).filter(Boolean).map((p) => Math.hypot(p.x - base.x, p.y - base.y));
+  const gaps = j.neighbours
+    .map((n) => landmarks[n])
+    .filter(Boolean)
+    .map((p) => Math.hypot(p.x - base.x, p.y - base.y));
   if (gaps.length === 0) return null;
   const gap = gaps.reduce((a, b) => a + b, 0) / gaps.length;
   return {
@@ -70,6 +73,85 @@ export function handSide(points: Point[], handedness: 'Left' | 'Right' | null): 
   const cross = (b.x - a.x) * (c.y - a.y) - (b.y - a.y) * (c.x - a.x);
   return (handedness === 'Right') === cross > 0 ? 'back' : 'palm';
 }
+
+/** Point 3D de MediaPipe (`worldLandmarks`) : en mètres, x vers la droite de l'image, y vers le bas, z en s'éloignant de l'objectif. */
+export type Point3 = { x: number; y: number; z: number };
+export type Vec3 = [number, number, number];
+
+const sub3 = (a: Point3, b: Point3): Vec3 => [a.x - b.x, a.y - b.y, a.z - b.z];
+const dot3 = (a: Vec3, b: Vec3) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+const cross3 = (a: Vec3, b: Vec3): Vec3 => [a[1] * b[2] - a[2] * b[1], a[2] * b[0] - a[0] * b[2], a[0] * b[1] - a[1] * b[0]];
+const norm3 = (a: Vec3): Vec3 | null => {
+  const l = Math.hypot(a[0], a[1], a[2]);
+  return l > 1e-9 ? [a[0] / l, a[1] / l, a[2] / l] : null;
+};
+const scale3 = (a: Vec3, k: number): Vec3 => [a[0] * k, a[1] * k, a[2] * k];
+const minus3 = (a: Vec3, b: Vec3): Vec3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
+
+/** Vue par défaut de l'essayage (aucune main trouvée) : du dessus, la pierre vers l'objectif, un peu inclinée vers le bout du doigt. */
+export const DEFAULT_RING_VIEW: Vec3 = [0, 0.993, 0.119];
+/** Même vue, du dessous (paume vers l'objectif). */
+export const PALM_RING_VIEW: Vec3 = [0, -0.993, 0.119];
+
+/**
+ * D'où l'objectif voit la bague, dans le repère du modèle 3D (axe de l'anneau = z, le bout du doigt vers −z ; pierre vers +y),
+ * d'après la main en 3D : l'axe de la première phalange et le dos de la main (normale au plan poignet, base de l'index, base de
+ * l'auriculaire). La 3D est alors dessinée sous le même angle que la main : vue du dessus sur une main à plat, de biais sur un
+ * doigt incliné, du dessous sur la paume. Le sens de la normale (dos ou paume vers l'objectif) vient de `handSide`, réglé sur
+ * des photos : la profondeur estimée par MediaPipe donne l'inclinaison, pas ce sens (essayé : le dos de « mains-dos » sortait en
+ * paume). Image en miroir (caméra frontale) : la main est retournée de gauche à droite.
+ */
+export function ringView(world: Point3[], finger: Finger, side: HandSide, mirror = false): Vec3 {
+  const j = JOINTS[finger];
+  const pts = mirror ? world.map((p) => ({ x: -p.x, y: p.y, z: p.z })) : world;
+  const [w, i, l, a, b] = [pts[0], pts[5], pts[17], pts[j.base], pts[j.next]];
+  if (!w || !i || !l || !a || !b) return side === 'back' ? DEFAULT_RING_VIEW : PALM_RING_VIEW;
+  const tip = norm3(sub3(b, a));
+  const n = cross3(sub3(i, w), sub3(l, w));
+  if (!tip) return side === 'back' ? DEFAULT_RING_VIEW : PALM_RING_VIEW;
+  // Dos de la main : vers l'objectif (z < 0 dans le repère de MediaPipe) si `side` est le dos, à l'opposé sinon.
+  const back: Vec3 = (n[2] < 0) === (side === 'back') ? n : scale3(n, -1);
+  const z = scale3(tip, -1);
+  const y = norm3(minus3(back, scale3(z, dot3(back, z))));
+  if (!y) return side === 'back' ? DEFAULT_RING_VIEW : PALM_RING_VIEW;
+  const x = cross3(y, z);
+  // Vers l'objectif, dans le repère de MediaPipe : −z.
+  const c: Vec3 = [0, 0, -1];
+  return tame([dot3(c, x), dot3(c, y), dot3(c, z)]);
+}
+
+/** Part gardée de la rotation du doigt sur lui-même (axe x du modèle) : la profondeur estimée la donne mal (main à plat vue de biais). */
+const ROLL_KEPT = 0.4;
+/** Inclinaison la plus forte depuis la vue du dessus (ou du dessous) : au-delà, la profondeur estimée se trompe plus souvent qu'elle n'aide. */
+const MAX_TILT = (45 * Math.PI) / 180;
+
+/** Atténue la rotation du doigt sur lui-même et borne l'inclinaison (voir `ROLL_KEPT`, `MAX_TILT`). */
+function tame(v: Vec3): Vec3 {
+  const x = v[0] * ROLL_KEPT;
+  const z = v[2];
+  const y = v[1];
+  const h = Math.hypot(x, z);
+  const k = h > Math.abs(y) * Math.tan(MAX_TILT) && h > 1e-9 ? (Math.abs(y) * Math.tan(MAX_TILT)) / h : 1;
+  // Doigt vu exactement de profil (y ≈ 0) : le côté n'est pas sûr ; vue du dessus inclinée au maximum.
+  const yy = Math.abs(y) < 1e-6 ? 1e-6 : y;
+  const kk = Math.abs(y) < 1e-6 ? 0 : k;
+  return norm3([x * kk, yy, z * kk]) ?? DEFAULT_RING_VIEW;
+}
+
+/** Haut de l'image de la 3D pour une vue `ringView` : le bout du doigt (−z du modèle), ramené perpendiculaire à la direction de vue. */
+export function ringViewUp(dir: Vec3): Vec3 {
+  const d = norm3(dir) ?? DEFAULT_RING_VIEW;
+  const tip: Vec3 = [0, 0, -1];
+  const up = norm3(minus3(tip, scale3(d, dot3(tip, d))));
+  // Doigt pointé droit sur l'objectif : le haut de l'image ne se déduit pas du doigt ; la pierre en haut.
+  return up ?? (norm3(minus3([0, 1, 0], scale3(d, dot3([0, 1, 0], d)))) as Vec3);
+}
+
+/** Côté vu d'après la vue : la pierre (+y) tournée vers l'objectif ou non. */
+export const sideOfView = (dir: Vec3): HandSide => (dir[1] >= 0 ? 'back' : 'palm');
+
+/** Vue arrondie (environ 2°) : la 3D ne se redessine pas pour un tremblement de la détection (caméra). */
+export const roundView = (dir: Vec3): Vec3 => dir.map((v) => Math.round(v * 30) / 30) as Vec3;
 
 /**
  * Comment l'image remplit le cadre : la photo du visiteur est montrée entière (`contain`, bandes sombres autour) ; l'image de la

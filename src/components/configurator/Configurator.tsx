@@ -429,7 +429,8 @@ export default function Configurator({
             floor={!bare && !tryOn.active}
             captureRef={captureRef}
             exposure={tryOn.active ? tryOn.exposure : 1}
-            tryOn={tryOn.active && tryOn.side}
+            tryOn={tryOn.active && tryOn.view}
+            fingerMm={model.geometry.fingerSize?.innerDiameterMm ?? 17.19}
             metricsRef={metricsRef}
             errorFallback={(retry) => (
               <div className={styles.notice} role="alert">

@@ -205,10 +205,12 @@ test('vraies mains de femme : la bague se pose sur l’annulaire de chaque photo
         offset: Math.round((Math.hypot(x - ox - u * cw, y - oy - v * ch) / (w * cw)) * 100) / 100,
         width: Math.round((width / (w * cw)) * 100) / 100,
       }));
-      return fits.sort((a, b) => a.offset - b.offset)[0];
+      // Pose, cadre et image relevés dans le message d'échec (un écart vu seulement dans l'intégration continue, 22/12).
+      const where = `pose ${jewel.dataset.placement}, cadre ${Math.round(f.width)}×${Math.round(f.height)}, image ${Math.round(ox)},${Math.round(oy)} ${Math.round(cw)}×${Math.round(ch)}`;
+      return { ...fits.sort((a, b) => a.offset - b.offset)[0], where };
     }, hand.rings);
     expect(m, hand.file).not.toBeNull();
-    expect(m!.offset, `${hand.file} : écart au point attendu (largeurs de doigt)`).toBeLessThan(0.75);
+    expect(m!.offset, `${hand.file} : écart au point attendu (largeurs de doigt) ; ${m!.where}`).toBeLessThan(0.75);
     expect(m!.width, `${hand.file} : largeur posée / attendue`).toBeGreaterThan(0.75);
     expect(m!.width, `${hand.file} : largeur posée / attendue`).toBeLessThan(1.3);
   }

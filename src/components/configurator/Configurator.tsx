@@ -406,7 +406,9 @@ export default function Configurator({
           </p>
         ) : webgl ? (
           // Couche du bijou : l'essayage sur photo la déplace, la tourne et la met à l'échelle pour poser la bague sur le doigt.
-          <div ref={jewelRef} className={tryOnStyles.jewel} data-testid="tryon-jewel" data-side={tryOn.active ? tryOn.side : undefined}>
+          <div ref={jewelRef} className={tryOnStyles.jewel} data-testid="tryon-jewel" data-side={tryOn.active ? tryOn.side : undefined}
+            data-hidden={tryOn.active && tryOn.hidden ? '' : undefined}
+          >
           <Viewer
             pieces={scene}
             metal={metal.render}

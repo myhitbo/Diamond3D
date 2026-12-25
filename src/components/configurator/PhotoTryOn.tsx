@@ -10,7 +10,6 @@ import {
   dragBy,
   FINGERS,
   handSide,
-  fingerTowardCamera,
   ringView,
   roundView,
   sideOfView,
@@ -18,7 +17,9 @@ import {
   PALM_RING_VIEW,
   type Vec3,
   type Point3,
-  fitToFingerEdges,
+  settleOnFinger,
+  poseProblem,
+  type PoseProblem,
   frameSampler,
   jewelTransform,
   INNER_OF_VISIBLE,
@@ -275,8 +276,12 @@ export function useTryOn({
   const [exposure, setExposure] = useState(1);
   const [cameraError, setCameraError] = useState(false);
   const [finger, setFingerState] = useState<Finger>('ring');
-  /** Le doigt choisi pointe vers l'objectif : pose approchée, le message le dit (`fingerTowardCamera`). */
-  const [tilted, setTilted] = useState(false);
+  /**
+   * Pose que l'essayage ne sait pas montrer juste (`poseProblem` : doigt plié, de profil, vers l'objectif, paume, bords cachés) :
+   * la bague n'est pas montrée, le message dit comment reprendre la photo ; « Afficher quand même » (`forced`) la montre.
+   */
+  const [problem, setProblem] = useState<PoseProblem | null>(null);
+  const [forced, setForcedState] = useState(false);
   const [status, setStatus] = useState<DetectStatus>('idle');
   const [adjust, setAdjustState] = useState<Adjust>(NO_ADJUST);
   /**
@@ -295,6 +300,10 @@ export function useTryOn({
     base: null as Placement | null,
     adjust: NO_ADJUST,
     finger: 'ring' as Finger,
+    /** Les deux bords du doigt ont été trouvés (`settleOnFinger`). */
+    edges: false,
+    /** Bijou caché : pose que l'essayage ne sait pas montrer (`problem`), sans « Afficher quand même ». */
+    hidden: false,
     layer: null as ReturnType<typeof layerOf>,
     /** Contour du doigt autour de la bague (pixels du cadre) et lumière de la photo (`look.ts`). */
     outline: null as Point[] | null,
@@ -318,7 +327,14 @@ export function useTryOn({
       if (hand) {
         const pts = hand.points.map((p) => imageToFrame(p, hand.image, frame, hand.mirror, hand.fit));
         const p = ringOnFinger(pts, f, handSide(hand.points, hand.handedness));
-        if (p) return hand.pixels ? fitToFingerEdges(frameSampler(hand.pixels, hand.image, frame, hand.mirror, hand.fit), p) : p;
+        if (!p) return defaultPlacement(frame);
+        if (!hand.pixels) {
+          live.current.edges = true;
+          return p;
+        }
+        const settled = settleOnFinger(frameSampler(hand.pixels, hand.image, frame, hand.mirror, hand.fit), p);
+        live.current.edges = settled.edges;
+        return settled.placement;
       }
       return defaultPlacement(frame);
     },
@@ -379,7 +395,15 @@ export function useTryOn({
     blurRef.current?.setAttribute('stdDeviation', String(layer && st.blurPx > 0 ? st.blurPx / layer.scale : 0));
     const f = frameRef.current;
     if (shadeRef.current && f)
-      drawShade(shadeRef.current, { w: f.clientWidth, h: f.clientHeight }, silhouette.current, layer, shown, st.outline, st.look?.shade ?? 0);
+      drawShade(
+        shadeRef.current,
+        { w: f.clientWidth, h: f.clientHeight },
+        silhouette.current,
+        st.hidden ? null : layer,
+        shown,
+        st.outline,
+        st.look?.shade ?? 0,
+      );
     // eslint-disable-next-line react-hooks/exhaustive-deps -- `layerOf` ne lit que des références et `innerMm`
   }, [innerMm]);
 
@@ -388,8 +412,10 @@ export function useTryOn({
       const st = live.current;
       st.hand = hand;
       if (hand) setView(viewOf(hand, st.finger));
-      setTilted(!!hand && hand.world.length >= 21 && fingerTowardCamera(hand.world, st.finger));
       const next = baseOf(hand, st.finger);
+      // Points en pixels de l'image (MediaPipe les donne de 0 à 1 sur chaque axe : les longueurs seraient faussées sur une image large).
+      const px = hand ? hand.points.map((q) => ({ x: q.x * hand.image.w, y: q.y * hand.image.h })) : null;
+      setProblem(hand && px ? poseProblem(px, st.finger, handSide(hand.points, hand.handedness), st.edges, hand.world) : null);
       st.base = next && smoothK < 1 ? smooth(st.base, next, smoothK) : next;
       const f = frameRef.current;
       if (hand && hand.pixels && st.base && f) {
@@ -432,12 +458,19 @@ export function useTryOn({
       live.current.finger = f;
       live.current.adjust = NO_ADJUST;
       setAdjustState(NO_ADJUST);
+      setForcedState(false);
       setFingerState(f);
       setBase(live.current.hand);
     },
     [setBase],
   );
   const replace = useCallback(() => setAdjust(() => NO_ADJUST), [setAdjust]);
+  const setForced = useCallback((on: boolean) => setForcedState(on), []);
+  const hidden = status === 'found' && problem !== null && !forced;
+  useEffect(() => {
+    live.current.hidden = hidden;
+    apply();
+  }, [hidden, apply]);
 
   const stopCamera = useCallback(() => {
     streamRef.current?.getTracks().forEach((tr) => tr.stop());
@@ -456,6 +489,8 @@ export function useTryOn({
     live.current.hand = null;
     live.current.base = null;
     setAdjustState(NO_ADJUST);
+    setForcedState(false);
+    setProblem(null);
     setView(DEFAULT_RING_VIEW);
   }, [setView]);
   const choosePhoto = useCallback(
@@ -627,7 +662,10 @@ export function useTryOn({
     finger,
     setFinger,
     status,
-    tilted,
+    problem,
+    forced,
+    setForced,
+    hidden,
     side,
     view,
     adjust,
@@ -800,7 +838,10 @@ export function TryOnBar({
     finger,
     setFinger,
     status,
-    tilted,
+    problem,
+    forced,
+    setForced,
+    hidden,
     adjust,
     setAdjust,
     replace,
@@ -874,8 +915,10 @@ export function TryOnBar({
       : status === 'searching'
         ? t.searching
         : status === 'found'
-          ? tilted
-            ? t.foundTilted
+          ? problem
+            ? forced
+              ? t.foundApprox
+              : t.pose[problem]
             : t.found
           : status === 'error'
             ? t.detectError
@@ -913,9 +956,22 @@ export function TryOnBar({
         )}
       </div>
       {/* L'état de la détection est annoncé (lecteurs d'écran) : il dit où est la bague et quoi faire. */}
-      <p className={styles.help} role="status" data-testid="tryon-status" data-status={source ? status : 'idle'}>
+      <p
+        className={styles.help}
+        role="status"
+        data-testid="tryon-status"
+        data-status={source ? status : 'idle'}
+        data-problem={source && status === 'found' && problem ? problem : undefined}
+      >
         {message}
       </p>
+      {source && status === 'found' && problem && (
+        <div className={styles.row}>
+          <button type="button" className={styles.button} onClick={() => setForced(!forced)} aria-pressed={forced} data-testid="tryon-force">
+            {t.showAnyway}
+          </button>
+        </div>
+      )}
       {source && (
         <>
           <div className={styles.segmented} role="group" aria-label={t.fingerLabel}>
@@ -951,7 +1007,7 @@ export function TryOnBar({
           </button>
         )}
         {source && (
-          <button type="button" className={`${styles.button} ${styles.primary}`} onClick={save} data-testid="tryon-save">
+          <button type="button" className={`${styles.button} ${styles.primary}`} onClick={save} disabled={hidden} data-testid="tryon-save">
             {t.save}
           </button>
         )}

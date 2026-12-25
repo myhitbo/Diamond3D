@@ -1,5 +1,26 @@
 # Historique
 
+## 2026-12-25 — Essayage : bague posée au-dessus de la palmure, poses impossibles refusées
+
+Captures annotées du propriétaire (22/12) : main claire à plat « moyennement bon » ; main sombre à plat (`mains-dos`) et doigt plié
+vu de côté (`femme-mains`) « complètement faux ». Puis choix « service d'essayage du commerce » et « travaille tout Shabbat sans
+questions » (25/12).
+
+- **Main à plat** : la bague était posée sur la palmure, où le doigt est soudé à son voisin d'un côté ; la mesure des bords prenait
+  un pli de la peau et la largeur sortait à 64 % du doigt (la bague semblait flotter). `settleOnFinger` avance par dixièmes de
+  largeur jusqu'aux deux bords nets (quatre lignes sur cinq, à 0,2 largeur près), avec un dixième de marge : largeur +33 % sur
+  `mains-dos`, `femme-dos-1` inchangée. Inclinaison bornée à 12° au lieu de 25° (profondeur de MediaPipe fausse sur `mains-dos` :
+  l'anneau se voyait en arc).
+- **Garde-fou** `poseProblem` : doigt vers l'objectif (première phalange < 0,33 paume), plié (> 35°), main de profil (bases écartées
+  < 0,5 paume, ou paume perpendiculaire en 3D avec doigt courbé > 15°), paume, bords introuvables. Bague cachée, consigne dans les
+  trois langues, bouton « Afficher quand même », enregistrement éteint. Sur les six photos d'essai : les deux mains à plat passent,
+  `femme-dos-paume` (paume), `femme-soin` et `main-paume` (vers l'objectif), `femme-mains` (profil) sont refusées.
+- Le test des vraies mains ne mesure plus l'écart au point attendu sur les poses refusées (échec d'iPhone propre à l'intégration
+  continue sur `femme-soin`, 1,49 contre 0,17 ici).
+- Services du commerce : démos publiques essayées avec les photos d'essai en fausse caméra. Perfect Corp exige d'accepter le
+  traitement de « données biométriques » avant la caméra (non accepté par la session) ; Tencent ne montre qu'une vidéo ; iJewel
+  demande un compte. Planche : `/mnt/project-files/essayage-photo/essayage-garde-fou-avant-apres.jpg`.
+
 ## 2026-12-22 — Essayage : bague accordée à la photo, ombre sur le doigt
 
 Après « très légèrement mieux » : la bague restait un rendu de studio collé sur la photo. Choix du propriétaire (carte du

@@ -151,13 +151,17 @@ test('la bague se pose seule sur l’annulaire, se règle au doigt, s’enregist
  * Sur une photo à deux mains de même taille, la main retenue peut changer d'un moteur à l'autre : chaque annulaire possible
  * est alors listé.
  */
-const WOMEN_HANDS: { file: string; side?: 'back' | 'palm'; rings: { u: number; v: number; w: number }[] }[] = [
+// `problem` : pose que l'essayage ne sait pas montrer juste (`poseProblem`, captures annotées du propriétaire du 22/12) : la bague
+// n'est pas montrée et le message dit comment reprendre la photo. Sa pose n'est qu'approchée : l'écart au point attendu n'est
+// mesuré que sur les mains à plat (le doigt pointé vers l'objectif de `femme-soin` donnait 1,49 largeur dans l'intégration continue
+// d'iPhone et 0,17 ici).
+const WOMEN_HANDS: { file: string; side?: 'back' | 'palm'; problem?: string; rings: { u: number; v: number; w: number }[] }[] = [
   // Largeurs mesurées en travers du doigt sur l'image le 21/12 au soir (relevés d'abord à l'œil, 0,068 et 0,044 pour la paume, trop étroits).
   { file: 'femme-dos-1.jpg', side: 'back', rings: [{ u: 0.386, v: 0.449, w: 0.098 }] },
   // Dos et paume côte à côte : la paume, plus grande dans l'image, est retenue.
-  { file: 'femme-dos-paume.jpg', side: 'palm', rings: [{ u: 0.818, v: 0.53, w: 0.052 }] },
-  { file: 'femme-mains.jpg', rings: [{ u: 0.327, v: 0.172, w: 0.054 }] },
-  { file: 'femme-soin.jpg', rings: [{ u: 0.419, v: 0.669, w: 0.081 }] },
+  { file: 'femme-dos-paume.jpg', side: 'palm', problem: 'palm', rings: [{ u: 0.818, v: 0.53, w: 0.052 }] },
+  { file: 'femme-mains.jpg', problem: 'side', rings: [{ u: 0.327, v: 0.172, w: 0.054 }] },
+  { file: 'femme-soin.jpg', problem: 'toward', rings: [{ u: 0.419, v: 0.669, w: 0.081 }] },
 ];
 
 test('vraies mains de femme : la bague se pose sur l’annulaire de chaque photo', async ({ page }) => {
@@ -175,6 +179,20 @@ test('vraies mains de femme : la bague se pose sur l’annulaire de chaque photo
       .toBe(true);
     await expect.poll(() => detected(page), { timeout: 90_000 }).toBe('found');
     if (hand.side) await expect(page.getByTestId('tryon-jewel')).toHaveAttribute('data-side', hand.side);
+    const jewel = page.getByTestId('tryon-jewel');
+    if (hand.problem) {
+      // Bague cachée, consigne affichée, enregistrement impossible ; « Afficher quand même » la montre.
+      await expect(page.getByTestId('tryon-status')).toHaveAttribute('data-problem', hand.problem);
+      await expect(jewel).toHaveAttribute('data-hidden', '');
+      await expect(page.getByTestId('tryon-save')).toBeDisabled();
+      await page.getByTestId('tryon-force').click();
+      await expect(jewel).not.toHaveAttribute('data-hidden');
+      await expect(page.getByTestId('tryon-save')).toBeEnabled();
+      await expect(page.getByTestId('tryon-status')).toContainText('approchée');
+    } else {
+      await expect(page.getByTestId('tryon-status')).not.toHaveAttribute('data-problem');
+      await expect(jewel).not.toHaveAttribute('data-hidden');
+    }
     // Pose stable : un message plus long (doigt tourné vers l'objectif) agrandit la barre, le cadre rapetisse et la pose est
     // recalculée une image plus tard ; lue avant, elle vaut pour l'ancien cadre (échec iPhone du 21/12 sur `femme-soin`).
     await expect
@@ -210,6 +228,7 @@ test('vraies mains de femme : la bague se pose sur l’annulaire de chaque photo
       return { ...fits.sort((a, b) => a.offset - b.offset)[0], where };
     }, hand.rings);
     expect(m, hand.file).not.toBeNull();
+    if (hand.problem) continue;
     expect(m!.offset, `${hand.file} : écart au point attendu (largeurs de doigt) ; ${m!.where}`).toBeLessThan(0.75);
     expect(m!.width, `${hand.file} : largeur posée / attendue`).toBeGreaterThan(0.75);
     expect(m!.width, `${hand.file} : largeur posée / attendue`).toBeLessThan(1.3);

@@ -149,6 +149,15 @@
   background: var(--champagne);
 }
 
+/* Enregistrement impossible tant que la bague est cachée (pose refusée) : bouton éteint, sans aplat doré. */
+.button:disabled,
+.button:disabled:hover {
+  border-color: var(--line-noir);
+  background: transparent;
+  color: var(--on-noir-muted);
+  cursor: not-allowed;
+}
+
 .segmented {
   display: flex;
   gap: 2px;
@@ -220,4 +229,9 @@
   .slider input {
     width: 100px;
   }
+}
+
+/* Pose que l'essayage ne sait pas montrer juste (`poseProblem`) : la bague n'est pas montrée tant que le visiteur ne le demande pas. */
+.jewel[data-hidden] {
+  visibility: hidden;
 }

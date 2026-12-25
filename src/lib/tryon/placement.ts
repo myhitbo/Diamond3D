@@ -175,6 +175,87 @@ export function fitToFingerEdges(sample: Sampler, p: Placement): Placement {
   return { x: p.x + n.x * shift, y: p.y + n.y * shift, width, angle: p.angle };
 }
 
+/**
+ * Pose posée sur le doigt même, au-dessus de la palmure. Au point des articulations (`ALONG_PHALANX`), le doigt est souvent encore
+ * soudé à son voisin d'un côté : de ce côté, les lignes en travers trouvent tantôt le creux de la palmure, tantôt un pli de la peau
+ * à mi-chemin, la largeur sort trop étroite d'un quart ou d'un tiers et la bague semble flotter sur la palmure (« mains-dos »,
+ * capture annotée du propriétaire, 22/12). On avance donc le long du doigt, par dixièmes de largeur, jusqu'au premier endroit où
+ * les deux bords sont nets : de chaque côté, au moins quatre des cinq lignes de `fitToFingerEdges` trouvent un bord, à moins de
+ * 0,2 largeur les uns des autres. La bague s'y pose, avec un dixième de largeur de marge si elle a dû avancer, pour que l'anneau
+ * ne touche pas la palmure. Sans bords nets nulle part (doigt caché par un autre, pris dans une autre main), `edges` est faux et la
+ * pose reste celle de `fitToFingerEdges` au point de départ.
+ */
+export const SETTLE_STEPS = 6;
+const CLEAR_SPREAD = 0.2;
+export function settleOnFinger(sample: Sampler, p: Placement): { placement: Placement; edges: boolean } {
+  const a = (p.angle * Math.PI) / 180;
+  const u = { x: Math.cos(a), y: Math.sin(a) };
+  const clear = (q: Placement) => {
+    const edge = edgeFinder(sample, q);
+    if (!edge) return false;
+    return ([-1, 1] as const).every((side) => {
+      const found = [-0.24, -0.12, 0, 0.12, 0.24].map((k) => edge(k * q.width, side)).filter((v) => v !== null);
+      return found.length >= 4 && Math.max(...found) - Math.min(...found) <= CLEAR_SPREAD * q.width;
+    });
+  };
+  for (let k = 0; k < SETTLE_STEPS; k++) {
+    const shift = 0.1 * k * p.width;
+    const moved = { ...p, x: p.x + u.x * shift, y: p.y + u.y * shift };
+    if (!clear(moved)) continue;
+    const fit = fitToFingerEdges(sample, moved);
+    if (fit === moved) continue;
+    if (k === 0) return { placement: fit, edges: true };
+    const margin = 0.1 * fit.width;
+    return { placement: { ...fit, x: fit.x + u.x * margin, y: fit.y + u.y * margin }, edges: true };
+  }
+  return { placement: fitToFingerEdges(sample, p), edges: false };
+}
+
+/**
+ * Ce que l'essayage ne sait pas montrer juste (captures annotées du propriétaire, 22/12 : main à plat « moyennement bon », doigt
+ * plié vu de côté « complètement faux ») : la bague y est dessinée comme sur un doigt vu de dessus, et elle flotte.
+ * - `palm` : paume vers l'objectif ;
+ * - `toward` : première phalange raccourcie (moins de 0,33 fois la longueur de la paume) : le doigt pointe vers l'objectif ;
+ * - `bent` : deuxième phalange à plus de 35° de la première, dans l'image ;
+ * - `side` : main de profil : bases de l'index et de l'auriculaire à moins de 0,5 fois la longueur de la paume l'une de l'autre,
+ *   ou paume presque perpendiculaire à la photo d'après les points 3D (normale à moins de 0,35 de l'axe de l'objectif) avec un doigt
+ *   qui se courbe dans l'image (plus de 15° entre ses deux premières phalanges). La profondeur seule ne suffit pas : elle lit aussi
+ *   de profil le dos à plat de « mains-dos », dont les doigts sont droits (1 à 3°) ; les mains jointes de « femme-mains », vues de
+ *   côté, courbent les leurs de 20 à 25° ;
+ * - `edges` : les deux bords du doigt ne se voient pas (doigt caché par un autre, pris dans une autre main).
+ * Seuils relevés sur les six photos d'essai : les mains à plat restent au-dessus (0,40 ; 6° ; 0,71) avec de la marge.
+ * Mesures dans l'image (points 2D) : la profondeur estimée par MediaPipe se trompe trop (dos à plat lu de profil sur « mains-dos »).
+ */
+export type PoseProblem = 'palm' | 'toward' | 'bent' | 'side' | 'edges';
+export const TOWARD_RATIO = 0.33;
+export const BENT_DEGREES = 35;
+export const SIDE_RATIO = 0.5;
+export const SIDE_NORMAL = 0.35;
+export const SIDE_CURL_DEGREES = 15;
+export function poseProblem(points: Point[], finger: Finger, side: HandSide, edges: boolean, world: Point3[] = []): PoseProblem | null {
+  const j = JOINTS[finger];
+  const [w, m, i, l, a, b, c] = [points[0], points[9], points[5], points[17], points[j.base], points[j.next], points[j.next + 1]];
+  if (!w || !m || !i || !l || !a || !b || !c) return null;
+  const d = (p: Point, q: Point) => Math.hypot(p.x - q.x, p.y - q.y);
+  const palm = d(w, m);
+  if (!(palm > 0)) return null;
+  if (d(a, b) < TOWARD_RATIO * palm) return 'toward';
+  const v1 = { x: b.x - a.x, y: b.y - a.y };
+  const v2 = { x: c.x - b.x, y: c.y - b.y };
+  const bend = Math.abs((Math.atan2(v1.x * v2.y - v1.y * v2.x, v1.x * v2.x + v1.y * v2.y) * 180) / Math.PI);
+  if (bend > BENT_DEGREES) return 'bent';
+  if (d(i, l) < SIDE_RATIO * palm) return 'side';
+  const [ww, wi, wl] = [world[0], world[5], world[17]];
+  if (ww && wi && wl && bend > SIDE_CURL_DEGREES) {
+    const n = cross3(sub3(wi, ww), sub3(wl, ww));
+    const len = Math.hypot(n[0], n[1], n[2]);
+    if (len > 0 && Math.abs(n[2]) / len < SIDE_NORMAL) return 'side';
+  }
+  if (side === 'palm') return 'palm';
+  if (!edges) return 'edges';
+  return null;
+}
+
 /** Lecture des couleurs d'une image (`ImageData` d'un canevas) pour `fitToFingerEdges`, depuis les pixels du cadre. */
 export function frameSampler(
   pixels: { width: number; height: number; data: ArrayLike<number> },
@@ -277,9 +358,10 @@ const ROLL_KEPT = 0;
 /**
  * Inclinaison la plus forte depuis la vue du dessus (ou du dessous) : au-delà, la profondeur estimée se trompe plus souvent qu'elle
  * n'aide. 45° jusqu'au 21/12 : sur un doigt tendu dans le plan de la photo, une profondeur mal estimée montrait l'anneau en « U »,
- * bien trop grand (capture du propriétaire).
+ * bien trop grand (capture du propriétaire). 25° jusqu'au 25/12 : sur un dos de main à plat dont MediaPipe lit mal la profondeur
+ * (« mains-dos »), l'anneau se voyait encore en arc sous la pierre et semblait flotter devant le doigt.
  */
-const MAX_TILT = (25 * Math.PI) / 180;
+const MAX_TILT = (12 * Math.PI) / 180;
 
 /** Atténue la rotation du doigt sur lui-même et borne l'inclinaison (voir `ROLL_KEPT`, `MAX_TILT`). */
 function tame(v: Vec3): Vec3 {

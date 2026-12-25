@@ -7,6 +7,8 @@ import {
   defaultPlacement,
   dragBy,
   fitToFingerEdges,
+  poseProblem,
+  settleOnFinger,
   frameSampler,
   handSide,
   imageToFrame,
@@ -118,7 +120,8 @@ describe('essayage : pose de la bague sur la main', () => {
     const raised = flat.map((p, i) => (i === 14 ? { ...p, z: -0.03 } : p));
     const v = ringView(raised, 'ring', 'back');
     expect(v[1]).toBeGreaterThan(0.5);
-    expect(v[2]).toBeLessThan(-0.3);
+    // Inclinaison bornée à 12° (`MAX_TILT`) : sin 12° ≈ 0,21.
+    expect(v[2]).toBeLessThan(-0.2);
     // Main tournée sur le côté : pas de rotation du doigt sur lui-même (la pierre reste au milieu du doigt), inclinaison bornée à 45°.
     const turned = flat.map((p) => ({ x: 0.13 + (p.x - 0.13) * 0.5, y: p.y, z: -(p.x - 0.13) * 0.87 }));
     const s3 = ringView(turned, 'ring', 'back');
@@ -169,5 +172,64 @@ describe('essayage : pose de la bague sur la main', () => {
     expect(read(10, 100)).toEqual([40, 50, 60]);
     expect(read(190, 100)).toEqual([10, 20, 30]);
     expect(read(100, 10)).toBeNull();
+  });
+
+  it('avance la bague au-dessus de la palmure, là où les deux bords du doigt se voient', () => {
+    // Doigt vertical de 30 px (x de 50 à 80), vers le haut (angle −90°) ; sous y = 100, il est soudé à ses voisins (peau partout) ;
+    // au-dessus, fond gris de chaque côté. La pose des points (y = 105, largeur 22) est sur la palmure.
+    const sample = (x: number, y: number): [number, number, number] | null => {
+      if (y < 0 || y > 200) return null;
+      if (y > 100 || (x >= 50 && x <= 80)) return [220, 170, 140];
+      return [120, 120, 125];
+    };
+    const { placement, edges } = settleOnFinger(sample, { x: 65, y: 105, width: 22, angle: -90 });
+    expect(edges).toBe(true);
+    // Au-dessus de la palmure, avec un dixième de largeur de marge, à la largeur du doigt.
+    expect(placement.y).toBeLessThan(97);
+    expect(placement.y).toBeGreaterThan(80);
+    expect(placement.width).toBeGreaterThan(28);
+    expect(placement.width).toBeLessThan(32);
+    // Peau partout : aucun bord, pose inchangée.
+    const none = settleOnFinger(() => [220, 170, 140], { x: 65, y: 105, width: 22, angle: -90 });
+    expect(none.edges).toBe(false);
+    expect(none.placement).toEqual({ x: 65, y: 105, width: 22, angle: -90 });
+  });
+
+  it('dit quand la pose dépasse ce que l’essayage sait montrer', () => {
+    // Main à plat aux proportions d'une vraie main : première phalange à 0,5 fois la paume (photos d'essai : 0,40 à 0,57).
+    const straight = (): Point[] => {
+      const pts: Point[] = Array.from({ length: 21 }, () => ({ x: 0, y: 0 }));
+      pts[0] = { x: 130, y: 300 };
+      [5, 9, 13, 17].forEach((b, i) => {
+        for (let k = 0; k < 4; k++) pts[b + k] = { x: 100 + i * 20, y: 200 - k * 50 };
+      });
+      return pts;
+    };
+    const flat = straight();
+    expect(poseProblem(flat, 'ring', 'back', true)).toBeNull();
+    expect(poseProblem(flat, 'ring', 'palm', true)).toBe('palm');
+    expect(poseProblem(flat, 'ring', 'back', false)).toBe('edges');
+    // Première phalange raccourcie : doigt vers l'objectif.
+    const toward = straight();
+    toward[14] = { x: 140, y: 175 };
+    toward[15] = { x: 140, y: 125 };
+    expect(poseProblem(toward, 'ring', 'back', true)).toBe('toward');
+    // Deuxième phalange à 60° de la première : doigt plié.
+    const bent = straight();
+    bent[15] = { x: 140 + 50 * Math.sin(Math.PI / 3), y: 150 - 50 * Math.cos(Math.PI / 3) };
+    expect(poseProblem(bent, 'ring', 'back', true)).toBe('bent');
+    // Bases de l'index et de l'auriculaire rapprochées : main de profil.
+    const side = straight();
+    side[5] = { x: 130, y: 200 };
+    side[17] = { x: 150, y: 200 };
+    expect(poseProblem(side, 'ring', 'back', true)).toBe('side');
+    // Paume perpendiculaire à la photo (points 3D) et doigt courbé de 20° dans l'image : main de profil. Doigt droit : non.
+    const edgeOn: Point3[] = Array.from({ length: 21 }, () => ({ x: 0, y: 0, z: 0 }));
+    edgeOn[5] = { x: 0, y: -0.08, z: -0.01 };
+    edgeOn[17] = { x: 0, y: -0.07, z: 0.05 };
+    const curled = straight();
+    curled[15] = { x: 140 + 50 * Math.sin(Math.PI / 9), y: 150 - 50 * Math.cos(Math.PI / 9) };
+    expect(poseProblem(curled, 'ring', 'back', true, edgeOn)).toBe('side');
+    expect(poseProblem(straight(), 'ring', 'back', true, edgeOn)).toBeNull();
   });
 });

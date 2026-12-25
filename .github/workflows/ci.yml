@@ -79,6 +79,9 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install --with-deps ${{ matrix.projet == 'iphone' && 'webkit' || 'chromium' }}
+      # Le moteur de l’essayage (public/essayage/wasm, non versionné) est copié par « prebuild » ;
+      # l’artefact ne contient que .next : le recopier ici.
+      - run: node scripts/tryon/copy-wasm.mjs
       - uses: actions/download-artifact@v8
         with:
           name: next-build

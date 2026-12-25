@@ -1,6 +1,18 @@
 'use client';
 
-import { Component, Suspense, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type KeyboardEvent, type MutableRefObject, type ReactNode } from 'react';
+import {
+  Component,
+  Suspense,
+  useCallback,
+  useEffect,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type MutableRefObject,
+  type ReactNode,
+} from 'react';
 import * as THREE from 'three';
 import { Canvas, useFrame, useThree } from '@react-three/fiber';
 import { CameraControls, Environment, PerformanceMonitor, useEnvironment, useGLTF } from '@react-three/drei';
@@ -11,6 +23,7 @@ import type { ScenePiece, StoneTint } from '@/lib/configurator/assembly';
 import type { ColorStone, StoneLook } from '@/config/colorStones';
 import { stoneIslands } from '@/lib/configurator/stoneIslands';
 import { StoneMesh } from './StoneMesh';
+import { DEFAULT_RING_VIEW, ringViewUp, type Vec3 } from '@/lib/tryon/placement';
 import { instrumentRenderer, markReady, setProbe } from './debugProbe';
 import { countNeighbours, createMetalMaterial, ensureOcclusion, setMetalLook } from './metalMaterial';
 
@@ -42,6 +55,25 @@ const ZOOM_STEP = 0.25;
 /** Pas du clavier : 15° par flèche, 15 % de la distance de départ par appui sur + ou −. */
 const KEY_ANGLE = (15 * Math.PI) / 180;
 const KEY_DOLLY = 0.15;
+/**
+ * Essayage sur photo : caméra placée dans la direction `view` (repère du modèle, calculée sur la main par `ringView`), le bout
+ * du doigt en haut de l'image (`ringViewUp`) ; la page tourne ensuite le dessin dans l'axe du doigt de la photo.
+ */
+/**
+ * Essayage : champ de la caméra presque nul, comme une photo de main prise à 25 cm environ. Avec le champ du configurateur (28°),
+ * la caméra était à 4 rayons de la bague : le chaton, plus près d'elle que le centre de l'anneau, était grossi d'un quart et la
+ * bague débordait sur les doigts voisins (capture du propriétaire, 21/12).
+ */
+export const TRYON_FOV = 6;
+const fitDistance = (radius: number, fov: number) => radius / Math.sin(((fov / 2) * Math.PI) / 180);
+
+function tryOnCamera(view: Vec3, distance: number) {
+  const d = new THREE.Vector3(...view).normalize();
+  return { position: d.clone().multiplyScalar(distance), up: new THREE.Vector3(...ringViewUp(view)), dir: d };
+}
+
+/** Essayage sur photo : où la 3D dessine le centre de l'anneau (pixels CSS du canevas) et combien de pixels fait un millimètre à sa profondeur. */
+export type RingMetrics = { x: number; y: number; pxPerMm: number };
 
 /** Touche du clavier sur la vue 3D ; renvoie vrai si elle a été traitée (le défilement de la page est alors empêché). */
 type KeyHandler = (key: string) => boolean;
@@ -94,7 +126,101 @@ export type ViewerProps = {
   onElementError?: (retry: () => void) => void;
   /** Lumière au sol et ombre de contact (retirées pour les images fixes, `?affiche=1` : leur dégradé y faisait des bandes). */
   floor?: boolean;
+  /** Essayage sur photo : reçoit une fonction qui dessine le bijou et rend le canevas (fond transparent), pour l'image composée. */
+  captureRef?: MutableRefObject<(() => HTMLCanvasElement | null) | null>;
+  /** Exposition du rendu (réglage « Lumière du bijou » de l'essayage sur photo) ; 1 par défaut. */
+  exposure?: number;
+  /**
+   * Essayage sur photo : vue fixe, sans gestes, sous l'angle du doigt (direction de la caméra dans le repère du modèle,
+   * `ringView`) ; la page déplace, tourne et met à l'échelle le canevas.
+   */
+  tryOn?: Vec3 | false;
+  /** Essayage sur photo : diamètre intérieur de l'anneau (mm), celui du doigt invisible qui cache l'arrière de la bague. */
+  fingerMm?: number;
+  /** Essayage sur photo : reçoit une fonction qui donne la position de l'anneau dans le dessin (`RingMetrics`). */
+  metricsRef?: MutableRefObject<(() => RingMetrics | null) | null>;
 };
+
+/**
+ * Essayage sur photo : le doigt, invisible. Un cylindre dans l'axe de l'anneau, un peu plus fin que lui, qui n'écrit que la
+ * profondeur : ce qui est derrière le doigt (le dessous de l'anneau sur le dos de la main, la pierre sur la paume, les côtés de
+ * l'anneau quand le doigt est vu de biais) n'est pas dessiné, et la photo du vrai doigt se voit à sa place. Dessiné en premier.
+ */
+function FingerOccluder({ center, innerMm }: { center: THREE.Vector3; innerMm: number }) {
+  return (
+    <mesh position={center} rotation={[Math.PI / 2, 0, 0]} renderOrder={-1}>
+      <cylinderGeometry args={[(innerMm / 2) * 0.97, (innerMm / 2) * 0.97, 80, 48, 1, true]} />
+      <meshBasicMaterial colorWrite={false} side={THREE.DoubleSide} />
+    </mesh>
+  );
+}
+
+/** Expose le rendu à la demande (essayage sur photo) et applique l'exposition. */
+function Capture({
+  captureRef,
+  metricsRef,
+  ringCenter,
+  radius,
+  view,
+  exposure = 1,
+}: {
+  captureRef?: ViewerProps['captureRef'];
+  metricsRef?: ViewerProps['metricsRef'];
+  /** Centre de l'anneau dans la scène : l'origine du modèle (axe du doigt), décalée comme le modèle (`centerMm`). */
+  ringCenter: THREE.Vector3;
+  radius: number;
+  /** Vue de l'essayage ; `null` hors de l'essayage. */
+  view: Vec3 | null;
+  exposure?: number;
+}) {
+  const get = useThree((s) => s.get);
+  const vx = view?.[0];
+  const vy = view?.[1];
+  const vz = view?.[2];
+  useEffect(() => {
+    if (!metricsRef) return;
+    // Calculé sur la caméra de l'essayage (vue `view`, distance de départ), pas sur la caméra en cours : celle-ci n'arrive à la
+    // vue de l'essayage qu'à l'image suivante, et la pose de la bague doit être juste dès la première image.
+    const v3: Vec3 = vx !== undefined && vy !== undefined && vz !== undefined ? [vx, vy, vz] : DEFAULT_RING_VIEW;
+    metricsRef.current = () => {
+      const { size } = get();
+      if (!size.width || !size.height) return null;
+      const distance = fitDistance(radius, TRYON_FOV);
+      const cam = new THREE.PerspectiveCamera(TRYON_FOV, size.width / size.height, 2, 1000);
+      const t = tryOnCamera(v3, distance);
+      cam.position.copy(t.position);
+      cam.up.copy(t.up);
+      cam.lookAt(0, 0, 0);
+      cam.updateMatrixWorld();
+      const v = ringCenter.clone().project(cam);
+      const depth = cam.position.distanceTo(ringCenter);
+      const pxPerMm = size.height / (2 * depth * Math.tan((TRYON_FOV * Math.PI) / 360));
+      return { x: ((v.x + 1) / 2) * size.width, y: ((1 - v.y) / 2) * size.height, pxPerMm };
+    };
+    return () => {
+      metricsRef.current = null;
+    };
+  }, [metricsRef, get, ringCenter, radius, vx, vy, vz]);
+  useLayoutEffect(() => {
+    const { gl, invalidate } = get();
+    if (gl.toneMappingExposure === exposure) return;
+    gl.toneMappingExposure = exposure;
+    invalidate();
+  }, [get, exposure]);
+  useEffect(() => {
+    if (!captureRef) return;
+    // Le tampon de dessin n'est pas conservé (`preserveDrawingBuffer`) : l'image est lue dans la même tâche que le rendu.
+    captureRef.current = () => {
+      const { gl, scene, camera } = get();
+      gl.render(scene, camera);
+      return gl.domElement;
+    };
+    return () => {
+      captureRef.current = null;
+    };
+  }, [captureRef, get]);
+  return null;
+}
 
 function bakeToFloat(src: THREE.BufferGeometry, m: THREE.Matrix4): THREE.BufferGeometry {
   const g = new THREE.BufferGeometry();
@@ -105,8 +231,14 @@ function bakeToFloat(src: THREE.BufferGeometry, m: THREE.Matrix4): THREE.BufferG
   const v = new THREE.Vector3();
   const normalMatrix = new THREE.Matrix3().getNormalMatrix(m);
   for (let i = 0; i < pos.count; i++) {
-    v.fromBufferAttribute(pos, i).applyMatrix4(m).toArray(p, i * 3);
-    if (nrm) v.fromBufferAttribute(nrm, i).applyMatrix3(normalMatrix).normalize().toArray(n, i * 3);
+    v.fromBufferAttribute(pos, i)
+      .applyMatrix4(m)
+      .toArray(p, i * 3);
+    if (nrm)
+      v.fromBufferAttribute(nrm, i)
+        .applyMatrix3(normalMatrix)
+        .normalize()
+        .toArray(n, i * 3);
   }
   g.setAttribute('position', new THREE.BufferAttribute(p, 3));
   if (nrm) g.setAttribute('normal', new THREE.BufferAttribute(n, 3));
@@ -237,7 +369,10 @@ function Model({
   envCenter,
   gemCache,
   focusRef,
-}: Pick<ViewerProps, 'pieces' | 'centerMm' | 'metal' | 'centerGem' | 'stoneLooks' | 'selectedStone' | 'onPickStone' | 'onStoneCounts' | 'quality' | 'debug' | 'onReady'> & {
+}: Pick<
+  ViewerProps,
+  'pieces' | 'centerMm' | 'metal' | 'centerGem' | 'stoneLooks' | 'selectedStone' | 'onPickStone' | 'onStoneCounts' | 'quality' | 'debug' | 'onReady'
+> & {
   env: THREE.Texture;
   envCenter: THREE.Texture;
   focusRef?: MutableRefObject<FocusHandler | null>;
@@ -337,7 +472,7 @@ function Model({
           const ids = m.geometry.getAttribute('stone');
           const c = new THREE.Vector3();
           let n = 0;
-          for (let i = 0; i < pos.count; i++) if (Math.round(ids.getX(i)) === stone) (c.x += pos.getX(i), c.y += pos.getY(i), c.z += pos.getZ(i), n++);
+          for (let i = 0; i < pos.count; i++) if (Math.round(ids.getX(i)) === stone) ((c.x += pos.getX(i)), (c.y += pos.getY(i)), (c.z += pos.getZ(i)), n++);
           c.divideScalar(Math.max(n, 1)).add(offset).project(camera);
           const r = gl.domElement.getBoundingClientRect();
           return { x: ((c.x + 1) / 2) * r.width, y: ((1 - c.y) / 2) * r.height };
@@ -350,7 +485,7 @@ function Model({
           const ids = m.geometry.getAttribute('stone');
           const c = new THREE.Vector3();
           let n = 0;
-          for (let i = 0; i < pos.count; i++) if (Math.round(ids.getX(i)) === stone) (c.x += pos.getX(i), c.y += pos.getY(i), c.z += pos.getZ(i), n++);
+          for (let i = 0; i < pos.count; i++) if (Math.round(ids.getX(i)) === stone) ((c.x += pos.getX(i)), (c.y += pos.getY(i)), (c.z += pos.getZ(i)), n++);
           return c.divideScalar(Math.max(n, 1)).add(offset).normalize().dot(camera.position.clone().normalize());
         },
       });
@@ -370,7 +505,8 @@ function Model({
     const pos = m.geometry.getAttribute('position');
     const c = new THREE.Vector3();
     let n = 0;
-    for (let i = 0; i < pos.count; i++) if (Math.round(ids.getX(i)) === selectedStone.stone) (c.x += pos.getX(i), c.y += pos.getY(i), c.z += pos.getZ(i), n++);
+    for (let i = 0; i < pos.count; i++)
+      if (Math.round(ids.getX(i)) === selectedStone.stone) ((c.x += pos.getX(i)), (c.y += pos.getY(i)), (c.z += pos.getZ(i)), n++);
     if (!n) return;
     focusRef.current(c.divideScalar(n).add(offset), m.gem === 'center');
     // eslint-disable-next-line react-hooks/exhaustive-deps -- seulement quand la pierre choisie change (focusKey)
@@ -563,26 +699,45 @@ function Rig({
   radius,
   keysRef,
   focusRef,
+  tryOn,
 }: {
   view: ViewerProps['view'];
   zoom?: ViewerProps['zoom'];
   debug?: boolean;
+  tryOn?: Vec3 | false;
   radius: number;
   keysRef: MutableRefObject<KeyHandler | null>;
   focusRef: MutableRefObject<FocusHandler | null>;
 }) {
   const ref = useRef<CameraControls>(null);
   const invalidate = useThree((s) => s.invalidate);
-  const distance = radius / Math.sin(((FOV / 2) * Math.PI) / 180);
+  const distance = fitDistance(radius, FOV);
   // Réduction des animations demandée par le système : changements de vue instantanés, sans inertie après un glisser.
   const reduced = useMemo(() => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches, []);
 
+  const tx = tryOn ? tryOn[0] : undefined;
+  const ty = tryOn ? tryOn[1] : undefined;
+  const tz = tryOn ? tryOn[2] : undefined;
   useEffect(() => {
     const c = ref.current;
     if (!c) return;
-    const d = new THREE.Vector3(...VIEWS[view.name]).normalize().multiplyScalar(distance);
-    void c.setLookAt(d.x, d.y, d.z, 0, 0, 0, view.nonce > 0 && !reduced);
-  }, [view, distance, reduced]);
+    // Essayage : le haut de l'image suit le doigt (`ringViewUp`) ; hors de l'essayage, le haut de la scène.
+    const t = tx !== undefined && ty !== undefined && tz !== undefined ? tryOnCamera([tx, ty, tz], fitDistance(radius, TRYON_FOV)) : null;
+    const cam = c.camera as THREE.PerspectiveCamera;
+    const fov = t ? TRYON_FOV : FOV;
+    const far = t ? Math.max(1000, fitDistance(radius, TRYON_FOV) * 2) : 1000;
+    if (cam.fov !== fov || cam.far !== far) {
+      cam.fov = fov;
+      cam.far = far;
+      cam.updateProjectionMatrix();
+    }
+    c.camera.up.copy(t ? t.up : new THREE.Vector3(0, 1, 0));
+    c.updateCameraUp();
+    const d = t ? t.position : new THREE.Vector3(...VIEWS[view.name]).normalize().multiplyScalar(distance);
+    // L'essayage s'ouvre sans animation : la pose sur la main est calculée sur la vue d'arrivée.
+    void c.setLookAt(d.x, d.y, d.z, 0, 0, 0, !t && view.nonce > 0 && !reduced);
+    invalidate();
+  }, [view, distance, radius, reduced, tx, ty, tz, invalidate]);
 
   // Zoom libre (propriétaire, 7/12 : « je veux qu'on puisse zoomer sur un diamant et le cliquer ») : la caméra s'approche jusqu'à
   // 12 % de la distance de départ, vers l'endroit pincé ou pointé (`dollyToCursor`), et deux doigts déplacent la vue. Le point
@@ -597,7 +752,6 @@ function Rig({
     invalidate();
     // eslint-disable-next-line react-hooks/exhaustive-deps -- un appui, un pas
   }, [zoom?.nonce]);
-
 
   // Le studio que reflète le métal tourne avec la caméra autour de l'axe vertical : c'est la bague qui tourne sous des lumières
   // fixes, comme sur le plateau tournant d'un photographe. Lu à chaque image, après la mise à jour de la caméra (les contrôles passent avant, en priorité −1).
@@ -675,7 +829,8 @@ function Rig({
       makeDefault
       minDistance={distance * ZOOM_MIN}
       dollyToCursor
-      maxDistance={distance * 2}
+      maxDistance={tryOn ? fitDistance(radius, TRYON_FOV) * 1.01 : distance * 2}
+      enabled={!tryOn}
       minPolarAngle={0.05}
       maxPolarAngle={Math.PI - 0.05}
       smoothTime={reduced ? 0 : 0.3}
@@ -755,6 +910,11 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
   const wanted = props.pieces;
   const wantedUrls = [...new Set(wanted.map((p) => p.url))].join(' ');
   const gemCache = useMemo<GemCache>(() => new Map(), []);
+  const centerKey = props.centerMm?.join(',') ?? '';
+  const ringCenter = useMemo(() => {
+    const c = centerKey ? centerKey.split(',').map(Number) : [0, 0, 0];
+    return new THREE.Vector3(-c[0], -c[1], -c[2]);
+  }, [centerKey]);
   useEffect(() => () => gemCache.forEach((g) => g.dispose()), [gemCache]);
 
   const { onPending, onElementError, onShown } = props;
@@ -785,6 +945,9 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
   return (
     <Canvas
       frameloop="demand"
+      // Taille mesurée sans les transformations CSS : l'essayage sur photo met à l'échelle la couche du canevas ; mesurée avec
+      // (getBoundingClientRect), la 3D rapetissait son propre dessin à chaque pose, jusqu'à disparaître.
+      resize={{ offsetSize: true }}
       dpr={props.quality === 'high' ? [1, 2] : [1, 1.25]}
       gl={{ antialias: true, alpha: true, powerPreference: 'high-performance', toneMapping: THREE.NeutralToneMapping, preserveDrawingBuffer: !!props.debug }}
       camera={{ fov: FOV, near: 2, far: 1000, position: [50, 40, 50] }}
@@ -830,13 +993,31 @@ export default function Viewer(props: ViewerProps & { errorFallback: (retry: () 
           {props.floor !== false && (
             <>
               {/* Ombre noire à 60 % : l'ancienne (#4a3b26 à 32 %) était plus claire que le fond de la scène, donc invisible. */}
-              <ContactShadow version={shadowKey} position={[0, props.shadowYMm, 0]} scale={90} far={30} blur={2.6} opacity={0.6} resolution={512} color="#000000" />
+              <ContactShadow
+                version={shadowKey}
+                position={[0, props.shadowYMm, 0]}
+                scale={90}
+                far={30}
+                blur={2.6}
+                opacity={0.6}
+                resolution={512}
+                color="#000000"
+              />
             </>
           )}
         </Suspense>
       )}
-      <Rig view={props.view} zoom={props.zoom} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} focusRef={focusRef} />
+      <Rig view={props.view} zoom={props.zoom} tryOn={props.tryOn} debug={props.debug} radius={props.radiusMm} keysRef={keysRef} focusRef={focusRef} />
       <DebugInfo debug={props.debug} />
+      {props.tryOn && props.fingerMm ? <FingerOccluder center={ringCenter} innerMm={props.fingerMm} /> : null}
+      <Capture
+        captureRef={props.captureRef}
+        metricsRef={props.metricsRef}
+        ringCenter={ringCenter}
+        radius={props.radiusMm}
+        view={props.tryOn || null}
+        exposure={props.exposure}
+      />
     </Canvas>
   );
 }

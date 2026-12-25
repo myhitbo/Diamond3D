@@ -1,4 +1,5 @@
 import AxeBuilder from '@axe-core/playwright';
+import { fileURLToPath } from 'node:url';
 import { expect, test, type Page } from '@playwright/test';
 import { GUIDE_LOCALES, GUIDES, guidePath } from '@/content/guides';
 
@@ -108,6 +109,12 @@ const UI = {
 
 const PICKER: Record<Locale, string> = { fr: 'Changer une pierre', en: 'Change a stone', he: 'החלפת אבן' };
 const NEXT: Record<Locale, string> = { fr: 'Pierre suivante', en: 'Next stone', he: 'האבן הבאה' };
+/** Photo d'essai du dos d'une main (projet MediaPipe, licence Apache 2.0 : `tests/fixtures/essayage/README.md`). */
+const HAND_PHOTO = fileURLToPath(new URL('../fixtures/essayage/mains-dos.jpg', import.meta.url));
+/** Doigt pointé vers l'objectif (Burst, usage libre) : pose refusée par l'essayage, consigne et « Afficher quand même ». */
+const TOWARD_PHOTO = fileURLToPath(new URL('../fixtures/essayage/femme-soin.jpg', import.meta.url));
+/** PNG uni de 1 × 1 pixel : une photo à poser sous le bijou (essayage sur photo). */
+const PIXEL_PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAIAAACQd1PeAAAADElEQVR4nGN4sKYHAASIAhkTzbtOAAAAAElFTkSuQmCC', 'base64');
 
 const ALL_PAGES = PAGES.flatMap((p) => (Object.entries(p.urls) as [Locale, string][]).map(([locale, url]) => ({ ...p, locale, url })));
 
@@ -169,6 +176,24 @@ test.describe('axe-core, WCAG 2.0 à 2.2, niveaux A et AA', () => {
       await expect(page.getByTestId('stone-picker')).toBeVisible();
       await page.getByRole('button', { name: NEXT[locale] }).click();
       await expectNoViolations(page, `${locale} configurateur, choix pierre par pierre`);
+    });
+
+    test(`configurateur : essayage sur photo, main trouvée, pose refusée, aucune main (${locale})`, async ({ page, browserName }) => {
+      test.setTimeout(150_000);
+      needsWebGL(browserName);
+      await openConfigurator(page, locale, 'ring-003');
+      await page.getByTestId('tryon-open').click();
+      await expectNoViolations(page, `${locale} configurateur, essayage ouvert`);
+      const status = page.getByTestId('tryon-status');
+      await page.getByTestId('tryon-file').setInputFiles(HAND_PHOTO);
+      await expect(status).toHaveAttribute('data-status', 'found', { timeout: 90_000 });
+      await expectNoViolations(page, `${locale} configurateur, essayage, bague sur le doigt`);
+      await page.getByTestId('tryon-file').setInputFiles(TOWARD_PHOTO);
+      await expect(status).toHaveAttribute('data-problem', 'toward', { timeout: 90_000 });
+      await expectNoViolations(page, `${locale} configurateur, essayage, pose refusée`);
+      await page.getByTestId('tryon-file').setInputFiles({ name: 'photo.png', mimeType: 'image/png', buffer: PIXEL_PNG });
+      await expect(status).toHaveAttribute('data-status', 'none', { timeout: 60_000 });
+      await expectNoViolations(page, `${locale} configurateur, essayage, aucune main`);
     });
 
     // Autres modèles : des solitaires, sans choix de composition, avec le choix du modèle en tête du panneau. Bague assemblée

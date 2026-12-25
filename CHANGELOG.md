@@ -1,5 +1,125 @@
 # Historique
 
+## 2026-12-25 — Essayage : bague posée au-dessus de la palmure, poses impossibles refusées
+
+Captures annotées du propriétaire (22/12) : main claire à plat « moyennement bon » ; main sombre à plat (`mains-dos`) et doigt plié
+vu de côté (`femme-mains`) « complètement faux ». Puis choix « service d'essayage du commerce » et « travaille tout Shabbat sans
+questions » (25/12).
+
+- **Main à plat** : la bague était posée sur la palmure, où le doigt est soudé à son voisin d'un côté ; la mesure des bords prenait
+  un pli de la peau et la largeur sortait à 64 % du doigt (la bague semblait flotter). `settleOnFinger` avance par dixièmes de
+  largeur jusqu'aux deux bords nets (quatre lignes sur cinq, à 0,2 largeur près), avec un dixième de marge : largeur +33 % sur
+  `mains-dos`, `femme-dos-1` inchangée. Inclinaison bornée à 12° au lieu de 25° (profondeur de MediaPipe fausse sur `mains-dos` :
+  l'anneau se voyait en arc).
+- **Garde-fou** `poseProblem` : doigt vers l'objectif (première phalange < 0,33 paume), plié (> 35°), main de profil (bases écartées
+  < 0,5 paume, ou paume perpendiculaire en 3D avec doigt courbé > 15°), paume, bords introuvables. Bague cachée, consigne dans les
+  trois langues, bouton « Afficher quand même », enregistrement éteint. Sur les six photos d'essai : les deux mains à plat passent,
+  `femme-dos-paume` (paume), `femme-soin` et `main-paume` (vers l'objectif), `femme-mains` (profil) sont refusées.
+- Le test des vraies mains ne mesure plus l'écart au point attendu sur les poses refusées (échec d'iPhone propre à l'intégration
+  continue sur `femme-soin`, 1,49 contre 0,17 ici).
+- Services du commerce : démos publiques essayées avec les photos d'essai en fausse caméra. Perfect Corp exige d'accepter le
+  traitement de « données biométriques » avant la caméra (non accepté par la session) ; Tencent ne montre qu'une vidéo ; iJewel
+  demande un compte. Planche : `/mnt/project-files/essayage-photo/essayage-garde-fou-avant-apres.jpg`.
+
+## 2026-12-22 — Essayage : bague accordée à la photo, ombre sur le doigt
+
+Après « très légèrement mieux » : la bague restait un rendu de studio collé sur la photo. Choix du propriétaire (carte du
+21/12 au soir) : « détourage du doigt + lumière ». `src/lib/tryon/look.ts` : contour du doigt autour de la bague
+(`fingerOutline`, mêmes bords que le centrage, `edgeFinder`), lumière de la photo (`photoLook` : dominante bornée à ± 6 %,
+exposition d'après la peau, côté sombre du doigt). Le canevas 3D passe par le filtre SVG `#tryon-look` (dominante, contraste
+0,93, saturation 0,95, flou de 0,25 à 0,6 px selon la définition de la photo) ; l'ombre est dessinée à part sous la bague
+(canevas `tryon-shade`, `drawShade`), seulement dans le contour du doigt, poussée vers son flanc sombre ; la silhouette est
+relue après chaque changement de vue (la caméra de la 3D rejoint sa vue en quelques images). L'image enregistrée refait le même
+accord (`gradeCanvas`, ombre). Premiers essais écartés : dominante à 60 % (l'or devenait gris sur le fond bleu de
+`main-paume`), flou de 1,2 px (bague en tache). Gain visible mais modeste : reste faux l'anneau sur un doigt plié ou vu de la
+paume (la 3D ne suit pas la forme du doigt).
+
+## 2026-12-21 (nuit, fin) — Essayage : bague au tour du doigt, pas à sa largeur vue
+
+« Tu n'as aucune idée des proportions » (propriétaire). La bague avait pour diamètre intérieur la largeur du doigt vue sur la
+photo ; un doigt est plus large qu'épais et une bague a le tour du doigt : l'anneau débordait de 12 % de chaque côté (bague
+dessinée 1,23 à 1,39 fois la largeur du doigt sur les six photos d'essai). Diamètre intérieur ramené à 0,9 fois la largeur
+vue (`INNER_OF_VISIBLE`) : 1,10 à 1,20 fois, l'épaisseur de l'anneau seule. Les proportions de la bague elle-même sont celles
+du fichier de l'atelier (cœur de 7,3 mm, anneau de 21,4 mm hors tout pour 17,2 mm intérieur).
+
+## 2026-12-21 (nuit, suite) — Essayage : bague à la largeur du doigt, sans déborder
+
+Captures du propriétaire (« la bague n'est pas au bon endroit ») : sur la photo du dos de la main, la bague débordait sur
+l'auriculaire et le majeur. Relevé au pixel sur la photo d'essai (`femme-dos-1.jpg`, doigt de 328 à 418 px le long de la
+normale au doigt, milieu 373) :
+- **Perspective** : la caméra de l'essayage gardait le champ du configurateur (28°), à quatre rayons de la bague ; le chaton,
+  plus près de l'objectif que le centre de l'anneau, était grossi d'un quart et la bague dessinée faisait 1,4 fois la largeur du
+  doigt. Champ de 6° pendant l'essayage (`TRYON_FOV`, `Viewer.tsx`), comme une photo de main prise à 25 cm.
+- **Bords du doigt** : entre deux doigts, le plus fort saut de couleur était de l'autre côté du creux de la jointure, sur la
+  peau claire du voisin ; centre trouvé 6 px trop à gauche. Le bord est ramené au point le plus sombre quand de la peau suit
+  le saut (`fitToFingerEdges`) : 374 et 90 px trouvés.
+- **Hauteur** : bague à 0,52 de la première phalange (0,47), et à 0,58 paume vers l'objectif (elle touchait le pli de la paume).
+- **Doigt tourné vers l'objectif** (doigt replié, main qui en tient une autre) : inclinaison bornée à 25° (45°), qui montrait
+  l'anneau en « U » bien trop grand quand la profondeur était mal estimée, et message « la pose n'est qu'approchée »
+  (`fingerTowardCamera`, `foundTilted` dans les trois langues). Reste faux : le côté vu (dos ou paume) d'un doigt replié.
+
+## 2026-12-21 (nuit) — Essayage : pierre sur l'axe du doigt
+
+Retour du propriétaire : « toujours pas, revois bien pixel par pixel ». Relevé au pixel (téléphone Android simulé, bague seule obtenue par différence de deux captures) : l'anneau était bien centré sur le doigt (moins d'un pixel d'écart), mais la pierre passait à côté du milieu du doigt, parce que la vue 3D gardait 40 % de la rotation du doigt sur lui-même, estimée par la profondeur de MediaPipe, qui se trompe sur une main à plat. `ROLL_KEPT` passe à 0 : la pierre reste sur l'axe du doigt, seule l'inclinaison le long du doigt est gardée. Planche agrandie : `/mnt/project-files/essayage-photo/essayage-centrage-pixel.jpg` (bords du doigt mesurés en vert, bague posée à côté).
+
+## 2026-12-21 (soir, suite) — Essayage : bague centrée sur le doigt
+
+Retour du propriétaire : « ce n'est pas centré ». Mesure sur les photos d'essai : la bague était posée sur les points de MediaPipe, qui sont au milieu de l'articulation, pas au milieu du doigt vu, et dont la largeur se trompait de 20 à 30 % (bague décalée, trop étroite, qui ne touchait pas les bords du doigt).
+
+- `fitToFingerEdges` (`src/lib/tryon/placement.ts`) : en travers du doigt, sur cinq lignes autour du point de la bague, chaque bord est le plus fort saut de couleur qui s'éloigne de la peau du centre, entre 0,3 et 0,95 largeur, un saut proche d'une demi-largeur comptant plus ; centre et largeur viennent des médianes ; mesure écartée hors de 0,6 à 1,7 fois l'estimation ou si le centre bouge de plus de 0,35 largeur. Une simple distance à la couleur du centre ne marche pas (doigt éclairé de côté).
+- Image lue réduite à 640 px dans un canevas (`readPixels`, `PhotoTryOn.tsx`), pour une photo comme pour la caméra ; `frameSampler` passe du cadre à l'image (contain, cover, miroir).
+- Test e2e : largeurs attendues remesurées sur les images (0,098 au lieu de 0,068 pour `femme-dos-1.jpg`, 0,052 au lieu de 0,044 pour la paume ; relevés d'abord à l'œil, trop étroits). Test unitaire du centrage.
+- Planche : `/mnt/project-files/essayage-photo/essayage-centrage-avant-apres.jpg`. Limite restante : doigt plié vers l'objectif (`femme-soin.jpg`), bague trop grande.
+
+## 2026-12-21 (soir) — Essayage : mains sans bijoux, bague qui épouse le doigt
+
+- Propriétaire : « il y a d'autres bijoux sur les mains et les bijoux ne tiennent pas bien à la main ». Les cinq photos Burst
+  avec bagues sont retirées ; quatre photos de mains de femme sans aucun bijou les remplacent (Wikimedia Commons, CC BY-SA 4.0
+  et domaine public ; Burst ; crédits dans `tests/fixtures/essayage/README.md`).
+- La 3D est dessinée sous l'angle du doigt : `ringView` (`src/lib/tryon/placement.ts`) tire de la main en 3D de MediaPipe
+  (`worldLandmarks`) l'axe de la première phalange et le dos de la main ; le sens dos ou paume reste celui de `handSide` (la
+  profondeur estimée le donnait faux sur « mains-dos »). Rotation du doigt sur lui-même gardée à 40 %, inclinaison bornée à 45°
+  depuis la vue du dessus ou du dessous : au-delà, l'estimation se trompe plus qu'elle n'aide.
+- Un doigt invisible (`FingerOccluder`, `Viewer.tsx`) : cylindre dans l'axe de l'anneau, 0,97 fois son rayon intérieur, qui
+  n'écrit que la profondeur ; l'arrière de l'anneau ne se dessine plus par-dessus le doigt. Remplace les plans de coupe de la
+  version de l'après-midi (`gl.clippingPlanes`, `STONE_CLIP_Y`, retirés).
+- Ombre de contact : `drop-shadow` sur le canevas de l'essayage, rayons divisés par l'échelle de la couche (`--tryon-scale`) ;
+  la même ombre dans l'image enregistrée (`shadowBlur` du canevas 2D).
+- Limite constatée : sur une main repliée vers l'objectif (« femme-soin »), la bague paraît encore trop grande ; la largeur du
+  doigt vient de l'écart entre les articulations, faussé par le raccourci.
+
+## 2026-12-21 (fin d'après-midi) — Essayage sur photo : vraies mains de femme
+
+- Demande du propriétaire : « utilise des photos réelles de main de femme ». Cinq photos de Burst (Shopify, usage libre,
+  crédits dans `tests/fixtures/essayage/README.md`) ajoutées aux photos d'essai : dos de la main, ongles vernis, bagues.
+- Détection sur les cinq : la bague se pose sur la première phalange de l'annulaire, aux mêmes endroits sur téléphone
+  (Chromium et WebKit) et sur ordinateur, à 0,01 près de la largeur de l'image. Sur une photo à deux mains de même taille,
+  WebKit retient l'autre main (son annulaire aussi) : le test accepte les deux.
+- Test « vraies mains de femme » (`try-on.spec.ts`) : position attendue relevée sur chaque photo, écart toléré de
+  0,75 largeur de doigt, largeur posée entre 0,75 et 1,3 fois la largeur attendue.
+- Intégration continue : les tests navigateur recopient le moteur de détection (`copy-wasm.mjs`), absent de l'artefact
+  du build (il ne contient que `.next`) ; c'était la cause des échecs « mobile » et « iphone » sur `4784d21`.
+
+## 2026-12-21 (après-midi) — Essayage sur photo, deuxième version : la bague se pose seule sur le doigt
+
+- **Remarque du propriétaire**, sur Android : « Ton essayage ne marche pas du tout », « la bague n'est pas au bon endroit, rien ne marche ». Reproduit en affichage Pixel 7 : la bague restait vue de trois quarts, à la taille de l'écran, au milieu de la photo ; glisser la faisait tourner au lieu de la déplacer. La planche de la première version utilisait en plus un rendu de main, pas une photo.
+- **Détection de la main sur l'appareil** : MediaPipe Hand Landmarker (`@mediapipe/tasks-vision` 1.5.0, Apache 2.0). Modèle `public/essayage/hand_landmarker.task` (7,8 Mo, `float16`, versionné) ; moteur WebAssembly copié de `node_modules` vers `public/essayage/wasm/` par `scripts/tryon/copy-wasm.mjs` (`prebuild`, `predev` ; non versionné, 13,8 Mo, 3,8 Mo compressé). Servis par le site : aucune requête vers un autre domaine. Téléchargés seulement à l'ouverture de l'essayage (`preloadHandDetector`, import dynamique). Calcul sur le processeur graphique, sinon sur le processeur.
+- **Pose** (`src/lib/tryon/placement.ts`, fonctions pures) : sur la première phalange du doigt choisi (annulaire par défaut ; index, majeur, auriculaire), à 0,47 de la base vers l'articulation suivante ; largeur du doigt = 0,76 × l'écart des bases voisines (0,78 index et majeur, 0,68 auriculaire), réglé sur les photos d'essai ; angle du doigt. Le diamètre intérieur de l'anneau (`fingerSize.innerDiameterMm`, sinon 17,19 mm) est mis à la largeur du doigt. Dos de la main : bague vue du dessus (`TRYON_VIEW.back`, pierre vers l'objectif). Paume (sens de rotation poignet → index → auriculaire et main droite ou gauche, `handSide`) : vue du dessous, et tout ce qui est au-dessus du centre de l'anneau est coupé (`gl.clippingPlanes` pour le métal, `STONE_CLIP_Y` pour les pierres) : on voit l'anneau, pas la pierre à travers le doigt. Photo montrée entière (`contain`) ; caméra plein cadre (`cover`, miroir à l'avant). Sur une photo à plusieurs mains : celle dont le doigt est dans le cadre, puis la plus grande.
+- **Rendu** : le canevas 3D garde la taille du cadre ; la page déplace, tourne et met à l'échelle sa couche (`.jewel`, transformation CSS écrite hors de React), et l'image enregistrée refait la même transformation (`compose`). Le centre de l'anneau dans le dessin est calculé sur la caméra de l'essayage (`metricsRef`, `RingMetrics`), pas sur la caméra en cours. **Piège** : React Three Fiber mesurait son conteneur avec `getBoundingClientRect`, qui compte les transformations CSS : la 3D rapetissait son propre dessin à chaque pose, jusqu'à disparaître. Le canevas est maintenant mesuré sans elles (`resize={{ offsetSize: true }}`).
+- **Réglage du visiteur** : glisser, pincer, tourner à deux doigts, molette, clavier (flèches, + / −, [ et ], 0) ; curseur « Taille de la bague ». La correction est gardée à part (le long du doigt et en travers, en largeurs de doigt) et suit la main à la caméra ; « Replacer sur le doigt » l'efface. Caméra : une détection par image, lissée (0,5), bague au centre après une demi-seconde sans main. Messages : recherche, bague posée, aucune main (que faire), détection indisponible. Mode « Photo » de la première version retiré.
+- **Vérifié** : main trouvée sur six photos réelles d'essai (projet MediaPipe) en affichage Pixel 7, iPhone 13 (WebKit) et ordinateur ; aucune requête hors du site ; WebKit signalait une boucle d'observation de taille (corrigé : recalcul à l'image suivante).
+- **Tests** : `tests/e2e/try-on.spec.ts` réécrit (photo de deux mains : bague sur la main de gauche, à la largeur d'un doigt, doigt vers le haut ; changement de doigt ; glisser puis replacer ; clavier ; image JPEG ; paume ; photo sans main ; aucune requête autre que GET, aucun autre domaine) ; photos d'essai dans `tests/fixtures/essayage/` (source et licence dans leur `README.md`) ; `tests/unit/tryon-placement.test.ts` (6 tests) ; audit d'accessibilité : essayage ouvert, bague sur le doigt, aucune main (toujours 3 états par langue).
+- **Limites** : pas d'ombre de la bague sur la peau ; pas de détection du cou ni de l'oreille (seulement les bagues) ; main de profil ou doigt replié mal placés ; taille réelle du doigt estimée, pas mesurée.
+
+## 2026-12-21 — Essayage sur photo dans le configurateur
+
+- **Demande** : « ajouter dans le configurateur 3D une option de créer des rendus 3D sur personne réelle […] ou sur image de main, cou ou autre fournie par le client » (propriétaire, 21/12).
+- **Ce qui est fait** : bouton « Essayer sur une photo » sous la 3D (bagues de l'atelier et collections ; pas encore dans la bague assemblée, interrupteur fermé). Le visiteur choisit une photo (main, cou, oreille…) ou allume sa caméra (avant ou arrière) ; le bijou 3D, dont le fond est transparent, est posé dessus. Deux modes de gestes : « Bijou » (gestes de la 3D : tourner, pincer ou + / − pour la taille, deux doigts ou clic droit pour le déplacer ; recul jusqu'à 5 fois la distance de départ et déplacement sur 6 rayons pendant l'essayage, `free` de `Viewer`) et « Photo » (calque au-dessus de la 3D : glisser, pincer, molette, deux doigts pour tourner ; curseurs « Taille de la photo » et « Rotation » ; clavier : flèches, + / −, [ et ], 0). Réglage « Lumière du bijou » (exposition du rendu, 0,5 à 1,6). « Enregistrer l'image » compose la photo et le bijou à la définition du canevas 3D et télécharge un JPEG (`essayage-jr-diamond-<modèle>.jpg`). Sol lumineux, ombre et image fixe retirés pendant l'essayage ; sur téléphone la scène passe à 86 % de la hauteur de l'écran, et le cadre s'arrête au-dessus de la barre de réglages (`--tryon-bar-h`), si bien que l'image enregistrée est exactement ce qui est visible.
+- **Vie privée** : tout se passe dans le navigateur ; la photo (adresse `blob:`) et l'image de la caméra ne sont jamais envoyées. Nouvelle section « Essayage sur photo » de la politique de confidentialité (trois langues, mise à jour du 21/12) ; mention sous la barre.
+- **Code** : `src/components/configurator/PhotoTryOn.tsx` et `.module.css` ; `Viewer.tsx` (composant `Capture` : rendu à la demande pour l'image composée, sans `preserveDrawingBuffer` ; exposition ; `free`) ; `Configurator.tsx` ; textes `tryOn` du dictionnaire (FR, EN, HE).
+- **Limites** : placement à la main (pas de détection automatique de la main ou du cou : elle demanderait un modèle chargé depuis un autre domaine, ce que `legal.spec.ts` interdit, ou de l'embarquer, plusieurs Mo) ; pas d'ombre portée sur la peau ; lumière du bijou réglée à la main.
+- **Tests** : `tests/e2e/try-on.spec.ts` (photo choisie, déplacée, agrandie, remise en place au clavier, image enregistrée en JPEG, aucune requête autre que GET) ; trois états de plus dans l'audit d'accessibilité (essayage ouvert, mode bijou, mode photo ; 98 vues).
+
 ## 2026-12-19 — Rendus de l'accueil en or jaune et or rose recalés sur les couleurs réelles
 
 - **Demande** : « Fais les autres bagues avec les couleurs réelles » (propriétaire, 19/12, après le recalage du 16/12). Lecture retenue : dans le configurateur, toutes les bagues (trois bagues de l'atelier, collections, bague assemblée) passent par le même matériau (`Viewer.tsx`, `setMetalLook`) et avaient déjà les couleurs du 16/12 ; restaient les **rendus Blender Cycles de l'accueil** (ensemble marquise, faits le 20/11 avec l'ancien or), aussi utilisés par les versions A, B et C. Or blanc et platine inchangés, comme dans le configurateur.

@@ -18,7 +18,7 @@ import type { Locale } from '@/lib/configurator/schema';
 import type { LegalLink, LegalPage } from './types';
 
 /** Date de mise à jour de la politique, AAAA-MM-JJ : à changer à chaque modification. */
-export const PRIVACY_UPDATED = '2026-12-05';
+export const PRIVACY_UPDATED = '2026-12-21';
 
 const links = (vercel: string, speed: string, whatsapp: string): LegalLink[] => [
   { label: vercel, url: 'https://vercel.com/legal/privacy-notice' },
@@ -89,6 +89,14 @@ export const PRIVACY: Record<Locale, LegalPage> = {
         paragraphs: [
           'Quand il est proposé, le bouton «\u00a0Envoyer sur WhatsApp\u00a0» ouvre une conversation avec l’atelier, avec un message déjà rédigé à partir de ce que vous avez saisi : configuration ou description du bijou, souhait, taille de doigt, date souhaitée, budget indicatif, mention « c’est une surprise », nom, message et adresse de la page. Ce texte est transmis à WhatsApp, service de la société Meta, dès l’ouverture du lien. Rien n’est envoyé à l’atelier tant que vous n’appuyez pas sur Envoyer, et vous joignez vous-même vos photos. La conversation relève ensuite des conditions de WhatsApp.',
           'Quand un formulaire ne propose que WhatsApp, rien de ce que vous y écrivez n’est envoyé au site : le message est préparé dans votre navigateur, puis transmis à WhatsApp à l’ouverture du lien.',
+        ],
+      },
+      {
+        id: 'essayage',
+        title: 'Essayage sur photo',
+        paragraphs: [
+          'Dans le configurateur, le bouton «\u00a0Essayer sur une photo\u00a0» pose le bijou en 3D sur une photo que vous choisissez ou sur l’image de votre caméra. Tout se passe dans votre navigateur : la photo et l’image de la caméra ne sont ni envoyées au site ni enregistrées par lui. La caméra n’est allumée qu’après votre accord, donné dans le navigateur, et s’éteint quand vous quittez l’essayage. L’image que vous enregistrez est créée sur votre appareil et y reste.',
+          'Pour poser la bague sur votre doigt, la main est repérée sur l’image par un programme de détection (MediaPipe, de Google) qui fonctionne lui aussi dans votre navigateur. Le site télécharge ce programme depuis ses propres serveurs, à l’ouverture de l’essayage ; il ne transmet rien, ni à Google ni à nous, et ne conserve rien après l’essayage.',
         ],
       },
       {
@@ -216,6 +224,14 @@ export const PRIVACY: Record<Locale, LegalPage> = {
         ],
       },
       {
+        id: 'essayage',
+        title: 'Try-on on a photo',
+        paragraphs: [
+          'In the configurator, the “Try it on a photo” button places the 3D piece on a photo you choose or on your camera’s image. Everything happens in your browser: the photo and the camera image are neither sent to the site nor recorded by it. The camera only turns on after you allow it in your browser, and turns off when you leave the try-on. The image you save is created on your device and stays there.',
+          'To place the ring on your finger, your hand is located in the image by a detection program (MediaPipe, by Google) that also runs in your browser. The site downloads this program from its own servers when you open the try-on; it sends nothing, either to Google or to us, and keeps nothing after the try-on.',
+        ],
+      },
+      {
         id: 'hebergement',
         title: 'Hosting and transfer outside Israel',
         paragraphs: [
@@ -338,6 +354,14 @@ export const PRIVACY: Record<Locale, LegalPage> = {
         paragraphs: [
           'כשהלחצן „שליחה בוואטסאפ” מוצג, הוא פותח שיחה עם הסדנה ובה הודעה כתובה מראש לפי מה שהזנתם: התצורה או תיאור התכשיט, המשאלה, מידת הטבעת, התאריך הרצוי, התקציב המשוער, הסימון „זו הפתעה”, השם, ההודעה וכתובת הדף. הטקסט מועבר לוואטסאפ, שירות של חברת Meta, ברגע שהקישור נפתח. שום דבר אינו נשלח לסדנה עד שתלחצו על שליחה, ואת התמונות אתם מצרפים בעצמכם. מכאן ואילך השיחה כפופה לתנאים של וואטסאפ.',
           'כשטופס מציע וואטסאפ בלבד, דבר ממה שכתבתם בו אינו נשלח לאתר: ההודעה מוכנה בדפדפן שלכם ומועברת לוואטסאפ עם פתיחת הקישור.',
+        ],
+      },
+      {
+        id: 'essayage',
+        title: 'מדידה על תמונה',
+        paragraphs: [
+          'בקונפיגורטור, הלחצן „מדידה על תמונה” מציב את התכשיט בתלת־ממד על תמונה שתבחרו או על תמונת המצלמה שלכם. הכול מתבצע בדפדפן שלכם: התמונה ותמונת המצלמה אינן נשלחות לאתר ואינן נשמרות בו. המצלמה נדלקת רק אחרי שתאשרו אותה בדפדפן, ונכבית כשאתם יוצאים מהמדידה. התמונה שאתם שומרים נוצרת במכשיר שלכם ונשארת בו.',
+          'כדי להציב את הטבעת על האצבע, היד מזוהה בתמונה בעזרת תוכנת זיהוי (MediaPipe של Google) שגם היא פועלת בדפדפן שלכם. האתר מוריד את התוכנה מהשרתים שלו עצמו כשנפתחת המדידה; היא אינה שולחת דבר, לא ל־Google ולא לנו, ואינה שומרת דבר אחרי המדידה.',
         ],
       },
       {

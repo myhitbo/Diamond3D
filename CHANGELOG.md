@@ -1,5 +1,14 @@
 # Historique
 
+## 2026-12-27 — Or blanc et platine éclaircis, à la suite de l'or jaune et de l'or rose
+
+- **Demande** : « Fais la version argent et platine » (propriétaire, 27/12, en réponse aux images du recalage des ors). Lecture retenue : les deux métaux blancs du site, or blanc et platine (l'atelier ne travaille pas l'argent), jamais retouchés depuis novembre et devenus ternes à côté des ors du 16/12 et du 19/12.
+- **Sans photo de référence** : réglage à l'œil [S], pas une mesure. Or blanc en blanc froid et neutre, platine un peu plus gris et plus chaud, pour que les deux se distinguent.
+- **Configurateur** (`src/config/metals.ts`) : or blanc 14 et 18 k `#e6e5e1` → `#efeeeb`, `gain` 1,25, `lift` 0,1 ; platine `#d0cbc3` → `#ddd9d2`, `gain` 1,2, `lift` 0,1 (essai à 1,4 et 1,3 écarté : métal délavé, pierres qui se perdent). 12 images fixes refaites (or blanc et platine des trois bagues et de `lib-solitaire`), aperçus passés en `v4` (161 images en 256 s), `v3` retirée.
+- **Accueil** (`scripts/render/render_ring.py`) : couleur F0 de l'or blanc 0,80 → 0,86, du platine (0,70, 0,68, 0,64) → (0,72, 0,69, 0,64), gain 1,2 et 1,15. Deux rendus Cycles refaits (128 échantillons, 3 min 30 chacun) : `ring-001-or-blanc-cycles-v2.webp`, `ring-001-platine-cycles-v2.webp` ; anciens retirés ; adresses dans l'accueil et les versions A, B, C. Planche : `docs/images/rendus-accueil-2026-12-27-or-blanc-platine.jpg`.
+- **Page d'aperçus 3D** (branche `apercus-3d-blancs`, à partir de `apercus-3d`, hors du site) : boutons « Or blanc » et « Platine », 138 vignettes tirées des vignettes en or jaune (pixels dorés ramenés à un métal blanc ; ce ne sont pas de nouveaux rendus). Le poids affiché reste celui de l'or 18 k.
+- **Vérifications** : voir le message de commit et le fil ; rien n'est sur `main` sans l'accord du propriétaire.
+
 ## 2026-12-19 — Rendus de l'accueil en or jaune et or rose recalés sur les couleurs réelles
 
 - **Demande** : « Fais les autres bagues avec les couleurs réelles » (propriétaire, 19/12, après le recalage du 16/12). Lecture retenue : dans le configurateur, toutes les bagues (trois bagues de l'atelier, collections, bague assemblée) passent par le même matériau (`Viewer.tsx`, `setMetalLook`) et avaient déjà les couleurs du 16/12 ; restaient les **rendus Blender Cycles de l'accueil** (ensemble marquise, faits le 20/11 avec l'ancien or), aussi utilisés par les versions A, B et C. Or blanc et platine inchangés, comme dans le configurateur.

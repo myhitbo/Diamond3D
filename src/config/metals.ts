@@ -34,7 +34,7 @@ export const METALS: Record<MetalId, Metal> = {
     family: 'white',
     titre: '14k',
     name: { fr: 'Or blanc 14 carats', en: '14k white gold', he: 'זהב לבן 14 קראט' },
-    render: { color: '#e6e5e1', roughness: 0.08 },
+    render: { color: '#efeeeb', roughness: 0.08, lift: 0.1, gain: 1.25 },
     density: { nominalGcm3: 12.75, source: DENSITY_SOURCE, corroborated: false },
   },
   'rose-gold-14k': {
@@ -58,7 +58,7 @@ export const METALS: Record<MetalId, Metal> = {
     family: 'white',
     titre: '18k',
     name: { fr: 'Or blanc 18 carats', en: '18k white gold', he: 'זהב לבן 18 קראט' },
-    render: { color: '#e6e5e1', roughness: 0.08 },
+    render: { color: '#efeeeb', roughness: 0.08, lift: 0.1, gain: 1.25 },
     density: { nominalGcm3: 14.8, source: DENSITY_SOURCE, corroborated: false },
   },
   'rose-gold-18k': {
@@ -74,7 +74,7 @@ export const METALS: Record<MetalId, Metal> = {
     family: 'platinum',
     titre: 'platinum',
     name: { fr: 'Platine 950', en: 'Platinum 950', he: 'פלטינה 950' },
-    render: { color: '#d0cbc3', roughness: 0.08 },
+    render: { color: '#ddd9d2', roughness: 0.08, lift: 0.1, gain: 1.2 },
     density: { nominalGcm3: 20.15, source: DENSITY_SOURCE, corroborated: false },
   },
 };

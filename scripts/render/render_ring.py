@@ -27,21 +27,23 @@ import time
 import bpy
 from mathutils import Matrix, Vector
 
-# Couleurs de réflectance (F0) en linéaire. Or blanc et platine : mesures publiées du rhodium (or blanc rhodié) et du platine.
+# Couleurs de réflectance (F0) en linéaire. Or blanc et platine : partis des mesures publiées du rhodium (or blanc rhodié) et du
+# platine, éclaircis le 27/12 avec un gain modéré pour tenir à côté des ors recalés (sans photo de référence : réglage à l'œil,
+# l'or blanc en blanc froid et neutre, le platine un peu plus gris et plus chaud).
 # Or jaune et or rose : calés le 19/12 sur le configurateur (couleurs réglées le 16/12 sur des photos de bagues réelles et
 # validées par le propriétaire). Cible : teinte et chroma médianes OKLCH des pixels de métal des images fixes de ring-001
 # en 18 carats (`public/images/affiches/`), or jaune 81–82° et 0,08, or rose 52° et 0,05 ; mesure des aperçus et réglages
 # essayés dans CHANGELOG.md (19/12). Avant : or jaune (1,0, 0,70, 0,30), or rose (0,98, 0,60, 0,45), sans gain ni rebond.
 METALS = {
     'yellow-18k': (1.0, 0.64, 0.11),
-    'white-18k': (0.80, 0.80, 0.80),
+    'white-18k': (0.86, 0.86, 0.86),
     'rose-18k': (1.0, 0.50, 0.29),
-    'platinum': (0.70, 0.68, 0.64),
+    'platinum': (0.72, 0.69, 0.64),
 }
 
 # Force des reflets du métal (1 : physique). Comme `gain` dans `render` de src/config/metals.ts (configurateur) : au-dessus
 # de 1, les reflets les plus clairs passent au blanc par le rendu tonal, comme sur les photos de bagues réelles.
-GAIN = {'yellow-18k': 1.5, 'rose-18k': 1.6}
+GAIN = {'yellow-18k': 1.5, 'rose-18k': 1.6, 'white-18k': 1.2, 'platinum': 1.15}
 
 # Couleur des reflets de la bague sur elle-même (rayons déjà réfléchis par le métal) : 1 = la couleur F0 à chaque rebond
 # (physique : l'or s'y sature vers l'orangé, l'or rose vers le rouge) ; s < 1 = F0 ramenée vers le gris de même luminance,

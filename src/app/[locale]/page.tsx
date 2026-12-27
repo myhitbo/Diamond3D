@@ -39,9 +39,9 @@ const HERO_SPARKS = [
 
 const METAL_RENDERS: { metal: MetalId; src: string }[] = [
   { metal: 'yellow-gold-18k', src: '/images/rendus/ring-001-or-jaune-cycles-v4.webp' },
-  { metal: 'white-gold-18k', src: '/images/rendus/ring-001-or-blanc-cycles.webp' },
+  { metal: 'white-gold-18k', src: '/images/rendus/ring-001-or-blanc-cycles-v2.webp' },
   { metal: 'rose-gold-18k', src: '/images/rendus/ring-001-or-rose-cycles-v2.webp' },
-  { metal: 'platinum-950', src: '/images/rendus/ring-001-platine-cycles.webp' },
+  { metal: 'platinum-950', src: '/images/rendus/ring-001-platine-cycles-v2.webp' },
 ];
 
 export async function generateMetadata({ params }: { params: Params }): Promise<Metadata> {

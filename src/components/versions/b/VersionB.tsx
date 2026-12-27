@@ -18,9 +18,9 @@ export type Star = { piece: string; x: number; y: number; size: number };
 /** Rendus fixes (Cycles) affichés à la place de la scène quand WebGL manque. */
 const FALLBACK: Record<Family, string> = {
   yellow: '/images/rendus/ring-001-or-jaune-cycles-v4.webp',
-  white: '/images/rendus/ring-001-or-blanc-cycles.webp',
+  white: '/images/rendus/ring-001-or-blanc-cycles-v2.webp',
   rose: '/images/rendus/ring-001-or-rose-cycles-v2.webp',
-  platinum: '/images/rendus/ring-001-platine-cycles.webp',
+  platinum: '/images/rendus/ring-001-platine-cycles-v2.webp',
 };
 
 /** Les quatre métaux sur une orbite : place (fractions de la demi-largeur et de la demi-hauteur) et taille de chaque bague. */

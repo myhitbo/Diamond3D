@@ -2,11 +2,11 @@
 <html lang="fr">
 <head>
 <meta charset="utf-8">
-<title>Diamond3D : aperçus 3D en or jaune, or rose, or blanc et platine</title>
-<meta name="claude:search" content="Galerie des bijoux Diamond3D avec un aperçu 3D que l'on fait tourner à la souris ou au doigt. Chaque bague, alliance, boucle, pendentif et bracelet se voit en or jaune, en or rose, en or blanc ou en platine. Fond clair, vignettes en grille, visionneuse 3D en grand. Catalogue de joaillerie, visionneuse de modèles 3D.">
+<title>Diamond3D : aperçus 3D en or jaune, or rose, or blanc, argent et platine</title>
+<meta name="claude:search" content="Galerie des bijoux Diamond3D avec un aperçu 3D que l'on fait tourner à la souris ou au doigt. Chaque bague, alliance, boucle, pendentif et bracelet se voit en or jaune, en or rose, en or blanc, en argent ou en platine. Fond clair, vignettes en grille, visionneuse 3D en grand. Catalogue de joaillerie, visionneuse de modèles 3D.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
-  :root { --fond:#faf9f7; --encre:#282624; --doux:#7a756e; --trait:#e6e2dc; --or:#b8893a; --rose:#c98a7a; --blanc:#d9dadb; --platine:#aeaaa3; }
+  :root { --fond:#faf9f7; --encre:#282624; --doux:#7a756e; --trait:#e6e2dc; --or:#b8893a; --rose:#c98a7a; --blanc:#d9dadb; --argent:#e9e7e0; --platine:#aeaaa3; }
   * { box-sizing:border-box; }
   body { margin:0; background:var(--fond); color:var(--encre); font:16px/1.45 Georgia, "Times New Roman", serif; }
   header { padding:28px 24px 8px; max-width:1280px; margin:auto; }
@@ -45,12 +45,13 @@
 <body>
 <header>
   <h1>Diamond3D : aperçus 3D</h1>
-  <p>Touchez un bijou pour l'ouvrir en 3D, puis faites-le tourner à la souris ou au doigt. Chaque pièce se voit en or jaune, en or rose, en or blanc ou en platine.</p>
+  <p>Touchez un bijou pour l'ouvrir en 3D, puis faites-le tourner à la souris ou au doigt. Chaque pièce se voit en or jaune, en or rose, en or blanc, en argent ou en platine.</p>
 </header>
 <div class="barre"><div>
   <button id="b-jaune" aria-pressed="true"><i class="pastille" style="background:var(--or)"></i>Or jaune</button>
   <button id="b-rose" aria-pressed="false"><i class="pastille" style="background:var(--rose)"></i>Or rose</button>
   <button id="b-blanc" aria-pressed="false"><i class="pastille" style="background:var(--blanc)"></i>Or blanc</button>
+  <button id="b-argent" aria-pressed="false"><i class="pastille" style="background:var(--argent)"></i>Argent</button>
   <button id="b-platine" aria-pressed="false"><i class="pastille" style="background:var(--platine)"></i>Platine</button>
   <span class="sep"></span><span id="compte" style="color:var(--doux);font-size:14px"></span>
 </div></div>
@@ -62,6 +63,7 @@
     <button id="v-jaune"><i class="pastille" style="background:var(--or)"></i>Or jaune</button>
     <button id="v-rose"><i class="pastille" style="background:var(--rose)"></i>Or rose</button>
     <button id="v-blanc"><i class="pastille" style="background:var(--blanc)"></i>Or blanc</button>
+    <button id="v-argent"><i class="pastille" style="background:var(--argent)"></i>Argent</button>
     <button id="v-platine"><i class="pastille" style="background:var(--platine)"></i>Platine</button>
     <button id="v-tourne" aria-pressed="true">Rotation</button>
     <button id="v-prec" aria-label="Bijou précédent">‹</button>
@@ -103,13 +105,14 @@ for (const f of ordre) {
 $('compte').textContent = pieces.length + ' bijoux';
 function vignettes() {
   document.querySelectorAll('.carte img').forEach(im => im.src = `thumbs/${im.dataset.slug}__${metal}.webp`);
-  for (const [id, m] of [['b-jaune', 'or-jaune'], ['b-rose', 'or-rose'], ['b-blanc', 'or-blanc'], ['b-platine', 'platine'], ['v-jaune', 'or-jaune'], ['v-rose', 'or-rose'], ['v-blanc', 'or-blanc'], ['v-platine', 'platine']])
+  for (const [id, m] of [['b-jaune', 'or-jaune'], ['b-rose', 'or-rose'], ['b-blanc', 'or-blanc'], ['b-argent', 'argent'], ['b-platine', 'platine'], ['v-jaune', 'or-jaune'], ['v-rose', 'or-rose'], ['v-blanc', 'or-blanc'], ['v-argent', 'argent'], ['v-platine', 'platine']])
     $(id).setAttribute('aria-pressed', String(metal === m));
 }
 function choisir(m) { metal = m; vignettes(); teinter(); }
 $('b-jaune').onclick = $('v-jaune').onclick = () => choisir('or-jaune');
 $('b-rose').onclick = $('v-rose').onclick = () => choisir('or-rose');
 $('b-blanc').onclick = $('v-blanc').onclick = () => choisir('or-blanc');
+$('b-argent').onclick = $('v-argent').onclick = () => choisir('argent');
 $('b-platine').onclick = $('v-platine').onclick = () => choisir('platine');
 vignettes();
 addEventListener('claude:export', e => e.detail.setRows('#liste', pieces.map(p => ({ Famille: p.famille, Bijou: p.nom, Détail: p.info }))));
@@ -164,7 +167,7 @@ function geoPierre(g) {
   for (let i = 0; i < p.count; i++) { a[3 * i] = p.getX(i); a[3 * i + 1] = p.getY(i); a[3 * i + 2] = p.getZ(i); }
   const r = new THREE.BufferGeometry(); r.setAttribute('position', new THREE.BufferAttribute(a, 3)); r.computeVertexNormals(); return r;
 }
-const OR = { 'or-jaune': 0xf2d892, 'or-rose': 0xf4c0ab, 'or-blanc': 0xefeeeb, 'platine': 0xddd9d2 };
+const OR = { 'or-jaune': 0xf2d892, 'or-rose': 0xf4c0ab, 'or-blanc': 0xefeeeb, 'argent': 0xf7f5ee, 'platine': 0xddd9d2 };
 const matMetal = new THREE.MeshStandardMaterial({ color: OR[metal], metalness: 1, roughness: 0.14, envMapIntensity: 1.25 });
 const matPierre = new THREE.MeshPhysicalMaterial({ color: 0xffffff, metalness: 1, roughness: 0, envMapIntensity: 1.3, emissive: 0x1c1e22, flatShading: true });
 const matPerle = new THREE.MeshPhysicalMaterial({ color: 0xfbefe6, metalness: 0, roughness: 0.22, clearcoat: 1, clearcoatRoughness: 0.05, sheen: 1, sheenColor: 0xffc8d8, sheenRoughness: 0.4 });

@@ -39,11 +39,14 @@ METALS = {
     'white-18k': (0.86, 0.86, 0.86),
     'rose-18k': (1.0, 0.50, 0.29),
     'platinum': (0.72, 0.69, 0.64),
+    # Argent 925 (27/12, demande du propriétaire ; l'atelier ne le travaille pas : image de comparaison, pas sur le site) :
+    # le plus clair des métaux blancs, à peine chaud.
+    'silver-925': (0.95, 0.94, 0.90),
 }
 
 # Force des reflets du métal (1 : physique). Comme `gain` dans `render` de src/config/metals.ts (configurateur) : au-dessus
 # de 1, les reflets les plus clairs passent au blanc par le rendu tonal, comme sur les photos de bagues réelles.
-GAIN = {'yellow-18k': 1.5, 'rose-18k': 1.6, 'white-18k': 1.2, 'platinum': 1.15}
+GAIN = {'yellow-18k': 1.5, 'rose-18k': 1.6, 'white-18k': 1.2, 'platinum': 1.15, 'silver-925': 1.25}
 
 # Couleur des reflets de la bague sur elle-même (rayons déjà réfléchis par le métal) : 1 = la couleur F0 à chaque rebond
 # (physique : l'or s'y sature vers l'orangé, l'or rose vers le rouge) ; s < 1 = F0 ramenée vers le gris de même luminance,
@@ -57,6 +60,7 @@ SHOTS = {
     'or-blanc': dict(composition='ensemble', metal='white-18k', dir=(0.62, 0.5, 0.6), lens=105, size=(1200, 1500), zoom=1.4),
     'or-rose': dict(composition='ensemble', metal='rose-18k', dir=(0.62, 0.5, 0.6), lens=105, size=(1200, 1500), zoom=1.4),
     'platine': dict(composition='ensemble', metal='platinum', dir=(0.62, 0.5, 0.6), lens=105, size=(1200, 1500), zoom=1.4),
+    'argent': dict(composition='ensemble', metal='silver-925', dir=(0.62, 0.5, 0.6), lens=105, size=(1200, 1500), zoom=1.4),
     'marquise-detail': dict(composition='solitaire', metal='yellow-18k', dir=(0.0, 1.0, 0.18), lens=105, size=(1800, 1300), zoom=1.75),
     'solitaire': dict(composition='solitaire', metal='yellow-18k', dir=(0.52, 0.76, 0.40), lens=105, size=(1500, 1500), zoom=1.3),
 }

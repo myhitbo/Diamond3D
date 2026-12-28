@@ -20,6 +20,23 @@
   touch-action: none;
 }
 
+/* L'en-tête n'est pas collant : une fois qu'il est sorti de l'écran, la scène collée en haut gardait sa hauteur de départ et
+   laissait une bande vide de la hauteur de l'en-tête sous elle (ordinateur, 28/12). Sa hauteur suit le défilement des
+   `--header-h` premiers pixels jusqu'à tout l'écran. Sans `animation-timeline`, la scène garde l'ancien comportement. */
+@supports (animation-timeline: scroll()) {
+  .stage {
+    animation: stage-fill linear both;
+    animation-timeline: scroll(root block);
+    animation-range: 0 var(--header-h);
+  }
+}
+
+@keyframes stage-fill {
+  to {
+    height: 100svh;
+  }
+}
+
 /* Cadre de la 3D et de l'image fixe : toute la scène sur ordinateur. */
 .frame {
   position: absolute;
@@ -2021,6 +2038,8 @@
     height: 54svh;
     min-height: 320px;
     border-bottom: 1px solid var(--line);
+    /* L'en-tête du téléphone est court : la scène garde sa hauteur (voir `stage-fill`). */
+    animation: none;
   }
 
   /* La scène reste collée en haut de l'écran : le navigateur doit amener l'élément qui reçoit le focus (Tab) sous elle, pas
